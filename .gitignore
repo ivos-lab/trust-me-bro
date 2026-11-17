@@ -1,0 +1,16 @@
+# Godot
+.godot/
+*.translation
+
+# C# / .NET
+.mono/
+bin/
+obj/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
