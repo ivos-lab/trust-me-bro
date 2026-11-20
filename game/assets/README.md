@@ -2,7 +2,7 @@
 
 Own imported source media: images and textures, audio, fonts, and similar files used by the game. Add subfolders around a real asset family or feature when needed. Godot imports these files from inside the project.
 
-Godot scenes, GDScript, and authored `.tres` resources belong under [`src/`](../src/README.md). For example, a raw font belongs here, while a Theme resource that uses it belongs under `src/ui/`.
+Godot scenes, GDScript, and authored `.tres` resources belong in the folder that owns them under [`game/`](../README.md). For example, a raw font belongs here, while a Theme resource that uses it belongs under `ui/`.
 
 ## Illustrative layout
 
