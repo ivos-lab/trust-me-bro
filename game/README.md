@@ -17,7 +17,7 @@ game/
 
 ## Godot AI plugin
 
-`addons/godot_ai/` holds the [Godot AI](https://github.com/hi-godot/godot-ai) editor plugin (v4.3.1). It lets AI assistants such as Claude Code and Codex work with the open Godot editor over MCP.
+`addons/godot_ai/` holds the [Godot AI](https://github.com/hi-godot/godot-ai) editor plugin (v4.4.2). It lets AI assistants such as Claude Code and Codex work with the open Godot editor over MCP.
 
 1. Install Godot 4.7 or later and [uv](https://docs.astral.sh/uv/). The plugin uses uv to start its MCP server.
 2. Open `game/` in Godot and enable the plugin in **Project > Project Settings > Plugins > Godot AI**.
