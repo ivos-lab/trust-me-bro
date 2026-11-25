@@ -1,0 +1,42 @@
+# Team Conventions ban these: rebasing, force-pushing,
+# and pushing to main or dev.
+# Codex matches a rule only when a command starts with its pattern,
+# so these rules cover the common forms. AGENTS.md states the full rule.
+# To test a command: codex execpolicy check --pretty --rules .codex/rules/git.rules -- git push --force
+
+prefix_rule(
+    pattern = ["git", "rebase"],
+    decision = "forbidden",
+    justification = "Never rebase. Update your branch with: git fetch origin && git merge origin/dev",
+    match = ["git rebase origin/dev", "git rebase -i HEAD~3"],
+)
+
+prefix_rule(
+    pattern = ["git", "pull", ["--rebase", "-r"]],
+    decision = "forbidden",
+    justification = "Never rebase. Update your branch with: git fetch origin && git merge origin/dev",
+    match = ["git pull --rebase origin dev", "git pull -r"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease", "--force-if-includes", "--mirror", "--all"]],
+    decision = "forbidden",
+    justification = "Never force-push. Push your own branch without --force.",
+    match = ["git push --force", "git push -f origin feat/create-room"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", "origin", ["main", "dev", "HEAD:main", "HEAD:dev", "--force", "-f", "--force-with-lease", "--delete"]],
+    decision = "forbidden",
+    justification = "Never push to main or dev, and never force-push. Push your own branch and open a pull request into dev.",
+    match = ["git push origin main", "git push origin HEAD:dev", "git push origin --force feat/create-room"],
+    not_match = ["git push origin feat/create-room"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", ["-u", "--set-upstream"], "origin", ["main", "dev"]],
+    decision = "forbidden",
+    justification = "Never push to main or dev. Push your own branch and open a pull request into dev.",
+    match = ["git push -u origin dev"],
+    not_match = ["git push -u origin feat/create-room"],
+)

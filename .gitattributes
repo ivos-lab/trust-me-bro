@@ -1,0 +1,2 @@
+# Git Bash on Windows cannot run shell scripts with CRLF line endings.
+*.sh text eol=lf

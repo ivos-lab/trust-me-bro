@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cjw24tldnc83u"]
+
+[ext_resource type="Script" uid="uid://dvygig8l08r0t" path="res://ui/menus/play_hub.gd" id="1_jlmbf"]
+
+[node name="PlayHub" type="Control" unique_id=349798668]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jlmbf")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=58296342]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="RootBox" type="VBoxContainer" parent="Margin" unique_id=943623657]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/RootBox" unique_id=7585397]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="Margin/RootBox/TopBar" unique_id=501595056]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Back"
+
+[node name="HeaderLabel" type="Label" parent="Margin/RootBox/TopBar" unique_id=1000830921]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Local Play"
+horizontal_alignment = 1
+
+[node name="PlayerNameLabel" type="Label" parent="Margin/RootBox/TopBar" unique_id=1323365838]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_font_sizes/font_size = 20
+text = "Player 000"
+horizontal_alignment = 2
+
+[node name="PanelsRow" type="HBoxContainer" parent="Margin/RootBox" unique_id=630416322]
+custom_minimum_size = Vector2(920, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="HostPanel" type="PanelContainer" parent="Margin/RootBox/PanelsRow" unique_id=828681747]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="HostMargin" type="MarginContainer" parent="Margin/RootBox/PanelsRow/HostPanel" unique_id=1847613547]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HostBox" type="VBoxContainer" parent="Margin/RootBox/PanelsRow/HostPanel/HostMargin" unique_id=384089047]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="HostHeadingLabel" type="Label" parent="Margin/RootBox/PanelsRow/HostPanel/HostMargin/HostBox" unique_id=1432138349]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Host Lobby"
+horizontal_alignment = 1
+
+[node name="HostHintLabel" type="Label" parent="Margin/RootBox/PanelsRow/HostPanel/HostMargin/HostBox" unique_id=1183889741]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_font_sizes/font_size = 17
+text = "Start a new lobby and share the 5-character code."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CreateLobbyButton" type="Button" parent="Margin/RootBox/PanelsRow/HostPanel/HostMargin/HostBox" unique_id=1972304404]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Create Lobby"
+
+[node name="JoinPanel" type="PanelContainer" parent="Margin/RootBox/PanelsRow" unique_id=1530504211]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="JoinMargin" type="MarginContainer" parent="Margin/RootBox/PanelsRow/JoinPanel" unique_id=1847060426]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="JoinBox" type="VBoxContainer" parent="Margin/RootBox/PanelsRow/JoinPanel/JoinMargin" unique_id=986825248]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="JoinHeadingLabel" type="Label" parent="Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox" unique_id=1358462516]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Join Lobby"
+horizontal_alignment = 1
+
+[node name="LobbyCodeInput" type="LineEdit" parent="Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox" unique_id=2146167771]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Lobby Code (e.g. K7M2P)"
+max_length = 12
+
+[node name="HostIpInput" type="LineEdit" parent="Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox" unique_id=1896880933]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+placeholder_text = "Host IP (optional)"
+
+[node name="JoinLobbyButton" type="Button" parent="Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox" unique_id=1867240415]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Join Lobby"
+
+[node name="StatusLabel" type="Label" parent="Margin/RootBox" unique_id=214287361]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
