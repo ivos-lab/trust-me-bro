@@ -1,5 +1,5 @@
 <!--
-FEATURE (user story) → development
+FEATURE (user story) → dev
 PR title: same format as a commit, e.g. feat(game): add room code screen
 -->
 
@@ -45,7 +45,7 @@ Scenes edited (each claimed on its Linear issue before editing):
 - [ ] LAN session with 2+ players
 
 ## Checklist
-- [ ] Branched from the latest `development`
+- [ ] Branched from the latest `dev`
 - [ ] Ran the game after the last merge and before pushing
 - [ ] Names follow the conventions
 - [ ] Diff is under the size limit ≤ 450

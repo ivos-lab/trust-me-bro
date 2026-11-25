@@ -1,5 +1,5 @@
 <!--
-BUG FIX → development
+BUG FIX → dev
 PR title: same format as a commit, e.g. fix(server): stop duplicate players on rejoin
 -->
 
@@ -51,7 +51,7 @@ Actual:
 
 
 ## Checklist
-- [ ] Branched from the latest `development`
+- [ ] Branched from the latest `dev`
 - [ ] Ran the game after the last merge and before pushing
 - [ ] Names follow the conventions
 - [ ] Diff is under the size limit ≤ 450

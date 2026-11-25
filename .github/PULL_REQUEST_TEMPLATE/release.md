@@ -1,6 +1,6 @@
 <!--
-RELEASE: development → main
-Only open this when development is stable. main holds what we demo, playtest and hand in.
+RELEASE: dev → main
+Only open this when dev is stable. main holds what we demo, playtest and hand in.
 Title suggestion: Release: <build name>, e.g. Release: playtest build 2
 -->
 
@@ -11,7 +11,7 @@ Purpose: <!-- demo, playtest, usability testing, hand-in -->
 
 ## Issues in this release
 <!--
-List EVERY issue merged into development since the last release, one per line.
+List EVERY issue merged into dev since the last release, one per line.
 
 -->
 Closes IV-
@@ -32,7 +32,7 @@ Closes IV-
 - 
 
 ## Stability checks
-- [ ] `development` opens in Godot with no errors
+- [ ] `dev` opens in Godot with no errors
 - [ ] Server module builds and publishes
 - [ ] Android export builds, installs and launches on a real phone – model: 
 - [ ] Full gameplay loop played end to end over LAN with ___ players
@@ -44,7 +44,7 @@ Closes IV-
 - Related to IV-
 
 ## Checklist
-- [ ] Source branch is `development`, target branch is `main`
+- [ ] Source branch is `dev`, target branch is `main`
 - [ ] Merge with **Create a merge commit** (no squash, no rebase)
-- [ ] Do **not** delete `development` after merging
+- [ ] Do **not** delete `dev` after merging
 - [ ] Reviewer requested 
