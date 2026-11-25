@@ -1,0 +1,5 @@
+# Project settings for Codex. Codex loads this file, and .codex/rules/, only after you trust the project.
+# Sign in to Linear with your own account once: codex mcp login linear
+
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
