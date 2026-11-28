@@ -1,0 +1,805 @@
+[gd_resource type="Resource" script_class="SituationResource" format=3 uid="uid://cdra86b8niqev"]
+
+[ext_resource type="Script" uid="uid://g61emqcmqmq3" path="res://data/situations/scripts/situation_resource.gd" id="1_situation"]
+[ext_resource type="Script" uid="uid://btimi1ekvs0gs" path="res://data/situations/scripts/post_resource.gd" id="2_post"]
+[ext_resource type="Script" uid="uid://bu04k6gj2xg0c" path="res://data/situations/scripts/situation_segment_resource.gd" id="3_segment"]
+
+[sub_resource type="Resource" id="post_001"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "June 20, 2023"
+detail = "Dr. Ronalyn Esperanza, City Health Officer"
+likes = 1240
+
+[sub_resource type="Resource" id="post_002"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "22 hours ago"
+detail = "Dr. Ronalyn Esperanza"
+likes = 860
+
+[sub_resource type="Resource" id="post_003"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "20 hours ago"
+detail = "Dr. Esperanza's office signed the declaration"
+likes = 312
+
+[sub_resource type="Resource" id="post_004"]
+script = ExtResource("2_post")
+source = "Mirasol Radyo Patrol"
+posted_at = "18 hours ago"
+detail = "City Health Officer Esperanza"
+likes = 145
+
+[sub_resource type="Resource" id="post_005"]
+script = ExtResource("2_post")
+source = "Kalinao Barangay Council"
+posted_at = "June 21, 2023"
+detail = "City Health Office, signed by Dr. Esperanza"
+likes = 98
+
+[sub_resource type="Resource" id="post_006"]
+script = ExtResource("2_post")
+source = "Alinsay City PIO"
+posted_at = "June 21, 2023"
+segment = 1
+detail = "State of calamity approved after the outbreak declaration"
+likes = 1105
+
+[sub_resource type="Resource" id="post_007"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "15 hours ago"
+segment = 1
+detail = "Velora virus outbreak officially declared"
+likes = 540
+
+[sub_resource type="Resource" id="post_008"]
+script = ExtResource("2_post")
+source = "@kuya_benjie"
+posted_at = "12 hours ago"
+segment = 1
+detail = "Hospital treating confirmed Velora cases"
+likes = 233
+
+[sub_resource type="Resource" id="post_009"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "9 hours ago"
+segment = 1
+detail = "State of calamity releases emergency funds"
+likes = 377
+
+[sub_resource type="Resource" id="post_010"]
+script = ExtResource("2_post")
+source = "@teacher_mae"
+posted_at = "6 hours ago"
+segment = 1
+detail = "Outbreak declared, classes continue"
+likes = 164
+
+[sub_resource type="Resource" id="post_011"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "June 20, 2023"
+segment = 2
+detail = "June 20, 2023"
+likes = 2015
+
+[sub_resource type="Resource" id="post_012"]
+script = ExtResource("2_post")
+source = "@lola_cora_vlogs"
+posted_at = "1 day ago"
+segment = 2
+detail = "Declared on June 20, 2023"
+likes = 87
+
+[sub_resource type="Resource" id="post_013"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "June 21, 2023"
+segment = 2
+detail = "June 20, 2023, after three weeks of rising cases"
+likes = 421
+
+[sub_resource type="Resource" id="post_014"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "21 hours ago"
+segment = 2
+detail = "Took effect June 20, 2023"
+likes = 690
+
+[sub_resource type="Resource" id="post_015"]
+script = ExtResource("2_post")
+source = "@jun_reyes_ph"
+posted_at = "4 hours ago"
+segment = 2
+detail = "June 20, 2023 (this week)"
+likes = 58
+
+[sub_resource type="Resource" id="post_016"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "June 20, 2023"
+segment = 3
+detail = "Kalinao and Puerto Viejo districts"
+likes = 980
+
+[sub_resource type="Resource" id="post_017"]
+script = ExtResource("2_post")
+source = "Puerto Viejo Community Page"
+posted_at = "19 hours ago"
+segment = 3
+detail = "Puerto Viejo district"
+likes = 205
+
+[sub_resource type="Resource" id="post_018"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "14 hours ago"
+segment = 3
+detail = "Kalinao first, then Puerto Viejo"
+likes = 455
+
+[sub_resource type="Resource" id="post_019"]
+script = ExtResource("2_post")
+source = "@ate_rina_kalinao"
+posted_at = "8 hours ago"
+segment = 3
+detail = "Kalinao district"
+likes = 121
+
+[sub_resource type="Resource" id="post_020"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "3 hours ago"
+segment = 3
+detail = "Alinsay City only; nearby towns on alert"
+likes = 610
+
+[sub_resource type="Resource" id="post_021"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "June 20, 2023"
+segment = 4
+detail = "Stagnant rainwater let mosquitoes breed"
+likes = 770
+
+[sub_resource type="Resource" id="post_022"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "17 hours ago"
+segment = 4
+detail = "Early rains, flooded canals, mosquito breeding"
+likes = 318
+
+[sub_resource type="Resource" id="post_023"]
+script = ExtResource("2_post")
+source = "@engr_paolo"
+posted_at = "11 hours ago"
+segment = 4
+detail = "Standing water after the rains"
+likes = 142
+
+[sub_resource type="Resource" id="post_024"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "7 hours ago"
+segment = 4
+detail = "Cases passed the epidemic threshold"
+likes = 289
+
+[sub_resource type="Resource" id="post_025"]
+script = ExtResource("2_post")
+source = "Kalinao Barangay Council"
+posted_at = "2 hours ago"
+segment = 4
+detail = "Mosquitoes breeding in rainwater"
+likes = 176
+
+[sub_resource type="Resource" id="post_026"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "June 21, 2023"
+segment = 5
+detail = "Mosquito bites, not person to person"
+likes = 1320
+
+[sub_resource type="Resource" id="post_027"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "16 hours ago"
+segment = 5
+detail = "Mosquito bites only"
+likes = 498
+
+[sub_resource type="Resource" id="post_028"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "10 hours ago"
+segment = 5
+detail = "Mosquitoes, not the air"
+likes = 655
+
+[sub_resource type="Resource" id="post_029"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "5 hours ago"
+segment = 5
+detail = "Mosquito carries it between people"
+likes = 260
+
+[sub_resource type="Resource" id="post_030"]
+script = ExtResource("2_post")
+source = "@tita_merle"
+posted_at = "30 minutes ago"
+segment = 5
+detail = "Spread by mosquitoes, so repellent helps more than masks"
+likes = 44
+
+[sub_resource type="Resource" id="post_031"]
+script = ExtResource("2_post")
+source = "Truth Seekers Alinsay"
+posted_at = "June 19, 2023"
+detail = "A drug company; no doctor confirmed it"
+likes = 3410
+factuality = 1
+
+[sub_resource type="Resource" id="post_032"]
+script = ExtResource("2_post")
+source = "@balita_ngayon_247"
+posted_at = "23 hours ago"
+detail = "The mayor's wife"
+likes = 1875
+factuality = 1
+
+[sub_resource type="Resource" id="post_033"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "20 hours ago"
+detail = "An international health agency"
+likes = 2290
+factuality = 1
+
+[sub_resource type="Resource" id="post_034"]
+script = ExtResource("2_post")
+source = "@kalinao_chismis"
+posted_at = "13 hours ago"
+detail = "Dr. Esperanza resigned and took it back"
+likes = 960
+factuality = 1
+
+[sub_resource type="Resource" id="post_035"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "6 hours ago"
+detail = "Hackers posting on the CHO page"
+likes = 2740
+factuality = 1
+
+[sub_resource type="Resource" id="post_036"]
+script = ExtResource("2_post")
+source = "@wake_up_alinsay"
+posted_at = "June 18, 2023"
+segment = 1
+detail = "No virus, only heat sickness"
+likes = 1530
+factuality = 1
+
+[sub_resource type="Resource" id="post_037"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "22 hours ago"
+segment = 1
+detail = "Citywide lockdown"
+likes = 5120
+factuality = 1
+
+[sub_resource type="Resource" id="post_038"]
+script = ExtResource("2_post")
+source = "@mommy_jen_ac"
+posted_at = "16 hours ago"
+segment = 1
+detail = "A new lab-made virus"
+likes = 1405
+factuality = 1
+
+[sub_resource type="Resource" id="post_039"]
+script = ExtResource("2_post")
+source = "Natural Cures Mirasol"
+posted_at = "9 hours ago"
+segment = 1
+detail = "A one-day home cure exists"
+likes = 4380
+factuality = 1
+
+[sub_resource type="Resource" id="post_040"]
+script = ExtResource("2_post")
+source = "@rico_vlogs"
+posted_at = "1 hour ago"
+segment = 1
+detail = "All schools closed for a month"
+likes = 2210
+factuality = 1
+
+[sub_resource type="Resource" id="post_041"]
+script = ExtResource("2_post")
+source = "@old_posts_reloaded"
+posted_at = "21 hours ago"
+segment = 2
+detail = "Declared in 2020"
+likes = 740
+factuality = 1
+
+[sub_resource type="Resource" id="post_042"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "June 16, 2023"
+segment = 2
+detail = "June 16, 2023"
+likes = 1990
+factuality = 1
+
+[sub_resource type="Resource" id="post_043"]
+script = ExtResource("2_post")
+source = "@tito_boy_ac"
+posted_at = "18 hours ago"
+segment = 2
+detail = "Started last December and was hidden"
+likes = 830
+factuality = 1
+
+[sub_resource type="Resource" id="post_044"]
+script = ExtResource("2_post")
+source = "Mirasol Gossip Hub"
+posted_at = "7 hours ago"
+segment = 2
+detail = "Ends tomorrow"
+likes = 1660
+factuality = 1
+
+[sub_resource type="Resource" id="post_045"]
+script = ExtResource("2_post")
+source = "@fact_or_cap"
+posted_at = "3 hours ago"
+segment = 2
+detail = "Cancelled last night"
+likes = 905
+factuality = 1
+
+[sub_resource type="Resource" id="post_046"]
+script = ExtResource("2_post")
+source = "@puerto_viejo_pride"
+posted_at = "1 day ago"
+segment = 3
+detail = "No cases in Puerto Viejo"
+likes = 610
+factuality = 1
+
+[sub_resource type="Resource" id="post_047"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "19 hours ago"
+segment = 3
+detail = "Every city in the country"
+likes = 3880
+factuality = 1
+
+[sub_resource type="Resource" id="post_048"]
+script = ExtResource("2_post")
+source = "@traveler_ana"
+posted_at = "15 hours ago"
+segment = 3
+detail = "Started at the city airport"
+likes = 1120
+factuality = 1
+
+[sub_resource type="Resource" id="post_049"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "8 hours ago"
+segment = 3
+detail = "Dalisay Heights, 500 hidden cases"
+likes = 1745
+factuality = 1
+
+[sub_resource type="Resource" id="post_050"]
+script = ExtResource("2_post")
+source = "@kalinao_resident_88"
+posted_at = "2 hours ago"
+segment = 3
+detail = "No cases in Kalinao"
+likes = 520
+factuality = 1
+
+[sub_resource type="Resource" id="post_051"]
+script = ExtResource("2_post")
+source = "@wake_up_alinsay"
+posted_at = "June 19, 2023"
+segment = 4
+detail = "New cell towers"
+likes = 2050
+factuality = 1
+
+[sub_resource type="Resource" id="post_052"]
+script = ExtResource("2_post")
+source = "@mommy_jen_ac"
+posted_at = "20 hours ago"
+segment = 4
+detail = "Imported frozen chicken"
+likes = 1310
+factuality = 1
+
+[sub_resource type="Resource" id="post_053"]
+script = ExtResource("2_post")
+source = "Natural Cures Mirasol"
+posted_at = "14 hours ago"
+segment = 4
+detail = "Flu shots from last month"
+likes = 2880
+factuality = 1
+
+[sub_resource type="Resource" id="post_054"]
+script = ExtResource("2_post")
+source = "Truth Seekers Alinsay"
+posted_at = "10 hours ago"
+segment = 4
+detail = "A scheme to get calamity funds"
+likes = 3150
+factuality = 1
+
+[sub_resource type="Resource" id="post_055"]
+script = ExtResource("2_post")
+source = "@rico_vlogs"
+posted_at = "4 hours ago"
+segment = 4
+detail = "Drinking river water"
+likes = 870
+factuality = 1
+
+[sub_resource type="Resource" id="post_056"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "23 hours ago"
+segment = 5
+detail = "Through the air"
+likes = 4025
+factuality = 1
+
+[sub_resource type="Resource" id="post_057"]
+script = ExtResource("2_post")
+source = "@tito_boy_ac"
+posted_at = "17 hours ago"
+segment = 5
+detail = "Touching money"
+likes = 690
+factuality = 1
+
+[sub_resource type="Resource" id="post_058"]
+script = ExtResource("2_post")
+source = "Mirasol Gossip Hub"
+posted_at = "12 hours ago"
+segment = 5
+detail = "Eating mangoes from Kalinao"
+likes = 1270
+factuality = 1
+
+[sub_resource type="Resource" id="post_059"]
+script = ExtResource("2_post")
+source = "@kuya_rex_fitness"
+posted_at = "5 hours ago"
+segment = 5
+detail = "Vitamin B keeps the mosquitoes away"
+likes = 940
+factuality = 1
+
+[sub_resource type="Resource" id="post_060"]
+script = ExtResource("2_post")
+source = "@fact_or_cap"
+posted_at = "45 minutes ago"
+segment = 5
+detail = "Shaking hands"
+likes = 480
+factuality = 1
+
+[sub_resource type="Resource" id="post_061"]
+script = ExtResource("2_post")
+source = "@anon_hospital_staff"
+posted_at = "22 hours ago"
+detail = "Hospital director knew two weeks early"
+likes = 1190
+factuality = 2
+
+[sub_resource type="Resource" id="post_062"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "18 hours ago"
+detail = "An unnamed councilor delayed it"
+likes = 870
+factuality = 2
+
+[sub_resource type="Resource" id="post_063"]
+script = ExtResource("2_post")
+source = "@ate_lorna_ac"
+posted_at = "11 hours ago"
+detail = "First patient was a market vendor"
+likes = 156
+factuality = 2
+
+[sub_resource type="Resource" id="post_064"]
+script = ExtResource("2_post")
+source = "@citizen_reporter_dan"
+posted_at = "6 hours ago"
+detail = "A volunteer group disputes the count"
+likes = 402
+factuality = 2
+
+[sub_resource type="Resource" id="post_065"]
+script = ExtResource("2_post")
+source = "Puerto Viejo Community Page"
+posted_at = "1 hour ago"
+detail = "A private lab detected it first"
+likes = 233
+factuality = 2
+
+[sub_resource type="Resource" id="post_066"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "19 hours ago"
+segment = 1
+detail = "Some cases may be flu, not Velora"
+likes = 344
+factuality = 2
+
+[sub_resource type="Resource" id="post_067"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "15 hours ago"
+segment = 1
+detail = "Possible class suspension"
+likes = 720
+factuality = 2
+
+[sub_resource type="Resource" id="post_068"]
+script = ExtResource("2_post")
+source = "@lito_tricycle"
+posted_at = "9 hours ago"
+segment = 1
+detail = "Possible curfew"
+likes = 265
+factuality = 2
+
+[sub_resource type="Resource" id="post_069"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "5 hours ago"
+segment = 1
+detail = "Death count not yet released"
+likes = 588
+factuality = 2
+
+[sub_resource type="Resource" id="post_070"]
+script = ExtResource("2_post")
+source = "@maria_sari_store"
+posted_at = "40 minutes ago"
+segment = 1
+detail = "Repellent prices may double"
+likes = 97
+factuality = 2
+
+[sub_resource type="Resource" id="post_071"]
+script = ExtResource("2_post")
+source = "@ate_rina_kalinao"
+posted_at = "1 day ago"
+segment = 2
+detail = "Possibly present since April"
+likes = 189
+factuality = 2
+
+[sub_resource type="Resource" id="post_072"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "21 hours ago"
+segment = 2
+detail = "End date not announced"
+likes = 310
+factuality = 2
+
+[sub_resource type="Resource" id="post_073"]
+script = ExtResource("2_post")
+source = "@jun_reyes_ph"
+posted_at = "13 hours ago"
+segment = 2
+detail = "Citywide fogging may start Monday"
+likes = 140
+factuality = 2
+
+[sub_resource type="Resource" id="post_074"]
+script = ExtResource("2_post")
+source = "@kuya_benjie"
+posted_at = "7 hours ago"
+segment = 2
+detail = "Cases may peak in two weeks"
+likes = 212
+factuality = 2
+
+[sub_resource type="Resource" id="post_075"]
+script = ExtResource("2_post")
+source = "Mirasol Gossip Hub"
+posted_at = "50 minutes ago"
+segment = 2
+detail = "May be lifted before August"
+likes = 430
+factuality = 2
+
+[sub_resource type="Resource" id="post_076"]
+script = ExtResource("2_post")
+source = "@lantaw_neighbors"
+posted_at = "20 hours ago"
+segment = 3
+detail = "Suspected cases in Lantaw"
+likes = 178
+factuality = 2
+
+[sub_resource type="Resource" id="post_077"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "16 hours ago"
+segment = 3
+detail = "Possible cases in a nearby town"
+likes = 655
+factuality = 2
+
+[sub_resource type="Resource" id="post_078"]
+script = ExtResource("2_post")
+source = "@ofw_mark_from_alinsay"
+posted_at = "10 hours ago"
+segment = 3
+detail = "Untested fevers in Dalisay Heights"
+likes = 133
+factuality = 2
+
+[sub_resource type="Resource" id="post_079"]
+script = ExtResource("2_post")
+source = "@citizen_reporter_dan"
+posted_at = "4 hours ago"
+segment = 3
+detail = "City hall may be a hotspot"
+likes = 290
+factuality = 2
+
+[sub_resource type="Resource" id="post_080"]
+script = ExtResource("2_post")
+source = "Puerto Viejo Community Page"
+posted_at = "15 minutes ago"
+segment = 3
+detail = "Fevers reported in Marang district"
+likes = 118
+factuality = 2
+
+[sub_resource type="Resource" id="post_081"]
+script = ExtResource("2_post")
+source = "@engr_paolo"
+posted_at = "23 hours ago"
+segment = 4
+detail = "Unfinished drainage project"
+likes = 247
+factuality = 2
+
+[sub_resource type="Resource" id="post_082"]
+script = ExtResource("2_post")
+source = "@lola_cora_vlogs"
+posted_at = "14 hours ago"
+segment = 4
+detail = "Cleared mangroves"
+likes = 102
+factuality = 2
+
+[sub_resource type="Resource" id="post_083"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "8 hours ago"
+segment = 4
+detail = "A different mosquito type"
+likes = 368
+factuality = 2
+
+[sub_resource type="Resource" id="post_084"]
+script = ExtResource("2_post")
+source = "@jojo_fisherman"
+posted_at = "3 hours ago"
+segment = 4
+detail = "River changes after the flood"
+likes = 74
+factuality = 2
+
+[sub_resource type="Resource" id="post_085"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "25 minutes ago"
+segment = 4
+detail = "Cases detected late"
+likes = 205
+factuality = 2
+
+[sub_resource type="Resource" id="post_086"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "21 hours ago"
+segment = 5
+detail = "Blood transfusion (still being checked)"
+likes = 415
+factuality = 2
+
+[sub_resource type="Resource" id="post_087"]
+script = ExtResource("2_post")
+source = "@first_time_mom_ivy"
+posted_at = "17 hours ago"
+segment = 5
+detail = "Mother to unborn baby (unknown)"
+likes = 230
+factuality = 2
+
+[sub_resource type="Resource" id="post_088"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "12 hours ago"
+segment = 5
+detail = "Pets carrying it (unknown)"
+likes = 510
+factuality = 2
+
+[sub_resource type="Resource" id="post_089"]
+script = ExtResource("2_post")
+source = "@kuya_rex_fitness"
+posted_at = "6 hours ago"
+segment = 5
+detail = "Citronella plants (unproven)"
+likes = 186
+factuality = 2
+
+[sub_resource type="Resource" id="post_090"]
+script = ExtResource("2_post")
+source = "@lito_tricycle"
+posted_at = "10 minutes ago"
+segment = 5
+detail = "Getting infected twice (unknown)"
+likes = 63
+factuality = 2
+
+[sub_resource type="Resource" id="segment_1"]
+script = ExtResource("3_segment")
+detail = "Dr. Ronalyn Esperanza, Alinsay City Health Officer, declared the outbreak."
+
+[sub_resource type="Resource" id="segment_2"]
+script = ExtResource("3_segment")
+segment = 1
+detail = "A Velora virus outbreak was declared. The City Council then placed the city under a state of calamity. Classes continue."
+
+[sub_resource type="Resource" id="segment_3"]
+script = ExtResource("3_segment")
+segment = 2
+detail = "June 20, 2023, after cases rose for about three weeks."
+
+[sub_resource type="Resource" id="segment_4"]
+script = ExtResource("3_segment")
+segment = 3
+detail = "Alinsay City only. Most cases are in Kalinao and Puerto Viejo districts. Nearby towns are on alert."
+
+[sub_resource type="Resource" id="segment_5"]
+script = ExtResource("3_segment")
+segment = 4
+detail = "Weekly cases passed the epidemic threshold after heavy rains left stagnant water where mosquitoes bred."
+
+[sub_resource type="Resource" id="segment_6"]
+script = ExtResource("3_segment")
+segment = 5
+detail = "Bites of infected day-biting mosquitoes. It does not spread from person to person or through the air."
+
+[resource]
+script = ExtResource("1_situation")
+claim = "There is a Velora virus outbreak in Alinsay City."
+situation_segments = Array[ExtResource("3_segment")]([SubResource("segment_1"), SubResource("segment_2"), SubResource("segment_3"), SubResource("segment_4"), SubResource("segment_5"), SubResource("segment_6")])
+posts = Array[ExtResource("2_post")]([SubResource("post_001"), SubResource("post_002"), SubResource("post_003"), SubResource("post_004"), SubResource("post_005"), SubResource("post_006"), SubResource("post_007"), SubResource("post_008"), SubResource("post_009"), SubResource("post_010"), SubResource("post_011"), SubResource("post_012"), SubResource("post_013"), SubResource("post_014"), SubResource("post_015"), SubResource("post_016"), SubResource("post_017"), SubResource("post_018"), SubResource("post_019"), SubResource("post_020"), SubResource("post_021"), SubResource("post_022"), SubResource("post_023"), SubResource("post_024"), SubResource("post_025"), SubResource("post_026"), SubResource("post_027"), SubResource("post_028"), SubResource("post_029"), SubResource("post_030"), SubResource("post_031"), SubResource("post_032"), SubResource("post_033"), SubResource("post_034"), SubResource("post_035"), SubResource("post_036"), SubResource("post_037"), SubResource("post_038"), SubResource("post_039"), SubResource("post_040"), SubResource("post_041"), SubResource("post_042"), SubResource("post_043"), SubResource("post_044"), SubResource("post_045"), SubResource("post_046"), SubResource("post_047"), SubResource("post_048"), SubResource("post_049"), SubResource("post_050"), SubResource("post_051"), SubResource("post_052"), SubResource("post_053"), SubResource("post_054"), SubResource("post_055"), SubResource("post_056"), SubResource("post_057"), SubResource("post_058"), SubResource("post_059"), SubResource("post_060"), SubResource("post_061"), SubResource("post_062"), SubResource("post_063"), SubResource("post_064"), SubResource("post_065"), SubResource("post_066"), SubResource("post_067"), SubResource("post_068"), SubResource("post_069"), SubResource("post_070"), SubResource("post_071"), SubResource("post_072"), SubResource("post_073"), SubResource("post_074"), SubResource("post_075"), SubResource("post_076"), SubResource("post_077"), SubResource("post_078"), SubResource("post_079"), SubResource("post_080"), SubResource("post_081"), SubResource("post_082"), SubResource("post_083"), SubResource("post_084"), SubResource("post_085"), SubResource("post_086"), SubResource("post_087"), SubResource("post_088"), SubResource("post_089"), SubResource("post_090")])

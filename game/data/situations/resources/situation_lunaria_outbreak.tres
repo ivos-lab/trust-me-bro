@@ -1,0 +1,805 @@
+[gd_resource type="Resource" script_class="SituationResource" format=3 uid="uid://q51pxlh0hjs2"]
+
+[ext_resource type="Script" uid="uid://g61emqcmqmq3" path="res://data/situations/scripts/situation_resource.gd" id="1_situation"]
+[ext_resource type="Script" uid="uid://btimi1ekvs0gs" path="res://data/situations/scripts/post_resource.gd" id="2_post"]
+[ext_resource type="Script" uid="uid://bu04k6gj2xg0c" path="res://data/situations/scripts/situation_segment_resource.gd" id="3_segment"]
+
+[sub_resource type="Resource" id="post_001"]
+script = ExtResource("2_post")
+source = "Lunaria City Health Office"
+posted_at = "January 9, 2024"
+detail = "Dr. Celestine Abad declares a Ravel virus outbreak in Lunaria City"
+likes = 327
+
+[sub_resource type="Resource" id="post_002"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "20 hours ago"
+detail = "Dr. Abad confirmed the outbreak at a press briefing"
+likes = 536
+
+[sub_resource type="Resource" id="post_003"]
+script = ExtResource("2_post")
+source = "@pharmacist_gail"
+posted_at = "16 hours ago"
+detail = "A memo from Dr. Abad's office confirms the Ravel outbreak"
+likes = 88
+
+[sub_resource type="Resource" id="post_004"]
+script = ExtResource("2_post")
+source = "Bagong Ilaw Provincial Health Office"
+posted_at = "11 hours ago"
+detail = "The province supports Dr. Abad's outbreak declaration"
+likes = 1295
+
+[sub_resource type="Resource" id="post_005"]
+script = ExtResource("2_post")
+source = "Barangay Liwayway Council"
+posted_at = "5 hours ago"
+detail = "Dr. Abad's office asked barangays to list unvaccinated kids"
+likes = 955
+
+[sub_resource type="Resource" id="post_006"]
+script = ExtResource("2_post")
+source = "Lunaria City Health Office"
+posted_at = "19 hours ago"
+segment = 1
+detail = "Catch-up Ravel vaccination for children has started"
+likes = 417
+
+[sub_resource type="Resource" id="post_007"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "15 hours ago"
+segment = 1
+detail = "An outbreak was declared, but there is no lockdown"
+likes = 1477
+
+[sub_resource type="Resource" id="post_008"]
+script = ExtResource("2_post")
+source = "@doc_ella_peds"
+posted_at = "12 hours ago"
+segment = 1
+detail = "Seeing many kids with Ravel fever, cough and rash"
+likes = 286
+
+[sub_resource type="Resource" id="post_009"]
+script = ExtResource("2_post")
+source = "Lunaria FactCheck Desk"
+posted_at = "8 hours ago"
+segment = 1
+detail = "The Ravel outbreak is real and confirmed by the health office"
+likes = 1374
+
+[sub_resource type="Resource" id="post_010"]
+script = ExtResource("2_post")
+source = "@ate_joy_teacher"
+posted_at = "2 hours ago"
+segment = 1
+detail = "Classes continue, but sick students should stay home"
+likes = 747
+
+[sub_resource type="Resource" id="post_011"]
+script = ExtResource("2_post")
+source = "Lunaria City Health Office"
+posted_at = "January 9, 2024"
+segment = 2
+detail = "Outbreak declared January 9, 2024"
+likes = 203
+
+[sub_resource type="Resource" id="post_012"]
+script = ExtResource("2_post")
+source = "Lunaria FactCheck Desk"
+posted_at = "18 hours ago"
+segment = 2
+detail = "This January's cases are about five times last January's"
+likes = 514
+
+[sub_resource type="Resource" id="post_013"]
+script = ExtResource("2_post")
+source = "@kuya_nonoy_ofw"
+posted_at = "13 hours ago"
+segment = 2
+detail = "The outbreak was announced on Tuesday, January 9"
+likes = 591
+
+[sub_resource type="Resource" id="post_014"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "9 hours ago"
+segment = 2
+detail = "Cases started climbing in late December"
+likes = 141
+
+[sub_resource type="Resource" id="post_015"]
+script = ExtResource("2_post")
+source = "@mang_ben_driver"
+posted_at = "1 hour ago"
+segment = 2
+detail = "The declaration was yesterday; it's not old news"
+likes = 694
+
+[sub_resource type="Resource" id="post_016"]
+script = ExtResource("2_post")
+source = "Lunaria City Health Office"
+posted_at = "17 hours ago"
+segment = 3
+detail = "Most cases are in Malinaw and Baybayon districts"
+likes = 1271
+
+[sub_resource type="Resource" id="post_017"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "14 hours ago"
+segment = 3
+detail = "Lunaria General opened an extra ward for Ravel patients"
+likes = 406
+
+[sub_resource type="Resource" id="post_018"]
+script = ExtResource("2_post")
+source = "@nurse_carlo_lgh"
+posted_at = "10 hours ago"
+segment = 3
+detail = "The extra Ravel ward at Lunaria General is filling up"
+likes = 1170
+
+[sub_resource type="Resource" id="post_019"]
+script = ExtResource("2_post")
+source = "Bagong Ilaw Provincial Health Office"
+posted_at = "6 hours ago"
+segment = 3
+detail = "The outbreak is limited to Lunaria City for now"
+likes = 1443
+
+[sub_resource type="Resource" id="post_020"]
+script = ExtResource("2_post")
+source = "@tita_lourdes_ln"
+posted_at = "3 hours ago"
+segment = 3
+detail = "Long lines of sick kids at the Malinaw health center"
+likes = 920
+
+[sub_resource type="Resource" id="post_021"]
+script = ExtResource("2_post")
+source = "Lunaria FactCheck Desk"
+posted_at = "18 hours ago"
+segment = 4
+detail = "Many children missed their Ravel vaccines"
+likes = 1490
+
+[sub_resource type="Resource" id="post_022"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "13 hours ago"
+segment = 4
+detail = "Low vaccination let Ravel spread fast"
+likes = 139
+
+[sub_resource type="Resource" id="post_023"]
+script = ExtResource("2_post")
+source = "@prof_dennis_stats"
+posted_at = "7 hours ago"
+segment = 4
+detail = "Fewer kids are vaccinated than before, so cases jumped"
+likes = 1221
+
+[sub_resource type="Resource" id="post_024"]
+script = ExtResource("2_post")
+source = "Lunaria City Health Office"
+posted_at = "5 hours ago"
+segment = 4
+detail = "Most patients never got a Ravel vaccine"
+likes = 83
+
+[sub_resource type="Resource" id="post_025"]
+script = ExtResource("2_post")
+source = "@ate_rhea_vlogs"
+posted_at = "1 hour ago"
+segment = 4
+detail = "Parents skipped shots out of fear, and now kids are sick"
+likes = 1247
+
+[sub_resource type="Resource" id="post_026"]
+script = ExtResource("2_post")
+source = "Lunaria City Health Office"
+posted_at = "16 hours ago"
+segment = 5
+detail = "Ravel spreads very easily through coughs and sneezes"
+likes = 580
+
+[sub_resource type="Resource" id="post_027"]
+script = ExtResource("2_post")
+source = "@doc_ella_peds"
+posted_at = "11 hours ago"
+segment = 5
+detail = "Ravel lingers in the air of closed rooms"
+likes = 676
+
+[sub_resource type="Resource" id="post_028"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "7 hours ago"
+segment = 5
+detail = "One sick child can infect many unvaccinated classmates"
+likes = 903
+
+[sub_resource type="Resource" id="post_029"]
+script = ExtResource("2_post")
+source = "@pharmacist_gail"
+posted_at = "4 hours ago"
+segment = 5
+detail = "Masks help sick people avoid spreading Ravel"
+likes = 429
+
+[sub_resource type="Resource" id="post_030"]
+script = ExtResource("2_post")
+source = "@kuya_jerome_jeep"
+posted_at = "20 minutes ago"
+segment = 5
+detail = "Keep jeep windows open; Ravel spreads in closed spaces"
+likes = 409
+
+[sub_resource type="Resource" id="post_031"]
+script = ExtResource("2_post")
+source = "Lunaria Weather Watch"
+posted_at = "January 9, 2024"
+detail = "A foreign health agency took over Lunaria's outbreak response"
+likes = 1213
+factuality = 1
+
+[sub_resource type="Resource" id="post_032"]
+script = ExtResource("2_post")
+source = "@insider_leaks_ln"
+posted_at = "21 hours ago"
+detail = "Dr. Abad declared the outbreak to sell vaccines from her clinic"
+likes = 5074
+factuality = 1
+
+[sub_resource type="Resource" id="post_033"]
+script = ExtResource("2_post")
+source = "Lunaria Breaking Alerts"
+posted_at = "17 hours ago"
+detail = "The mayor declared a citywide lockdown"
+likes = 4648
+factuality = 1
+
+[sub_resource type="Resource" id="post_034"]
+script = ExtResource("2_post")
+source = "@tito_ramon_ln"
+posted_at = "12 hours ago"
+detail = "Dr. Abad resigned after declaring the outbreak"
+likes = 4939
+factuality = 1
+
+[sub_resource type="Resource" id="post_035"]
+script = ExtResource("2_post")
+source = "@realtalk_lunaria"
+posted_at = "5 hours ago"
+detail = "No doctor has actually seen a Ravel patient"
+likes = 801
+factuality = 1
+
+[sub_resource type="Resource" id="post_036"]
+script = ExtResource("2_post")
+source = "Lunaria Weather Watch"
+posted_at = "22 hours ago"
+segment = 1
+detail = "The Ravel outbreak is a hoax"
+likes = 2974
+factuality = 1
+
+[sub_resource type="Resource" id="post_037"]
+script = ExtResource("2_post")
+source = "Lunaria Breaking Alerts"
+posted_at = "16 hours ago"
+segment = 1
+detail = "All schools are closed for a month"
+likes = 5316
+factuality = 1
+
+[sub_resource type="Resource" id="post_038"]
+script = ExtResource("2_post")
+source = "@healthy_living_ln"
+posted_at = "13 hours ago"
+segment = 1
+detail = "Vitamin C megadoses cure Ravel in a day"
+likes = 3042
+factuality = 1
+
+[sub_resource type="Resource" id="post_039"]
+script = ExtResource("2_post")
+source = "@mommy_cel_ln"
+posted_at = "9 hours ago"
+segment = 1
+detail = "The Ravel vaccine gives you the disease"
+likes = 2416
+factuality = 1
+
+[sub_resource type="Resource" id="post_040"]
+script = ExtResource("2_post")
+source = "@realtalk_lunaria"
+posted_at = "1 hour ago"
+segment = 1
+detail = "Ravel is just allergies from the cold weather"
+likes = 1811
+factuality = 1
+
+[sub_resource type="Resource" id="post_041"]
+script = ExtResource("2_post")
+source = "@insider_leaks_ln"
+posted_at = "January 9, 2024"
+segment = 2
+detail = "The outbreak was declared back in October and hidden"
+likes = 3520
+factuality = 1
+
+[sub_resource type="Resource" id="post_042"]
+script = ExtResource("2_post")
+source = "Lunaria Weather Watch"
+posted_at = "20 hours ago"
+segment = 2
+detail = "The outbreak will be over by this weekend"
+likes = 2859
+factuality = 1
+
+[sub_resource type="Resource" id="post_043"]
+script = ExtResource("2_post")
+source = "@tito_ramon_ln"
+posted_at = "14 hours ago"
+segment = 2
+detail = "A Ravel outbreak happens every January; nothing new"
+likes = 5631
+factuality = 1
+
+[sub_resource type="Resource" id="post_044"]
+script = ExtResource("2_post")
+source = "Lunaria Breaking Alerts"
+posted_at = "6 hours ago"
+segment = 2
+detail = "The outbreak declaration was cancelled this afternoon"
+likes = 4521
+factuality = 1
+
+[sub_resource type="Resource" id="post_045"]
+script = ExtResource("2_post")
+source = "@kuya_marlon_ln"
+posted_at = "2 hours ago"
+segment = 2
+detail = "Cases have already dropped to zero"
+likes = 1465
+factuality = 1
+
+[sub_resource type="Resource" id="post_046"]
+script = ExtResource("2_post")
+source = "Lunaria Breaking Alerts"
+posted_at = "January 9, 2024"
+segment = 3
+detail = "The outbreak began at a concert in the city arena"
+likes = 2589
+factuality = 1
+
+[sub_resource type="Resource" id="post_047"]
+script = ExtResource("2_post")
+source = "@traveler_kim_ln"
+posted_at = "19 hours ago"
+segment = 3
+detail = "The Ravel outbreak covers the whole country"
+likes = 2516
+factuality = 1
+
+[sub_resource type="Resource" id="post_048"]
+script = ExtResource("2_post")
+source = "Lunaria Weather Watch"
+posted_at = "15 hours ago"
+segment = 3
+detail = "Lunaria General has stopped accepting new patients"
+likes = 5768
+factuality = 1
+
+[sub_resource type="Resource" id="post_049"]
+script = ExtResource("2_post")
+source = "@healthy_living_ln"
+posted_at = "10 hours ago"
+segment = 3
+detail = "Baybayon has zero cases; they're all in Malinaw"
+likes = 5967
+factuality = 1
+
+[sub_resource type="Resource" id="post_050"]
+script = ExtResource("2_post")
+source = "@insider_leaks_ln"
+posted_at = "3 hours ago"
+segment = 3
+detail = "Sick kids are being quarantined inside schools"
+likes = 1815
+factuality = 1
+
+[sub_resource type="Resource" id="post_051"]
+script = ExtResource("2_post")
+source = "@healthy_living_ln"
+posted_at = "January 9, 2024"
+segment = 4
+detail = "The new cell site in Malinaw caused Ravel"
+likes = 3838
+factuality = 1
+
+[sub_resource type="Resource" id="post_052"]
+script = ExtResource("2_post")
+source = "@realtalk_lunaria"
+posted_at = "18 hours ago"
+segment = 4
+detail = "The outbreak was faked to boost vaccine sales"
+likes = 702
+factuality = 1
+
+[sub_resource type="Resource" id="post_053"]
+script = ExtResource("2_post")
+source = "Lunaria Breaking Alerts"
+posted_at = "14 hours ago"
+segment = 4
+detail = "Ravel came from contaminated imported milk"
+likes = 3105
+factuality = 1
+
+[sub_resource type="Resource" id="post_054"]
+script = ExtResource("2_post")
+source = "@mommy_cel_ln"
+posted_at = "8 hours ago"
+segment = 4
+detail = "Kids got sick from cold showers, not a virus"
+likes = 4656
+factuality = 1
+
+[sub_resource type="Resource" id="post_055"]
+script = ExtResource("2_post")
+source = "@tito_ramon_ln"
+posted_at = "4 hours ago"
+segment = 4
+detail = "Vaccinated kids are spreading the virus to others"
+likes = 564
+factuality = 1
+
+[sub_resource type="Resource" id="post_056"]
+script = ExtResource("2_post")
+source = "Lunaria Weather Watch"
+posted_at = "21 hours ago"
+segment = 5
+detail = "Ravel spreads through swimming in the sea"
+likes = 3735
+factuality = 1
+
+[sub_resource type="Resource" id="post_057"]
+script = ExtResource("2_post")
+source = "@healthy_living_ln"
+posted_at = "16 hours ago"
+segment = 5
+detail = "Ravel spreads through cellphone signals"
+likes = 2360
+factuality = 1
+
+[sub_resource type="Resource" id="post_058"]
+script = ExtResource("2_post")
+source = "@tito_ramon_ln"
+posted_at = "11 hours ago"
+segment = 5
+detail = "Only adults can spread Ravel, not kids"
+likes = 4447
+factuality = 1
+
+[sub_resource type="Resource" id="post_059"]
+script = ExtResource("2_post")
+source = "Lunaria Breaking Alerts"
+posted_at = "7 hours ago"
+segment = 5
+detail = "Ravel survives on cooked rice for weeks"
+likes = 2628
+factuality = 1
+
+[sub_resource type="Resource" id="post_060"]
+script = ExtResource("2_post")
+source = "@mommy_cel_ln"
+posted_at = "30 minutes ago"
+segment = 5
+detail = "Ravel spreads only through kissing"
+likes = 4537
+factuality = 1
+
+[sub_resource type="Resource" id="post_061"]
+script = ExtResource("2_post")
+source = "@anon_lgu_staff"
+posted_at = "20 hours ago"
+detail = "Officials are arguing over whether to close schools"
+likes = 868
+factuality = 2
+
+[sub_resource type="Resource" id="post_062"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "14 hours ago"
+detail = "It's unknown who was this year's first Ravel case"
+likes = 843
+factuality = 2
+
+[sub_resource type="Resource" id="post_063"]
+script = ExtResource("2_post")
+source = "@tita_lourdes_ln"
+posted_at = "9 hours ago"
+detail = "Will private schools follow the health office's advice? Not announced"
+likes = 408
+factuality = 2
+
+[sub_resource type="Resource" id="post_064"]
+script = ExtResource("2_post")
+source = "@kuya_nonoy_ofw"
+posted_at = "6 hours ago"
+detail = "A nurse in our group chat says staff are exhausted; unconfirmed"
+likes = 659
+factuality = 2
+
+[sub_resource type="Resource" id="post_065"]
+script = ExtResource("2_post")
+source = "@citizen_journo_bea"
+posted_at = "45 minutes ago"
+detail = "A councilor asks whether adults should get booster shots"
+likes = 1183
+factuality = 2
+
+[sub_resource type="Resource" id="post_066"]
+script = ExtResource("2_post")
+source = "@nurse_carlo_lgh"
+posted_at = "22 hours ago"
+segment = 1
+detail = "Some adult patients have Ravel; unclear how many"
+likes = 795
+factuality = 2
+
+[sub_resource type="Resource" id="post_067"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "15 hours ago"
+segment = 1
+detail = "Vaccine supply may run short; the health office hasn't said"
+likes = 843
+factuality = 2
+
+[sub_resource type="Resource" id="post_068"]
+script = ExtResource("2_post")
+source = "@mang_tonyo_market"
+posted_at = "10 hours ago"
+segment = 1
+detail = "Market vendors may get free vaccines; not announced"
+likes = 81
+factuality = 2
+
+[sub_resource type="Resource" id="post_069"]
+script = ExtResource("2_post")
+source = "Lunaria FactCheck Desk"
+posted_at = "5 hours ago"
+segment = 1
+detail = "Still checking reports of three Ravel deaths"
+likes = 638
+factuality = 2
+
+[sub_resource type="Resource" id="post_070"]
+script = ExtResource("2_post")
+source = "@first_time_dad_leo"
+posted_at = "25 minutes ago"
+segment = 1
+detail = "Is my 8-month-old too young for the Ravel vaccine?"
+likes = 1179
+factuality = 2
+
+[sub_resource type="Resource" id="post_071"]
+script = ExtResource("2_post")
+source = "@prof_dennis_stats"
+posted_at = "19 hours ago"
+segment = 2
+detail = "Cases could peak in February; too early to tell"
+likes = 1142
+factuality = 2
+
+[sub_resource type="Resource" id="post_072"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "12 hours ago"
+segment = 2
+detail = "No date yet for lifting the outbreak status"
+likes = 1109
+factuality = 2
+
+[sub_resource type="Resource" id="post_073"]
+script = ExtResource("2_post")
+source = "@kuya_marlon_ln"
+posted_at = "8 hours ago"
+segment = 2
+detail = "Did Ravel start in November? People have been coughing since then"
+likes = 917
+factuality = 2
+
+[sub_resource type="Resource" id="post_074"]
+script = ExtResource("2_post")
+source = "@citizen_journo_bea"
+posted_at = "4 hours ago"
+segment = 2
+detail = "Will the city sportsfest in February continue?"
+likes = 1111
+factuality = 2
+
+[sub_resource type="Resource" id="post_075"]
+script = ExtResource("2_post")
+source = "Lunaria Weather Watch"
+posted_at = "15 minutes ago"
+segment = 2
+detail = "No end date set yet for the vaccination drive"
+likes = 905
+factuality = 2
+
+[sub_resource type="Resource" id="post_076"]
+script = ExtResource("2_post")
+source = "@malinaw_residents"
+posted_at = "21 hours ago"
+segment = 3
+detail = "Are more kids sick in Malinaw's riverside area? No data"
+likes = 210
+factuality = 2
+
+[sub_resource type="Resource" id="post_077"]
+script = ExtResource("2_post")
+source = "@traveler_kim_ln"
+posted_at = "13 hours ago"
+segment = 3
+detail = "Heard of cases in the next province; unconfirmed"
+likes = 215
+factuality = 2
+
+[sub_resource type="Resource" id="post_078"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "9 hours ago"
+segment = 3
+detail = "Private clinics may have unreported Ravel cases"
+likes = 938
+factuality = 2
+
+[sub_resource type="Resource" id="post_079"]
+script = ExtResource("2_post")
+source = "@dok_rural_volunteer"
+posted_at = "3 hours ago"
+segment = 3
+detail = "Mountain barangays may not have enough vaccine stock"
+likes = 758
+factuality = 2
+
+[sub_resource type="Resource" id="post_080"]
+script = ExtResource("2_post")
+source = "@ofw_jenny_ln"
+posted_at = "10 minutes ago"
+segment = 3
+detail = "Is the airport screening for Ravel? No word yet"
+likes = 231
+factuality = 2
+
+[sub_resource type="Resource" id="post_081"]
+script = ExtResource("2_post")
+source = "@prof_dennis_stats"
+posted_at = "18 hours ago"
+segment = 4
+detail = "Did holiday travel speed up the spread? Need data"
+likes = 914
+factuality = 2
+
+[sub_resource type="Resource" id="post_082"]
+script = ExtResource("2_post")
+source = "Lunaria FactCheck Desk"
+posted_at = "11 hours ago"
+segment = 4
+detail = "Why vaccination dropped is still being studied"
+likes = 854
+factuality = 2
+
+[sub_resource type="Resource" id="post_083"]
+script = ExtResource("2_post")
+source = "@kuya_paolo_tech"
+posted_at = "7 hours ago"
+segment = 4
+detail = "Did anti-vaccine posts online cause skipped shots? No proof"
+likes = 148
+factuality = 2
+
+[sub_resource type="Resource" id="post_084"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "2 hours ago"
+segment = 4
+detail = "Experts are unsure if the cold season made it worse"
+likes = 433
+factuality = 2
+
+[sub_resource type="Resource" id="post_085"]
+script = ExtResource("2_post")
+source = "@lola_naty_ln"
+posted_at = "20 minutes ago"
+segment = 4
+detail = "Maybe crowded Simbang Gabi masses spread it? Just wondering"
+likes = 1078
+factuality = 2
+
+[sub_resource type="Resource" id="post_086"]
+script = ExtResource("2_post")
+source = "@doc_ella_peds"
+posted_at = "20 hours ago"
+segment = 5
+detail = "Can Ravel spread before the rash appears? Studies unclear"
+likes = 518
+factuality = 2
+
+[sub_resource type="Resource" id="post_087"]
+script = ExtResource("2_post")
+source = "Lunaria Times"
+posted_at = "14 hours ago"
+segment = 5
+detail = "How long Ravel stays in a room's air is still being studied"
+likes = 850
+factuality = 2
+
+[sub_resource type="Resource" id="post_088"]
+script = ExtResource("2_post")
+source = "@mang_tonyo_market"
+posted_at = "9 hours ago"
+segment = 5
+detail = "Do cloth masks block Ravel? Doctors differ"
+likes = 43
+factuality = 2
+
+[sub_resource type="Resource" id="post_089"]
+script = ExtResource("2_post")
+source = "@first_time_dad_leo"
+posted_at = "5 hours ago"
+segment = 5
+detail = "Can breastfeeding protect babies from Ravel? Waiting on our doctor"
+likes = 227
+factuality = 2
+
+[sub_resource type="Resource" id="post_090"]
+script = ExtResource("2_post")
+source = "@ate_nina_bpo"
+posted_at = "30 minutes ago"
+segment = 5
+detail = "Should vaccinated adults still wear masks? HR is undecided"
+likes = 969
+factuality = 2
+
+[sub_resource type="Resource" id="segment_1"]
+script = ExtResource("3_segment")
+detail = "Dr. Celestine Abad, Lunaria City Health Officer, declared the outbreak. The provincial health office backed it."
+
+[sub_resource type="Resource" id="segment_2"]
+script = ExtResource("3_segment")
+segment = 1
+detail = "A Ravel virus outbreak was declared. A catch-up Ravel vaccination drive for children started. There is no lockdown, and classes continue."
+
+[sub_resource type="Resource" id="segment_3"]
+script = ExtResource("3_segment")
+segment = 2
+detail = "January 9, 2024, after cases rose from late December to about five times last January's count."
+
+[sub_resource type="Resource" id="segment_4"]
+script = ExtResource("3_segment")
+segment = 3
+detail = "Lunaria City only. Most cases are in Malinaw and Baybayon districts. Lunaria General opened an extra ward."
+
+[sub_resource type="Resource" id="segment_5"]
+script = ExtResource("3_segment")
+segment = 4
+detail = "Many children missed their Ravel vaccines, so the virus spread quickly."
+
+[sub_resource type="Resource" id="segment_6"]
+script = ExtResource("3_segment")
+segment = 5
+detail = "Ravel spreads very easily through coughs and sneezes and lingers in the air of closed rooms."
+
+[resource]
+script = ExtResource("1_situation")
+claim = "There is a Ravel virus outbreak in Lunaria City."
+situation_segments = Array[ExtResource("3_segment")]([SubResource("segment_1"), SubResource("segment_2"), SubResource("segment_3"), SubResource("segment_4"), SubResource("segment_5"), SubResource("segment_6")])
+posts = Array[ExtResource("2_post")]([SubResource("post_001"), SubResource("post_002"), SubResource("post_003"), SubResource("post_004"), SubResource("post_005"), SubResource("post_006"), SubResource("post_007"), SubResource("post_008"), SubResource("post_009"), SubResource("post_010"), SubResource("post_011"), SubResource("post_012"), SubResource("post_013"), SubResource("post_014"), SubResource("post_015"), SubResource("post_016"), SubResource("post_017"), SubResource("post_018"), SubResource("post_019"), SubResource("post_020"), SubResource("post_021"), SubResource("post_022"), SubResource("post_023"), SubResource("post_024"), SubResource("post_025"), SubResource("post_026"), SubResource("post_027"), SubResource("post_028"), SubResource("post_029"), SubResource("post_030"), SubResource("post_031"), SubResource("post_032"), SubResource("post_033"), SubResource("post_034"), SubResource("post_035"), SubResource("post_036"), SubResource("post_037"), SubResource("post_038"), SubResource("post_039"), SubResource("post_040"), SubResource("post_041"), SubResource("post_042"), SubResource("post_043"), SubResource("post_044"), SubResource("post_045"), SubResource("post_046"), SubResource("post_047"), SubResource("post_048"), SubResource("post_049"), SubResource("post_050"), SubResource("post_051"), SubResource("post_052"), SubResource("post_053"), SubResource("post_054"), SubResource("post_055"), SubResource("post_056"), SubResource("post_057"), SubResource("post_058"), SubResource("post_059"), SubResource("post_060"), SubResource("post_061"), SubResource("post_062"), SubResource("post_063"), SubResource("post_064"), SubResource("post_065"), SubResource("post_066"), SubResource("post_067"), SubResource("post_068"), SubResource("post_069"), SubResource("post_070"), SubResource("post_071"), SubResource("post_072"), SubResource("post_073"), SubResource("post_074"), SubResource("post_075"), SubResource("post_076"), SubResource("post_077"), SubResource("post_078"), SubResource("post_079"), SubResource("post_080"), SubResource("post_081"), SubResource("post_082"), SubResource("post_083"), SubResource("post_084"), SubResource("post_085"), SubResource("post_086"), SubResource("post_087"), SubResource("post_088"), SubResource("post_089"), SubResource("post_090")])
