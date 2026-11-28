@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bvvehegevlmlr"]
+
+[ext_resource type="PackedScene" uid="uid://dcj5ccig5y2rt" path="res://gameplay/player/player.tscn" id="1_8nrhl"]
+[ext_resource type="PackedScene" uid="uid://dt02eokbfrdyj" path="res://ui/touch_control/touch_control.tscn" id="2_0pcxm"]
+
+[node name="Test" type="Node2D" unique_id=1366426524]
+
+[node name="Player" parent="." unique_id=296915006 instance=ExtResource("1_8nrhl")]
+position = Vector2(326, -13)
+
+[node name="Control" type="Control" parent="." unique_id=534188252]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 66.0
+offset_top = 426.0
+offset_right = 286.0
+offset_bottom = 557.0
+
+[node name="TouchControl" parent="Control" unique_id=743746597 instance=ExtResource("2_0pcxm")]

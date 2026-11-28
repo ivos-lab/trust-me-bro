@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dt02eokbfrdyj"]
+
+[node name="TouchControl" type="CanvasLayer" unique_id=743746597]
+scale = Vector2(2, 2)
+transform = Transform2D(2, 0, 0, 2, 0, 0)
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=1042821119]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -74.5
+offset_top = -548.5
+offset_right = 225.5
+offset_bottom = -248.5
+grow_vertical = 0
+tip_size = 41.0
