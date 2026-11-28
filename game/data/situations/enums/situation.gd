@@ -12,5 +12,5 @@ enum Segment {
 enum Factuality {
 	TRUE,
 	FALSE,
-	INSUFFICIENT_EVIDENCE
+	LACKS_EVIDENCE
 }
