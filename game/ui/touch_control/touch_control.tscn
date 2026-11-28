@@ -14,3 +14,7 @@ offset_right = 225.5
 offset_bottom = -248.5
 grow_vertical = 0
 tip_size = 41.0
+action_left = &"left"
+action_right = &"right"
+action_up = &"up"
+action_down = &"down"
