@@ -22,6 +22,8 @@ func play_animation(direction: Vector2) -> void:
 	elif direction.x < 0:
 		last_direction = "left"
 		character.play("walk_left")
+	elif direction.y > 0 or direction.y < 0:
+		character.play("walk_"+ last_direction)
 	else:
 		character.play("idle_"+last_direction)
 	
