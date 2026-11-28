@@ -56,14 +56,25 @@ _Avoid_: round timer
 The one tug-of-war meter of a match. Blue is the Citizens' side and red is the Peddler's side. The side ahead when the match timer runs out wins.
 _Avoid_: score bar, trust meter
 
+**Claim**:
+The one statement a situation is about, such as "There is a Ravel virus outbreak in Lunaria City." Checking posts is how players find out whether it holds.
+_Avoid_: headline, topic
+
+**Segment**:
+One of the six parts a situation is split into: who, what, when, where, why and how. 
+_Avoid_: category, aspect
+
 ## Posts
+**Factuality**:
+Whether a post is true, false or lacks evidence, as written in the situation's data. Players never see it directly; checks and results are how they find it out. Only the host reads it.
+_Avoid_: truth, label, verdict, answer
 
 **Feed**:
 The list of posts that every player sees, each with the time it landed.
 _Avoid_: timeline, inbox
 
 **Post**:
-One item in the feed that makes a claim. A post is true, false, or not settled yet.
+One item in the feed that makes a claim. A post is true, false, or lacks evidence.
 _Avoid_: news, article
 
 **Source**:
@@ -84,7 +95,7 @@ A short, one-gesture activity a player runs on one post at a workstation. Each w
 _Avoid_: task, puzzle
 
 **Result**:
-What a check shows about a post. Green backs the post, red shows it is wrong, and yellow does not settle it.
+What a check shows about a post. Green backs the post, red shows it is wrong, and yellow if it lacks evidence.
 _Avoid_: sticker, stamp, answer
 
 **Verdict**:
