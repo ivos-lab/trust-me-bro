@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ddmixs1fpfuhx" path="res://ui/menus/main_menu.tscn" id="2_c651c"]
 [ext_resource type="PackedScene" uid="uid://b6pu6cb0wnwts" path="res://ui/menus/lobby_screen.tscn" id="3_3wy1v"]
 [ext_resource type="PackedScene" uid="uid://cjw24tldnc83u" path="res://ui/menus/play_hub.tscn" id="3_c651c"]
-[ext_resource type="PackedScene" path="res://ui/menus/match_placeholder.tscn" id="4_match"]
+[ext_resource type="PackedScene" path="res://debug/test_scenes/match/match_placeholder.tscn" id="4_match"]
 
 [node name="Main" type="Node" unique_id=588075072]
 script = ExtResource("1_xwkvk")
