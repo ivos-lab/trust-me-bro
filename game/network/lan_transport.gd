@@ -25,8 +25,8 @@ var _is_joined: bool = false
 var _is_connecting: bool = false
 var _connect_elapsed: float = 0.0
 # Maps admitted ENet peer IDs -> player IDs so broadcasts never reach unadmitted peers.
-var _peer_ids: Dictionary = {}
-var _reject_timers: Dictionary = {}
+var _peer_to_player: Dictionary[int, String] = {}
+var _reject_timers: Dictionary[int, float] = {}
 
 
 func _ready() -> void:
@@ -34,9 +34,9 @@ func _ready() -> void:
 	_discovery.timed_out.connect(_on_discovery_timed_out)
 
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
-	multiplayer.connected_to_server.connect(_on_connected_to_server)
+	multiplayer.connected_to_server.connect(_on_connected_to_host)
 	multiplayer.connection_failed.connect(_on_connection_failed)
-	multiplayer.server_disconnected.connect(_on_server_disconnected)
+	multiplayer.server_disconnected.connect(_on_host_disconnected)
 
 
 func _exit_tree() -> void:
@@ -73,15 +73,12 @@ func create_lobby(local_player_id: String, display_name: String) -> void:
 	_peer = enet
 	multiplayer.multiplayer_peer = _peer
 
-	_state = LobbyState.new()
-	_state.lobby_code = LobbyRules.generate_lobby_code()
-	_state.host_id = local_player_id
-	_state.players.append(PlayerInfo.new(local_player_id, name_check.value, true))
+	_state = LobbyRules.create_lobby(local_player_id, name_check.value)
 
 	_local_id = local_player_id
 	_is_host = true
 	_is_joined = true
-	_peer_ids = {1: local_player_id}
+	_peer_to_player = {1: local_player_id}
 	_discovery.start_host(_state.lobby_code, ENET_PORT)
 	lobby_created.emit(_state.duplicate_state())
 
@@ -92,20 +89,20 @@ func join_lobby(local_player_id: String, lobby_code: String, display_name: Strin
 		join_failed.emit(name_check.code, name_check.message)
 		return
 
-	var code: String = LobbyRules.normalize_code(lobby_code)
-	if code.is_empty():
-		join_failed.emit(LobbyRules.ERR_INVALID_CODE, LobbyRules.MSG_LOBBY_NOT_FOUND)
+	var code_check: LobbyRules.ValidationResult = LobbyRules.validate_lobby_code(lobby_code)
+	if not code_check.ok:
+		join_failed.emit(code_check.code, code_check.message)
 		return
 
 	_cleanup()
 	_local_id = local_player_id
-	_pending_code = code
+	_pending_code = code_check.value
 	_pending_name = name_check.value
 	_is_connecting = true
 
 	var ip: String = host_ip.strip_edges()
 	if ip.is_empty():
-		if not _discovery.start_client(code):
+		if not _discovery.start_client(code_check.value):
 			_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
 	else:
 		_connect_enet(ip, ENET_PORT)
@@ -125,10 +122,9 @@ func leave_lobby() -> void:
 
 
 func start_match() -> void:
-	if not _is_host or not LobbyRules.can_start_match(_state, _local_id):
+	if not _is_host or not LobbyRules.start_match(_state, _local_id):
 		return
 
-	_state.status = LobbyState.Status.IN_MATCH
 	var snapshot: Dictionary = _state.to_dict()
 	for peer_id: int in _get_connected_client_peers():
 		_notify_match_started.rpc_id(peer_id, snapshot)
@@ -153,11 +149,11 @@ func get_host_addresses() -> PackedStringArray:
 
 func _on_peer_disconnected(peer_id: int) -> void:
 	_reject_timers.erase(peer_id)
-	if _peer == null or multiplayer.multiplayer_peer != _peer or not _is_host or not _peer_ids.has(peer_id):
+	if _peer == null or multiplayer.multiplayer_peer != _peer or not _is_host or not _peer_to_player.has(peer_id):
 		return
 
-	var removed_id: String = str(_peer_ids[peer_id])
-	_peer_ids.erase(peer_id)
+	var removed_id: String = _peer_to_player[peer_id]
+	_peer_to_player.erase(peer_id)
 	_state.remove_player(removed_id)
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
@@ -166,8 +162,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 func _get_connected_client_peers(exclude_peer: int = -1) -> Array[int]:
 	var connected: PackedInt32Array = multiplayer.get_peers()
 	var result: Array[int] = []
-	for pid: Variant in _peer_ids.keys():
-		var peer_id: int = int(pid)
+	for peer_id: int in _peer_to_player.keys():
 		if peer_id != 1 and peer_id != exclude_peer and connected.has(peer_id):
 			result.append(peer_id)
 	return result
@@ -188,9 +183,8 @@ func _tick_reject_timers(delta: float) -> void:
 	if _reject_timers.is_empty():
 		return
 	var connected: PackedInt32Array = multiplayer.get_peers()
-	for pid: Variant in _reject_timers.keys():
-		var peer_id: int = int(pid)
-		var remaining: float = float(_reject_timers[peer_id]) - delta
+	for peer_id: int in _reject_timers.keys():
+		var remaining: float = _reject_timers[peer_id] - delta
 		if remaining <= 0.0:
 			_reject_timers.erase(peer_id)
 			if _peer != null and connected.has(peer_id):
@@ -204,22 +198,15 @@ func _request_join(submitted_code: String, player_id: String, display_name: Stri
 	if not _is_host or _state == null or not multiplayer.is_server():
 		return
 	var sender: int = multiplayer.get_remote_sender_id()
-	if sender <= 0 or _peer_ids.has(sender):
+	if sender <= 0 or _peer_to_player.has(sender) or _reject_timers.has(sender):
 		return
 
-	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
-	if not name_check.ok:
-		_reject_peer(sender, name_check.code, name_check.message)
+	var add_check: LobbyRules.ValidationResult = LobbyRules.add_player(_state, submitted_code, player_id, display_name)
+	if not add_check.ok:
+		_reject_peer(sender, add_check.code, add_check.message)
 		return
 
-	var join_check: LobbyRules.ValidationResult = LobbyRules.validate_join(_state, submitted_code, player_id)
-	if not join_check.ok:
-		_reject_peer(sender, join_check.code, join_check.message)
-		return
-
-	var clean_id: String = join_check.value
-	_state.players.append(PlayerInfo.new(clean_id, name_check.value, false))
-	_peer_ids[sender] = clean_id
+	_peer_to_player[sender] = add_check.value
 	_accept_join.rpc_id(sender, _state.to_dict())
 	_broadcast_state(sender)
 	lobby_updated.emit(_state.duplicate_state())
@@ -248,7 +235,7 @@ func _connect_enet(host_ip: String, port: int) -> void:
 	_connect_elapsed = 0.0
 
 
-func _on_connected_to_server() -> void:
+func _on_connected_to_host() -> void:
 	if _peer != null and multiplayer.multiplayer_peer == _peer and _is_connecting and not _is_host:
 		_request_join.rpc_id(1, _pending_code, _local_id, _pending_name)
 
@@ -258,7 +245,7 @@ func _on_connection_failed() -> void:
 		_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
 
 
-func _on_server_disconnected() -> void:
+func _on_host_disconnected() -> void:
 	if _peer == null or multiplayer.multiplayer_peer != _peer or _is_host:
 		return
 	var was_joined: bool = _is_joined
@@ -324,7 +311,7 @@ func _cleanup() -> void:
 	_is_joined = false
 	_is_connecting = false
 	_connect_elapsed = 0.0
-	_peer_ids.clear()
+	_peer_to_player.clear()
 	_reject_timers.clear()
 
 

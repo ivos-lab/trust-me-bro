@@ -1,7 +1,7 @@
 class_name LanDiscovery
 extends RefCounted
 
-# shortcut: UDP broadcast discovery; swap or extend with mDNS/Bonjour when adding iOS LAN support.
+# shortcut: UDP broadcast discovery (/24 subnet + 255.255.255.255); add mDNS/Bonjour or Android MulticastLock if routers block UDP broadcast.
 # Finds which LAN IP is hosting a 5-character lobby code without touching ENet or RPCs.
 
 signal host_found(host_ip: String, port: int)
@@ -22,18 +22,19 @@ var _probe_cooldown: float = 0.0
 
 
 # Keeps replying even during IN_MATCH so late joiners reach ENet and get "Match already in progress".
-func start_host(lobby_code: String, enet_port: int) -> void:
+func start_host(lobby_code: String, enet_port: int) -> bool:
 	stop()
 	var socket: PacketPeerUDP = PacketPeerUDP.new()
 	if socket.bind(DISCOVERY_PORT, "0.0.0.0") != OK:
 		socket.close()
 		push_warning("LanDiscovery: UDP port %d unavailable; manual Host IP still works." % DISCOVERY_PORT)
-		return
+		return false
 
 	_udp = socket
 	_is_host = true
 	_lobby_code = LobbyRules.normalize_code(lobby_code)
 	_enet_port = enet_port
+	return true
 
 
 func start_client(lobby_code: String) -> bool:
@@ -77,9 +78,25 @@ func _send_probes() -> void:
 	if _udp == null or _lobby_code.is_empty():
 		return
 	var payload: PackedByteArray = (DISCOVER_PREFIX + _lobby_code).to_utf8_buffer()
-	for target: String in ["255.255.255.255", "127.0.0.1"]:
+	for target: String in _get_broadcast_targets():
 		if _udp.set_dest_address(target, DISCOVERY_PORT) == OK:
 			_udp.put_packet(payload)
+
+
+# Includes /24 subnet broadcasts alongside 255.255.255.255 because Android hotspots often drop limited broadcasts.
+func _get_broadcast_targets() -> PackedStringArray:
+	var targets: PackedStringArray = PackedStringArray(["255.255.255.255", "127.0.0.1"])
+	for addr: String in IP.get_local_addresses():
+		if addr.contains(":") or not addr.contains("."):
+			continue
+		if addr.begins_with("127.") or addr.begins_with("169.254."):
+			continue
+		var octets: PackedStringArray = addr.split(".")
+		if octets.size() == 4:
+			var subnet_broadcast: String = "%s.%s.%s.255" % [octets[0], octets[1], octets[2]]
+			if not targets.has(subnet_broadcast):
+				targets.append(subnet_broadcast)
+	return targets
 
 
 func _poll_host() -> void:

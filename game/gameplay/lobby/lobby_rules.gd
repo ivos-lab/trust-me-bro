@@ -29,11 +29,10 @@ class ValidationResult:
 		result.value = p_value
 		return result
 
-	static func failure(p_code: String, p_message: String, p_value: String = "") -> ValidationResult:
+	static func failure(p_code: String, p_message: String) -> ValidationResult:
 		var result: ValidationResult = ValidationResult.new()
 		result.code = p_code
 		result.message = p_message
-		result.value = p_value
 		return result
 
 
@@ -60,6 +59,13 @@ static func normalize_display_name(raw: String) -> String:
 	return raw.strip_edges()
 
 
+static func validate_lobby_code(raw: String) -> ValidationResult:
+	var code: String = normalize_code(raw)
+	if code.is_empty():
+		return ValidationResult.failure(ERR_INVALID_CODE, "Please enter a lobby code")
+	return ValidationResult.success(code)
+
+
 static func validate_display_name(raw: String) -> ValidationResult:
 	var trimmed: String = normalize_display_name(raw)
 	if trimmed.is_empty():
@@ -67,10 +73,17 @@ static func validate_display_name(raw: String) -> ValidationResult:
 	if trimmed.length() > MAX_DISPLAY_NAME_LENGTH:
 		return ValidationResult.failure(
 			ERR_NAME_TOO_LONG,
-			"Display name must be %d characters or fewer" % MAX_DISPLAY_NAME_LENGTH,
-			trimmed
+			"Display name must be %d characters or fewer" % MAX_DISPLAY_NAME_LENGTH
 		)
 	return ValidationResult.success(trimmed)
+
+
+static func create_lobby(host_id: String, host_name: String, rng: RandomNumberGenerator = null) -> LobbyState:
+	var state: LobbyState = LobbyState.new()
+	state.lobby_code = generate_lobby_code(rng)
+	state.host_id = host_id
+	state.players.append(PlayerInfo.new(host_id, host_name, true))
+	return state
 
 
 static func validate_join(state: LobbyState, submitted_code: String, player_id: String) -> ValidationResult:
@@ -93,6 +106,24 @@ static func validate_join(state: LobbyState, submitted_code: String, player_id: 
 	return ValidationResult.success(clean_id)
 
 
+static func add_player(
+	state: LobbyState,
+	submitted_code: String,
+	player_id: String,
+	display_name: String
+) -> ValidationResult:
+	var name_check: ValidationResult = validate_display_name(display_name)
+	if not name_check.ok:
+		return name_check
+
+	var join_check: ValidationResult = validate_join(state, submitted_code, player_id)
+	if not join_check.ok:
+		return join_check
+
+	state.players.append(PlayerInfo.new(join_check.value, name_check.value, false))
+	return join_check
+
+
 static func can_start_match(state: LobbyState, requester_id: String) -> bool:
 	if state == null:
 		return false
@@ -103,3 +134,10 @@ static func can_start_match(state: LobbyState, requester_id: String) -> bool:
 
 	var player_count: int = state.players.size()
 	return player_count >= state.min_players and player_count <= state.max_players
+
+
+static func start_match(state: LobbyState, requester_id: String) -> bool:
+	if not can_start_match(state, requester_id):
+		return false
+	state.status = LobbyState.Status.IN_MATCH
+	return true
