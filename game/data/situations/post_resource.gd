@@ -11,6 +11,6 @@ enum Factuality {
 @export var source: String # name of source
 @export var posted_at: String
 @export var segment: SituationSegmentResource.Segment # who, what etch
-@export var detail: String # name of who, detail of what etch
+@export var text: String # name of who, detail of what etch
 @export var likes: int # number of likes
 @export var factuality: Factuality
