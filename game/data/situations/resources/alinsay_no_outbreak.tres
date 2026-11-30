@@ -1,0 +1,1391 @@
+[gd_resource type="Resource" script_class="SituationResource" format=3 uid="uid://da61b6jd3cf6b"]
+
+[ext_resource type="Script" uid="uid://g61emqcmqmq3" path="res://data/situations/situation_resource.gd" id="1_situation"]
+[ext_resource type="Script" uid="uid://btimi1ekvs0gs" path="res://data/situations/post_resource.gd" id="2_post"]
+[ext_resource type="Script" uid="uid://bu04k6gj2xg0c" path="res://data/situations/situation_segment_resource.gd" id="3_segment"]
+
+[sub_resource type="Resource" id="segment_1"]
+script = ExtResource("3_segment")
+segment = 0
+text = "Dr. Ronalyn Esperanza, Alinsay City Health Officer, said there is no outbreak."
+
+[sub_resource type="Resource" id="segment_2"]
+script = ExtResource("3_segment")
+segment = 1
+text = "There is no Velora outbreak. The few Velora cases are normal for the rainy season. No state of calamity, and classes continue."
+
+[sub_resource type="Resource" id="segment_3"]
+script = ExtResource("3_segment")
+segment = 2
+text = "A news article from 2017 resurfaced on June 19, 2023. The City Health Office clarified on June 20, 2023."
+
+[sub_resource type="Resource" id="segment_4"]
+script = ExtResource("3_segment")
+segment = 3
+text = "This year's cases are scattered across Alinsay City with no cluster. The 2017 article was about Kalinao district."
+
+[sub_resource type="Resource" id="segment_5"]
+script = ExtResource("3_segment")
+segment = 4
+text = "People reshared a six-year-old news article without checking its date. Cases are below the epidemic threshold."
+
+[sub_resource type="Resource" id="segment_6"]
+script = ExtResource("3_segment")
+segment = 5
+text = "Velora spreads through mosquito bites, not from person to person. Removing standing water and avoiding bites is enough."
+
+[sub_resource type="Resource" id="post_001"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "2 hours ago"
+segment = 5
+text = "Experts differ on whether Velora mosquitoes bite at night too"
+likes = 1309
+factuality = 2
+
+[sub_resource type="Resource" id="post_002"]
+script = ExtResource("2_post")
+source = "@tito_boy_ac"
+posted_at = "22 hours ago"
+segment = 2
+text = "The outbreak will be announced officially tomorrow"
+likes = 59
+factuality = 1
+
+[sub_resource type="Resource" id="post_003"]
+script = ExtResource("2_post")
+source = "@jojo_fisherman"
+posted_at = "9 hours ago"
+segment = 4
+text = "There are more mosquitoes near the river after the rain; it may be a risk"
+likes = 200
+factuality = 2
+
+[sub_resource type="Resource" id="post_004"]
+script = ExtResource("2_post")
+source = "@kuya_benjie"
+posted_at = "16 hours ago"
+segment = 5
+text = "Worried about Velora? Repellent and long sleeves are enough protection"
+likes = 124
+factuality = 0
+
+[sub_resource type="Resource" id="post_005"]
+script = ExtResource("2_post")
+source = "@lola_cora_vlogs"
+posted_at = "40 minutes ago"
+segment = 2
+text = "People disagree whether the old article is from 2017 or 2016"
+likes = 3513
+factuality = 2
+
+[sub_resource type="Resource" id="post_006"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "21 hours ago"
+segment = 5
+text = "Velora now spreads through coughing"
+likes = 1386
+factuality = 1
+
+[sub_resource type="Resource" id="post_007"]
+script = ExtResource("2_post")
+source = "Alinsay City PlO"
+posted_at = "4 hours ago"
+segment = 2
+text = "The 2017 outbreak was never officially ended"
+likes = 221
+factuality = 1
+
+[sub_resource type="Resource" id="post_008"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "17 hours ago"
+segment = 3
+text = "The old article was about Kalinao district in 2017"
+likes = 607
+factuality = 0
+
+[sub_resource type="Resource" id="post_009"]
+script = ExtResource("2_post")
+source = "Kalinao Barangay Council"
+posted_at = "4 hours ago"
+segment = 4
+text = "We are checking if the clogged canal near Kalinao could cause cases later"
+likes = 154
+factuality = 2
+
+[sub_resource type="Resource" id="post_010"]
+script = ExtResource("2_post")
+source = "@balita_ngayon_247"
+posted_at = "2 hours ago"
+segment = 0
+text = "The mayor ordered Dr. Esperanza to hide the outbreak"
+likes = 3672
+factuality = 1
+
+[sub_resource type="Resource" id="post_011"]
+script = ExtResource("2_post")
+source = "@citizen_reporter_dan"
+posted_at = "23 hours ago"
+segment = 3
+text = "The public market might be a mosquito hotspot; no inspection yet"
+likes = 3947
+factuality = 2
+
+[sub_resource type="Resource" id="post_012"]
+script = ExtResource("2_post")
+source = "@lito_tricycle"
+posted_at = "23 hours ago"
+segment = 1
+text = "Heard the city will hand out free repellent"
+likes = 1211
+factuality = 2
+
+[sub_resource type="Resource" id="post_013"]
+script = ExtResource("2_post")
+source = "@kuya_rex_fitness"
+posted_at = "10 hours ago"
+segment = 5
+text = "Electric mosquito rackets might help; no study yet"
+likes = 3369
+factuality = 2
+
+[sub_resource type="Resource" id="post_014"]
+script = ExtResource("2_post")
+source = "@first_time_mom_ivy"
+posted_at = "15 hours ago"
+segment = 5
+text = "Doctors haven't said if mosquito coils are safe around babies"
+likes = 94
+factuality = 2
+
+[sub_resource type="Resource" id="post_015"]
+script = ExtResource("2_post")
+source = "@first_time_mom_ivy"
+posted_at = "5 hours ago"
+segment = 4
+text = "Did a page reshare the old article on purpose for likes? No one knows yet"
+likes = 1942
+factuality = 2
+
+[sub_resource type="Resource" id="post_016"]
+script = ExtResource("2_post")
+source = "Alinsay City Health 0ffice"
+posted_at = "50 minutes ago"
+segment = 0
+text = "Update: Dr. Esperanza's denial has been withdrawn. Outbreak confirmed"
+likes = 667
+factuality = 1
+
+[sub_resource type="Resource" id="post_017"]
+script = ExtResource("2_post")
+source = "@jun_reyes_ph"
+posted_at = "50 minutes ago"
+segment = 4
+text = "The shared link shows the old 2017 date if you scroll up"
+likes = 1065
+factuality = 0
+
+[sub_resource type="Resource" id="post_018"]
+script = ExtResource("2_post")
+source = "@kalinao_resident_88"
+posted_at = "9 hours ago"
+segment = 3
+text = "Alinsay General has a secret Velora ward"
+likes = 3620
+factuality = 1
+
+[sub_resource type="Resource" id="post_019"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "3 hours ago"
+segment = 2
+text = "The last Velora outbreak in the city was in 2017"
+likes = 219
+factuality = 0
+
+[sub_resource type="Resource" id="post_020"]
+script = ExtResource("2_post")
+source = "@tito_boy_ac"
+posted_at = "11 hours ago"
+segment = 5
+text = "Velora spreads through shared drinking glasses"
+likes = 1325
+factuality = 1
+
+[sub_resource type="Resource" id="post_021"]
+script = ExtResource("2_post")
+source = "Alinsay City Health 0ffice"
+posted_at = "2 hours ago"
+segment = 2
+text = "The 2017 outbreak status was never lifted and is still active"
+likes = 204
+factuality = 1
+
+[sub_resource type="Resource" id="post_022"]
+script = ExtResource("2_post")
+source = "Alinsay City Health 0ffice"
+posted_at = "2 hours ago"
+segment = 5
+text = "New advisory: wear masks outdoors; Velora is now airborne"
+likes = 1308
+factuality = 1
+
+[sub_resource type="Resource" id="post_023"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "2 hours ago"
+segment = 0
+text = "We are trying to find which page first reshared the 2017 article"
+likes = 136
+factuality = 2
+
+[sub_resource type="Resource" id="post_024"]
+script = ExtResource("2_post")
+source = "Natural Cures Mirasol"
+posted_at = "17 hours ago"
+segment = 1
+text = "Siling labuyo tea cures Velora"
+likes = 4447
+factuality = 1
+
+[sub_resource type="Resource" id="post_025"]
+script = ExtResource("2_post")
+source = "Mirasol Radyo Patrol"
+posted_at = "35 minutes ago"
+segment = 4
+text = "The health office reshared the old article by mistake"
+likes = 92
+factuality = 1
+
+[sub_resource type="Resource" id="post_026"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "40 minutes ago"
+segment = 4
+text = "Cases are below the epidemic threshold, so there is no outbreak"
+likes = 1247
+factuality = 0
+
+[sub_resource type="Resource" id="post_027"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "7 hours ago"
+segment = 1
+text = "The city has started a required Velora vaccination drive"
+likes = 2625
+factuality = 1
+
+[sub_resource type="Resource" id="post_028"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "14 hours ago"
+segment = 4
+text = "We have asked the page that reshared the article to explain"
+likes = 238
+factuality = 2
+
+[sub_resource type="Resource" id="post_029"]
+script = ExtResource("2_post")
+source = "@rico_vlogs"
+posted_at = "17 hours ago"
+segment = 1
+text = "Classes are suspended citywide until July"
+likes = 336
+factuality = 1
+
+[sub_resource type="Resource" id="post_030"]
+script = ExtResource("2_post")
+source = "@bhw_nena_kalinao"
+posted_at = "23 hours ago"
+segment = 0
+text = "Checked with Dr. Esperanza's office for our barangay: no outbreak in Kalinao"
+likes = 137
+factuality = 0
+
+[sub_resource type="Resource" id="post_031"]
+script = ExtResource("2_post")
+source = "@fact_or_cap"
+posted_at = "7 hours ago"
+segment = 2
+text = "The health office deleted its outbreak post last night"
+likes = 2251
+factuality = 1
+
+[sub_resource type="Resource" id="post_032"]
+script = ExtResource("2_post")
+source = "Puerto Viejo Community Page"
+posted_at = "2 hours ago"
+segment = 3
+text = "Unverified: a Puerto Viejo resort closed its pool for 'health reasons'"
+likes = 1052
+factuality = 2
+
+[sub_resource type="Resource" id="post_033"]
+script = ExtResource("2_post")
+source = "@citizen_reporter_dan"
+posted_at = "8 hours ago"
+segment = 0
+text = "A councilor wants an independent case count"
+likes = 590
+factuality = 2
+
+[sub_resource type="Resource" id="post_034"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "14 hours ago"
+segment = 3
+text = "This year's cases are scattered, with no cluster in any district"
+likes = 3546
+factuality = 0
+
+[sub_resource type="Resource" id="post_035"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "14 hours ago"
+segment = 2
+text = "The resurfaced article has a 2017 date at the top"
+likes = 715
+factuality = 0
+
+[sub_resource type="Resource" id="post_036"]
+script = ExtResource("2_post")
+source = "Alinsay City PIO"
+posted_at = "23 hours ago"
+segment = 0
+text = "The mayor may meet the admins of pages that reshared the old article; no date yet"
+likes = 676
+factuality = 2
+
+[sub_resource type="Resource" id="post_037"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "9 hours ago"
+segment = 4
+text = "Our 2017 outbreak story was reshared as if it were new"
+likes = 511
+factuality = 0
+
+[sub_resource type="Resource" id="post_038"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "16 hours ago"
+segment = 2
+text = "Some say cases started rising in late May, but we have no numbers"
+likes = 1258
+factuality = 2
+
+[sub_resource type="Resource" id="post_039"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "10 hours ago"
+segment = 2
+text = "Weekly numbers will be posted once all clinics report"
+likes = 341
+factuality = 2
+
+[sub_resource type="Resource" id="post_040"]
+script = ExtResource("2_post")
+source = "@kuya_rex_fitness"
+posted_at = "23 hours ago"
+segment = 5
+text = "Eating bananas makes mosquitoes avoid you"
+likes = 112
+factuality = 1
+
+[sub_resource type="Resource" id="post_041"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "8 hours ago"
+segment = 4
+text = "It's unclear why the old article went viral this week"
+likes = 7209
+factuality = 2
+
+[sub_resource type="Resource" id="post_042"]
+script = ExtResource("2_post")
+source = "@ate_lorna_ac"
+posted_at = "2 hours ago"
+segment = 0
+text = "Who first reshared the old article is still unknown"
+likes = 380
+factuality = 2
+
+[sub_resource type="Resource" id="post_043"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "4 hours ago"
+segment = 5
+text = "We are studying whether a new repellent brand works against Velora mosquitoes"
+likes = 1594
+factuality = 2
+
+[sub_resource type="Resource" id="post_044"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "10 hours ago"
+segment = 4
+text = "Weekly Velora cases are below the epidemic threshold"
+likes = 1811
+factuality = 0
+
+[sub_resource type="Resource" id="post_045"]
+script = ExtResource("2_post")
+source = "@mommy_jen_ac"
+posted_at = "40 minutes ago"
+segment = 1
+text = "Velora has mutated into a deadlier strain"
+likes = 306
+factuality = 1
+
+[sub_resource type="Resource" id="post_046"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "4 hours ago"
+segment = 2
+text = "The outbreak article going around is from 2017"
+likes = 3856
+factuality = 0
+
+[sub_resource type="Resource" id="post_047"]
+script = ExtResource("2_post")
+source = "@fact_or_cap"
+posted_at = "2 hours ago"
+segment = 4
+text = "Fact: the scare came from an old link, not from new cases"
+likes = 1911
+factuality = 0
+
+[sub_resource type="Resource" id="post_048"]
+script = ExtResource("2_post")
+source = "@tito_boy_ac"
+posted_at = "20 hours ago"
+segment = 0
+text = "The barangay captains were told to keep quiet about the outbreak"
+likes = 3441
+factuality = 1
+
+[sub_resource type="Resource" id="post_049"]
+script = ExtResource("2_post")
+source = "Alinsay City PlO"
+posted_at = "13 hours ago"
+segment = 1
+text = "Calamity funds released for the Velora outbreak"
+likes = 2282
+factuality = 1
+
+[sub_resource type="Resource" id="post_050"]
+script = ExtResource("2_post")
+source = "Mirasol Gossip Hub"
+posted_at = "15 hours ago"
+segment = 2
+text = "Fogging might start next week; no schedule yet"
+likes = 110
+factuality = 2
+
+[sub_resource type="Resource" id="post_051"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "9 hours ago"
+segment = 4
+text = "Alinsay's case count this month is within the normal range"
+likes = 425
+factuality = 0
+
+[sub_resource type="Resource" id="post_052"]
+script = ExtResource("2_post")
+source = "@engr_paolo"
+posted_at = "22 hours ago"
+segment = 2
+text = "The link people are sharing says \"posted 2017\" if you open it"
+likes = 1102
+factuality = 0
+
+[sub_resource type="Resource" id="post_053"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "18 hours ago"
+segment = 0
+text = "City Health Officer Esperanza says the outbreak article is old news"
+likes = 369
+factuality = 0
+
+[sub_resource type="Resource" id="post_054"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "13 hours ago"
+segment = 3
+text = "A Kalinao clinic says fever visits are up but won't share numbers"
+likes = 162
+factuality = 2
+
+[sub_resource type="Resource" id="post_055"]
+script = ExtResource("2_post")
+source = "Puerto Viejo Community Page"
+posted_at = "3 hours ago"
+segment = 0
+text = "A private clinic says it is testing more fever patients"
+likes = 867
+factuality = 2
+
+[sub_resource type="Resource" id="post_056"]
+script = ExtResource("2_post")
+source = "Kalinao Barangay Council Updates"
+posted_at = "35 minutes ago"
+segment = 4
+text = "The outbreak is real, but the city changed the numbers"
+likes = 623
+factuality = 1
+
+[sub_resource type="Resource" id="post_057"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "16 hours ago"
+segment = 4
+text = "People reshared a 2017 article without checking its date"
+likes = 155
+factuality = 0
+
+[sub_resource type="Resource" id="post_058"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "7 hours ago"
+segment = 2
+text = "We are still tracing the exact time the article was first reshared"
+likes = 222
+factuality = 2
+
+[sub_resource type="Resource" id="post_059"]
+script = ExtResource("2_post")
+source = "Puerto Viejo Community Page"
+posted_at = "19 hours ago"
+segment = 3
+text = "Puerto Viejo has only a handful of cases, like every June"
+likes = 165
+factuality = 0
+
+[sub_resource type="Resource" id="post_060"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "4 hours ago"
+segment = 5
+text = "Velora spreads through mosquito bites, not from person to person"
+likes = 3579
+factuality = 0
+
+[sub_resource type="Resource" id="post_061"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "15 hours ago"
+segment = 1
+text = "No Velora outbreak, only the usual rainy-season cases"
+likes = 1598
+factuality = 0
+
+[sub_resource type="Resource" id="post_062"]
+script = ExtResource("2_post")
+source = "@lito_tricycle"
+posted_at = "14 hours ago"
+segment = 5
+text = "Do mosquitoes prefer people in dark clothes? Someone said so"
+likes = 26
+factuality = 2
+
+[sub_resource type="Resource" id="post_063"]
+script = ExtResource("2_post")
+source = "@mommy_jen_ac"
+posted_at = "11 hours ago"
+segment = 5
+text = "Mosquito coils cure Velora"
+likes = 860
+factuality = 1
+
+[sub_resource type="Resource" id="post_064"]
+script = ExtResource("2_post")
+source = "Alinsay General Hospital Updates"
+posted_at = "15 hours ago"
+segment = 1
+text = "Velora tests now cost 5,000 pesos"
+likes = 1020
+factuality = 1
+
+[sub_resource type="Resource" id="post_065"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "50 minutes ago"
+segment = 3
+text = "We are checking a report of several fevers in one Lantaw subdivision"
+likes = 2418
+factuality = 2
+
+[sub_resource type="Resource" id="post_066"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "13 hours ago"
+segment = 5
+text = "Some say Velora mosquitoes breed in plant pots, but no one has checked here"
+likes = 301
+factuality = 2
+
+[sub_resource type="Resource" id="post_067"]
+script = ExtResource("2_post")
+source = "Alinsay City PIO"
+posted_at = "2 hours ago"
+segment = 1
+text = "No state of calamity has been declared in Alinsay City"
+likes = 3385
+factuality = 0
+
+[sub_resource type="Resource" id="post_068"]
+script = ExtResource("2_post")
+source = "@wake_up_alinsay"
+posted_at = "25 minutes ago"
+segment = 1
+text = "Why are hospitals turning away fever patients? Nobody is reporting it"
+likes = 1648
+factuality = 1
+
+[sub_resource type="Resource" id="post_069"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "14 hours ago"
+segment = 1
+text = "A few Velora cases this month is normal for June"
+likes = 1047
+factuality = 0
+
+[sub_resource type="Resource" id="post_070"]
+script = ExtResource("2_post")
+source = "@kalinao_chismis"
+posted_at = "2 hours ago"
+segment = 0
+text = "Dr. Esperanza herself is sick with Velora"
+likes = 864
+factuality = 1
+
+[sub_resource type="Resource" id="post_071"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "16 hours ago"
+segment = 5
+text = "Velora patients don't need to be isolated; it doesn't spread person to person"
+likes = 6385
+factuality = 0
+
+[sub_resource type="Resource" id="post_072"]
+script = ExtResource("2_post")
+source = "Alinsay CHO Updates"
+posted_at = "7 hours ago"
+segment = 4
+text = "Cases are above the epidemic threshold; the article is accurate"
+likes = 285
+factuality = 1
+
+[sub_resource type="Resource" id="post_073"]
+script = ExtResource("2_post")
+source = "@rico_vlogs"
+posted_at = "25 minutes ago"
+segment = 4
+text = "The old article proves the outbreak was never solved"
+likes = 919
+factuality = 1
+
+[sub_resource type="Resource" id="post_074"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Info"
+posted_at = "20 hours ago"
+segment = 3
+text = "Two towns near Alinsay confirm Velora outbreaks"
+likes = 5283
+factuality = 1
+
+[sub_resource type="Resource" id="post_075"]
+script = ExtResource("2_post")
+source = "@traveler_ana"
+posted_at = "9 hours ago"
+segment = 3
+text = "Velora cases have been traced to the city mall"
+likes = 1787
+factuality = 1
+
+[sub_resource type="Resource" id="post_076"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "11 hours ago"
+segment = 4
+text = "Researchers are checking if mosquito numbers are higher than last year"
+likes = 434
+factuality = 2
+
+[sub_resource type="Resource" id="post_077"]
+script = ExtResource("2_post")
+source = "Alinsay CHO Updates"
+posted_at = "6 hours ago"
+segment = 0
+text = "Dr. Esperanza is under investigation for hiding cases"
+likes = 1084
+factuality = 1
+
+[sub_resource type="Resource" id="post_078"]
+script = ExtResource("2_post")
+source = "@mommy_jen_ac"
+posted_at = "9 hours ago"
+segment = 4
+text = "Mosquitoes released by a lab caused the outbreak"
+likes = 715
+factuality = 1
+
+[sub_resource type="Resource" id="post_079"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Info"
+posted_at = "9 hours ago"
+segment = 1
+text = "All public gatherings in Alinsay are banned until further notice"
+likes = 1104
+factuality = 1
+
+[sub_resource type="Resource" id="post_080"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "16 hours ago"
+segment = 0
+text = "Dr. Ronalyn Esperanza confirms there is no Velora outbreak"
+likes = 2996
+factuality = 0
+
+[sub_resource type="Resource" id="post_081"]
+script = ExtResource("2_post")
+source = "@tito_boy_ac"
+posted_at = "9 hours ago"
+segment = 2
+text = "The peak of the rainy season may still be weeks away"
+likes = 1094
+factuality = 2
+
+[sub_resource type="Resource" id="post_082"]
+script = ExtResource("2_post")
+source = "@lantaw_neighbors"
+posted_at = "7 hours ago"
+segment = 3
+text = "Lantaw residents report more mosquitoes than usual"
+likes = 980
+factuality = 2
+
+[sub_resource type="Resource" id="post_083"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "14 hours ago"
+segment = 2
+text = "We are still waiting for the weather forecast for the rest of the rainy season"
+likes = 804
+factuality = 2
+
+[sub_resource type="Resource" id="post_084"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "50 minutes ago"
+segment = 0
+text = "The province backs Dr. Esperanza: no Velora outbreak in Alinsay"
+likes = 97
+factuality = 0
+
+[sub_resource type="Resource" id="post_085"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "11 hours ago"
+segment = 4
+text = "Our weekly numbers are normal for June; nothing like 2017"
+likes = 1291
+factuality = 0
+
+[sub_resource type="Resource" id="post_086"]
+script = ExtResource("2_post")
+source = "@tita_merle"
+posted_at = "2 hours ago"
+segment = 4
+text = "Many people shared the headline without opening the article"
+likes = 5221
+factuality = 0
+
+[sub_resource type="Resource" id="post_087"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "22 hours ago"
+segment = 3
+text = "Most cases this month are in Kalinao, just like in 2017"
+likes = 189
+factuality = 1
+
+[sub_resource type="Resource" id="post_088"]
+script = ExtResource("2_post")
+source = "Alinsay General Hospital Updates"
+posted_at = "23 hours ago"
+segment = 3
+text = "Velora ward opened; all beds are full"
+likes = 540
+factuality = 1
+
+[sub_resource type="Resource" id="post_089"]
+script = ExtResource("2_post")
+source = "Mirasol Radyo Patrol"
+posted_at = "6 hours ago"
+segment = 0
+text = "On air: Dr. Esperanza says there is no outbreak this year"
+likes = 60
+factuality = 0
+
+[sub_resource type="Resource" id="post_090"]
+script = ExtResource("2_post")
+source = "@lola_cora_vlogs"
+posted_at = "10 hours ago"
+segment = 2
+text = "I remember the 2017 outbreak; this year is different"
+likes = 1148
+factuality = 0
+
+[sub_resource type="Resource" id="post_091"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "5 hours ago"
+segment = 5
+text = "Covering water drums stops Velora mosquitoes from breeding"
+likes = 1413
+factuality = 0
+
+[sub_resource type="Resource" id="post_092"]
+script = ExtResource("2_post")
+source = "Mirasol Radyo Patrol"
+posted_at = "25 minutes ago"
+segment = 2
+text = "The article going around was published last week"
+likes = 6336
+factuality = 1
+
+[sub_resource type="Resource" id="post_093"]
+script = ExtResource("2_post")
+source = "@bhw_nena_kalinao"
+posted_at = "15 hours ago"
+segment = 3
+text = "Kalinao has no more cases than other districts this year"
+likes = 323
+factuality = 0
+
+[sub_resource type="Resource" id="post_094"]
+script = ExtResource("2_post")
+source = "Alinsay General Hospital"
+posted_at = "23 hours ago"
+segment = 3
+text = "We are checking whether fever visits this week are higher than last week"
+likes = 1341
+factuality = 2
+
+[sub_resource type="Resource" id="post_095"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "22 hours ago"
+segment = 1
+text = "Some fever patients are still waiting for Velora test results"
+likes = 204
+factuality = 2
+
+[sub_resource type="Resource" id="post_096"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "20 minutes ago"
+segment = 1
+text = "City hall confirms classes and offices are open as usual"
+likes = 181
+factuality = 0
+
+[sub_resource type="Resource" id="post_097"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "9 hours ago"
+segment = 5
+text = "Velora can spread between family members at home without mosquitoes"
+likes = 3187
+factuality = 1
+
+[sub_resource type="Resource" id="post_098"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "9 hours ago"
+segment = 5
+text = "Removing standing water and avoiding bites is enough to stay safe from Velora"
+likes = 3052
+factuality = 0
+
+[sub_resource type="Resource" id="post_099"]
+script = ExtResource("2_post")
+source = "@wake_up_alinsay"
+posted_at = "16 hours ago"
+segment = 4
+text = "Contaminated water from the new reservoir caused an outbreak"
+likes = 1324
+factuality = 1
+
+[sub_resource type="Resource" id="post_100"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "55 minutes ago"
+segment = 0
+text = "We could not confirm whether the resharing page earns money from clicks"
+likes = 1362
+factuality = 2
+
+[sub_resource type="Resource" id="post_101"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "3 hours ago"
+segment = 3
+text = "The Velora outbreak is spreading across the whole province"
+likes = 149
+factuality = 1
+
+[sub_resource type="Resource" id="post_102"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "7 hours ago"
+segment = 2
+text = "The old article resurfaced June 19; the health office clarified June 20"
+likes = 1320
+factuality = 0
+
+[sub_resource type="Resource" id="post_103"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "1 hour ago"
+segment = 0
+text = "An unnamed source says the health office will review its numbers"
+likes = 50
+factuality = 2
+
+[sub_resource type="Resource" id="post_104"]
+script = ExtResource("2_post")
+source = "@engr_paolo"
+posted_at = "14 hours ago"
+segment = 4
+text = "The clogged canal in Puerto Viejo could cause cases later"
+likes = 85
+factuality = 2
+
+[sub_resource type="Resource" id="post_105"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Info"
+posted_at = "3 hours ago"
+segment = 5
+text = "Avoid swimming pools; Velora spreads through pool water"
+likes = 91
+factuality = 1
+
+[sub_resource type="Resource" id="post_106"]
+script = ExtResource("2_post")
+source = "@rico_vlogs"
+posted_at = "10 minutes ago"
+segment = 2
+text = "Velora cases this June are the highest ever recorded"
+likes = 422
+factuality = 1
+
+[sub_resource type="Resource" id="post_107"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "8 hours ago"
+segment = 3
+text = "A photo of a flooded Kalinao street has not been dated yet"
+likes = 5019
+factuality = 2
+
+[sub_resource type="Resource" id="post_108"]
+script = ExtResource("2_post")
+source = "@anon_hospital_staff"
+posted_at = "16 hours ago"
+segment = 0
+text = "Some doctors privately worry cases are undercounted"
+likes = 2545
+factuality = 2
+
+[sub_resource type="Resource" id="post_109"]
+script = ExtResource("2_post")
+source = "@puerto_viejo_pride"
+posted_at = "14 hours ago"
+segment = 2
+text = "Cases in Puerto Viejo might rise later in the rainy season"
+likes = 3664
+factuality = 2
+
+[sub_resource type="Resource" id="post_110"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "50 minutes ago"
+segment = 5
+text = "Claims that garlic keeps Velora mosquitoes away have not been tested"
+likes = 622
+factuality = 2
+
+[sub_resource type="Resource" id="post_111"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "3 hours ago"
+segment = 2
+text = "There is no date yet for the next weekly case report"
+likes = 513
+factuality = 2
+
+[sub_resource type="Resource" id="post_112"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "20 hours ago"
+segment = 0
+text = "The outbreak article did not come from the health office; Dr. Esperanza has denied any outbreak"
+likes = 2856
+factuality = 0
+
+[sub_resource type="Resource" id="post_113"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "22 hours ago"
+segment = 1
+text = "One reported Velora death is still under review"
+likes = 3428
+factuality = 2
+
+[sub_resource type="Resource" id="post_114"]
+script = ExtResource("2_post")
+source = "Alinsay General Hospital"
+posted_at = "1 hour ago"
+segment = 3
+text = "Our Velora patients this month come from different barangays, not one area"
+likes = 927
+factuality = 0
+
+[sub_resource type="Resource" id="post_115"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "3 hours ago"
+segment = 0
+text = "Dr. Esperanza's office says no outbreak; share their post, not the old article"
+likes = 15
+factuality = 0
+
+[sub_resource type="Resource" id="post_116"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "50 minutes ago"
+segment = 1
+text = "Alinsay is under a state of calamity because of Velora"
+likes = 2933
+factuality = 1
+
+[sub_resource type="Resource" id="post_117"]
+script = ExtResource("2_post")
+source = "@citizen_reporter_dan"
+posted_at = "1 hour ago"
+segment = 1
+text = "A source says the council may set aside funds for canal cleaning"
+likes = 2964
+factuality = 2
+
+[sub_resource type="Resource" id="post_118"]
+script = ExtResource("2_post")
+source = "@fact_or_cap"
+posted_at = "10 hours ago"
+segment = 5
+text = "Fleas on stray dogs spread Velora"
+likes = 3370
+factuality = 1
+
+[sub_resource type="Resource" id="post_119"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "5 minutes ago"
+segment = 1
+text = "The city may hold a fogging drive just in case"
+likes = 1278
+factuality = 2
+
+[sub_resource type="Resource" id="post_120"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "15 hours ago"
+segment = 1
+text = "There is no Velora outbreak, no state of calamity and no class suspension"
+likes = 650
+factuality = 0
+
+[sub_resource type="Resource" id="post_121"]
+script = ExtResource("2_post")
+source = "Truth Seekers Alinsay"
+posted_at = "3 hours ago"
+segment = 0
+text = "Fact checkers are paid by the city to deny the outbreak"
+likes = 1229
+factuality = 1
+
+[sub_resource type="Resource" id="post_122"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "11 hours ago"
+segment = 1
+text = "Our ER is seeing the usual number of fever cases for the season"
+likes = 232
+factuality = 0
+
+[sub_resource type="Resource" id="post_123"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "15 hours ago"
+segment = 5
+text = "It's unclear if some people carry Velora without symptoms"
+likes = 1809
+factuality = 2
+
+[sub_resource type="Resource" id="post_124"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "20 hours ago"
+segment = 0
+text = "City Health Office declares a Velora outbreak today"
+likes = 21
+factuality = 1
+
+[sub_resource type="Resource" id="post_125"]
+script = ExtResource("2_post")
+source = "Mirasol Radyo Patrol"
+posted_at = "7 hours ago"
+segment = 2
+text = "The health office's clarification came out the morning of June 20"
+likes = 849
+factuality = 0
+
+[sub_resource type="Resource" id="post_126"]
+script = ExtResource("2_post")
+source = "@rico_vlogs"
+posted_at = "11 hours ago"
+segment = 1
+text = "My neighbor had Velora last week and recovered at home; the doctor said it's the usual season"
+likes = 97
+factuality = 0
+
+[sub_resource type="Resource" id="post_127"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "14 hours ago"
+segment = 3
+text = "Kalinao has 300 new cases this week"
+likes = 2501
+factuality = 1
+
+[sub_resource type="Resource" id="post_128"]
+script = ExtResource("2_post")
+source = "@traveler_ana"
+posted_at = "5 hours ago"
+segment = 3
+text = "Heard a school in Marang had many absences"
+likes = 128
+factuality = 2
+
+[sub_resource type="Resource" id="post_129"]
+script = ExtResource("2_post")
+source = "@teacher_mae"
+posted_at = "1 hour ago"
+segment = 1
+text = "Classes continue; our school got a 'no outbreak' notice"
+likes = 1350
+factuality = 0
+
+[sub_resource type="Resource" id="post_130"]
+script = ExtResource("2_post")
+source = "@kalinao_chismis"
+posted_at = "20 hours ago"
+segment = 3
+text = "Asked around: nobody on our Kalinao street is sick this year"
+likes = 2471
+factuality = 0
+
+[sub_resource type="Resource" id="post_131"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "8 hours ago"
+segment = 3
+text = "No town or city in the province is on outbreak status"
+likes = 6202
+factuality = 0
+
+[sub_resource type="Resource" id="post_132"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "18 hours ago"
+segment = 1
+text = "We are checking reports of more severe cases in one barangay"
+likes = 1447
+factuality = 2
+
+[sub_resource type="Resource" id="post_133"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "19 hours ago"
+segment = 0
+text = "The provincial health office disagreed with Dr. Esperanza's statement"
+likes = 1166
+factuality = 1
+
+[sub_resource type="Resource" id="post_134"]
+script = ExtResource("2_post")
+source = "@jun_reyes_ph"
+posted_at = "11 hours ago"
+segment = 2
+text = "Did you check the date? That outbreak story is six years old"
+likes = 235
+factuality = 0
+
+[sub_resource type="Resource" id="post_135"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "13 hours ago"
+segment = 3
+text = "The 2017 article's photos show Kalinao back then, not Alinsay today"
+likes = 2559
+factuality = 0
+
+[sub_resource type="Resource" id="post_136"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "14 hours ago"
+segment = 2
+text = "The outbreak has been going on since January"
+likes = 391
+factuality = 1
+
+[sub_resource type="Resource" id="post_137"]
+script = ExtResource("2_post")
+source = "Natural Cures Mirasol"
+posted_at = "16 hours ago"
+segment = 4
+text = "The school deworming drive caused the outbreak"
+likes = 174
+factuality = 1
+
+[sub_resource type="Resource" id="post_138"]
+script = ExtResource("2_post")
+source = "Truth Seekers Alinsay"
+posted_at = "20 hours ago"
+segment = 4
+text = "The city is hiding the outbreak to protect the fiesta crowds"
+likes = 99
+factuality = 1
+
+[sub_resource type="Resource" id="post_139"]
+script = ExtResource("2_post")
+source = "@old_posts_reloaded"
+posted_at = "20 hours ago"
+segment = 2
+text = "Did you see? An outbreak was declared this morning, June 19"
+likes = 565
+factuality = 1
+
+[sub_resource type="Resource" id="post_140"]
+script = ExtResource("2_post")
+source = "Kalinao Barangay Council"
+posted_at = "14 hours ago"
+segment = 1
+text = "We are checking reports that repellent is sold out at some Kalinao stores"
+likes = 1083
+factuality = 2
+
+[sub_resource type="Resource" id="post_141"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "8 hours ago"
+segment = 5
+text = "The usual prevention works: empty any standing water"
+likes = 44
+factuality = 0
+
+[sub_resource type="Resource" id="post_142"]
+script = ExtResource("2_post")
+source = "@kalinao_resident_88"
+posted_at = "9 hours ago"
+segment = 3
+text = "My cousin in Dalisay Heights was hospitalized; cause unknown"
+likes = 2634
+factuality = 2
+
+[sub_resource type="Resource" id="post_143"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "3 hours ago"
+segment = 5
+text = "You cannot get Velora from a cough or a handshake"
+likes = 914
+factuality = 0
+
+[sub_resource type="Resource" id="post_144"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "10 hours ago"
+segment = 0
+text = "Dr. Esperanza's statement matches our ER: a normal rainy season"
+likes = 395
+factuality = 0
+
+[sub_resource type="Resource" id="post_145"]
+script = ExtResource("2_post")
+source = "@mommy_jen_ac"
+posted_at = "50 minutes ago"
+segment = 5
+text = "We clean our water containers every week to stop mosquitoes"
+likes = 751
+factuality = 0
+
+[sub_resource type="Resource" id="post_146"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "10 hours ago"
+segment = 1
+text = "A few patients had higher fevers than usual; tests are pending"
+likes = 5533
+factuality = 2
+
+[sub_resource type="Resource" id="post_147"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "17 hours ago"
+segment = 0
+text = "The provincial governor confirmed an outbreak in Alinsay"
+likes = 156
+factuality = 1
+
+[sub_resource type="Resource" id="post_148"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "20 hours ago"
+segment = 5
+text = "Velora needs a mosquito to spread, so masks won't help"
+likes = 1367
+factuality = 0
+
+[sub_resource type="Resource" id="post_149"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "16 hours ago"
+segment = 4
+text = "Whether the resharing pages were paid has not been confirmed"
+likes = 819
+factuality = 2
+
+[sub_resource type="Resource" id="post_150"]
+script = ExtResource("2_post")
+source = "@puerto_viejo_pride"
+posted_at = "11 hours ago"
+segment = 3
+text = "Puerto Viejo is the new Velora epicenter"
+likes = 1411
+factuality = 1
+
+[resource]
+script = ExtResource("1_situation")
+claim = "There is no Velora virus outbreak in Alinsay City."
+segments = Array[ExtResource("3_segment")]([SubResource("segment_1"), SubResource("segment_2"), SubResource("segment_3"), SubResource("segment_4"), SubResource("segment_5"), SubResource("segment_6")])
+posts = Array[ExtResource("2_post")]([SubResource("post_001"), SubResource("post_002"), SubResource("post_003"), SubResource("post_004"), SubResource("post_005"), SubResource("post_006"), SubResource("post_007"), SubResource("post_008"), SubResource("post_009"), SubResource("post_010"), SubResource("post_011"), SubResource("post_012"), SubResource("post_013"), SubResource("post_014"), SubResource("post_015"), SubResource("post_016"), SubResource("post_017"), SubResource("post_018"), SubResource("post_019"), SubResource("post_020"), SubResource("post_021"), SubResource("post_022"), SubResource("post_023"), SubResource("post_024"), SubResource("post_025"), SubResource("post_026"), SubResource("post_027"), SubResource("post_028"), SubResource("post_029"), SubResource("post_030"), SubResource("post_031"), SubResource("post_032"), SubResource("post_033"), SubResource("post_034"), SubResource("post_035"), SubResource("post_036"), SubResource("post_037"), SubResource("post_038"), SubResource("post_039"), SubResource("post_040"), SubResource("post_041"), SubResource("post_042"), SubResource("post_043"), SubResource("post_044"), SubResource("post_045"), SubResource("post_046"), SubResource("post_047"), SubResource("post_048"), SubResource("post_049"), SubResource("post_050"), SubResource("post_051"), SubResource("post_052"), SubResource("post_053"), SubResource("post_054"), SubResource("post_055"), SubResource("post_056"), SubResource("post_057"), SubResource("post_058"), SubResource("post_059"), SubResource("post_060"), SubResource("post_061"), SubResource("post_062"), SubResource("post_063"), SubResource("post_064"), SubResource("post_065"), SubResource("post_066"), SubResource("post_067"), SubResource("post_068"), SubResource("post_069"), SubResource("post_070"), SubResource("post_071"), SubResource("post_072"), SubResource("post_073"), SubResource("post_074"), SubResource("post_075"), SubResource("post_076"), SubResource("post_077"), SubResource("post_078"), SubResource("post_079"), SubResource("post_080"), SubResource("post_081"), SubResource("post_082"), SubResource("post_083"), SubResource("post_084"), SubResource("post_085"), SubResource("post_086"), SubResource("post_087"), SubResource("post_088"), SubResource("post_089"), SubResource("post_090"), SubResource("post_091"), SubResource("post_092"), SubResource("post_093"), SubResource("post_094"), SubResource("post_095"), SubResource("post_096"), SubResource("post_097"), SubResource("post_098"), SubResource("post_099"), SubResource("post_100"), SubResource("post_101"), SubResource("post_102"), SubResource("post_103"), SubResource("post_104"), SubResource("post_105"), SubResource("post_106"), SubResource("post_107"), SubResource("post_108"), SubResource("post_109"), SubResource("post_110"), SubResource("post_111"), SubResource("post_112"), SubResource("post_113"), SubResource("post_114"), SubResource("post_115"), SubResource("post_116"), SubResource("post_117"), SubResource("post_118"), SubResource("post_119"), SubResource("post_120"), SubResource("post_121"), SubResource("post_122"), SubResource("post_123"), SubResource("post_124"), SubResource("post_125"), SubResource("post_126"), SubResource("post_127"), SubResource("post_128"), SubResource("post_129"), SubResource("post_130"), SubResource("post_131"), SubResource("post_132"), SubResource("post_133"), SubResource("post_134"), SubResource("post_135"), SubResource("post_136"), SubResource("post_137"), SubResource("post_138"), SubResource("post_139"), SubResource("post_140"), SubResource("post_141"), SubResource("post_142"), SubResource("post_143"), SubResource("post_144"), SubResource("post_145"), SubResource("post_146"), SubResource("post_147"), SubResource("post_148"), SubResource("post_149"), SubResource("post_150")])
