@@ -60,7 +60,7 @@ theme_override_constants/separation = 32
 custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
+size_flags_vertical = 0
 
 [node name="HostMargin" type="MarginContainer" parent="Margin/RootBox/PanelsRow/HostPanel" unique_id=1847613547]
 layout_mode = 2
@@ -99,7 +99,7 @@ text = "Create Lobby"
 custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
+size_flags_vertical = 0
 
 [node name="JoinMargin" type="MarginContainer" parent="Margin/RootBox/PanelsRow/JoinPanel" unique_id=1847060426]
 layout_mode = 2
@@ -127,10 +127,11 @@ placeholder_text = "Lobby Code (e.g. K7M2P)"
 max_length = 12
 
 [node name="HostIpInput" type="LineEdit" parent="Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox" unique_id=1896880933]
+visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-placeholder_text = "Host IP (optional)"
+placeholder_text = "Host IP (e.g. 192.168.1.5)"
 
 [node name="JoinLobbyButton" type="Button" parent="Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox" unique_id=1867240415]
 custom_minimum_size = Vector2(0, 62)

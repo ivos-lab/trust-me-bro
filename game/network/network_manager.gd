@@ -46,20 +46,23 @@ func set_transport(transport: NetworkTransport) -> void:
 	_transport.lobby_closed.connect(lobby_closed.emit)
 
 
-func create_lobby(display_name: String = "") -> void:
-	if _transport == null:
-		join_failed.emit(ERR_NO_TRANSPORT, "No network transport available")
+func create_lobby() -> void:
+	if not _ensure_transport():
 		return
-	var resolved_name: String = local_display_name if display_name.is_empty() else display_name
-	_transport.create_lobby(local_player_id, resolved_name)
+	_transport.create_lobby(local_player_id, local_display_name)
 
 
-func join_lobby(lobby_code: String, display_name: String = "", host_ip: String = "") -> void:
-	if _transport == null:
-		join_failed.emit(ERR_NO_TRANSPORT, "No network transport available")
+func join_lobby(lobby_code: String, host_ip: String = "") -> void:
+	if not _ensure_transport():
 		return
-	var resolved_name: String = local_display_name if display_name.is_empty() else display_name
-	_transport.join_lobby(local_player_id, lobby_code, resolved_name, host_ip)
+	_transport.join_lobby(local_player_id, lobby_code, local_display_name, host_ip)
+
+
+func _ensure_transport() -> bool:
+	if _transport != null:
+		return true
+	join_failed.emit(ERR_NO_TRANSPORT, "No network transport available")
+	return false
 
 
 func leave_lobby() -> void:

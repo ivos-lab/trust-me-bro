@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ddmixs1fpfuhx" path="res://ui/menus/main_menu.tscn" id="2_c651c"]
 [ext_resource type="PackedScene" uid="uid://b6pu6cb0wnwts" path="res://ui/menus/lobby_screen.tscn" id="3_3wy1v"]
 [ext_resource type="PackedScene" uid="uid://cjw24tldnc83u" path="res://ui/menus/play_hub.tscn" id="3_c651c"]
+[ext_resource type="PackedScene" path="res://ui/menus/match_placeholder.tscn" id="4_match"]
 
 [node name="Main" type="Node" unique_id=588075072]
 script = ExtResource("1_xwkvk")
@@ -19,51 +20,5 @@ visible = false
 [node name="LobbyScreen" parent="UILayer" unique_id=1412971906 instance=ExtResource("3_3wy1v")]
 visible = false
 
-[node name="MatchPlaceholder" type="Control" parent="UILayer" unique_id=246996293]
+[node name="MatchPlaceholder" parent="UILayer" unique_id=246996293 instance=ExtResource("4_match")]
 visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Margin" type="MarginContainer" parent="UILayer/MatchPlaceholder" unique_id=1575563555]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 32
-
-[node name="RootBox" type="VBoxContainer" parent="UILayer/MatchPlaceholder/Margin" unique_id=408737177]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="MatchTitleLabel" type="Label" parent="UILayer/MatchPlaceholder/Margin/RootBox" unique_id=2024870177]
-layout_mode = 2
-theme_override_font_sizes/font_size = 38
-text = "Match Started"
-horizontal_alignment = 1
-
-[node name="MatchLobbyCodeLabel" type="Label" parent="UILayer/MatchPlaceholder/Margin/RootBox" unique_id=913250115]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
-theme_override_font_sizes/font_size = 22
-text = "Lobby Code: -----"
-horizontal_alignment = 1
-
-[node name="MatchPlayerGrid" type="GridContainer" parent="UILayer/MatchPlaceholder/Margin/RootBox" unique_id=578818005]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/h_separation = 16
-theme_override_constants/v_separation = 16
-columns = 3
-
-[node name="MatchLeaveButton" type="Button" parent="UILayer/MatchPlaceholder/Margin/RootBox" unique_id=862075051]
-custom_minimum_size = Vector2(220, 62)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 22
-text = "Leave Match"

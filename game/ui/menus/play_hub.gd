@@ -14,6 +14,7 @@ signal join_lobby_requested(lobby_code: String, host_ip: String)
 @onready var _status_label: Label = $Margin/RootBox/StatusLabel
 
 var _is_busy: bool = false
+var _allow_host_ip_fallback: bool = false
 
 
 func _ready() -> void:
@@ -23,18 +24,23 @@ func _ready() -> void:
 	_lobby_code_input.text_submitted.connect(_on_code_submitted)
 
 
-func prepare(display_name: String, show_host_ip: bool = true) -> void:
+func prepare(display_name: String, allow_host_ip_fallback: bool = false) -> void:
+	_allow_host_ip_fallback = allow_host_ip_fallback
 	_player_name_label.text = display_name
 	_lobby_code_input.text = ""
 	_host_ip_input.text = ""
-	_host_ip_input.visible = show_host_ip
+	_host_ip_input.visible = false
 	_set_busy(false)
 	_status_label.text = ""
 
 
-func show_error(message: String) -> void:
+func show_error(message: String, reveal_host_ip: bool = false) -> void:
 	_set_busy(false)
-	_status_label.text = message
+	if reveal_host_ip and _allow_host_ip_fallback and not _host_ip_input.visible:
+		_host_ip_input.visible = true
+		_status_label.text = "%s. Check the code, or enter Host IP below." % message
+	else:
+		_status_label.text = message
 
 
 func _set_busy(busy: bool, join_text: String = "Join Lobby") -> void:
@@ -68,14 +74,14 @@ func _on_join_pressed() -> void:
 	if _is_busy:
 		return
 
-	var code: String = LobbyRules.normalize_code(_lobby_code_input.text)
-	_lobby_code_input.text = code
-	if code.is_empty():
-		_status_label.text = "Please enter a lobby code"
+	var code_check: LobbyRules.ValidationResult = LobbyRules.validate_lobby_code(_lobby_code_input.text)
+	if not code_check.ok:
+		_status_label.text = code_check.message
 		return
 
+	_lobby_code_input.text = code_check.value
 	var host_ip: String = _host_ip_input.text.strip_edges() if _host_ip_input.visible else ""
 	_host_ip_input.text = host_ip
 	_set_busy(true, "Connecting...")
 	_status_label.text = "Connecting to lobby..."
-	join_lobby_requested.emit(code, host_ip)
+	join_lobby_requested.emit(code_check.value, host_ip)
