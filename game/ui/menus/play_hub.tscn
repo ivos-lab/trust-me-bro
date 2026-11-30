@@ -60,7 +60,7 @@ theme_override_constants/separation = 32
 custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 0
+size_flags_vertical = 4
 
 [node name="HostMargin" type="MarginContainer" parent="Margin/RootBox/PanelsRow/HostPanel" unique_id=1847613547]
 layout_mode = 2
@@ -99,7 +99,7 @@ text = "Create Lobby"
 custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 0
+size_flags_vertical = 4
 
 [node name="JoinMargin" type="MarginContainer" parent="Margin/RootBox/PanelsRow/JoinPanel" unique_id=1847060426]
 layout_mode = 2
