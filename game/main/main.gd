@@ -79,7 +79,7 @@ func _on_lobby_updated(state: LobbyState) -> void:
 		_match_placeholder.update_match(state)
 
 
-func _on_join_failed(code: String, message: String) -> void:
+func _on_join_failed(code: StringName, message: String) -> void:
 	if _play_hub.visible:
 		var reveal_host_ip: bool = code == LobbyRules.ERR_LOBBY_NOT_FOUND
 		_play_hub.show_error(message, reveal_host_ip)

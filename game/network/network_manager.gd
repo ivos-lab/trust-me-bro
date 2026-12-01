@@ -3,13 +3,13 @@ extends Node
 signal lobby_created(state: LobbyState)
 signal lobby_joined(state: LobbyState)
 signal lobby_updated(state: LobbyState)
-signal join_failed(code: String, message: String)
+signal join_failed(code: StringName, message: String)
 signal match_started(state: LobbyState)
 signal lobby_closed(reason: String)
 
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
-const TRANSPORT_NODE_NAME: String = "Transport"
-const ERR_NO_TRANSPORT: String = "NO_TRANSPORT"
+const TRANSPORT_NODE_NAME: StringName = &"Transport"
+const ERR_NO_TRANSPORT: StringName = &"NO_TRANSPORT"
 
 var local_player_id: String = ""
 # shortcut: placeholder display name until a dedicated Profile scene/service exists; replace with profile lookup.

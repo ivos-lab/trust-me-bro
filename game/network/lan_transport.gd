@@ -12,7 +12,7 @@ const CONNECT_TIMEOUT_SEC: float = 5.0
 # Gives reliable rejection RPCs time to flush before the host disconnects an unadmitted peer.
 const REJECT_DISCONNECT_SEC: float = 1.0
 const HOST_LEFT_REASON: String = "Host left the lobby"
-const ERR_HOST_START_FAILED: String = "HOST_START_FAILED"
+const ERR_HOST_START_FAILED: StringName = &"HOST_START_FAILED"
 
 var _discovery: LanDiscovery = LanDiscovery.new()
 var _peer: ENetMultiplayerPeer = null
@@ -174,7 +174,7 @@ func _broadcast_state(exclude_peer: int = -1) -> void:
 		_sync_lobby_state.rpc_id(peer_id, snapshot)
 
 
-func _reject_peer(peer_id: int, code: String, message: String) -> void:
+func _reject_peer(peer_id: int, code: StringName, message: String) -> void:
 	_reject_join.rpc_id(peer_id, code, message)
 	_reject_timers[peer_id] = REJECT_DISCONNECT_SEC
 
@@ -267,7 +267,7 @@ func _accept_join(state_dict: Dictionary) -> void:
 
 
 @rpc("authority", "reliable")
-func _reject_join(code: String, message: String) -> void:
+func _reject_join(code: StringName, message: String) -> void:
 	if not _is_host:
 		_fail_join(code, message)
 
@@ -315,6 +315,6 @@ func _cleanup() -> void:
 	_reject_timers.clear()
 
 
-func _fail_join(code: String, message: String) -> void:
+func _fail_join(code: StringName, message: String) -> void:
 	_cleanup()
 	join_failed.emit(code, message)

@@ -6,13 +6,13 @@ const CODE_ALPHABET: String = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 const CODE_LENGTH: int = 5
 const MAX_DISPLAY_NAME_LENGTH: int = 16
 
-const ERR_EMPTY_NAME: String = "EMPTY_NAME"
-const ERR_NAME_TOO_LONG: String = "NAME_TOO_LONG"
-const ERR_INVALID_CODE: String = "INVALID_CODE"
-const ERR_LOBBY_NOT_FOUND: String = "LOBBY_NOT_FOUND"
-const ERR_MATCH_IN_PROGRESS: String = "MATCH_IN_PROGRESS"
-const ERR_LOBBY_FULL: String = "LOBBY_FULL"
-const ERR_DUPLICATE_PLAYER: String = "DUPLICATE_PLAYER"
+const ERR_EMPTY_NAME: StringName = &"EMPTY_NAME"
+const ERR_NAME_TOO_LONG: StringName = &"NAME_TOO_LONG"
+const ERR_INVALID_CODE: StringName = &"INVALID_CODE"
+const ERR_LOBBY_NOT_FOUND: StringName = &"LOBBY_NOT_FOUND"
+const ERR_MATCH_IN_PROGRESS: StringName = &"MATCH_IN_PROGRESS"
+const ERR_LOBBY_FULL: StringName = &"LOBBY_FULL"
+const ERR_DUPLICATE_PLAYER: StringName = &"DUPLICATE_PLAYER"
 
 const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
 
@@ -20,7 +20,7 @@ const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
 class ValidationResult:
 	var ok: bool = false
 	var value: String = ""
-	var code: String = ""
+	var code: StringName = &""
 	var message: String = ""
 
 	static func success(p_value: String = "") -> ValidationResult:
@@ -29,7 +29,7 @@ class ValidationResult:
 		result.value = p_value
 		return result
 
-	static func failure(p_code: String, p_message: String) -> ValidationResult:
+	static func failure(p_code: StringName, p_message: String) -> ValidationResult:
 		var result: ValidationResult = ValidationResult.new()
 		result.code = p_code
 		result.message = p_message
