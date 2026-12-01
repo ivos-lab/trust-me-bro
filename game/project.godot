@@ -11,7 +11,6 @@ config_version=5
 [application]
 
 config/name="Trust Me Bro"
-run/main_scene="uid://bvvehegevlmlr"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 

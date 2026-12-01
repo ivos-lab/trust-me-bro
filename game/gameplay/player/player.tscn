@@ -260,6 +260,8 @@ top_level = true
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_wvk08")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1718236116]
+
 [node name="Character" type="AnimatedSprite2D" parent="." unique_id=1228402507]
 sprite_frames = SubResource("SpriteFrames_78vjv")
 animation = &"idle_right"

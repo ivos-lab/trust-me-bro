@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
+const SPEED: float = 300.0
 @onready var character: AnimatedSprite2D = $Character
 var last_direction: String = "right"
 
