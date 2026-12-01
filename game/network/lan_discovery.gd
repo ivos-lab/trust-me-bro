@@ -25,6 +25,7 @@ var _probe_cooldown: float = 0.0
 func start_host(lobby_code: String, enet_port: int) -> bool:
 	stop()
 	var socket: PacketPeerUDP = PacketPeerUDP.new()
+	socket.set_broadcast_enabled(true)
 	if socket.bind(DISCOVERY_PORT, "0.0.0.0") != OK:
 		socket.close()
 		push_warning("LanDiscovery: UDP port %d unavailable; manual Host IP still works." % DISCOVERY_PORT)
