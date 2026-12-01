@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bhf0w2oa62mpq"]
 
 [ext_resource type="Script" uid="uid://25cwxdhvtrh8" path="res://debug/test_scenes/match/match_placeholder.gd" id="1_match"]
 
