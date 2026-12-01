@@ -1,5 +1,5 @@
-extends Resource
 class_name SituationSegmentResource
+extends Resource
 
 enum Segment {
 	WHO,

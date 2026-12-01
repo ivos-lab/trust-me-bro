@@ -1,7 +1,6 @@
-extends Resource
 class_name PostResource
+extends Resource
 
-## The .tres files store these as numbers. Add new values at the end only.
 enum Factuality {
 	TRUE,
 	FALSE,
