@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://b72xg0ct40v15"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/workstation_demo/scripts/sample_drag_workstation.gd" id="1_drag"]
+[ext_resource type="Texture2D" uid="uid://c8m7np4kog7yc" path="res://icon.svg" id="2_icon"]
+
+[node name="SampleDragWorkstation" type="Node2D" unique_id=1418052377]
+script = ExtResource("1_drag")
+workstation_id = &"sample_drag_workstation"
+
+[node name="DeskSprite" type="Sprite2D" parent="." unique_id=902114653]
+modulate = Color(0.75, 0.85, 1, 1)
+texture = ExtResource("2_icon")
+
+[node name="StationLabel" type="Label" parent="." unique_id=1730592648]
+offset_left = -110.0
+offset_top = -94.0
+offset_right = 110.0
+offset_bottom = -70.0
+text = "Sample Drag Workstation"
+horizontal_alignment = 1
+
+[node name="OpenButton" type="Button" parent="." unique_id=530771294]
+unique_name_in_owner = true
+offset_left = -76.0
+offset_top = 76.0
+offset_right = 76.0
+offset_bottom = 124.0
+text = "Check"
+
+[node name="MessageLabel" type="Label" parent="." unique_id=2084771390]
+unique_name_in_owner = true
+offset_left = -120.0
+offset_top = 130.0
+offset_right = 120.0
+offset_bottom = 180.0
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="WorkstationCanvas" type="CanvasLayer" parent="." unique_id=667503812]
+unique_name_in_owner = true
+visible = false
+
+[node name="ActivityPanel" type="Panel" parent="WorkstationCanvas" unique_id=1263847719]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 444.0
+offset_bottom = 444.0
+
+[node name="HeaderLabel" type="Label" parent="WorkstationCanvas/ActivityPanel" unique_id=341905567]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 404.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 18
+text = "Sample Drag Workstation (Client View)"
+
+[node name="PostLabel" type="Label" parent="WorkstationCanvas/ActivityPanel" unique_id=1590320748]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 44.0
+offset_right = 404.0
+offset_bottom = 96.0
+autowrap_mode = 3
+
+[node name="HintLabel" type="Label" parent="WorkstationCanvas/ActivityPanel" unique_id=1952648161]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 100.0
+offset_right = 404.0
+offset_bottom = 124.0
+autowrap_mode = 3
+
+[node name="DropZone" type="Panel" parent="WorkstationCanvas/ActivityPanel" unique_id=1113289452]
+unique_name_in_owner = true
+self_modulate = Color(0.55, 0.75, 1, 1)
+offset_left = 232.0
+offset_top = 140.0
+offset_right = 404.0
+offset_bottom = 290.0
+mouse_filter = 2
+
+[node name="TrayLabel" type="Label" parent="WorkstationCanvas/ActivityPanel/DropZone" unique_id=1786315201]
+offset_right = 172.0
+offset_bottom = 150.0
+text = "Records tray"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PostCard" type="Panel" parent="WorkstationCanvas/ActivityPanel" unique_id=257639918]
+unique_name_in_owner = true
+self_modulate = Color(1, 0.92, 0.7, 1)
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 136.0
+offset_bottom = 270.0
+
+[node name="CardLabel" type="Label" parent="WorkstationCanvas/ActivityPanel/PostCard" unique_id=1491807372]
+offset_right = 120.0
+offset_bottom = 110.0
+mouse_filter = 2
+text = "POST
+(drag me)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="WorkstationCanvas/ActivityPanel" unique_id=636280445]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 300.0
+offset_right = 404.0
+offset_bottom = 360.0
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="WorkstationCanvas/ActivityPanel" unique_id=1972402185]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 364.0
+offset_right = 404.0
+offset_bottom = 408.0
+text = "Close"
