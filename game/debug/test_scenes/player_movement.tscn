@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://bvvehegevlmlr"]
+[gd_scene format=4 uid="uid://o4v2t4bmhrmg"]
 
 [ext_resource type="PackedScene" uid="uid://dcj5ccig5y2rt" path="res://gameplay/player/player.tscn" id="1_j1c3g"]
 [ext_resource type="PackedScene" uid="uid://dt02eokbfrdyj" path="res://ui/touch_control.tscn" id="2_dcbav"]
