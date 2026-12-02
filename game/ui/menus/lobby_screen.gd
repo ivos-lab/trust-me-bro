@@ -35,7 +35,8 @@ func _process(delta: float) -> void:
 func update_lobby(
 	state: LobbyState,
 	local_player_id: String,
-	host_addresses: PackedStringArray = PackedStringArray()
+	host_addresses: PackedStringArray = PackedStringArray(),
+	host_notice: String = ""
 ) -> void:
 	if state == null:
 		return
@@ -50,10 +51,17 @@ func update_lobby(
 	var is_local_host: bool = state.host_id == local_player_id
 	var can_start: bool = LobbyRules.can_start_match(state, local_player_id)
 
-	# Non-LAN transports pass an empty host_addresses array so this LAN-only hint stays hidden.
-	var show_host_ips: bool = is_local_host and not host_addresses.is_empty()
-	_host_ip_label.text = "Host LAN IP: %s" % ", ".join(host_addresses) if show_host_ips else ""
-	_host_ip_label.visible = show_host_ips
+	# Non-LAN transports pass empty host_addresses and host_notice so this hint stays hidden.
+	var host_info_text: String = ""
+	if is_local_host:
+		if not host_notice.is_empty() and not host_addresses.is_empty():
+			host_info_text = "%s: %s" % [host_notice, ", ".join(host_addresses)]
+		elif not host_notice.is_empty():
+			host_info_text = host_notice
+		elif not host_addresses.is_empty():
+			host_info_text = "Host LAN IP: %s" % ", ".join(host_addresses)
+	_host_ip_label.text = host_info_text
+	_host_ip_label.visible = not host_info_text.is_empty()
 
 	_update_player_seats(state, local_player_id)
 

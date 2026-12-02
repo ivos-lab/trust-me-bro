@@ -77,3 +77,7 @@ func start_match() -> void:
 
 func get_host_addresses() -> PackedStringArray:
 	return _transport.get_host_addresses() if _transport != null else PackedStringArray()
+
+
+func get_host_notice() -> String:
+	return _transport.get_host_notice() if _transport != null else ""

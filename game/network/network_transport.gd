@@ -28,3 +28,8 @@ signal lobby_closed(reason: String)
 # Non-LAN transports leave this empty so the UI hides LAN IP instructions automatically.
 func get_host_addresses() -> PackedStringArray:
 	return PackedStringArray()
+
+
+# Optional host-only notice (e.g. LAN auto-discovery unavailable); empty when none.
+func get_host_notice() -> String:
+	return ""
