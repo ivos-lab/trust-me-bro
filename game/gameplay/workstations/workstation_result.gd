@@ -1,9 +1,9 @@
+class_name WorkstationResult
+
 ## What one check at a workstation shows about one post.
 ##
 ## GREEN backs the post, RED shows it is wrong, and YELLOW does not settle it.
-## Built on the host. Only the fields the player may see are sent to their phone.
-class_name WorkstationResult
-extends RefCounted
+## Built on the host and sent to the checking player's phone.
 
 enum ResultType {
 	GREEN,
@@ -16,13 +16,8 @@ var post_id: StringName
 var workstation_id: StringName
 var source_label: String
 var summary: String
-
-var details: Dictionary = {}
-
-## Host only: never sent to the checking player's phone, since it reveals the Peddler's move.
-var interfered: bool = false
 ## True when the post closed during this check. The player sees the result but gives no verdict.
-var post_closed: bool = false
+var post_closed := false
 
 
 func _init(
