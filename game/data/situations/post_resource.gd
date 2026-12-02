@@ -13,3 +13,8 @@ enum Factuality {
 @export var text: String # name of who, detail of what etch
 @export var likes: int # number of likes
 @export var factuality: Factuality
+
+### Used for the workstation checks
+
+var id: StringName
+var is_closed := false
