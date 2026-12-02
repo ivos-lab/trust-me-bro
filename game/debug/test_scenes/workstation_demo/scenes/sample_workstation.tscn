@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://c1x6stjwiggso"]
+
+[ext_resource type="Script" uid="uid://cv4b2877mgplj" path="res://debug/test_scenes/workstation_demo/scripts/sample_workstation.gd" id="1_wcttg"]
+[ext_resource type="Texture2D" uid="uid://c8m7np4kog7yc" path="res://icon.svg" id="2_icon"]
+
+[node name="SampleWorkstation" type="Node2D" unique_id=1599742230]
+script = ExtResource("1_wcttg")
+workstation_id = &"sample_workstation"
+
+[node name="DeskSprite" type="Sprite2D" parent="." unique_id=237270216]
+texture = ExtResource("2_icon")
+
+[node name="StationLabel" type="Label" parent="." unique_id=1304228301]
+offset_left = -90.0
+offset_top = -94.0
+offset_right = 90.0
+offset_bottom = -70.0
+text = "Sample Workstation"
+horizontal_alignment = 1
+
+[node name="OpenButton" type="Button" parent="." unique_id=895535238]
+unique_name_in_owner = true
+offset_left = -76.0
+offset_top = 76.0
+offset_right = 76.0
+offset_bottom = 124.0
+text = "Check"
+
+[node name="WorkstationCanvas" type="CanvasLayer" parent="." unique_id=1905199650]
+unique_name_in_owner = true
+visible = false
+
+[node name="ActivityPanel" type="PanelContainer" parent="WorkstationCanvas" unique_id=2093006344]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 444.0
+offset_bottom = 420.0
+
+[node name="MarginContainer" type="MarginContainer" parent="WorkstationCanvas/ActivityPanel" unique_id=1161164934]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WorkstationCanvas/ActivityPanel/MarginContainer" unique_id=1188468506]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderLabel" type="Label" parent="WorkstationCanvas/ActivityPanel/MarginContainer/VBoxContainer" unique_id=176912173]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Sample Workstation (Client View)"
+
+[node name="PostLabel" type="Label" parent="WorkstationCanvas/ActivityPanel/MarginContainer/VBoxContainer" unique_id=1206547639]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ScanHintLabel" type="Label" parent="WorkstationCanvas/ActivityPanel/MarginContainer/VBoxContainer" unique_id=69820934]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ScanBar" type="ProgressBar" parent="WorkstationCanvas/ActivityPanel/MarginContainer/VBoxContainer" unique_id=1225928707]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+max_value = 1.5
+
+[node name="HoldButton" type="Button" parent="WorkstationCanvas/ActivityPanel/MarginContainer/VBoxContainer" unique_id=2115414374]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Hold to scan (1.5 s)"
+
+[node name="ResultLabel" type="Label" parent="WorkstationCanvas/ActivityPanel/MarginContainer/VBoxContainer" unique_id=1107115122]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="WorkstationCanvas/ActivityPanel/MarginContainer/VBoxContainer" unique_id=1252453604]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Close"
