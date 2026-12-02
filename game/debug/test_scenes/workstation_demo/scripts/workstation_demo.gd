@@ -1,29 +1,46 @@
 extends Node
 
-## Runs one sample workstation end to end on one device, playing the host's part
-## and feeding per-class logs into WorkstationDebugPanel.
+## Runs the sample workstations end to end on one device through WorkstationSync.
+##
+## With no network peer, this device is the host (peer 1), so every RPC runs locally.
+## The demo sets up the match, logs each workstation signal, and feeds WorkstationDebugPanel.
 
 const PLAYER_ID := &"ben"
 const SITUATION_PATH := "res://data/situations/resources/lunaria_outbreak.tres"
 
 var _state: WorkstationState
+var _sync: WorkstationSync
 var _posts: Array[PostResource] = []
 var _post_index := 0
 var _match_started_msec := 0
 
-@onready var _workstation: Workstation = $SampleWorkstation
+@onready var _sample_workstation: SampleWorkstation = $SampleWorkstation
+@onready var _drag_workstation: SampleDragWorkstation = $SampleDragWorkstation
 @onready var _debug_panel: WorkstationDebugPanel = $DebugPanel
 
 
 func _ready() -> void:
 	_match_started_msec = Time.get_ticks_msec()
 	_posts = _load_sample_posts()
-	_state = WorkstationState.new([SampleCheck.new(_workstation.workstation_id)])
 
-	_workstation.check_requested.connect(_on_check_requested)
-	_workstation.activity_finished.connect(_on_activity_finished)
-	_workstation.check_cancelled.connect(_on_check_cancelled)
+	var workstations: Array[Workstation] = [_sample_workstation, _drag_workstation]
+	var checks: Array[WorkstationCheck] = []
+	for workstation: Workstation in workstations:
+		checks.append(SampleCheck.new(workstation.workstation_id))
+	_state = WorkstationState.new(checks, _posts)
 	_state.post_closed.connect(_on_post_closed)
+
+	_sync = WorkstationSync.new()
+	_sync.name = "WorkstationSync"
+	add_child(_sync)
+	_sync.setup_host(_state, _get_match_time, _find_player_id)
+	# The sync connects first, so these logs run after the host has answered.
+	for workstation: Workstation in workstations:
+		_sync.register_workstation(workstation)
+		workstation.check_requested.connect(_on_check_requested)
+		workstation.activity_finished.connect(_on_activity_finished)
+		workstation.check_cancelled.connect(_on_check_cancelled)
+	_select_current_post()
 
 	_debug_panel.next_post_pressed.connect(_on_next_post_pressed)
 	_debug_panel.close_post_pressed.connect(_on_close_post_pressed)
@@ -32,56 +49,25 @@ func _ready() -> void:
 	_log_current_post()
 
 
-func _on_check_requested(p_workstation_id: StringName) -> void:
-	var post := _current_post()
+func _on_check_requested(p_workstation_id: StringName, p_post_id: StringName) -> void:
 	_debug_panel.append_log(
-		"Workstation", 'signal check_requested(&"%s")' % p_workstation_id
+		"Workstation", 'signal check_requested(&"%s", &"%s")' % [p_workstation_id, p_post_id]
 	)
-	var started := _state.start_check(PLAYER_ID, p_workstation_id, post)
-	var checkers := _state.get_player_ids_checking(post.id)
-	_debug_panel.append_log(
-		"WorkstationState",
-		'start_check(%s, &"%s", %s) -> %s (checking=%s)'
-		% [PLAYER_ID, p_workstation_id, post.id, started, checkers]
-	)
-	_refresh_debug_info()
-	if not started:
-		return
-	var post_label := '%s: "%s"' % [post.source, post.text]
-	_workstation.open_activity(post_label)
-	_debug_panel.append_log("Workstation", 'open_activity("%s")' % post.id)
+	_log_sync("request_check")
 
 
 func _on_activity_finished(p_workstation_id: StringName) -> void:
 	_debug_panel.append_log(
 		"Workstation", 'signal activity_finished(&"%s")' % p_workstation_id
 	)
-	var now := _get_match_time()
-	var result := _state.finish_check(PLAYER_ID, now)
-	_refresh_debug_info()
-	if result == null:
-		_debug_panel.append_log(
-			"WorkstationState", "finish_check(%s, %.2f) -> null" % [PLAYER_ID, now]
-		)
-		_workstation.close_activity()
-		return
-	var color_name: String = WorkstationResult.ResultType.keys()[result.color]
-	_debug_panel.append_log(
-		"WorkstationResult",
-		'color=%s, source="%s", post_closed=%s'
-		% [color_name, result.source_label, result.post_closed]
-	)
-	_workstation.show_result(result)
+	_log_sync("request_complete")
 
 
 func _on_check_cancelled(p_workstation_id: StringName) -> void:
 	_debug_panel.append_log(
 		"Workstation", 'signal check_cancelled(&"%s")' % p_workstation_id
 	)
-	_state.end_check(PLAYER_ID)
-	_debug_panel.append_log("WorkstationState", "end_check(%s)" % PLAYER_ID)
-	_workstation.close_activity()
-	_refresh_debug_info()
+	_log_sync("request_cancel")
 
 
 func _on_post_closed(p_post_id: StringName, p_player_ids: Array[StringName]) -> void:
@@ -93,6 +79,7 @@ func _on_post_closed(p_post_id: StringName, p_player_ids: Array[StringName]) -> 
 
 func _on_next_post_pressed() -> void:
 	_post_index = (_post_index + 1) % _posts.size()
+	_select_current_post()
 	_refresh_debug_info()
 	_log_current_post()
 
@@ -100,7 +87,7 @@ func _on_next_post_pressed() -> void:
 func _on_close_post_pressed() -> void:
 	var post := _current_post()
 	_debug_panel.append_log("WorkstationState", "close_post(%s)" % post.id)
-	_state.close_post(post)
+	_state.close_post(post.id)
 	_refresh_debug_info()
 
 
@@ -152,6 +139,28 @@ func _current_post() -> PostResource:
 	return _posts[_post_index]
 
 
+## Logs the host's state after WorkstationSync handled a request.
+func _log_sync(p_rpc_name: String) -> void:
+	var active_post := _state.get_post_id_checked_by(PLAYER_ID)
+	var active_text := "none" if active_post == &"" else "%s @ %s" % [
+		active_post, _state.get_workstation_id_used_by(PLAYER_ID)
+	]
+	_debug_panel.append_log("WorkstationSync", "%s -> active check: %s" % [p_rpc_name, active_text])
+	_refresh_debug_info()
+
+
+## Stands in for NetworkManager: on this single device, every request comes from PLAYER_ID.
+func _find_player_id(_p_peer_id: int) -> StringName:
+	return PLAYER_ID
+
+
 ## Seconds since this demo match started.
 func _get_match_time() -> float:
 	return (Time.get_ticks_msec() - _match_started_msec) / 1000.0
+
+
+## Stands in for the feed: every workstation's Check button asks for the selected post.
+func _select_current_post() -> void:
+	var post_id := _current_post().id
+	_sample_workstation.selected_post_id = post_id
+	_drag_workstation.selected_post_id = post_id

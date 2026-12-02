@@ -13,10 +13,14 @@ const RESULT_COLORS := {
 	WorkstationResult.ResultType.RED: Color(0.95, 0.45, 0.45),
 }
 
+## The post the Check button asks for. The parent sets it, standing in for the feed or a picker.
+var selected_post_id: StringName
+
 var _is_holding := false
 var _held_seconds := 0.0
 
 @onready var _open_button: Button = %OpenButton
+@onready var _message_label: Label = %MessageLabel
 @onready var _workstation_canvas: CanvasLayer = %WorkstationCanvas
 @onready var _post_label: Label = %PostLabel
 @onready var _scan_hint_label: Label = %ScanHintLabel
@@ -29,7 +33,7 @@ var _held_seconds := 0.0
 func _ready() -> void:
 	set_process(false)
 	_scan_bar.max_value = HOLD_DURATION_SEC
-	_open_button.pressed.connect(request_check)
+	_open_button.pressed.connect(func() -> void: request_check(selected_post_id))
 	_hold_button.button_down.connect(_on_hold_pressed)
 	_hold_button.button_up.connect(_on_hold_released)
 	_close_button.pressed.connect(cancel_check)
@@ -47,9 +51,9 @@ func _process(p_delta: float) -> void:
 		_reset_scan()
 		finish_activity()
 
-
 func open_activity(p_post_label: String) -> void:
 	_reset_scan()
+	_message_label.text = ""
 	_post_label.text = "Checking: %s" % p_post_label
 	_scan_hint_label.text = "Hold the button for %.1f s to complete the check." % HOLD_DURATION_SEC
 	_result_label.text = ""
@@ -77,6 +81,10 @@ func close_activity() -> void:
 	_result_label.remove_theme_color_override("font_color")
 	_workstation_canvas.visible = false
 	_open_button.visible = true
+
+
+func show_refusal(p_message: String) -> void:
+	_message_label.text = p_message
 
 
 func _on_hold_pressed() -> void:
