@@ -31,6 +31,10 @@ var _card_start_position := Vector2.ZERO
 
 
 func _ready() -> void:
+	# An opaque panel, so the map behind the activity does not show through it.
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.16, 0.16, 0.18)
+	($WorkstationCanvas/ActivityPanel as Control).add_theme_stylebox_override("panel", panel_style)
 	_card_start_position = _post_card.position
 	_open_button.pressed.connect(func() -> void: request_check(selected_post_id))
 	_close_button.pressed.connect(cancel_check)

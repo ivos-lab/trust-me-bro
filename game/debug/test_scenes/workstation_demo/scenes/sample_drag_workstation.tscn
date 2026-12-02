@@ -59,29 +59,29 @@ unique_name_in_owner = true
 offset_left = 16.0
 offset_top = 44.0
 offset_right = 404.0
-offset_bottom = 96.0
+offset_bottom = 122.0
 autowrap_mode = 3
 
 [node name="HintLabel" type="Label" parent="WorkstationCanvas/ActivityPanel" unique_id=1952648161]
 unique_name_in_owner = true
 offset_left = 16.0
-offset_top = 100.0
+offset_top = 126.0
 offset_right = 404.0
-offset_bottom = 124.0
+offset_bottom = 150.0
 autowrap_mode = 3
 
 [node name="DropZone" type="Panel" parent="WorkstationCanvas/ActivityPanel" unique_id=1113289452]
 unique_name_in_owner = true
 self_modulate = Color(0.55, 0.75, 1, 1)
 offset_left = 232.0
-offset_top = 140.0
+offset_top = 160.0
 offset_right = 404.0
 offset_bottom = 290.0
 mouse_filter = 2
 
 [node name="TrayLabel" type="Label" parent="WorkstationCanvas/ActivityPanel/DropZone" unique_id=1786315201]
 offset_right = 172.0
-offset_bottom = 150.0
+offset_bottom = 130.0
 text = "Records tray"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -90,9 +90,9 @@ vertical_alignment = 1
 unique_name_in_owner = true
 self_modulate = Color(1, 0.92, 0.7, 1)
 offset_left = 16.0
-offset_top = 160.0
+offset_top = 170.0
 offset_right = 136.0
-offset_bottom = 270.0
+offset_bottom = 280.0
 
 [node name="CardLabel" type="Label" parent="WorkstationCanvas/ActivityPanel/PostCard" unique_id=1491807372]
 offset_right = 120.0

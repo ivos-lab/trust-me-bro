@@ -31,6 +31,10 @@ var _held_seconds := 0.0
 
 
 func _ready() -> void:
+	# An opaque panel, so the map behind the activity does not show through it.
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.16, 0.16, 0.18)
+	($WorkstationCanvas/ActivityPanel as Control).add_theme_stylebox_override("panel", panel_style)
 	set_process(false)
 	_scan_bar.max_value = HOLD_DURATION_SEC
 	_open_button.pressed.connect(func() -> void: request_check(selected_post_id))
