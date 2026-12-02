@@ -5,7 +5,7 @@ extends Node2D
 ## A workstation on the map. It shows a check and reports what the player does.
 ##
 ## Runs on every phone, so it never computes a result. It emits signals, and whoever runs the
-## match answers with open_activity(), show_result(), close_activity() or show_refusal(). Each workstation
+## match answers with open_activity(), show_activity_result(), close_activity() or show_refusal(). Each workstation
 ## extends this and builds its own activity.
 
 signal check_requested(workstation_id: StringName, post_id: StringName)
@@ -19,7 +19,7 @@ signal check_cancelled(workstation_id: StringName)
 @abstract func open_activity(p_post_label: String) -> void
 
 ## Shows the player-visible result of a finished check.
-@abstract func show_result(p_result: WorkstationResult) -> void
+@abstract func show_activity_result(p_result: WorkstationResult) -> void
 
 
 ## Hides the activity and any result.

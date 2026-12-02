@@ -119,7 +119,7 @@ func receive_result(p_result: Dictionary) -> void:
 	var workstation := get_workstation(result.workstation_id)
 	if workstation == null:
 		return
-	workstation.show_result(result)
+	workstation.show_activity_result(result)
 
 
 @rpc("authority", "call_local", "reliable")

@@ -50,7 +50,7 @@ func open_activity(p_post_label: String) -> void:
 	_workstation_canvas.visible = true
 
 
-func show_result(p_result: WorkstationResult) -> void:
+func show_activity_result(p_result: WorkstationResult) -> void:
 	var color_name: String = WorkstationResult.ResultType.keys()[p_result.color]
 	_result_label.text = "%s · %s\n%s" % [color_name, p_result.source_label, p_result.summary]
 	if p_result.post_closed:
