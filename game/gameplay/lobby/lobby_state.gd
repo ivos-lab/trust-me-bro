@@ -67,6 +67,6 @@ static func from_dict(data: Dictionary) -> LobbyState:
 	if raw_players is Array:
 		for item: Variant in raw_players:
 			if item is Dictionary:
-				state.players.append(PlayerInfo.from_dict(item as Dictionary))
+				state.players.append(PlayerInfo.from_dict(item))
 
 	return state
