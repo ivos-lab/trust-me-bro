@@ -11,7 +11,7 @@ func _physics_process(_delta: float) -> void:
 func process_movement() -> void:
 	# Get the input direction and handle the movement/deceleration.
 	var direction := Input.get_vector("left", "right","up","down")
-	velocity = direction * SPEED
+	velocity = direction.normalized() * SPEED
 	
 	play_animation(direction)
 	
