@@ -151,6 +151,12 @@ func get_host_notice() -> String:
 	return _host_notice
 
 
+## Returns the player id of an admitted peer, or "" for a peer the host never admitted.
+## Only the host fills _peer_to_player, so on a client phone this always returns "".
+func get_player_id(p_peer_id: int) -> String:
+	return _peer_to_player.get(p_peer_id, "")
+
+
 # --- Host (Peer 1) ---
 
 func _on_peer_disconnected(peer_id: int) -> void:

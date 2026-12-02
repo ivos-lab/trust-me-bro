@@ -81,3 +81,7 @@ func get_host_addresses() -> PackedStringArray:
 
 func get_host_notice() -> String:
 	return _transport.get_host_notice() if _transport != null else ""
+
+
+func get_player_id(p_peer_id: int) -> String:
+	return _transport.get_player_id(p_peer_id) if _transport != null else ""
