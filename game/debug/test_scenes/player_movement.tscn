@@ -163,7 +163,7 @@ a = Vector2(-3, 805)
 [node name="Test" type="Node2D" unique_id=1366426524]
 
 [node name="Player" parent="." unique_id=296915006 instance=ExtResource("1_j1c3g")]
-position = Vector2(-8, -7)
+z_index = 1
 
 [node name="TouchControl" parent="." unique_id=743746597 instance=ExtResource("2_dcbav")]
 
