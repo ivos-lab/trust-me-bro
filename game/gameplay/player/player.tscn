@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dcj5ccig5y2rt"]
 
 [ext_resource type="Script" uid="uid://bfgaeborpq6sd" path="res://gameplay/player/player.gd" id="1_wvk08"]
-[ext_resource type="Texture2D" uid="uid://yrbuywitg6da" path="res://assets/mock-assets/idle_left.png" id="2_011tu"]
-[ext_resource type="Texture2D" uid="uid://wctevpqqskrj" path="res://assets/mock-assets/lizard.png" id="2_wvk08"]
-[ext_resource type="Texture2D" uid="uid://bnas5ne8mq4up" path="res://assets/mock-assets/idle_right.png" id="3_011tu"]
+[ext_resource type="Texture2D" uid="uid://yrbuywitg6da" path="res://assets/mock_assets/idle_left.png" id="2_011tu"]
+[ext_resource type="Texture2D" uid="uid://wctevpqqskrj" path="res://assets/mock_assets/lizard.png" id="2_wvk08"]
+[ext_resource type="Texture2D" uid="uid://bnas5ne8mq4up" path="res://assets/mock_assets/idle_right.png" id="3_011tu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_asnyp"]
 atlas = ExtResource("2_011tu")
