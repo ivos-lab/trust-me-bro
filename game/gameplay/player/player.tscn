@@ -252,21 +252,23 @@ animations = [{
 "speed": 15.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_78vjv"]
-size = Vector2(134, 336)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q1f7n"]
+radius = 12.0
+height = 64.0
 
 [node name="Player" type="CharacterBody2D" unique_id=296915006]
-top_level = true
-scale = Vector2(0.5, 0.5)
 script = ExtResource("1_wvk08")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1718236116]
+position = Vector2(0, -90)
 
 [node name="Character" type="AnimatedSprite2D" parent="." unique_id=1228402507]
+position = Vector2(0, -90)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_78vjv")
 animation = &"idle_right"
 autoplay = "idle_right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1038395215]
-position = Vector2(49, 22)
-shape = SubResource("RectangleShape2D_78vjv")
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_q1f7n")
