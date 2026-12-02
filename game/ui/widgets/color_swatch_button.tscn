@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ss8m2a4s3qaa"]
+
+[ext_resource type="Script" uid="uid://d1mifledtk7gv" path="res://ui/widgets/color_swatch_button.gd" id="1_ul6n8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ul6n8"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ColorSwatchButton" type="Button" unique_id=2119869008]
+custom_minimum_size = Vector2(52, 52)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+toggle_mode = true
+flat = true
+script = ExtResource("1_ul6n8")
+
+[node name="SwatchPadding" type="MarginContainer" parent="." unique_id=983210108]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Swatch" type="ColorRect" parent="SwatchPadding" unique_id=953305948]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.86, 0.24, 0.24, 1)
+
+[node name="SelectionRing" type="Panel" parent="." unique_id=1060794613]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ul6n8")
