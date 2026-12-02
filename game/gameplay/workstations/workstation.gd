@@ -5,10 +5,10 @@ extends Node2D
 ## A workstation on the map. It shows a check and reports what the player does.
 ##
 ## Runs on every phone, so it never computes a result. It emits signals, and whoever runs the
-## match answers with open_activity(), show_result() or close_activity(). Each workstation
+## match answers with open_activity(), show_result(), close_activity() or show_refusal(). Each workstation
 ## extends this and builds its own activity.
 
-signal check_requested(workstation_id: StringName)
+signal check_requested(workstation_id: StringName, post_id: StringName)
 signal activity_finished(workstation_id: StringName)
 signal check_cancelled(workstation_id: StringName)
 
@@ -18,7 +18,6 @@ signal check_cancelled(workstation_id: StringName)
 ## Shows the activity for the post the player is now checking.
 @abstract func open_activity(p_post_label: String) -> void
 
-
 ## Shows the player-visible result of a finished check.
 @abstract func show_result(p_result: WorkstationResult) -> void
 
@@ -26,10 +25,13 @@ signal check_cancelled(workstation_id: StringName)
 ## Hides the activity and any result.
 @abstract func close_activity() -> void
 
+## Shows a refusal message to the player.
+@abstract func show_refusal(p_message: String) -> void
+
 
 ## Call from the workstation's Check button.
-func request_check() -> void:
-	check_requested.emit(workstation_id)
+func request_check(p_post_id: StringName) -> void:
+	check_requested.emit(workstation_id, p_post_id)
 
 
 ## Call when the player finishes the check's gesture.
