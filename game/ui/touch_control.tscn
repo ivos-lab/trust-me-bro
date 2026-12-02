@@ -1,19 +1,28 @@
 [gd_scene format=3 uid="uid://dt02eokbfrdyj"]
 
 [node name="TouchControl" type="CanvasLayer" unique_id=743746597]
-scale = Vector2(2, 2)
-transform = Transform2D(2, 0, 0, 2, 0, 0)
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=1042821119]
+[node name="TouchLayout" type="Control" parent="." unique_id=713391836]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="TouchLayout" unique_id=1042821119]
+layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = -74.5
-offset_top = -548.5
-offset_right = 225.5
-offset_bottom = -248.5
+offset_left = 24.0
+offset_top = -324.0
+offset_right = 324.0
+offset_bottom = -24.0
 grow_vertical = 0
-tip_size = 41.0
+joystick_size = 200.0
+tip_size = 82.0
 action_left = &"left"
 action_right = &"right"
 action_up = &"up"
