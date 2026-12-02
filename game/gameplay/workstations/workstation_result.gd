@@ -32,3 +32,24 @@ func _init(
 	source_label = p_source_label
 	summary = p_summary
 	color = p_color
+
+func to_dict() -> Dictionary:
+	return {
+		"post_id": post_id,
+		"workstation_id": workstation_id,
+		"source_label": source_label,
+		"summary": summary,
+		"color": color,
+		"post_closed": post_closed,
+	}
+
+static func from_dict(p_dict: Dictionary) -> WorkstationResult:
+	var result := WorkstationResult.new(
+		p_dict["post_id"],
+		p_dict["workstation_id"],
+		p_dict["source_label"],
+		p_dict["summary"],
+		p_dict["color"],
+	)
+	result.post_closed = p_dict.get("post_closed", false)
+	return result
