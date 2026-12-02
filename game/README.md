@@ -11,6 +11,7 @@ game/
 ├── gameplay/          Actors and game mechanics
 │   └── player/        Player scene and behavior
 ├── levels/            Maps and local environment
+├── network/           Multiplayer transports and LAN discovery
 ├── ui/                Menus, HUD, and themes
 └── debug/             Development tools
 ```
@@ -31,6 +32,6 @@ The future Main scene brings a level, actors, and UI together. It handles their 
 
 Each folder has a README with examples. The example files and extra folders in those READMEs are suggestions, not files that already exist. Folder responsibility is different from Godot's `Node.owner` property.
 
-See [assets](assets/README.md), [main](main/README.md), [data](data/README.md), [gameplay](gameplay/README.md), [levels](levels/README.md), [UI](ui/README.md), and [debug](debug/README.md).
+See [assets](assets/README.md), [main](main/README.md), [data](data/README.md), [gameplay](gameplay/README.md), [levels](levels/README.md), [network](network/README.md), [UI](ui/README.md), and [debug](debug/README.md).
 
 Godot guidance: [project organization](https://docs.godotengine.org/en/stable/tutorials/best_practices/project_organization.html), [scene organization](https://docs.godotengine.org/en/stable/tutorials/best_practices/scene_organization.html), and [Theme resources](https://docs.godotengine.org/en/stable/tutorials/ui/gui_using_theme_editor.html).

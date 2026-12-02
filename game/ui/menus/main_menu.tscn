@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://ddmixs1fpfuhx"]
+
+[ext_resource type="Script" uid="uid://dgbd7cptgg0lo" path="res://ui/menus/main_menu.gd" id="1_5oih7"]
+
+[node name="MainMenu" type="Control" unique_id=1554015020]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5oih7")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1242541805]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="RootBox" type="VBoxContainer" parent="Margin" unique_id=1277163518]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PlaceholderProfileBar" type="HBoxContainer" parent="Margin/RootBox" unique_id=1041212368]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NameLabel" type="Label" parent="Margin/RootBox/PlaceholderProfileBar" unique_id=160392863]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Name:"
+
+[node name="DisplayNameInput" type="LineEdit" parent="Margin/RootBox/PlaceholderProfileBar" unique_id=1700742845]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+placeholder_text = "Player name"
+max_length = 16
+
+[node name="CenterBox" type="VBoxContainer" parent="Margin/RootBox" unique_id=2081498031]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Margin/RootBox/CenterBox" unique_id=196039385]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Trust Me Bro"
+horizontal_alignment = 1
+
+[node name="ModeButtons" type="HBoxContainer" parent="Margin/RootBox/CenterBox" unique_id=360454544]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="LocalButton" type="Button" parent="Margin/RootBox/CenterBox/ModeButtons" unique_id=1105370793]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Local"
+
+[node name="OnlineButton" type="Button" parent="Margin/RootBox/CenterBox/ModeButtons" unique_id=1312920885]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+disabled = true
+text = "Online"
+
+[node name="StatusLabel" type="Label" parent="Margin/RootBox/CenterBox" unique_id=669531213]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 3
