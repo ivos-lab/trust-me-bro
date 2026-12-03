@@ -41,7 +41,7 @@ theme_override_constants/separation = 20
 [node name="HeaderLabel" type="Label" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=1715400715]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Your Secret Role"
+text = "Your Role"
 horizontal_alignment = 1
 
 [node name="RoleTitleLabel" type="Label" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=1682900251]
