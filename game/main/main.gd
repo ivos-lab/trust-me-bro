@@ -54,7 +54,8 @@ func _update_lobby_screen(state: LobbyState) -> void:
 	_lobby_screen.update_lobby(
 		state,
 		NetworkManager.local_player_id,
-		NetworkManager.get_host_addresses()
+		NetworkManager.get_host_addresses(),
+		NetworkManager.get_host_notice()
 	)
 
 
