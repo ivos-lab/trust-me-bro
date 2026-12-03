@@ -5,7 +5,7 @@ class_name MatchState
 
 var lobby: LobbyState = null
 var local_player_id := ""
-var local_role: RoleRules.Role = RoleRules.Role.NONE
+var local_role := RoleRules.Role.NONE
 
 
 func _init(
@@ -16,13 +16,3 @@ func _init(
 	lobby = p_lobby
 	local_player_id = p_local_player_id
 	local_role = p_local_role
-
-
-func is_peddler() -> bool:
-	return local_role == RoleRules.Role.PEDDLER
-
-
-func get_local_player() -> PlayerInfo:
-	if lobby == null:
-		return null
-	return lobby.find_player(local_player_id)

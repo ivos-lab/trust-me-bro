@@ -5,7 +5,7 @@ extends RefCounted
 var id: String = ""
 var display_name: String = ""
 var is_host: bool = false
-var color_id: StringName = &""
+var color_id := &""
 
 
 func _init(

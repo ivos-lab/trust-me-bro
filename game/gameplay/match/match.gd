@@ -42,9 +42,9 @@ func _refresh_debug_roster() -> void:
 	_lobby_code_label.text = "Lobby Code: %s" % lobby.lobby_code
 	var seats: Array[Node] = _player_grid.get_children()
 	for i: int in range(seats.size()):
-		var seat := seats[i] as PlayerSeatCard
-		if seat == null:
+		if not (seats[i] is PlayerSeatCard):
 			continue
+		var seat: PlayerSeatCard = seats[i]
 		var has_player := i < lobby.players.size()
 		seat.visible = has_player
 		if has_player:

@@ -5,16 +5,16 @@ extends PanelContainer
 
 signal color_selected(color_id: StringName)
 
-@onready var _color_buttons_box: GridContainer = $Padding/Box/ColorButtons
-
 var _color_buttons: Dictionary[StringName, ColorSwatchButton] = {}
+
+@onready var _color_buttons_box: GridContainer = $Padding/Box/ColorButtons
 
 
 func _ready() -> void:
 	for child: Node in _color_buttons_box.get_children():
-		var button := child as ColorSwatchButton
-		if button == null:
+		if not (child is ColorSwatchButton):
 			continue
+		var button: ColorSwatchButton = child
 		button.color_picked.connect(color_selected.emit)
 		_color_buttons[button.color_id] = button
 

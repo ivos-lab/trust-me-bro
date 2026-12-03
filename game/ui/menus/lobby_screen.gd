@@ -86,9 +86,9 @@ func update_lobby(
 func _update_player_seats(state: LobbyState, local_player_id: String) -> void:
 	var seats: Array[Node] = _player_grid.get_children()
 	for i: int in range(seats.size()):
-		var seat: PlayerSeatCard = seats[i] as PlayerSeatCard
-		if seat == null:
+		if not (seats[i] is PlayerSeatCard):
 			continue
+		var seat: PlayerSeatCard = seats[i]
 		seat.visible = i < state.max_players
 		if not seat.visible:
 			continue

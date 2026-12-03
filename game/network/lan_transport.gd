@@ -116,7 +116,7 @@ func select_color(color_id: StringName) -> void:
 	if _is_host:
 		_apply_color_change(_local_id, color_id)
 	elif _is_joined and _peer != null:
-		_request_color_change.rpc_id(1, String(color_id))
+		request_color_change.rpc_id(1, String(color_id))
 
 
 func leave_lobby() -> void:
@@ -241,6 +241,16 @@ func request_join(submitted_code: String, player_id: String, display_name: Strin
 	lobby_updated.emit(_state.duplicate_state())
 
 
+@rpc("any_peer", "call_remote", "reliable")
+func request_color_change(color_id_str: String) -> void:
+	if not _is_host or _state == null or not multiplayer.is_server():
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if sender <= 0 or not _peer_to_player.has(sender):
+		return
+	_apply_color_change(_peer_to_player[sender], StringName(color_id_str))
+
+
 func _apply_color_change(player_id: String, color_id: StringName) -> void:
 	if _state == null:
 		return
@@ -252,16 +262,6 @@ func _apply_color_change(player_id: String, color_id: StringName) -> void:
 		return
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
-
-
-@rpc("any_peer", "call_remote", "reliable")
-func _request_color_change(color_id_str: String) -> void:
-	if not _is_host or _state == null or not multiplayer.is_server():
-		return
-	var sender: int = multiplayer.get_remote_sender_id()
-	if sender <= 0 or not _peer_to_player.has(sender):
-		return
-	_apply_color_change(_peer_to_player[sender], StringName(color_id_str))
 
 
 # --- Client ---

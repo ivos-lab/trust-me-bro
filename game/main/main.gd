@@ -9,15 +9,15 @@ enum Screen {
 	MATCH,
 }
 
-const MATCH_SCENE: PackedScene = preload("res://gameplay/match/match.tscn")
+const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
+
+var _match_state: MatchState = null
+var _match_scene: Match = null
 
 @onready var _main_menu: MainMenu = $UILayer/MainMenu
 @onready var _play_hub: PlayHub = $UILayer/PlayHub
 @onready var _lobby_screen: LobbyScreen = $UILayer/LobbyScreen
 @onready var _role_reveal: RoleReveal = $UILayer/RoleReveal
-
-var _match_state: MatchState = null
-var _match_scene: Match = null
 
 
 func _ready() -> void:
@@ -108,7 +108,7 @@ func _on_role_reveal_continue() -> void:
 	if _match_state == null:
 		return
 	_teardown_match_scene()
-	_match_scene = MATCH_SCENE.instantiate() as Match
+	_match_scene = MATCH_SCENE.instantiate()
 	_match_scene.leave_requested.connect(NetworkManager.leave_lobby)
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)

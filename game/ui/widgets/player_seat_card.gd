@@ -6,13 +6,13 @@ extends PanelContainer
 
 const DEFAULT_EMPTY_TEXT := "Waiting for player..."
 
-@export var preview_color_id: StringName = &"":
+@export var preview_color_id := &"":
 	set(value):
 		preview_color_id = value
 		if is_node_ready():
 			_apply_preview()
 
-@export var preview_text: String = DEFAULT_EMPTY_TEXT:
+@export var preview_text := DEFAULT_EMPTY_TEXT:
 	set(value):
 		preview_text = value
 		if is_node_ready():
@@ -31,10 +31,7 @@ func set_player(player: PlayerInfo, local_player_id: String) -> void:
 		set_empty()
 		return
 	_name_label.text = _format_player_label(player, local_player_id)
-	var has_color := CharacterColors.is_valid(player.color_id)
-	_swatch.visible = has_color
-	if has_color:
-		_swatch.color = CharacterColors.get_color(player.color_id)
+	_apply_swatch(player.color_id)
 
 
 func set_empty(placeholder_text: String = DEFAULT_EMPTY_TEXT) -> void:
@@ -44,10 +41,14 @@ func set_empty(placeholder_text: String = DEFAULT_EMPTY_TEXT) -> void:
 
 func _apply_preview() -> void:
 	_name_label.text = preview_text
-	var has_color := CharacterColors.is_valid(preview_color_id)
+	_apply_swatch(preview_color_id)
+
+
+func _apply_swatch(color_id: StringName) -> void:
+	var has_color := CharacterColors.is_valid(color_id)
 	_swatch.visible = has_color
 	if has_color:
-		_swatch.color = CharacterColors.get_color(preview_color_id)
+		_swatch.color = CharacterColors.get_color(color_id)
 
 
 func _format_player_label(player: PlayerInfo, local_player_id: String) -> String:
