@@ -4,7 +4,7 @@ signal lobby_created(state: LobbyState)
 signal lobby_joined(state: LobbyState)
 signal lobby_updated(state: LobbyState)
 signal join_failed(code: StringName, message: String)
-signal match_started(state: LobbyState)
+signal match_started(state: LobbyState, local_role: RoleRules.Role)
 signal lobby_closed(reason: String)
 
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
@@ -63,6 +63,11 @@ func _ensure_transport() -> bool:
 		return true
 	join_failed.emit(ERR_NO_TRANSPORT, "No network transport available")
 	return false
+
+
+func select_color(color_id: StringName) -> void:
+	if _transport != null:
+		_transport.select_color(color_id)
 
 
 func leave_lobby() -> void:

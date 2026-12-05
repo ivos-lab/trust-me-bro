@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c748tm4se7ddh"]
+
+[ext_resource type="Script" uid="uid://6yq8a0y1mknl" path="res://ui/widgets/player_seat_card.gd" id="1_t403p"]
+
+[node name="PlayerSeatCard" type="PanelContainer" unique_id=57659361]
+custom_minimum_size = Vector2(0, 72)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_t403p")
+
+[node name="Padding" type="MarginContainer" parent="." unique_id=829432297]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Row" type="HBoxContainer" parent="Padding" unique_id=964933271]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Swatch" type="ColorRect" parent="Padding/Row" unique_id=1821998415]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="NameLabel" type="Label" parent="Padding/Row" unique_id=1306136213]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Waiting for player..."
+horizontal_alignment = 1
+vertical_alignment = 1

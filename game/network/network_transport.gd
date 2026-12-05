@@ -14,7 +14,7 @@ signal lobby_updated(state: LobbyState)
 @warning_ignore("unused_signal")
 signal join_failed(code: StringName, message: String)
 @warning_ignore("unused_signal")
-signal match_started(state: LobbyState)
+signal match_started(state: LobbyState, local_role: RoleRules.Role)
 @warning_ignore("unused_signal")
 signal lobby_closed(reason: String)
 
@@ -22,6 +22,7 @@ signal lobby_closed(reason: String)
 @abstract func create_lobby(local_player_id: String, display_name: String) -> void
 @abstract func join_lobby(local_player_id: String, lobby_code: String, display_name: String, host_ip: String = "") -> void
 @abstract func get_player_id(p_peer_id: int) -> String
+@abstract func select_color(color_id: StringName) -> void
 @abstract func leave_lobby() -> void
 @abstract func start_match() -> void
 

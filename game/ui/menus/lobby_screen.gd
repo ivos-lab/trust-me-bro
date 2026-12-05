@@ -3,6 +3,7 @@ extends Control
 
 signal leave_requested()
 signal start_match_requested()
+signal color_selected(color_id: StringName)
 
 const COPY_FEEDBACK_SEC: float = 1.5
 
@@ -11,7 +12,8 @@ const COPY_FEEDBACK_SEC: float = 1.5
 @onready var _copy_code_button: Button = $Margin/RootBox/TopBar/CodeBox/CodeRow/CopyCodeButton
 @onready var _host_ip_label: Label = $Margin/RootBox/TopBar/CodeBox/HostIpLabel
 @onready var _player_count_label: Label = $Margin/RootBox/TopBar/PlayerCountLabel
-@onready var _player_grid: GridContainer = $Margin/RootBox/PlayerGrid
+@onready var _player_grid: GridContainer = $Margin/RootBox/ContentRow/PlayerGrid
+@onready var _color_picker: CharacterColorPicker = $Margin/RootBox/ContentRow/CharacterColorPicker
 @onready var _status_hint_label: Label = $Margin/RootBox/BottomBar/StatusHintLabel
 @onready var _start_match_button: Button = $Margin/RootBox/BottomBar/StartMatchButton
 
@@ -23,6 +25,7 @@ func _ready() -> void:
 	_leave_lobby_button.pressed.connect(leave_requested.emit)
 	_copy_code_button.pressed.connect(_on_copy_pressed)
 	_start_match_button.pressed.connect(start_match_requested.emit)
+	_color_picker.color_selected.connect(color_selected.emit)
 	set_process(false)
 
 
@@ -64,6 +67,7 @@ func update_lobby(
 	_host_ip_label.visible = not host_info_text.is_empty()
 
 	_update_player_seats(state, local_player_id)
+	_color_picker.update_from_lobby(state, local_player_id)
 
 	_start_match_button.visible = is_local_host
 	_start_match_button.disabled = not can_start
@@ -78,34 +82,21 @@ func update_lobby(
 		_status_hint_label.text = "Need %d more %s to start (%d-%d)" % [needed, suffix, state.min_players, state.max_players]
 
 
-# Updates the scene's Seat1-Seat6 nodes in place to avoid a 1-frame queue_free() layout jump.
+# Updates the scene's Seat1-Seat6 PlayerSeatCard nodes in place to avoid a 1-frame queue_free() layout jump.
 func _update_player_seats(state: LobbyState, local_player_id: String) -> void:
 	var seats: Array[Node] = _player_grid.get_children()
 	for i: int in range(seats.size()):
-		var seat: Control = seats[i] as Control
-		if seat == null:
+		if not (seats[i] is PlayerSeatCard):
 			continue
+		var seat: PlayerSeatCard = seats[i]
 		seat.visible = i < state.max_players
 		if not seat.visible:
 			continue
 
-		var label: Label = seat.get_node_or_null("Label") as Label
-		if label == null:
-			continue
 		if i < state.players.size():
-			label.text = _format_seat_label(state.players[i], local_player_id)
+			seat.set_player(state.players[i], local_player_id)
 		else:
-			label.text = "Waiting for player..."
-
-
-func _format_seat_label(player: PlayerInfo, local_player_id: String) -> String:
-	var tags: PackedStringArray = PackedStringArray()
-	if player.is_host:
-		tags.append("Host")
-	if player.id == local_player_id:
-		tags.append("You")
-	var badge: String = " (%s)" % ", ".join(tags) if not tags.is_empty() else ""
-	return "%s%s" % [player.display_name, badge]
+			seat.set_empty()
 
 
 func _on_copy_pressed() -> void:

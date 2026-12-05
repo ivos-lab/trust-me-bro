@@ -28,6 +28,8 @@ var _host_notice: String = ""
 # Maps admitted ENet peer IDs -> player IDs so broadcasts never reach unadmitted peers.
 var _peer_to_player: Dictionary[int, String] = {}
 var _reject_timers: Dictionary[int, float] = {}
+# Host-only secret role map; never serialized into LobbyState or broadcast to peers.
+var _match_roles: Dictionary[String, RoleRules.Role] = {}
 
 
 func _ready() -> void:
@@ -110,6 +112,13 @@ func join_lobby(local_player_id: String, lobby_code: String, display_name: Strin
 		_connect_enet(ip, ENET_PORT)
 
 
+func select_color(color_id: StringName) -> void:
+	if _is_host:
+		_apply_color_change(_local_id, color_id)
+	elif _is_joined and _peer != null:
+		request_color_change.rpc_id(1, String(color_id))
+
+
 func leave_lobby() -> void:
 	var was_active: bool = _is_joined or _is_connecting
 	if _is_host and _peer != null:
@@ -124,13 +133,27 @@ func leave_lobby() -> void:
 
 
 func start_match() -> void:
-	if not _is_host or not LobbyRules.start_match(_state, _local_id):
+	if not _is_host or not LobbyRules.can_start_match(_state, _local_id):
 		return
 
+	var player_ids: Array[String] = []
+	for player: PlayerInfo in _state.players:
+		player_ids.append(player.id)
+
+	var roles: Dictionary[String, RoleRules.Role] = RoleRules.assign_roles(player_ids)
+	if roles.size() != _state.players.size() or not roles.has(_local_id):
+		return
+	if not LobbyRules.start_match(_state, _local_id):
+		return
+
+	_match_roles = roles
 	var snapshot: Dictionary = _state.to_dict()
 	for peer_id: int in _get_connected_client_peers():
-		notify_match_started.rpc_id(peer_id, snapshot)
-	match_started.emit(_state.duplicate_state())
+		var peer_player_id: String = _peer_to_player[peer_id]
+		var peer_role: RoleRules.Role = _match_roles.get(peer_player_id, RoleRules.Role.NONE)
+		if RoleRules.is_valid_assigned_role(peer_role):
+			notify_match_started.rpc_id(peer_id, snapshot, int(peer_role))
+	match_started.emit(_state.duplicate_state(), _match_roles[_local_id])
 
 
 func get_host_addresses() -> PackedStringArray:
@@ -224,6 +247,29 @@ func request_join(submitted_code: String, player_id: String, display_name: Strin
 	lobby_updated.emit(_state.duplicate_state())
 
 
+@rpc("any_peer", "call_remote", "reliable")
+func request_color_change(color_id_str: String) -> void:
+	if not _is_host or _state == null or not multiplayer.is_server():
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if sender <= 0 or not _peer_to_player.has(sender):
+		return
+	_apply_color_change(_peer_to_player[sender], StringName(color_id_str))
+
+
+func _apply_color_change(player_id: String, color_id: StringName) -> void:
+	if _state == null:
+		return
+	var player: PlayerInfo = _state.find_player(player_id)
+	if player == null or player.color_id == color_id:
+		return
+	var change_check: LobbyRules.ValidationResult = LobbyRules.change_player_color(_state, player_id, color_id)
+	if not change_check.ok:
+		return
+	_broadcast_state()
+	lobby_updated.emit(_state.duplicate_state())
+
+
 # --- Client ---
 
 func _on_discovery_host_found(host_ip: String, port: int) -> void:
@@ -292,10 +338,10 @@ func sync_lobby_state(state_dict: Dictionary) -> void:
 
 
 @rpc("authority", "call_remote", "reliable")
-func notify_match_started(state_dict: Dictionary) -> void:
-	if not _is_host and _is_joined:
+func notify_match_started(state_dict: Dictionary, assigned_role: int) -> void:
+	if not _is_host and _is_joined and RoleRules.is_valid_assigned_role(assigned_role):
 		_state = LobbyState.from_dict(state_dict)
-		match_started.emit(_state.duplicate_state())
+		match_started.emit(_state.duplicate_state(), assigned_role as RoleRules.Role)
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -326,6 +372,7 @@ func _cleanup() -> void:
 	_host_notice = ""
 	_peer_to_player.clear()
 	_reject_timers.clear()
+	_match_roles.clear()
 
 
 func _fail_join(code: StringName, message: String) -> void:
