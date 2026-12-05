@@ -1,0 +1,29 @@
+extends CharacterBody2D
+
+const SPEED: float = 300.0
+@onready var character: AnimatedSprite2D = $Character
+var last_direction: String = "right"
+
+func _physics_process(_delta: float) -> void:
+	process_movement()
+	move_and_slide()
+	
+func process_movement() -> void:
+	# Get the input direction and handle the movement/deceleration.
+	var direction := Input.get_vector("left", "right","up","down")
+	velocity = direction.normalized() * SPEED
+	
+	play_animation(direction)
+	
+func play_animation(direction: Vector2) -> void:
+	if direction.x > 0:
+		last_direction = "right"
+		character.play("walk_right")
+	elif direction.x < 0:
+		last_direction = "left"
+		character.play("walk_left")
+	elif direction.y > 0 or direction.y < 0:
+		character.play("walk_"+ last_direction)
+	else:
+		character.play("idle_"+last_direction)
+	
