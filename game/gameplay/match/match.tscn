@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dpsiex8kbjj2r"]
+
+[ext_resource type="Script" uid="uid://dw7nr83ij1xk4" path="res://gameplay/match/match.gd" id="1_mg30v"]
+[ext_resource type="PackedScene" uid="uid://c748tm4se7ddh" path="res://ui/widgets/player_seat_card.tscn" id="2_6v3fu"]
+
+[node name="Match" type="Node" unique_id=684164606]
+script = ExtResource("1_mg30v")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=976919392]
+
+[node name="Root" type="Control" parent="HUD" unique_id=1118516807]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/Root" unique_id=227423742]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="RootBox" type="VBoxContainer" parent="HUD/Root/Margin" unique_id=1851878420]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MatchTitleLabel" type="Label" parent="HUD/Root/Margin/RootBox" unique_id=250000519]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Match In Progress"
+horizontal_alignment = 1
+
+[node name="MatchLobbyCodeLabel" type="Label" parent="HUD/Root/Margin/RootBox" unique_id=1266662737]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Lobby Code: -----"
+horizontal_alignment = 1
+
+[node name="MatchPlayerGrid" type="GridContainer" parent="HUD/Root/Margin/RootBox" unique_id=1672695538]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 3
+
+[node name="Seat1" parent="HUD/Root/Margin/RootBox/MatchPlayerGrid" unique_id=57659361 instance=ExtResource("2_6v3fu")]
+layout_mode = 2
+size_flags_vertical = 1
+preview_color_id = &"red"
+preview_text = "Player 1"
+
+[node name="Seat2" parent="HUD/Root/Margin/RootBox/MatchPlayerGrid" unique_id=1029152502 instance=ExtResource("2_6v3fu")]
+layout_mode = 2
+size_flags_vertical = 1
+preview_color_id = &"blue"
+preview_text = "Player 2"
+
+[node name="Seat3" parent="HUD/Root/Margin/RootBox/MatchPlayerGrid" unique_id=1683700959 instance=ExtResource("2_6v3fu")]
+layout_mode = 2
+size_flags_vertical = 1
+preview_color_id = &"green"
+preview_text = "Player 3"
+
+[node name="Seat4" parent="HUD/Root/Margin/RootBox/MatchPlayerGrid" unique_id=1315456290 instance=ExtResource("2_6v3fu")]
+layout_mode = 2
+size_flags_vertical = 1
+preview_color_id = &"yellow"
+preview_text = "Player 4"
+
+[node name="Seat5" parent="HUD/Root/Margin/RootBox/MatchPlayerGrid" unique_id=1650981181 instance=ExtResource("2_6v3fu")]
+layout_mode = 2
+size_flags_vertical = 1
+preview_color_id = &"purple"
+preview_text = "Player 5"
+
+[node name="Seat6" parent="HUD/Root/Margin/RootBox/MatchPlayerGrid" unique_id=1737830733 instance=ExtResource("2_6v3fu")]
+layout_mode = 2
+size_flags_vertical = 1
+preview_color_id = &"orange"
+preview_text = "Player 6"
+
+[node name="MatchLeaveButton" type="Button" parent="HUD/Root/Margin/RootBox" unique_id=1275323316]
+custom_minimum_size = Vector2(220, 58)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Leave Match"

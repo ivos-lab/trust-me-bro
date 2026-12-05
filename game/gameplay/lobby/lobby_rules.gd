@@ -13,6 +13,9 @@ const ERR_LOBBY_NOT_FOUND: StringName = &"LOBBY_NOT_FOUND"
 const ERR_MATCH_IN_PROGRESS: StringName = &"MATCH_IN_PROGRESS"
 const ERR_LOBBY_FULL: StringName = &"LOBBY_FULL"
 const ERR_DUPLICATE_PLAYER: StringName = &"DUPLICATE_PLAYER"
+const ERR_INVALID_COLOR := &"INVALID_COLOR"
+const ERR_COLOR_TAKEN := &"COLOR_TAKEN"
+const ERR_PLAYER_NOT_FOUND := &"PLAYER_NOT_FOUND"
 
 const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
 
@@ -82,8 +85,63 @@ static func create_lobby(host_id: String, host_name: String, rng: RandomNumberGe
 	var state: LobbyState = LobbyState.new()
 	state.lobby_code = generate_lobby_code(rng)
 	state.host_id = host_id
-	state.players.append(PlayerInfo.new(host_id, host_name, true))
+	var initial_color: StringName = pick_random_open_color(state, rng)
+	state.players.append(PlayerInfo.new(host_id, host_name, true, initial_color))
 	return state
+
+
+static func get_available_colors(state: LobbyState) -> Array[StringName]:
+	var taken: Dictionary[StringName, bool] = {}
+	if state != null:
+		for player: PlayerInfo in state.players:
+			if not player.color_id.is_empty():
+				taken[player.color_id] = true
+
+	var available: Array[StringName] = []
+	for color_id: StringName in CharacterColors.IDS:
+		if not taken.has(color_id):
+			available.append(color_id)
+	return available
+
+
+static func pick_random_open_color(state: LobbyState, rng: RandomNumberGenerator = null) -> StringName:
+	var available: Array[StringName] = get_available_colors(state)
+	if available.is_empty():
+		return &""
+
+	var generator: RandomNumberGenerator = rng
+	if generator == null:
+		generator = RandomNumberGenerator.new()
+		generator.randomize()
+
+	var idx: int = generator.randi_range(0, available.size() - 1)
+	return available[idx]
+
+
+static func change_player_color(
+	state: LobbyState,
+	player_id: String,
+	color_id: StringName
+) -> ValidationResult:
+	if state == null:
+		return ValidationResult.failure(ERR_LOBBY_NOT_FOUND, MSG_LOBBY_NOT_FOUND)
+	if state.status != LobbyState.Status.LOBBY:
+		return ValidationResult.failure(ERR_MATCH_IN_PROGRESS, "Match already in progress")
+	if not CharacterColors.is_valid(color_id):
+		return ValidationResult.failure(ERR_INVALID_COLOR, "Invalid character color")
+
+	var player: PlayerInfo = state.find_player(player_id)
+	if player == null:
+		return ValidationResult.failure(ERR_PLAYER_NOT_FOUND, "Player not in lobby")
+	if player.color_id == color_id:
+		return ValidationResult.success(String(color_id))
+
+	for other: PlayerInfo in state.players:
+		if other.id != player_id and other.color_id == color_id:
+			return ValidationResult.failure(ERR_COLOR_TAKEN, "Color already taken")
+
+	player.color_id = color_id
+	return ValidationResult.success(String(color_id))
 
 
 static func validate_join(state: LobbyState, submitted_code: String, player_id: String) -> ValidationResult:
@@ -110,7 +168,8 @@ static func add_player(
 	state: LobbyState,
 	submitted_code: String,
 	player_id: String,
-	display_name: String
+	display_name: String,
+	rng: RandomNumberGenerator = null
 ) -> ValidationResult:
 	var name_check: ValidationResult = validate_display_name(display_name)
 	if not name_check.ok:
@@ -120,7 +179,8 @@ static func add_player(
 	if not join_check.ok:
 		return join_check
 
-	state.players.append(PlayerInfo.new(join_check.value, name_check.value, false))
+	var initial_color: StringName = pick_random_open_color(state, rng)
+	state.players.append(PlayerInfo.new(join_check.value, name_check.value, false, initial_color))
 	return join_check
 
 
