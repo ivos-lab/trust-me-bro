@@ -5,6 +5,13 @@ class_name SituationLoader
 
 const RESOURCE_DIR := "res://data/situations/resources/"
 
+# List of all situation ids inside resource folder
+static func list_situation_ids() -> Array[StringName]:
+	var ids: Array[StringName]= []
+	for resource:String in ResourceLoader.list_directory(RESOURCE_DIR):
+		ids.append(StringName(resource.get_basename()))
+	return ids
+
 # Returns null, after pushing an error that names the file, when the file is
 # missing, is not a situation, or has a broken field.
 static func load_situation(id: StringName) -> SituationResource:
