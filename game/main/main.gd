@@ -86,7 +86,7 @@ func _on_lobby_updated(state: LobbyState) -> void:
 	if _match_state != null:
 		_match_state.lobby = state
 		if _match_scene != null:
-			_match_scene.update_lobby(state)
+			_match_scene.refresh_roster()
 
 
 func _on_join_failed(code: StringName, message: String) -> void:

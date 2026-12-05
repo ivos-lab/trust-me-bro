@@ -25,10 +25,7 @@ func setup(p_match_state: MatchState) -> void:
 		_refresh_debug_roster()
 
 
-func update_lobby(p_lobby: LobbyState) -> void:
-	if match_state == null or p_lobby == null:
-		return
-	match_state.lobby = p_lobby
+func refresh_roster() -> void:
 	if is_node_ready():
 		_refresh_debug_roster()
 
