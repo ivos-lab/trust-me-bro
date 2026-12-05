@@ -34,10 +34,9 @@ static func assign_roles(
 		return roles
 
 	for player_id: String in player_ids:
-		var clean_id := player_id.strip_edges()
-		if clean_id.is_empty() or roles.has(clean_id):
+		if player_id.is_empty() or player_id != player_id.strip_edges() or roles.has(player_id):
 			return {}
-		roles[clean_id] = Role.CITIZEN
+		roles[player_id] = Role.CITIZEN
 
 	var generator := rng
 	if generator == null:
@@ -45,6 +44,5 @@ static func assign_roles(
 		generator.randomize()
 
 	var peddler_index := generator.randi_range(0, count - 1)
-	var peddler_id := player_ids[peddler_index].strip_edges()
-	roles[peddler_id] = Role.PEDDLER
+	roles[player_ids[peddler_index]] = Role.PEDDLER
 	return roles
