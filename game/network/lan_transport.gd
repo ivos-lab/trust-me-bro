@@ -292,6 +292,16 @@ func _expire_seat(p_player_id: StringName) -> void:
 		return
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
+	if LobbyRules.get_match_outcome(_state, _match_roles) == LobbyRules.MatchOutcome.CITIZENS_WIN:
+		_end_match(LobbyRules.END_REASON_PEDDLER_OUT)
+
+
+func _end_match(p_reason: StringName) -> void:
+	for peer_id: int in _get_connected_client_peers():
+		notify_match_ended.rpc_id(peer_id, p_reason)
+	if _peer != null and _peer.host != null:
+		_peer.host.flush()
+	match_ended.emit(p_reason)
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -470,6 +480,12 @@ func notify_match_started(state_dict: Dictionary, assigned_role: int) -> void:
 	if not _is_host and _is_joined and RoleRules.is_valid_assigned_role(assigned_role):
 		_state = LobbyState.from_dict(state_dict)
 		match_started.emit(_state.duplicate_state(), assigned_role as RoleRules.Role)
+
+
+@rpc("authority", "call_remote", "reliable")
+func notify_match_ended(reason: StringName) -> void:
+	if not _is_host and _is_joined:
+		match_ended.emit(reason)
 
 
 @rpc("authority", "call_remote", "reliable")

@@ -20,6 +20,12 @@ const ERR_INVALID_PLAYER: StringName = &"INVALID_PLAYER"
 
 # How long a Dropped seat is held before it becomes Out. Placeholder value, expected to change.
 const DROP_GRACE_SEC: float = 5.0
+const END_REASON_PEDDLER_OUT: StringName = &"PEDDLER_OUT"
+
+enum MatchOutcome {
+	ONGOING,
+	CITIZENS_WIN,
+}
 
 const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
 # One message for every seat problem, so a refusal never says which player IDs exist or are connected.
@@ -298,4 +304,22 @@ static func start_match(state: LobbyState, requester_id: StringName) -> bool:
 		return false
 	state.status = LobbyState.Status.IN_MATCH
 	return true
+
+
+## Says whether the match is over. Roles are secret, so the host passes in its own role table.
+## Today only one thing ends a match: the Peddler's seat is Out. Vote results will join this check.
+static func get_match_outcome(
+	p_state: LobbyState,
+	p_roles: Dictionary[StringName, RoleRules.Role]
+) -> MatchOutcome:
+	if p_state == null or p_state.status != LobbyState.Status.IN_MATCH:
+		return MatchOutcome.ONGOING
+
+	for player_id: StringName in p_roles.keys():
+		if p_roles[player_id] != RoleRules.Role.PEDDLER:
+			continue
+		var peddler: PlayerInfo = p_state.find_player(player_id)
+		if peddler != null and peddler.connection_state == PlayerInfo.ConnectionState.OUT:
+			return MatchOutcome.CITIZENS_WIN
+	return MatchOutcome.ONGOING
 

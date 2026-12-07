@@ -20,6 +20,9 @@ signal lobby_closed(reason: String)
 # Emitted by LanTransport on a client that lost the host during a match and is trying to reclaim its seat.
 @warning_ignore("unused_signal")
 signal reconnecting()
+# The host decided the match is over; the reason is a LobbyRules.END_REASON_* code.
+@warning_ignore("unused_signal")
+signal match_ended(reason: StringName)
 
 
 @abstract func create_lobby(local_player_id: StringName, display_name: String) -> void

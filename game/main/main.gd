@@ -10,6 +10,9 @@ enum Screen {
 }
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
+const MATCH_END_MESSAGES: Dictionary[StringName, String] = {
+	LobbyRules.END_REASON_PEDDLER_OUT: "The Peddler is out. Citizens win!",
+}
 
 var _match_state: MatchState = null
 var _match_scene: Match = null
@@ -40,6 +43,7 @@ func _ready() -> void:
 	NetworkManager.match_started.connect(_on_match_started)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
 	NetworkManager.reconnecting.connect(_on_reconnecting)
+	NetworkManager.match_ended.connect(_on_match_ended)
 
 	_show_screen(Screen.MAIN_MENU)
 
@@ -128,6 +132,13 @@ func _on_role_reveal_continue() -> void:
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)
 	_show_screen(Screen.MATCH)
+
+
+# shortcut: plain message until the real end-of-match screen exists.
+func _on_match_ended(reason: StringName) -> void:
+	# Leaving first, because closing the lobby clears the menu message.
+	NetworkManager.leave_lobby()
+	_main_menu.show_message(MATCH_END_MESSAGES.get(reason, "The match ended"))
 
 
 func _on_reconnecting() -> void:
