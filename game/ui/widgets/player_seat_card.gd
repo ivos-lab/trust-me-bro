@@ -26,7 +26,7 @@ func _ready() -> void:
 	_apply_preview()
 
 
-func set_player(player: PlayerInfo, local_player_id: String) -> void:
+func set_player(player: PlayerInfo, local_player_id: StringName) -> void:
 	if player == null:
 		set_empty()
 		return
@@ -51,7 +51,7 @@ func _apply_swatch(color_id: StringName) -> void:
 		_swatch.color = CharacterColors.get_color(color_id)
 
 
-func _format_player_label(player: PlayerInfo, local_player_id: String) -> String:
+func _format_player_label(player: PlayerInfo, local_player_id: StringName) -> String:
 	var tags := PackedStringArray()
 	if player.is_host:
 		tags.append("Host")

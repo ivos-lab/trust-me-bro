@@ -11,7 +11,7 @@ signal lobby_closed(reason: String)
 const TRANSPORT_NODE_NAME: StringName = &"Transport"
 const ERR_NO_TRANSPORT: StringName = &"NO_TRANSPORT"
 
-var local_player_id: String = ""
+var local_player_id: StringName = &""
 # shortcut: placeholder display name until a dedicated Profile scene/service exists; replace with profile lookup.
 var local_display_name: String = ""
 var _transport: NetworkTransport = null
@@ -19,7 +19,7 @@ var _transport: NetworkTransport = null
 
 func _ready() -> void:
 	var crypto: Crypto = Crypto.new()
-	local_player_id = "player_" + crypto.generate_random_bytes(8).hex_encode()
+	local_player_id = StringName("player_" + crypto.generate_random_bytes(8).hex_encode())
 	var suffix: int = int(local_player_id.substr(7, 4).hex_to_int()) % 900 + 100
 	local_display_name = "Player %d" % suffix
 	set_transport(LanTransport.new())

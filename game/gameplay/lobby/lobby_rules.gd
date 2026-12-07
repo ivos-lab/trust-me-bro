@@ -81,7 +81,7 @@ static func validate_display_name(raw: String) -> ValidationResult:
 	return ValidationResult.success(trimmed)
 
 
-static func create_lobby(host_id: String, host_name: String, rng: RandomNumberGenerator = null) -> LobbyState:
+static func create_lobby(host_id: StringName, host_name: String, rng: RandomNumberGenerator = null) -> LobbyState:
 	var state: LobbyState = LobbyState.new()
 	state.lobby_code = generate_lobby_code(rng)
 	state.host_id = host_id
@@ -120,7 +120,7 @@ static func pick_random_open_color(state: LobbyState, rng: RandomNumberGenerator
 
 static func change_player_color(
 	state: LobbyState,
-	player_id: String,
+	player_id: StringName,
 	color_id: StringName
 ) -> ValidationResult:
 	if state == null:
@@ -144,7 +144,7 @@ static func change_player_color(
 	return ValidationResult.success(String(color_id))
 
 
-static func validate_join(state: LobbyState, submitted_code: String, player_id: String) -> ValidationResult:
+static func validate_join(state: LobbyState, submitted_code: String, player_id: StringName) -> ValidationResult:
 	if state == null:
 		return ValidationResult.failure(ERR_INVALID_CODE, MSG_LOBBY_NOT_FOUND)
 
@@ -157,8 +157,8 @@ static func validate_join(state: LobbyState, submitted_code: String, player_id: 
 	if state.players.size() >= state.max_players:
 		return ValidationResult.failure(ERR_LOBBY_FULL, "Lobby full")
 
-	var clean_id: String = player_id.strip_edges()
-	if clean_id.is_empty() or state.has_player(clean_id):
+	var clean_id: String = String(player_id).strip_edges()
+	if clean_id.is_empty() or state.has_player(StringName(clean_id)):
 		return ValidationResult.failure(ERR_DUPLICATE_PLAYER, "Player already in lobby")
 
 	return ValidationResult.success(clean_id)
@@ -167,7 +167,7 @@ static func validate_join(state: LobbyState, submitted_code: String, player_id: 
 static func add_player(
 	state: LobbyState,
 	submitted_code: String,
-	player_id: String,
+	player_id: StringName,
 	display_name: String,
 	rng: RandomNumberGenerator = null
 ) -> ValidationResult:
@@ -180,11 +180,11 @@ static func add_player(
 		return join_check
 
 	var initial_color: StringName = pick_random_open_color(state, rng)
-	state.players.append(PlayerInfo.new(join_check.value, name_check.value, false, initial_color))
+	state.players.append(PlayerInfo.new(StringName(join_check.value), name_check.value, false, initial_color))
 	return join_check
 
 
-static func can_start_match(state: LobbyState, requester_id: String) -> bool:
+static func can_start_match(state: LobbyState, requester_id: StringName) -> bool:
 	if state == null:
 		return false
 	if requester_id.is_empty() or state.host_id != requester_id:
@@ -196,7 +196,7 @@ static func can_start_match(state: LobbyState, requester_id: String) -> bool:
 	return player_count >= state.min_players and player_count <= state.max_players
 
 
-static func start_match(state: LobbyState, requester_id: String) -> bool:
+static func start_match(state: LobbyState, requester_id: StringName) -> bool:
 	if not can_start_match(state, requester_id):
 		return false
 	state.status = LobbyState.Status.IN_MATCH

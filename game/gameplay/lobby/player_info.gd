@@ -2,14 +2,14 @@ class_name PlayerInfo
 extends RefCounted
 
 # Public lobby roster data only; secret match roles never live here.
-var id: String = ""
+var id: StringName = &""
 var display_name: String = ""
 var is_host: bool = false
 var color_id := &""
 
 
 func _init(
-	p_id: String = "",
+	p_id: StringName = &"",
 	p_display_name: String = "",
 	p_is_host: bool = false,
 	p_color_id: StringName = &""
@@ -31,7 +31,7 @@ func to_dict() -> Dictionary:
 
 static func from_dict(data: Dictionary) -> PlayerInfo:
 	return PlayerInfo.new(
-		str(data.get("id", "")),
+		StringName(str(data.get("id", ""))),
 		str(data.get("display_name", "")),
 		bool(data.get("is_host", false)),
 		StringName(str(data.get("color_id", "")))

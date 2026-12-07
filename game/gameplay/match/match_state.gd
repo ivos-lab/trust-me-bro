@@ -4,13 +4,13 @@ class_name MatchState
 # Never serialize or broadcast this object over the network.
 
 var lobby: LobbyState = null
-var local_player_id := ""
+var local_player_id: StringName = &""
 var local_role := RoleRules.Role.NONE
 
 
 func _init(
 	p_lobby: LobbyState = null,
-	p_local_player_id: String = "",
+	p_local_player_id: StringName = &"",
 	p_local_role: RoleRules.Role = RoleRules.Role.NONE
 ) -> void:
 	lobby = p_lobby

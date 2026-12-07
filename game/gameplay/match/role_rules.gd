@@ -25,24 +25,24 @@ static func get_role_name(role: Role) -> String:
 
 
 static func assign_roles(
-	player_ids: Array[String],
-	rng: RandomNumberGenerator = null
-) -> Dictionary[String, Role]:
-	var roles: Dictionary[String, Role] = {}
-	var count := player_ids.size()
+	p_player_ids: Array[StringName],
+	p_rng: RandomNumberGenerator = null
+) -> Dictionary[StringName, Role]:
+	var roles: Dictionary[StringName, Role] = {}
+	var count := p_player_ids.size()
 	if count < LobbyState.DEFAULT_MIN_PLAYERS or count > LobbyState.DEFAULT_MAX_PLAYERS:
 		return roles
 
-	for player_id: String in player_ids:
-		if player_id.is_empty() or player_id != player_id.strip_edges() or roles.has(player_id):
+	for player_id: StringName in p_player_ids:
+		if player_id.is_empty() or String(player_id) != String(player_id).strip_edges() or roles.has(player_id):
 			return {}
 		roles[player_id] = Role.CITIZEN
 
-	var generator := rng
+	var generator := p_rng
 	if generator == null:
 		generator = RandomNumberGenerator.new()
 		generator.randomize()
 
 	var peddler_index := generator.randi_range(0, count - 1)
-	roles[player_ids[peddler_index]] = Role.PEDDLER
+	roles[p_player_ids[peddler_index]] = Role.PEDDLER
 	return roles

@@ -17,7 +17,7 @@ const ERR_HOST_START_FAILED: StringName = &"HOST_START_FAILED"
 var _discovery: LanDiscovery = LanDiscovery.new()
 var _peer: ENetMultiplayerPeer = null
 var _state: LobbyState = null
-var _local_id: String = ""
+var _local_id: StringName = &""
 var _pending_code: String = ""
 var _pending_name: String = ""
 var _is_host: bool = false
@@ -26,10 +26,10 @@ var _is_connecting: bool = false
 var _connect_elapsed: float = 0.0
 var _host_notice: String = ""
 # Maps admitted ENet peer IDs -> player IDs so broadcasts never reach unadmitted peers.
-var _peer_to_player: Dictionary[int, String] = {}
+var _peer_to_player: Dictionary[int, StringName] = {}
 var _reject_timers: Dictionary[int, float] = {}
 # Host-only secret role map; never serialized into LobbyState or broadcast to peers.
-var _match_roles: Dictionary[String, RoleRules.Role] = {}
+var _match_roles: Dictionary[StringName, RoleRules.Role] = {}
 
 
 func _ready() -> void:
@@ -58,7 +58,7 @@ func _process(delta: float) -> void:
 
 # --- Transport API ---
 
-func create_lobby(local_player_id: String, display_name: String) -> void:
+func create_lobby(local_player_id: StringName, display_name: String) -> void:
 	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
 	if not name_check.ok:
 		join_failed.emit(name_check.code, name_check.message)
@@ -87,7 +87,7 @@ func create_lobby(local_player_id: String, display_name: String) -> void:
 	lobby_created.emit(_state.duplicate_state())
 
 
-func join_lobby(local_player_id: String, lobby_code: String, display_name: String, host_ip: String = "") -> void:
+func join_lobby(local_player_id: StringName, lobby_code: String, display_name: String, host_ip: String = "") -> void:
 	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
 	if not name_check.ok:
 		join_failed.emit(name_check.code, name_check.message)
@@ -136,11 +136,11 @@ func start_match() -> void:
 	if not _is_host or not LobbyRules.can_start_match(_state, _local_id):
 		return
 
-	var player_ids: Array[String] = []
+	var player_ids: Array[StringName] = []
 	for player: PlayerInfo in _state.players:
 		player_ids.append(player.id)
 
-	var roles: Dictionary[String, RoleRules.Role] = RoleRules.assign_roles(player_ids)
+	var roles: Dictionary[StringName, RoleRules.Role] = RoleRules.assign_roles(player_ids)
 	if roles.size() != _state.players.size() or not roles.has(_local_id):
 		return
 	if not LobbyRules.start_match(_state, _local_id):
@@ -149,7 +149,7 @@ func start_match() -> void:
 	_match_roles = roles
 	var snapshot: Dictionary = _state.to_dict()
 	for peer_id: int in _get_connected_client_peers():
-		var peer_player_id: String = _peer_to_player[peer_id]
+		var peer_player_id: StringName = _peer_to_player[peer_id]
 		var peer_role: RoleRules.Role = _match_roles.get(peer_player_id, RoleRules.Role.NONE)
 		if RoleRules.is_valid_assigned_role(peer_role):
 			notify_match_started.rpc_id(peer_id, snapshot, int(peer_role))
@@ -181,7 +181,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 	if _peer == null or multiplayer.multiplayer_peer != _peer or not _is_host or not _peer_to_player.has(peer_id):
 		return
 
-	var removed_id: String = _peer_to_player[peer_id]
+	var removed_id: StringName = _peer_to_player[peer_id]
 	_peer_to_player.erase(peer_id)
 	_state.remove_player(removed_id)
 	_broadcast_state()
@@ -223,7 +223,7 @@ func _tick_reject_timers(delta: float) -> void:
 
 
 @rpc("any_peer", "call_remote", "reliable")
-func request_join(submitted_code: String, player_id: String, display_name: String) -> void:
+func request_join(submitted_code: String, player_id: StringName, display_name: String) -> void:
 	if not _is_host or _state == null or not multiplayer.is_server():
 		return
 	var sender: int = multiplayer.get_remote_sender_id()
@@ -235,7 +235,7 @@ func request_join(submitted_code: String, player_id: String, display_name: Strin
 		_reject_peer(sender, add_check.code, add_check.message)
 		return
 
-	_peer_to_player[sender] = add_check.value
+	_peer_to_player[sender] = StringName(add_check.value)
 	accept_join.rpc_id(sender, _state.to_dict())
 	_broadcast_state(sender)
 	lobby_updated.emit(_state.duplicate_state())
@@ -251,7 +251,7 @@ func request_color_change(color_id_str: String) -> void:
 	_apply_color_change(_peer_to_player[sender], StringName(color_id_str))
 
 
-func _apply_color_change(player_id: String, color_id: StringName) -> void:
+func _apply_color_change(player_id: StringName, color_id: StringName) -> void:
 	if _state == null:
 		return
 	var player: PlayerInfo = _state.find_player(player_id)
