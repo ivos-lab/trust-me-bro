@@ -30,6 +30,11 @@ func refresh_roster() -> void:
 		_refresh_debug_roster()
 
 
+func show_reconnecting() -> void:
+	if is_node_ready():
+		_lobby_code_label.text = "Reconnecting..."
+
+
 # Privacy invariant: never render match_state.local_role in this HUD.
 func _refresh_debug_roster() -> void:
 	if match_state == null or match_state.lobby == null:

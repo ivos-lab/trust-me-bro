@@ -16,8 +16,14 @@ const ERR_DUPLICATE_PLAYER: StringName = &"DUPLICATE_PLAYER"
 const ERR_INVALID_COLOR := &"INVALID_COLOR"
 const ERR_COLOR_TAKEN := &"COLOR_TAKEN"
 const ERR_PLAYER_NOT_FOUND := &"PLAYER_NOT_FOUND"
+const ERR_INVALID_PLAYER: StringName = &"INVALID_PLAYER"
+
+# How long a Dropped seat is held before it becomes Out. Placeholder value, expected to change.
+const DROP_GRACE_SEC: float = 5.0
 
 const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
+# One message for every seat problem, so a refusal never says which player IDs exist or are connected.
+const MSG_SEAT_UNAVAILABLE: String = "Seat not available"
 
 
 class ValidationResult:
@@ -144,24 +150,59 @@ static func change_player_color(
 	return ValidationResult.success(String(color_id))
 
 
-static func validate_join(state: LobbyState, submitted_code: String, player_id: StringName) -> ValidationResult:
-	if state == null:
+## Checks that the submitted code belongs to this lobby.
+## Returns a success result with the normalized code, or a failure result otherwise.
+static func validate_code_matches(p_state: LobbyState, p_submitted_code: String) -> ValidationResult:
+	if p_state == null:
 		return ValidationResult.failure(ERR_INVALID_CODE, MSG_LOBBY_NOT_FOUND)
 
-	var normalized_submitted: String = normalize_code(submitted_code)
-	var normalized_expected: String = normalize_code(state.lobby_code)
+	var normalized_submitted: String = normalize_code(p_submitted_code)
+	var normalized_expected: String = normalize_code(p_state.lobby_code)
 	if normalized_submitted.is_empty() or normalized_submitted != normalized_expected:
 		return ValidationResult.failure(ERR_INVALID_CODE, MSG_LOBBY_NOT_FOUND)
-	if state.status != LobbyState.Status.LOBBY:
+
+	return ValidationResult.success(normalized_submitted)
+
+
+## Validates the player's join request against the current lobby state.
+## Returns a validation result indicating success or failure.
+static func validate_join(p_state: LobbyState, p_submitted_code: String, p_player_id: StringName) -> ValidationResult:
+	var code_check: ValidationResult = validate_code_matches(p_state, p_submitted_code)
+	if not code_check.ok:
+		return code_check
+
+	# If the lobby is already in match, reject the join request.
+	if p_state.status != LobbyState.Status.LOBBY:
 		return ValidationResult.failure(ERR_MATCH_IN_PROGRESS, "Match already in progress")
-	if state.players.size() >= state.max_players:
+
+	# If the lobby is full, reject the join request.
+	if p_state.players.size() >= p_state.max_players:
 		return ValidationResult.failure(ERR_LOBBY_FULL, "Lobby full")
 
-	var clean_id: String = String(player_id).strip_edges()
-	if clean_id.is_empty() or state.has_player(StringName(clean_id)):
+	# If the player ID is empty or already exists, reject the join request.
+	var clean_id: String = p_player_id.strip_edges()
+	if clean_id.is_empty() or p_state.has_player(StringName(clean_id)):
 		return ValidationResult.failure(ERR_DUPLICATE_PLAYER, "Player already in lobby")
 
 	return ValidationResult.success(clean_id)
+
+
+## Validates the player's rejoin request.
+## Returns a success result with the player ID if the code matches and the seat is dropped, or a failure result otherwise.
+static func validate_rejoin(p_state: LobbyState, p_submitted_code: String, p_player_id: StringName) -> ValidationResult:
+	# The code is checked first so a wrong code learns nothing about which seats exist.
+	var code_check: ValidationResult = validate_code_matches(p_state, p_submitted_code)
+	if not code_check.ok:
+		return code_check
+
+	var player_info: PlayerInfo = p_state.find_player(p_player_id)
+	if player_info == null:
+		return ValidationResult.failure(ERR_INVALID_PLAYER, MSG_SEAT_UNAVAILABLE)
+
+	if player_info.connection_state != PlayerInfo.ConnectionState.DROPPED:
+		return ValidationResult.failure(ERR_INVALID_PLAYER, MSG_SEAT_UNAVAILABLE)
+
+	return ValidationResult.success(p_player_id)
 
 
 static func add_player(
@@ -184,6 +225,62 @@ static func add_player(
 	return join_check
 
 
+## Drops a player when their connection state is connected.
+## Returns true if the player was dropped, false otherwise.
+static func drop_player(
+	p_state: LobbyState,
+	p_player_id: StringName
+) -> bool:
+	if p_player_id.is_empty():
+		return false
+
+	var player_info: PlayerInfo = p_state.find_player(p_player_id)
+	if player_info == null:
+		return false
+
+	if player_info.connection_state != PlayerInfo.ConnectionState.CONNECTED:
+		return false
+
+	player_info.change_connection_state(PlayerInfo.ConnectionState.DROPPED)
+	return true
+
+
+## Turns a dropped seat into Out once its grace window has run out.
+## Returns true only when the seat was Dropped; a seat that already rejoined or is already Out is left alone.
+static func expire_drop(
+	p_state: LobbyState,
+	p_player_id: StringName
+) -> bool:
+	if p_state == null or p_player_id.is_empty():
+		return false
+
+	var player_info: PlayerInfo = p_state.find_player(p_player_id)
+	if player_info == null:
+		return false
+
+	if player_info.connection_state != PlayerInfo.ConnectionState.DROPPED:
+		return false
+
+	player_info.change_connection_state(PlayerInfo.ConnectionState.OUT)
+	return true
+
+
+## Rejoins a player when their connection state is dropped.
+## Returns the validation result; the seat only becomes connected when it is ok.
+static func rejoin_player(
+	p_state: LobbyState,
+	p_submitted_code: String,
+	p_player_id: StringName
+) -> ValidationResult:
+	var rejoin_check: ValidationResult = validate_rejoin(p_state, p_submitted_code, p_player_id)
+	if not rejoin_check.ok:
+		return rejoin_check
+
+	var player_info: PlayerInfo = p_state.find_player(StringName(rejoin_check.value))
+	player_info.change_connection_state(PlayerInfo.ConnectionState.CONNECTED)
+	return rejoin_check
+
+
 static func can_start_match(state: LobbyState, requester_id: StringName) -> bool:
 	if state == null:
 		return false
@@ -201,3 +298,4 @@ static func start_match(state: LobbyState, requester_id: StringName) -> bool:
 		return false
 	state.status = LobbyState.Status.IN_MATCH
 	return true
+

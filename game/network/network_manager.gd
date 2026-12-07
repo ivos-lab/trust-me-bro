@@ -6,6 +6,7 @@ signal lobby_updated(state: LobbyState)
 signal join_failed(code: StringName, message: String)
 signal match_started(state: LobbyState, local_role: RoleRules.Role)
 signal lobby_closed(reason: String)
+signal reconnecting()
 
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
 const TRANSPORT_NODE_NAME: StringName = &"Transport"
@@ -44,6 +45,7 @@ func set_transport(transport: NetworkTransport) -> void:
 	_transport.join_failed.connect(join_failed.emit)
 	_transport.match_started.connect(match_started.emit)
 	_transport.lobby_closed.connect(lobby_closed.emit)
+	_transport.reconnecting.connect(reconnecting.emit)
 
 
 func create_lobby() -> void:
@@ -73,6 +75,12 @@ func select_color(color_id: StringName) -> void:
 func leave_lobby() -> void:
 	if _transport != null:
 		_transport.leave_lobby()
+
+
+# shortcut: debug-only way to simulate a dropped connection; remove once drops are tested on real phones.
+func debug_drop_connection() -> void:
+	if _transport != null:
+		_transport.debug_drop_connection()
 
 
 func start_match() -> void:

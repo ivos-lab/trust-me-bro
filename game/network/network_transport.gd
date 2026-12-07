@@ -17,6 +17,9 @@ signal join_failed(code: StringName, message: String)
 signal match_started(state: LobbyState, local_role: RoleRules.Role)
 @warning_ignore("unused_signal")
 signal lobby_closed(reason: String)
+# Emitted by LanTransport on a client that lost the host during a match and is trying to reclaim its seat.
+@warning_ignore("unused_signal")
+signal reconnecting()
 
 
 @abstract func create_lobby(local_player_id: StringName, display_name: String) -> void
@@ -24,6 +27,11 @@ signal lobby_closed(reason: String)
 @abstract func select_color(color_id: StringName) -> void
 @abstract func leave_lobby() -> void
 @abstract func start_match() -> void
+
+
+# shortcut: debug-only; transports override it to cut their own connection.
+func debug_drop_connection() -> void:
+	pass
 
 
 # Non-LAN transports leave this empty so the UI hides LAN IP instructions automatically.

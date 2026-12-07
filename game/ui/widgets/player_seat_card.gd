@@ -57,5 +57,9 @@ func _format_player_label(player: PlayerInfo, local_player_id: StringName) -> St
 		tags.append("Host")
 	if player.id == local_player_id:
 		tags.append("You")
+	if player.connection_state == PlayerInfo.ConnectionState.DROPPED:
+		tags.append("Dropped")
+	elif player.connection_state == PlayerInfo.ConnectionState.OUT:
+		tags.append("Out")
 	var badge := " (%s)" % ", ".join(tags) if not tags.is_empty() else ""
 	return "%s%s" % [player.display_name, badge]

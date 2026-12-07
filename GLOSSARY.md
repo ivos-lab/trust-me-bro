@@ -64,6 +64,14 @@ _Avoid_: headline, topic
 One of the six parts a situation is split into: who, what, when, where, why and how. 
 _Avoid_: category, aspect
 
+**Dropped**:
+A player whose phone lost connection during a match. Their seat is held for the grace period, about 5 seconds and still to be tuned, and they can rejoin until it runs out.
+_Avoid_: disconnected, lagged
+
+**Out**:
+A player whose grace period ran out, or who left on purpose. Out is final for that match: the seat never comes back.
+_Avoid_: kicked, eliminated
+
 ## Posts
 **Factuality**:
 Whether a post is true, false or lacks evidence, as written in the situation's data. Players never see it directly; checks and results are how they find it out. Only the host reads it.

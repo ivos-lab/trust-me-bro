@@ -11,7 +11,14 @@ const MAX_ENET_PEERS: int = 16
 const CONNECT_TIMEOUT_SEC: float = 5.0
 # Gives reliable rejection RPCs time to flush before the host disconnects an unadmitted peer.
 const REJECT_DISCONNECT_SEC: float = 1.0
+# Spaces the attempts so a phone that returns before the host notices its drop (seat still Connected) is refused once and accepted on a later try.
+const REJOIN_RETRY_SEC: float = 1.0
+# shortcut: first guesses to tune on real phones. ENet's own defaults wait 5 s to 30 s before a silent peer is dropped.
+const ENET_TIMEOUT_LIMIT: int = 32
+const ENET_TIMEOUT_MIN_MS: int = 3000
+const ENET_TIMEOUT_MAX_MS: int = 5000
 const HOST_LEFT_REASON: String = "Host left the lobby"
+const MATCH_LOST_REASON: String = "Lost connection to the match"
 const ERR_HOST_START_FAILED: StringName = &"HOST_START_FAILED"
 
 var _discovery: LanDiscovery = LanDiscovery.new()
@@ -25,9 +32,19 @@ var _is_joined: bool = false
 var _is_connecting: bool = false
 var _connect_elapsed: float = 0.0
 var _host_notice: String = ""
+# Client side: what a phone needs to reclaim its seat. _cleanup() must not clear these,
+# because every retry runs _cleanup() through _start_join().
+var _rejoin_code: String = ""
+var _rejoin_name: String = ""
+var _is_rejoining: bool = false
+var _rejoin_retry_left: float = 0.0
+# Counts the whole rejoin window; LobbyRules.DROP_GRACE_SEC after the drop, the phone gives up.
+var _rejoin_elapsed: float = 0.0
 # Maps admitted ENet peer IDs -> player IDs so broadcasts never reach unadmitted peers.
 var _peer_to_player: Dictionary[int, StringName] = {}
 var _reject_timers: Dictionary[int, float] = {}
+# Host side: seconds left before a Dropped seat becomes Out. Keyed by player ID because peer IDs change on reconnect.
+var _drop_timers: Dictionary[StringName, float] = {}
 # Host-only secret role map; never serialized into LobbyState or broadcast to peers.
 var _match_roles: Dictionary[StringName, RoleRules.Role] = {}
 
@@ -36,6 +53,7 @@ func _ready() -> void:
 	_discovery.host_found.connect(_on_discovery_host_found)
 	_discovery.timed_out.connect(_on_discovery_timed_out)
 
+	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_on_connected_to_host)
 	multiplayer.connection_failed.connect(_on_connection_failed)
@@ -50,10 +68,14 @@ func _process(delta: float) -> void:
 	_discovery.poll(delta)
 	if _is_host:
 		_tick_reject_timers(delta)
-	elif _is_connecting and _peer != null:
-		_connect_elapsed += delta
-		if _connect_elapsed >= CONNECT_TIMEOUT_SEC:
-			_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
+		_tick_drop_timers(delta)
+	else:
+		if _is_connecting and _peer != null:
+			_connect_elapsed += delta
+			if _connect_elapsed >= CONNECT_TIMEOUT_SEC:
+				_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
+		if _is_rejoining:
+			_tick_rejoin(delta)
 
 
 # --- Transport API ---
@@ -64,6 +86,7 @@ func create_lobby(local_player_id: StringName, display_name: String) -> void:
 		join_failed.emit(name_check.code, name_check.message)
 		return
 
+	_stop_rejoin()
 	_cleanup()
 	var enet: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	if enet.create_server(ENET_PORT, MAX_ENET_PEERS) != OK:
@@ -88,6 +111,12 @@ func create_lobby(local_player_id: StringName, display_name: String) -> void:
 
 
 func join_lobby(local_player_id: StringName, lobby_code: String, display_name: String, host_ip: String = "") -> void:
+	# A player who picks a new lobby gives up the old seat.
+	_stop_rejoin()
+	_start_join(local_player_id, lobby_code, display_name, host_ip)
+
+
+func _start_join(local_player_id: StringName, lobby_code: String, display_name: String, host_ip: String = "") -> void:
 	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
 	if not name_check.ok:
 		join_failed.emit(name_check.code, name_check.message)
@@ -120,7 +149,8 @@ func select_color(color_id: StringName) -> void:
 
 
 func leave_lobby() -> void:
-	var was_active: bool = _is_joined or _is_connecting
+	var was_active: bool = _is_joined or _is_connecting or _is_rejoining
+	_stop_rejoin()
 	if _is_host and _peer != null:
 		for peer_id: int in _get_connected_client_peers():
 			notify_lobby_closed.rpc_id(peer_id, HOST_LEFT_REASON)
@@ -176,14 +206,32 @@ func get_host_notice() -> String:
 
 # --- Host (Peer 1) ---
 
-func _on_peer_disconnected(peer_id: int) -> void:
-	_reject_timers.erase(peer_id)
-	if _peer == null or multiplayer.multiplayer_peer != _peer or not _is_host or not _peer_to_player.has(peer_id):
+# Gives both ends the same short ENet timeouts, so a dead phone is noticed in seconds, not tens of seconds.
+func _on_peer_connected(p_peer_id: int) -> void:
+	if _peer == null or multiplayer.multiplayer_peer != _peer:
+		return
+	var packet_peer: ENetPacketPeer = _peer.get_peer(p_peer_id)
+	if packet_peer != null:
+		packet_peer.set_timeout(ENET_TIMEOUT_LIMIT, ENET_TIMEOUT_MIN_MS, ENET_TIMEOUT_MAX_MS)
+
+
+func _on_peer_disconnected(p_peer_id: int) -> void:
+	_reject_timers.erase(p_peer_id)
+	if _peer == null or \
+		multiplayer.multiplayer_peer != _peer or \
+		not _is_host or \
+		not _peer_to_player.has(p_peer_id):
 		return
 
-	var removed_id: StringName = _peer_to_player[peer_id]
-	_peer_to_player.erase(peer_id)
-	_state.remove_player(removed_id)
+	var player_id: StringName = _peer_to_player[p_peer_id]
+	_peer_to_player.erase(p_peer_id)
+
+	# In the lobby the seat is removed; in a match it is held for DROP_GRACE_SEC.
+	if _state.status == LobbyState.Status.LOBBY:
+		_state.remove_player(player_id)
+	elif LobbyRules.drop_player(_state, player_id):
+		_drop_timers[player_id] = LobbyRules.DROP_GRACE_SEC
+
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
 
@@ -222,6 +270,30 @@ func _tick_reject_timers(delta: float) -> void:
 			_reject_timers[peer_id] = remaining
 
 
+func _tick_drop_timers(delta: float) -> void:
+	if _drop_timers.is_empty():
+		return
+	var expired: Array[StringName] = []
+	for player_id: StringName in _drop_timers.keys():
+		var remaining: float = _drop_timers[player_id] - delta
+		if remaining <= 0.0:
+			expired.append(player_id)
+		else:
+			_drop_timers[player_id] = remaining
+
+	for player_id: StringName in expired:
+		_drop_timers.erase(player_id)
+		_expire_seat(player_id)
+
+
+# A seat whose grace ran out becomes Out for good; losing the Peddler ends the match.
+func _expire_seat(p_player_id: StringName) -> void:
+	if _state == null or not LobbyRules.expire_drop(_state, p_player_id):
+		return
+	_broadcast_state()
+	lobby_updated.emit(_state.duplicate_state())
+
+
 @rpc("any_peer", "call_remote", "reliable")
 func request_join(submitted_code: String, player_id: StringName, display_name: String) -> void:
 	if not _is_host or _state == null or not multiplayer.is_server():
@@ -230,12 +302,30 @@ func request_join(submitted_code: String, player_id: StringName, display_name: S
 	if sender <= 0 or _peer_to_player.has(sender) or _reject_timers.has(sender):
 		return
 
-	var add_check: LobbyRules.ValidationResult = LobbyRules.add_player(_state, submitted_code, player_id, display_name)
-	if not add_check.ok:
-		_reject_peer(sender, add_check.code, add_check.message)
+	# Check if the game is in the lobby now
+	if _state == null:
 		return
 
-	_peer_to_player[sender] = StringName(add_check.value)
+
+	# Then save the person's peer id to their player id mapping.
+	# If in the lobby, store the player ID as the peer ID.
+	if _state.status == LobbyState.Status.LOBBY:
+		# Do a validation on the requesting player's join request.
+		var add_check: LobbyRules.ValidationResult = LobbyRules.add_player(_state, submitted_code, player_id, display_name)
+		if not add_check.ok:
+			_reject_peer(sender, add_check.code, add_check.message)
+			return
+		_peer_to_player[sender] = StringName(add_check.value)
+
+	# If the game is in progress, validate the player's rejoin request, and then add them back to the game.
+	elif _state.status == LobbyState.Status.IN_MATCH:
+		var rejoin_check: LobbyRules.ValidationResult = LobbyRules.rejoin_player(_state, submitted_code, player_id)
+		if not rejoin_check.ok:
+			_reject_peer(sender, rejoin_check.code, rejoin_check.message)
+			return
+		_peer_to_player[sender] = StringName(rejoin_check.value)
+		_drop_timers.erase(StringName(rejoin_check.value))
+
 	accept_join.rpc_id(sender, _state.to_dict())
 	_broadcast_state(sender)
 	lobby_updated.emit(_state.duplicate_state())
@@ -288,7 +378,9 @@ func _connect_enet(host_ip: String, port: int) -> void:
 
 
 func _on_connected_to_host() -> void:
-	if _peer != null and multiplayer.multiplayer_peer == _peer and _is_connecting and not _is_host:
+	if _peer != null and \
+		multiplayer.multiplayer_peer == _peer and \
+		_is_connecting and not _is_host:
 		request_join.rpc_id(1, _pending_code, _local_id, _pending_name)
 
 
@@ -301,11 +393,49 @@ func _on_host_disconnected() -> void:
 	if _peer == null or multiplayer.multiplayer_peer != _peer or _is_host:
 		return
 	var was_joined: bool = _is_joined
+	# Read before _cleanup() wipes _state: only a match in progress is worth coming back to.
+	var was_in_match: bool = _state != null and _state.status == LobbyState.Status.IN_MATCH
 	_cleanup()
-	if was_joined:
+	if _is_rejoining:
+		# A retry attempt lost the host; the retry timer tries again.
+		return
+	if was_joined and was_in_match and not _rejoin_code.is_empty():
+		_start_rejoin()
+	elif was_joined:
 		lobby_closed.emit(HOST_LEFT_REASON)
 	else:
 		join_failed.emit(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
+
+
+# Rejoin reuses the normal join: the host answers a join during a match as a rejoin of a Dropped seat.
+func _start_rejoin() -> void:
+	_is_rejoining = true
+	_rejoin_retry_left = 0.0
+	_rejoin_elapsed = 0.0
+	reconnecting.emit()
+
+
+func _stop_rejoin() -> void:
+	_is_rejoining = false
+	_rejoin_code = ""
+	_rejoin_name = ""
+	_rejoin_retry_left = 0.0
+	_rejoin_elapsed = 0.0
+
+
+func _tick_rejoin(delta: float) -> void:
+	_rejoin_elapsed += delta
+	# An attempt in flight ends by itself: accepted, refused, or timed out. Only then does the window decide.
+	if _is_connecting:
+		return
+	if _rejoin_elapsed >= LobbyRules.DROP_GRACE_SEC:
+		_stop_rejoin()
+		lobby_closed.emit(MATCH_LOST_REASON)
+		return
+	_rejoin_retry_left -= delta
+	if _rejoin_retry_left <= 0.0:
+		_rejoin_retry_left = REJOIN_RETRY_SEC
+		_start_join(_local_id, _rejoin_code, _rejoin_name)
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -314,6 +444,10 @@ func accept_join(state_dict: Dictionary) -> void:
 		return
 	_is_connecting = false
 	_is_joined = true
+	_is_rejoining = false
+	_rejoin_code = _pending_code
+	_rejoin_name = _pending_name
+	_rejoin_elapsed = 0.0
 	_state = LobbyState.from_dict(state_dict)
 	lobby_joined.emit(_state.duplicate_state())
 
@@ -341,6 +475,7 @@ func notify_match_started(state_dict: Dictionary, assigned_role: int) -> void:
 @rpc("authority", "call_remote", "reliable")
 func notify_lobby_closed(reason: String) -> void:
 	if not _is_host and _is_joined:
+		_stop_rejoin()
 		_cleanup()
 		lobby_closed.emit(reason)
 
@@ -366,9 +501,13 @@ func _cleanup() -> void:
 	_host_notice = ""
 	_peer_to_player.clear()
 	_reject_timers.clear()
+	_drop_timers.clear()
 	_match_roles.clear()
 
 
 func _fail_join(code: StringName, message: String) -> void:
 	_cleanup()
+	# While rejoining, a failed attempt is silent; only giving up tells the player.
+	if _is_rejoining:
+		return
 	join_failed.emit(code, message)

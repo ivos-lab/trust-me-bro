@@ -39,8 +39,16 @@ func _ready() -> void:
 	NetworkManager.join_failed.connect(_on_join_failed)
 	NetworkManager.match_started.connect(_on_match_started)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
+	NetworkManager.reconnecting.connect(_on_reconnecting)
 
 	_show_screen(Screen.MAIN_MENU)
+
+
+# shortcut: F9 simulates a dropped connection on a desktop test window; remove after the real phone test.
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key_event: InputEventKey = event as InputEventKey
+	if OS.is_debug_build() and key_event != null and key_event.pressed and key_event.keycode == KEY_F9:
+		NetworkManager.debug_drop_connection()
 
 
 func _show_screen(screen: Screen) -> void:
@@ -78,6 +86,13 @@ func _on_play_hub_back() -> void:
 
 func _on_lobby_entered(state: LobbyState) -> void:
 	_update_lobby_screen(state)
+	# A rejoin is accepted as a join, but the player belongs back in the running match.
+	if state.status == LobbyState.Status.IN_MATCH and _match_state != null:
+		_match_state.lobby = state
+		if _match_scene != null:
+			_match_scene.refresh_roster()
+		_show_screen(Screen.MATCH)
+		return
 	_show_screen(Screen.LOBBY)
 
 
@@ -112,6 +127,12 @@ func _on_role_reveal_continue() -> void:
 	_match_scene.leave_requested.connect(NetworkManager.leave_lobby)
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)
+	_show_screen(Screen.MATCH)
+
+
+func _on_reconnecting() -> void:
+	if _match_scene != null:
+		_match_scene.show_reconnecting()
 	_show_screen(Screen.MATCH)
 
 
