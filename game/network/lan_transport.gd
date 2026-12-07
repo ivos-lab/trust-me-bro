@@ -40,11 +40,18 @@ var _is_rejoining: bool = false
 var _rejoin_retry_left: float = 0.0
 # Counts the whole rejoin window; LobbyRules.DROP_GRACE_SEC after the drop, the phone gives up.
 var _rejoin_elapsed: float = 0.0
+# Client side, for a host handover: the last state this phone synced, and whether it is next in line to host.
+var _handover_state: LobbyState = null
+var _is_handover_candidate: bool = false
+# Client side: the secret role table. Only the phone next in line to host holds it, and it is never shown.
+var _role_backup: Dictionary[StringName, RoleRules.Role] = {}
 # Maps admitted ENet peer IDs -> player IDs so broadcasts never reach unadmitted peers.
 var _peer_to_player: Dictionary[int, StringName] = {}
 var _reject_timers: Dictionary[int, float] = {}
 # Host side: seconds left before a Dropped seat becomes Out. Keyed by player ID because peer IDs change on reconnect.
 var _drop_timers: Dictionary[StringName, float] = {}
+# Host side: the player who currently holds the role table backup.
+var _backup_holder: StringName = &""
 # Host-only secret role map; never serialized into LobbyState or broadcast to peers.
 var _match_roles: Dictionary[StringName, RoleRules.Role] = {}
 
@@ -150,8 +157,10 @@ func select_color(color_id: StringName) -> void:
 
 func leave_lobby() -> void:
 	var was_active: bool = _is_joined or _is_connecting or _is_rejoining
+	var was_in_match: bool = _state != null and _state.status == LobbyState.Status.IN_MATCH
 	_stop_rejoin()
-	if _is_host and _peer != null:
+	# A host leaving a running match just disappears, so the clients start a handover instead of closing.
+	if _is_host and _peer != null and not was_in_match:
 		for peer_id: int in _get_connected_client_peers():
 			notify_lobby_closed.rpc_id(peer_id, HOST_LEFT_REASON)
 		if _peer.host != null:
@@ -183,6 +192,7 @@ func start_match() -> void:
 		var peer_role: RoleRules.Role = _match_roles.get(peer_player_id, RoleRules.Role.NONE)
 		if RoleRules.is_valid_assigned_role(peer_role):
 			notify_match_started.rpc_id(peer_id, snapshot, int(peer_role))
+	_sync_role_backup()
 	match_started.emit(_state.duplicate_state(), _match_roles[_local_id])
 
 
@@ -232,6 +242,7 @@ func _on_peer_disconnected(p_peer_id: int) -> void:
 	elif LobbyRules.drop_player(_state, player_id):
 		_drop_timers[player_id] = LobbyRules.DROP_GRACE_SEC
 
+	_sync_role_backup()
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
 
@@ -290,6 +301,7 @@ func _tick_drop_timers(delta: float) -> void:
 func _expire_seat(p_player_id: StringName) -> void:
 	if _state == null or not LobbyRules.expire_drop(_state, p_player_id):
 		return
+	_sync_role_backup()
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
 	if LobbyRules.get_match_outcome(_state, _match_roles) == LobbyRules.MatchOutcome.CITIZENS_WIN:
@@ -302,6 +314,36 @@ func _end_match(p_reason: StringName) -> void:
 	if _peer != null and _peer.host != null:
 		_peer.host.flush()
 	match_ended.emit(p_reason)
+
+
+func _find_peer_of(p_player_id: StringName) -> int:
+	for peer_id: int in _peer_to_player.keys():
+		if peer_id != 1 and _peer_to_player[peer_id] == p_player_id:
+			return peer_id
+	return -1
+
+
+# Keeps exactly one phone, the next host, holding the secret role table so a handover can keep judging the match.
+func _sync_role_backup() -> void:
+	if not _is_host or _state == null or _match_roles.is_empty():
+		return
+	var next_host: StringName = LobbyRules.pick_next_host(_state)
+	if next_host == _backup_holder:
+		return
+
+	var old_peer: int = _find_peer_of(_backup_holder)
+	if old_peer > 0:
+		discard_role_backup.rpc_id(old_peer)
+	_backup_holder = &""
+
+	var next_peer: int = _find_peer_of(next_host)
+	if next_peer <= 0:
+		return
+	var serialized: Dictionary = {}
+	for player_id: StringName in _match_roles.keys():
+		serialized[String(player_id)] = int(_match_roles[player_id])
+	receive_role_backup.rpc_id(next_peer, serialized)
+	_backup_holder = next_host
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -337,6 +379,7 @@ func request_join(submitted_code: String, player_id: StringName, display_name: S
 		_drop_timers.erase(StringName(rejoin_check.value))
 
 	accept_join.rpc_id(sender, _state.to_dict())
+	_sync_role_backup()
 	_broadcast_state(sender)
 	lobby_updated.emit(_state.duplicate_state())
 
@@ -373,6 +416,10 @@ func _on_discovery_host_found(host_ip: String, port: int) -> void:
 
 func _on_discovery_timed_out() -> void:
 	if _is_connecting and not _is_host:
+		# Nobody answered to the lobby code. A phone that is next in line then stops waiting and hosts itself.
+		if _is_rejoining and _is_handover_candidate:
+			_become_host()
+			return
 		_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
 
 
@@ -404,12 +451,16 @@ func _on_host_disconnected() -> void:
 		return
 	var was_joined: bool = _is_joined
 	# Read before _cleanup() wipes _state: only a match in progress is worth coming back to.
-	var was_in_match: bool = _state != null and _state.status == LobbyState.Status.IN_MATCH
+	var last_state: LobbyState = _state
+	var was_in_match: bool = last_state != null and last_state.status == LobbyState.Status.IN_MATCH
 	_cleanup()
 	if _is_rejoining:
 		# A retry attempt lost the host; the retry timer tries again.
 		return
 	if was_joined and was_in_match and not _rejoin_code.is_empty():
+		_handover_state = last_state
+		# A phone cannot tell its own drop from the host leaving, so the next host only takes over after nobody answers.
+		_is_handover_candidate = LobbyRules.pick_next_host(last_state) == _local_id and not _role_backup.is_empty()
 		_start_rejoin()
 	elif was_joined:
 		lobby_closed.emit(HOST_LEFT_REASON)
@@ -431,6 +482,47 @@ func _stop_rejoin() -> void:
 	_rejoin_name = ""
 	_rejoin_retry_left = 0.0
 	_rejoin_elapsed = 0.0
+	_handover_state = null
+	_is_handover_candidate = false
+	_role_backup.clear()
+
+
+# The next host: opens a new server for the running match under the same lobby code, then waits for the others.
+func _become_host() -> void:
+	var last_state: LobbyState = _handover_state
+	var roles: Dictionary[StringName, RoleRules.Role] = _role_backup.duplicate()
+	_stop_rejoin()
+	_cleanup()
+
+	var enet: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	if last_state == null or enet.create_server(ENET_PORT, MAX_ENET_PEERS) != OK:
+		lobby_closed.emit(MATCH_LOST_REASON)
+		return
+	_peer = enet
+	multiplayer.multiplayer_peer = _peer
+
+	_state = last_state
+	if not LobbyRules.take_over_host(_state, _local_id):
+		_cleanup()
+		lobby_closed.emit(MATCH_LOST_REASON)
+		return
+
+	_is_host = true
+	_is_joined = true
+	_peer_to_player = {1: _local_id}
+	_match_roles = roles
+	if not _discovery.start_host(_state.lobby_code, ENET_PORT):
+		_host_notice = "Auto-discovery unavailable. Share Host LAN IP"
+	for player: PlayerInfo in _state.players:
+		if player.connection_state == PlayerInfo.ConnectionState.DROPPED:
+			_drop_timers[player.id] = LobbyRules.DROP_GRACE_SEC
+	lobby_updated.emit(_state.duplicate_state())
+
+
+# shortcut: debug-only; a real drop comes from the network. Remove with NetworkManager.debug_drop_connection.
+func debug_drop_connection() -> void:
+	if _peer != null and not _is_host:
+		_peer.disconnect_peer(1)
 
 
 func _tick_rejoin(delta: float) -> void:
@@ -458,6 +550,10 @@ func accept_join(state_dict: Dictionary) -> void:
 	_rejoin_code = _pending_code
 	_rejoin_name = _pending_name
 	_rejoin_elapsed = 0.0
+	_handover_state = null
+	_is_handover_candidate = false
+	# The host re-sends the role table right after this if this phone is still next in line.
+	_role_backup.clear()
 	_state = LobbyState.from_dict(state_dict)
 	lobby_joined.emit(_state.duplicate_state())
 
@@ -486,6 +582,24 @@ func notify_match_started(state_dict: Dictionary, assigned_role: int) -> void:
 func notify_match_ended(reason: StringName) -> void:
 	if not _is_host and _is_joined:
 		match_ended.emit(reason)
+
+
+# Holds the role table in memory only; nothing shows it.
+@rpc("authority", "call_remote", "reliable")
+func receive_role_backup(serialized_roles: Dictionary) -> void:
+	if _is_host or not _is_joined:
+		return
+	_role_backup.clear()
+	for raw_id: Variant in serialized_roles.keys():
+		var role: int = int(serialized_roles[raw_id])
+		if RoleRules.is_valid_assigned_role(role):
+			_role_backup[StringName(str(raw_id))] = role as RoleRules.Role
+
+
+@rpc("authority", "call_remote", "reliable")
+func discard_role_backup() -> void:
+	if not _is_host:
+		_role_backup.clear()
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -518,6 +632,7 @@ func _cleanup() -> void:
 	_peer_to_player.clear()
 	_reject_timers.clear()
 	_drop_timers.clear()
+	_backup_holder = &""
 	_match_roles.clear()
 
 

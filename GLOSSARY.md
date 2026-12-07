@@ -72,6 +72,10 @@ _Avoid_: disconnected, lagged
 A player whose grace period ran out, or who left on purpose. Out is final for that match: the seat never comes back.
 _Avoid_: kicked, eliminated
 
+**Host handover**:
+When the host's phone drops, the first connected player in join order becomes the new host and the match goes on under the same lobby code. The old host is Dropped like any other player.
+_Avoid_: host migration, failover
+
 ## Posts
 **Factuality**:
 Whether a post is true, false or lacks evidence, as written in the situation's data. Players never see it directly; checks and results are how they find it out. Only the host reads it.

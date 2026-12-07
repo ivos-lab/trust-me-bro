@@ -8,7 +8,7 @@ Keep interactive behavior here even if its scene uses `Control` nodes. Put gener
 
 ```text
 gameplay/
-├── lobby/          Node-free lobby state and rules: seats and drop grace
+├── lobby/          Node-free lobby state and rules: seats, drop grace, host handover
 ├── player/         Reusable player scene and behavior
 ├── npcs/           NPC scenes and behavior, if present
 └── interactables/  Reusable interactive objects, if present
