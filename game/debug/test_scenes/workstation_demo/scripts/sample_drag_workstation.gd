@@ -3,7 +3,7 @@ extends Workstation
 
 ## Sample client-side workstation for the debug demo.
 ##
-## Placeholder activity: drag the post card onto the records tray. A drop inside the tray
+## Check opens the post list. Placeholder activity: drag the post card onto the records tray. A drop inside the tray
 ## finishes the activity; a drop anywhere else sends the card back to its start.
 
 const SNAP_BACK_SEC := 0.2
@@ -13,15 +13,13 @@ const RESULT_COLORS := {
 	WorkstationResult.ResultType.RED: Color(0.95, 0.45, 0.45),
 }
 
-## The post the Check button asks for. The parent sets it, standing in for the feed or a picker.
-var selected_post_id: StringName
-
 var _is_dragging := false
 var _card_start_position := Vector2.ZERO
 
 @onready var _open_button: Button = %OpenButton
 @onready var _message_label: Label = %MessageLabel
 @onready var _workstation_canvas: CanvasLayer = %WorkstationCanvas
+@onready var _activity_panel: Control = $WorkstationCanvas/ActivityPanel
 @onready var _post_label: Label = %PostLabel
 @onready var _hint_label: Label = %HintLabel
 @onready var _drop_zone: Panel = %DropZone
@@ -34,9 +32,9 @@ func _ready() -> void:
 	# An opaque panel, so the map behind the activity does not show through it.
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color(0.16, 0.16, 0.18)
-	($WorkstationCanvas/ActivityPanel as Control).add_theme_stylebox_override("panel", panel_style)
+	_activity_panel.add_theme_stylebox_override("panel", panel_style)
 	_card_start_position = _post_card.position
-	_open_button.pressed.connect(func() -> void: request_check(selected_post_id))
+	_open_button.pressed.connect(_on_open_pressed)
 	_close_button.pressed.connect(cancel_check)
 	_post_card.gui_input.connect(_on_card_gui_input)
 	_workstation_canvas.visible = false
@@ -51,6 +49,7 @@ func open_activity(p_post_label: String) -> void:
 	_reset_card()
 	_set_drag_controls_visible(true)
 	_open_button.visible = false
+	_activity_panel.visible = true
 	_workstation_canvas.visible = true
 
 
@@ -72,7 +71,20 @@ func close_activity() -> void:
 
 
 func show_refusal(p_message: String) -> void:
+	close_activity()
 	_message_label.text = p_message
+
+
+func _on_open_pressed() -> void:
+	_message_label.text = ""
+	_open_button.visible = false
+	_activity_panel.visible = false
+	_workstation_canvas.visible = true
+	open_post_list()
+
+
+func _on_post_list_cancelled() -> void:
+	close_activity()
 
 
 # Touch arrives as emulated mouse events, so one handler covers finger and mouse.

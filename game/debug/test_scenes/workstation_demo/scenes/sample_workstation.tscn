@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cv4b2877mgplj" path="res://debug/test_scenes/workstation_demo/scripts/sample_workstation.gd" id="1_wcttg"]
 [ext_resource type="Texture2D" uid="uid://c8m7np4kog7yc" path="res://icon.svg" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://c847204yxe8ab" path="res://gameplay/workstations/post_list.tscn" id="3_post_list"]
 
 [node name="SampleWorkstation" type="Node2D" unique_id=1599742230]
 script = ExtResource("1_wcttg")
@@ -93,3 +94,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "Close"
+
+[node name="PostList" parent="WorkstationCanvas" instance=ExtResource("3_post_list")]
+unique_name_in_owner = true
+visible = false

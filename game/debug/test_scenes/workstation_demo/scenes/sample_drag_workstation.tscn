@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://debug/test_scenes/workstation_demo/scripts/sample_drag_workstation.gd" id="1_drag"]
 [ext_resource type="Texture2D" uid="uid://c8m7np4kog7yc" path="res://icon.svg" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://c847204yxe8ab" path="res://gameplay/workstations/post_list.tscn" id="3_post_list"]
 
 [node name="SampleDragWorkstation" type="Node2D" unique_id=1418052377]
 script = ExtResource("1_drag")
@@ -118,3 +119,7 @@ offset_top = 364.0
 offset_right = 404.0
 offset_bottom = 408.0
 text = "Close"
+
+[node name="PostList" parent="WorkstationCanvas" instance=ExtResource("3_post_list")]
+unique_name_in_owner = true
+visible = false

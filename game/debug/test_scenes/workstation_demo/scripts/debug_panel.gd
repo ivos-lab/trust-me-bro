@@ -3,9 +3,8 @@ extends CanvasLayer
 
 ## Reusable debug overlay for workstation test scenes.
 ##
-## Displays the selected post, active host state, host trigger buttons, and per-class logs.
+## Displays the posts on offer, active host state, and per-class logs.
 
-signal next_post_pressed
 
 const CLASS_COLORS := {
 	"PostResource": "#93c5fd",
@@ -19,14 +18,12 @@ const CLASS_COLORS := {
 @onready var _drawer_panel: PanelContainer = %DrawerPanel
 @onready var _post_info_label: Label = %PostInfoLabel
 @onready var _state_label: Label = %StateLabel
-@onready var _next_post_button: Button = %NextPostButton
 @onready var _clear_log_button: Button = %ClearLogButton
 @onready var _log_view: RichTextLabel = %LogView
 
 
 func _ready() -> void:
 	_toggle_button.pressed.connect(_on_toggle_pressed)
-	_next_post_button.pressed.connect(func() -> void: next_post_pressed.emit())
 	_clear_log_button.pressed.connect(clear_log)
 
 

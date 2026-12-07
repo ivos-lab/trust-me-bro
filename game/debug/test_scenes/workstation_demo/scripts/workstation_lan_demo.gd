@@ -8,13 +8,13 @@ extends Node
 ## windows only register their workstations with WorkstationSync.
 
 const SITUATION_PATH := "res://data/situations/resources/lunaria_outbreak.tres"
+const SAVED_POST_COUNT := 2
 const LOCAL_HOST_IP := "127.0.0.1"
 # How often the host redraws who is checking what.
 const HOST_REFRESH_SEC := 0.25
 
 var _state: WorkstationState  # Host only.
 var _posts: Array[PostResource] = []
-var _post_index := 0
 var _match_started_msec := 0
 var _display_name_by_player_id: Dictionary[StringName, String] = {}
 var _is_host := false
@@ -40,14 +40,13 @@ func _ready() -> void:
 		workstation.activity_finished.connect(_on_activity_finished)
 		workstation.check_cancelled.connect(_on_check_cancelled)
 		workstation.visible = false
-	_select_current_post()
+	_give_post_options()
 
 	NetworkManager.lobby_created.connect(_on_lobby_created)
 	NetworkManager.lobby_joined.connect(_on_lobby_joined)
 	NetworkManager.lobby_updated.connect(_on_lobby_updated)
 	NetworkManager.join_failed.connect(_on_join_failed)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
-	_debug_panel.next_post_pressed.connect(_on_next_post_pressed)
 
 	_set_window_title("not connected")
 	_refresh_debug_info()
@@ -152,21 +151,13 @@ func _on_check_cancelled(p_workstation_id: StringName) -> void:
 
 # --- Debug panel ---
 
-func _on_next_post_pressed() -> void:
-	_post_index = (_post_index + 1) % _posts.size()
-	_select_current_post()
-	_refresh_debug_info()
-
-
 func _refresh_debug_info() -> void:
-	var post := _current_post()
-	var post_text := 'Selected post: %s\n%s: "%s"' % [post.id, post.source, post.text]
 	if not _is_host:
-		_debug_panel.update_info(post_text, "Only the host sees factuality and active checks.")
+		_debug_panel.update_info(
+			_describe_posts(false), "Only the host sees factuality and active checks."
+		)
 		return
 
-	var factuality_name: String = PostResource.Factuality.keys()[post.factuality]
-	post_text += "\nHost factuality: %s" % [factuality_name]
 	var lines: Array[String] = ["Active checks (host):"]
 	for player_id: StringName in _display_name_by_player_id:
 		var post_id := _state.get_post_id_checked_by(player_id)
@@ -174,7 +165,7 @@ func _refresh_debug_info() -> void:
 			post_id, _state.get_workstation_id_used_by(player_id)
 		]
 		lines.append("  %s: %s" % [_display_name_by_player_id[player_id], active])
-	_debug_panel.update_info(post_text, "\n".join(lines))
+	_debug_panel.update_info(_describe_posts(true), "\n".join(lines))
 
 
 # --- Helpers ---
@@ -255,16 +246,28 @@ func _load_sample_posts() -> Array[PostResource]:
 	return picked
 
 
-func _current_post() -> PostResource:
-	return _posts[_post_index]
-
-
 func _get_match_time() -> float:
 	return (Time.get_ticks_msec() - _match_started_msec) / 1000.0
 
 
-## Stands in for the feed: every workstation's Check button asks for the selected post.
-func _select_current_post() -> void:
-	var post_id := _current_post().id
-	_sample_workstation.selected_post_id = post_id
-	_drag_workstation.selected_post_id = post_id
+## Stands in for the feed and saved posts: every post is offered, and the first
+## SAVED_POST_COUNT count as saved. Built from public fields only, never factuality.
+func _give_post_options() -> void:
+	var options: Array[PostOption] = []
+	for index: int in _posts.size():
+		var post := _posts[index]
+		var label := '%s: "%s"' % [post.source, post.text]
+		options.append(PostOption.new(post.id, label, index < SAVED_POST_COUNT))
+	for workstation: Workstation in _get_workstations():
+		workstation.set_post_options(options)
+
+
+## One line per post for the debug panel. Factuality is shown only when p_show_factuality.
+func _describe_posts(p_show_factuality: bool) -> String:
+	var lines: Array[String] = ["Posts on offer (first %d saved):" % SAVED_POST_COUNT]
+	for post: PostResource in _posts:
+		var line := '  %s · %s: "%s"' % [post.id, post.source, post.text]
+		if p_show_factuality:
+			line += " · %s" % PostResource.Factuality.keys()[post.factuality]
+		lines.append(line)
+	return "\n".join(lines)

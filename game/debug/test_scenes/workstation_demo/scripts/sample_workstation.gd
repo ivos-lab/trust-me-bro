@@ -3,7 +3,8 @@ extends Workstation
 
 ## Sample client-side workstation for the debug demo.
 ##
-## Uses a touch hold-to-scan bar as a placeholder activity and reports actions up to the host.
+## Check opens the post list; picking a post starts a touch hold-to-scan bar as a placeholder
+## activity. Reports actions up to the host.
 
 # Short enough to feel responsive during testing while still requiring a deliberate hold.
 const HOLD_DURATION_SEC := 1.5
@@ -13,15 +14,13 @@ const RESULT_COLORS := {
 	WorkstationResult.ResultType.RED: Color(0.95, 0.45, 0.45),
 }
 
-## The post the Check button asks for. The parent sets it, standing in for the feed or a picker.
-var selected_post_id: StringName
-
 var _is_holding := false
 var _held_seconds := 0.0
 
 @onready var _open_button: Button = %OpenButton
 @onready var _message_label: Label = %MessageLabel
 @onready var _workstation_canvas: CanvasLayer = %WorkstationCanvas
+@onready var _activity_panel: Control = $WorkstationCanvas/ActivityPanel
 @onready var _post_label: Label = %PostLabel
 @onready var _scan_hint_label: Label = %ScanHintLabel
 @onready var _scan_bar: ProgressBar = %ScanBar
@@ -34,10 +33,10 @@ func _ready() -> void:
 	# An opaque panel, so the map behind the activity does not show through it.
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color(0.16, 0.16, 0.18)
-	($WorkstationCanvas/ActivityPanel as Control).add_theme_stylebox_override("panel", panel_style)
+	_activity_panel.add_theme_stylebox_override("panel", panel_style)
 	set_process(false)
 	_scan_bar.max_value = HOLD_DURATION_SEC
-	_open_button.pressed.connect(func() -> void: request_check(selected_post_id))
+	_open_button.pressed.connect(_on_open_pressed)
 	_hold_button.button_down.connect(_on_hold_pressed)
 	_hold_button.button_up.connect(_on_hold_released)
 	_close_button.pressed.connect(cancel_check)
@@ -64,6 +63,7 @@ func open_activity(p_post_label: String) -> void:
 	_result_label.remove_theme_color_override("font_color")
 	_set_scan_controls_visible(true)
 	_open_button.visible = false
+	_activity_panel.visible = true
 	_workstation_canvas.visible = true
 
 
@@ -86,7 +86,20 @@ func close_activity() -> void:
 
 
 func show_refusal(p_message: String) -> void:
+	close_activity()
 	_message_label.text = p_message
+
+
+func _on_open_pressed() -> void:
+	_message_label.text = ""
+	_open_button.visible = false
+	_activity_panel.visible = false
+	_workstation_canvas.visible = true
+	open_post_list()
+
+
+func _on_post_list_cancelled() -> void:
+	close_activity()
 
 
 func _on_hold_pressed() -> void:
