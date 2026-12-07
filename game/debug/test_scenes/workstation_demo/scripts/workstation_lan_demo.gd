@@ -48,7 +48,6 @@ func _ready() -> void:
 	NetworkManager.join_failed.connect(_on_join_failed)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
 	_debug_panel.next_post_pressed.connect(_on_next_post_pressed)
-	_debug_panel.close_post_pressed.connect(_on_close_post_pressed)
 
 	_set_window_title("not connected")
 	_refresh_debug_info()
@@ -86,7 +85,6 @@ func _on_lobby_created(p_state: LobbyState) -> void:
 	for workstation: Workstation in _get_workstations():
 		checks.append(SampleCheck.new(workstation.workstation_id))
 	_state = WorkstationState.new(checks, _posts)
-	_state.post_closed.connect(_on_post_closed)
 	_sync.setup_host(_state, _get_match_time)
 	_enter_lobby(p_state, "HOST")
 
@@ -152,25 +150,11 @@ func _on_check_cancelled(p_workstation_id: StringName) -> void:
 	_debug_panel.append_log("Workstation", 'check_cancelled(&"%s") -> host' % p_workstation_id)
 
 
-func _on_post_closed(p_post_id: StringName, p_player_ids: Array[StringName]) -> void:
-	_debug_panel.append_log(
-		"WorkstationState", "post_closed(%s), was checking: %s" % [p_post_id, p_player_ids]
-	)
-
-
 # --- Debug panel ---
 
 func _on_next_post_pressed() -> void:
 	_post_index = (_post_index + 1) % _posts.size()
 	_select_current_post()
-	_refresh_debug_info()
-
-
-func _on_close_post_pressed() -> void:
-	if not _is_host:
-		_debug_panel.append_log("Lobby", "Only the host can close a post.")
-		return
-	_state.close_post(_current_post().id)
 	_refresh_debug_info()
 
 
@@ -181,9 +165,8 @@ func _refresh_debug_info() -> void:
 		_debug_panel.update_info(post_text, "Only the host sees factuality and active checks.")
 		return
 
-	var status := "CLOSED" if post.is_closed else "OPEN"
 	var factuality_name: String = PostResource.Factuality.keys()[post.factuality]
-	post_text += "\nHost factuality: %s · %s" % [factuality_name, status]
+	post_text += "\nHost factuality: %s" % [factuality_name]
 	var lines: Array[String] = ["Active checks (host):"]
 	for player_id: StringName in _display_name_by_player_id:
 		var post_id := _state.get_post_id_checked_by(player_id)

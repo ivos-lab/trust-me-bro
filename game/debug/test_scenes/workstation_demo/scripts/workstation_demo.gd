@@ -28,7 +28,6 @@ func _ready() -> void:
 	for workstation: Workstation in workstations:
 		checks.append(SampleCheck.new(workstation.workstation_id))
 	_state = WorkstationState.new(checks, _posts)
-	_state.post_closed.connect(_on_post_closed)
 
 	_sync = WorkstationSync.new()
 	_sync.name = "WorkstationSync"
@@ -43,7 +42,6 @@ func _ready() -> void:
 	_select_current_post()
 
 	_debug_panel.next_post_pressed.connect(_on_next_post_pressed)
-	_debug_panel.close_post_pressed.connect(_on_close_post_pressed)
 
 	_refresh_debug_info()
 	_log_current_post()
@@ -70,11 +68,6 @@ func _on_check_cancelled(p_workstation_id: StringName) -> void:
 	_log_sync("request_cancel")
 
 
-func _on_post_closed(p_post_id: StringName, p_player_ids: Array[StringName]) -> void:
-	_debug_panel.append_log(
-		"WorkstationState",
-		"signal post_closed(post_id=%s, player_ids=%s)" % [p_post_id, p_player_ids]
-	)
 
 
 func _on_next_post_pressed() -> void:
@@ -82,13 +75,6 @@ func _on_next_post_pressed() -> void:
 	_select_current_post()
 	_refresh_debug_info()
 	_log_current_post()
-
-
-func _on_close_post_pressed() -> void:
-	var post := _current_post()
-	_debug_panel.append_log("WorkstationState", "close_post(%s)" % post.id)
-	_state.close_post(post.id)
-	_refresh_debug_info()
 
 
 func _load_sample_posts() -> Array[PostResource]:
@@ -112,10 +98,9 @@ func _refresh_debug_info() -> void:
 	var post := _current_post()
 	var segment_name: String = SituationSegmentResource.Segment.keys()[post.segment]
 	var factuality_name: String = PostResource.Factuality.keys()[post.factuality]
-	var status := "CLOSED" if post.is_closed else "OPEN"
 	var post_text := (
-		"Post: %s (%s)\nSource: %s · Segment: %s\nText: \"%s\"\nHost factuality: %s"
-		% [post.id, status, post.source, segment_name, post.text, factuality_name]
+		"Post: %s\nSource: %s · Segment: %s\nText: \"%s\"\nHost factuality: %s"
+		% [post.id, post.source, segment_name, post.text, factuality_name]
 	)
 
 	var active_post := _state.get_post_id_checked_by(PLAYER_ID)

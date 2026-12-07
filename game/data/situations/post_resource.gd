@@ -17,4 +17,3 @@ enum Factuality {
 ### Used for the workstation checks
 
 var id: StringName
-var is_closed := false

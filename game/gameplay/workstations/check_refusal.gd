@@ -2,11 +2,10 @@ class_name CheckRefusal
 
 ## Explains why the host refused to start a check, with the line the player sees.
 
-enum Reason { POST_MISSING, POST_CLOSED, WORKSTATION_UNKNOWN }
+enum Reason { POST_MISSING, WORKSTATION_UNKNOWN }
 
 const MESSAGES := {
 	Reason.POST_MISSING: "This post is no longer in the feed.",
-	Reason.POST_CLOSED: "This post already has a verdict.",
 	Reason.WORKSTATION_UNKNOWN: "This workstation isn't working right now.",
 }
 
