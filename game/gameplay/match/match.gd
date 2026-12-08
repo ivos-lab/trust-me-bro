@@ -12,7 +12,7 @@ var match_state: MatchState = null
 @onready var _lobby_code_label: Label = $HUD/Root/Margin/RootBox/MatchLobbyCodeLabel
 @onready var _player_grid: GridContainer = $HUD/Root/Margin/RootBox/MatchPlayerGrid
 @onready var _leave_button: Button = $HUD/Root/Margin/RootBox/MatchLeaveButton
-
+@onready var _match_timer_label: MatchTimerLabel = %MatchTimerLabel
 
 func _ready() -> void:
 	_leave_button.pressed.connect(leave_requested.emit)

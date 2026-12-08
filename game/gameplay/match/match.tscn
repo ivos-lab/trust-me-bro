@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dw7nr83ij1xk4" path="res://gameplay/match/match.gd" id="1_mg30v"]
 [ext_resource type="PackedScene" uid="uid://c748tm4se7ddh" path="res://ui/widgets/player_seat_card.tscn" id="2_6v3fu"]
+[ext_resource type="PackedScene" uid="uid://q1ncca4f25pd" path="res://ui/widgets/match_timer_label.tscn" id="3_4jm0m"]
 
 [node name="Match" type="Node" unique_id=684164606]
 script = ExtResource("1_mg30v")
@@ -83,6 +84,10 @@ layout_mode = 2
 size_flags_vertical = 1
 preview_color_id = &"orange"
 preview_text = "Player 6"
+
+[node name="MatchTimerLabel" parent="HUD/Root/Margin/RootBox" unique_id=1985476034 instance=ExtResource("3_4jm0m")]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="MatchLeaveButton" type="Button" parent="HUD/Root/Margin/RootBox" unique_id=1275323316]
 custom_minimum_size = Vector2(220, 58)
