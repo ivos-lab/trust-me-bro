@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b6pu6cb0wnwts" path="res://ui/menus/lobby_screen.tscn" id="3_3wy1v"]
 [ext_resource type="PackedScene" uid="uid://cjw24tldnc83u" path="res://ui/menus/play_hub.tscn" id="3_c651c"]
 [ext_resource type="PackedScene" uid="uid://dky0tpxk1bwd" path="res://ui/menus/role_reveal.tscn" id="5_3wy1v"]
+[ext_resource type="PackedScene" path="res://ui/menus/match_end_screen.tscn" id="6_endsc"]
 
 [node name="Main" type="Node" unique_id=588075072]
 script = ExtResource("1_xwkvk")
@@ -21,4 +22,8 @@ visible = false
 visible = false
 
 [node name="RoleReveal" parent="UILayer" unique_id=1867328928 instance=ExtResource("5_3wy1v")]
+visible = false
+
+[node name="MatchEndScreen" parent="UILayer" instance=ExtResource("6_endsc")]
+unique_name_in_owner = true
 visible = false

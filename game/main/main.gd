@@ -7,12 +7,10 @@ enum Screen {
 	LOBBY,
 	ROLE_REVEAL,
 	MATCH,
+	MATCH_END,
 }
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
-const MATCH_END_MESSAGES: Dictionary[StringName, String] = {
-	LobbyRules.END_REASON_PEDDLER_OUT: "The Peddler is out. Citizens win!",
-}
 
 var _match_state: MatchState = null
 var _match_scene: Match = null
@@ -21,6 +19,7 @@ var _match_scene: Match = null
 @onready var _play_hub: PlayHub = $UILayer/PlayHub
 @onready var _lobby_screen: LobbyScreen = $UILayer/LobbyScreen
 @onready var _role_reveal: RoleReveal = $UILayer/RoleReveal
+@onready var _match_end_screen: MatchEndScreen = %MatchEndScreen
 
 
 func _ready() -> void:
@@ -35,6 +34,7 @@ func _ready() -> void:
 	_lobby_screen.start_match_requested.connect(NetworkManager.start_match)
 	_lobby_screen.color_selected.connect(NetworkManager.select_color)
 	_role_reveal.continue_requested.connect(_on_role_reveal_continue)
+	_match_end_screen.return_to_menu_requested.connect(_on_match_end_return)
 
 	NetworkManager.lobby_created.connect(_on_lobby_entered)
 	NetworkManager.lobby_joined.connect(_on_lobby_entered)
@@ -60,6 +60,7 @@ func _show_screen(screen: Screen) -> void:
 	_play_hub.visible = screen == Screen.PLAY_HUB
 	_lobby_screen.visible = screen == Screen.LOBBY
 	_role_reveal.visible = screen == Screen.ROLE_REVEAL
+	_match_end_screen.visible = screen == Screen.MATCH_END
 
 
 func _update_lobby_screen(state: LobbyState) -> void:
@@ -134,11 +135,17 @@ func _on_role_reveal_continue() -> void:
 	_show_screen(Screen.MATCH)
 
 
-# shortcut: plain message until the real end-of-match screen exists.
 func _on_match_ended(reason: StringName) -> void:
-	# Leaving first, because closing the lobby clears the menu message.
-	NetworkManager.leave_lobby()
-	_main_menu.show_message(MATCH_END_MESSAGES.get(reason, "The match ended"))
+	# Transport owns closing the peer after flushing notify_match_ended to clients.
+	_teardown_match_scene()
+	_match_state = null
+	_match_end_screen.show_result(reason)
+	_show_screen(Screen.MATCH_END)
+
+
+func _on_match_end_return() -> void:
+	_main_menu.clear_message()
+	_show_screen(Screen.MAIN_MENU)
 
 
 func _on_reconnecting() -> void:
