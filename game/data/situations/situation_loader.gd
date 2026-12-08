@@ -28,8 +28,10 @@ static func pick_situation_id(topic_id: StringName) -> StringName:
 # missing, is not a situation, or has a broken field.
 static func load_situation(topic_id: StringName) -> SituationResource: 
 	var situation_id: StringName = pick_situation_id(topic_id)
-	var situation_path: String = RESOURCE_DIR + topic_id + "/" + situation_id + ".tres"
+	if situation_id.is_empty():
+		return null
 
+	var situation_path: String = RESOURCE_DIR + topic_id + "/" + situation_id + ".tres"
 	if not ResourceLoader.exists(situation_path):
 		push_error("Couldn't find file path " + situation_path)
 		return null
