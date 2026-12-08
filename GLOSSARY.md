@@ -73,7 +73,7 @@ A player whose grace period ran out, or who left on purpose. Out is final for th
 _Avoid_: kicked, eliminated
 
 **Host handover**:
-When the host's phone drops, the first connected player in join order becomes the new host and the match goes on under the same lobby code. The old host is Dropped like any other player.
+When the host's phone drops, the first connected player in join order becomes the new host and the match goes on under the same lobby code. The old host is Dropped like any other player and never gets hosting back. A host that loses every client at once steps down the same way, because its own network is the likely cause.
 _Avoid_: host migration, failover
 
 ## Posts

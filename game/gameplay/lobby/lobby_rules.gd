@@ -336,6 +336,18 @@ static func pick_next_host(p_state: LobbyState) -> StringName:
 	return &""
 
 
+## Says whether the host is the only seat still Connected in a running match. A host that loses every client
+## at once has lost its own network, so it gives up hosting. In the lobby a leaving player just frees a seat.
+static func is_host_alone(p_state: LobbyState) -> bool:
+	if p_state == null or p_state.status != LobbyState.Status.IN_MATCH:
+		return false
+
+	for player: PlayerInfo in p_state.players:
+		if player.id != p_state.host_id and player.connection_state == PlayerInfo.ConnectionState.CONNECTED:
+			return false
+	return true
+
+
 ## Makes p_new_host_id the host of a running match. Every other seat that was connected becomes Dropped,
 ## because their phones still have to find the new host. Returns false when the seat cannot host.
 static func take_over_host(p_state: LobbyState, p_new_host_id: StringName) -> bool:

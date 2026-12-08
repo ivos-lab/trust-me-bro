@@ -242,9 +242,32 @@ func _on_peer_disconnected(p_peer_id: int) -> void:
 	elif LobbyRules.drop_player(_state, player_id):
 		_drop_timers[player_id] = LobbyRules.DROP_GRACE_SEC
 
+	# Nobody is left to tell, and the host's own network is the likely cause.
+	if LobbyRules.is_host_alone(_state):
+		# Stop answering the lobby code now, so no phone is sent to a host that is about to close.
+		_discovery.stop()
+		_step_down.call_deferred()
+		return
+
 	_sync_role_backup()
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
+
+
+# The host lost every client at once, so it gives up hosting for good: the next host takes over under the same
+# lobby code, and this phone comes back through the normal rejoin as a Dropped seat. Deferred, because it
+# closes the peer that is still emitting the disconnect.
+func _step_down() -> void:
+	if not _is_host or _state == null or not LobbyRules.is_host_alone(_state):
+		return
+	var host_seat: PlayerInfo = _state.find_player(_local_id)
+	if host_seat == null:
+		return
+	_rejoin_code = _state.lobby_code
+	_rejoin_name = host_seat.display_name
+	# _cleanup() also wipes the role table, so a phone that is no longer host holds no one else's role.
+	_cleanup()
+	_start_rejoin()
 
 
 func _get_connected_client_peers(exclude_peer: int = -1) -> Array[int]:
