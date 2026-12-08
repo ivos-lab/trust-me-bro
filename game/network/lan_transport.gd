@@ -11,6 +11,8 @@ const MAX_ENET_PEERS: int = 16
 const CONNECT_TIMEOUT_SEC: float = 5.0
 # Gives reliable rejection RPCs time to flush before the host disconnects an unadmitted peer.
 const REJECT_DISCONNECT_SEC: float = 1.0
+# Keeps the host peer open briefly after match end so reliable notify_match_ended RPCs reach clients instead of triggering handover.
+const MATCH_END_FLUSH_SEC := 3.0
 # Spaces the attempts so a phone that returns before the host notices its drop (seat still Connected) is refused once and accepted on a later try.
 const REJOIN_RETRY_SEC: float = 1.0
 # A rejoin attempt that gets no answer gives up fast, so one dead host cannot use up the whole grace window.
@@ -56,6 +58,9 @@ var _drop_timers: Dictionary[StringName, float] = {}
 var _backup_holder: StringName = &""
 # Host-only secret role map; never serialized into LobbyState or broadcast to peers.
 var _match_roles: Dictionary[StringName, RoleRules.Role] = {}
+# Host side: holds the peer open after match end until clients disconnect or MATCH_END_FLUSH_SEC runs out.
+var _is_ending_match := false
+var _match_end_close_left := 0.0
 
 
 func _ready() -> void:
@@ -76,6 +81,9 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	_discovery.poll(delta)
 	if _is_host:
+		if _is_ending_match:
+			_tick_match_end_close(delta)
+			return
 		_tick_reject_timers(delta)
 		_tick_drop_timers(delta)
 	else:
@@ -238,6 +246,9 @@ func _on_peer_disconnected(p_peer_id: int) -> void:
 
 	var player_id: StringName = _peer_to_player[p_peer_id]
 	_peer_to_player.erase(p_peer_id)
+	if _is_ending_match:
+		# Defer closing _peer until _tick_match_end_close on the next frame, outside this signal emission.
+		return
 
 	# In the lobby the seat is removed; in a match it is held for DROP_GRACE_SEC.
 	if _state.status == LobbyState.Status.LOBBY:
@@ -325,7 +336,7 @@ func _tick_drop_timers(delta: float) -> void:
 
 # A seat whose grace ran out becomes Out for good; losing the Peddler ends the match.
 func _expire_seat(p_player_id: StringName) -> void:
-	if _state == null or not LobbyRules.expire_drop(_state, p_player_id):
+	if _is_ending_match or _state == null or not LobbyRules.expire_drop(_state, p_player_id):
 		return
 	_sync_role_backup()
 	_broadcast_state()
@@ -335,11 +346,28 @@ func _expire_seat(p_player_id: StringName) -> void:
 
 
 func _end_match(p_reason: StringName) -> void:
-	for peer_id: int in _get_connected_client_peers():
+	if _is_ending_match:
+		return
+	_is_ending_match = true
+	_is_joined = false
+	_discovery.stop()
+	_drop_timers.clear()
+	var client_peers := _get_connected_client_peers()
+	for peer_id: int in client_peers:
 		notify_match_ended.rpc_id(peer_id, p_reason)
 	if _peer != null and _peer.host != null:
 		_peer.host.flush()
+	if client_peers.is_empty():
+		_cleanup()
+	else:
+		_match_end_close_left = MATCH_END_FLUSH_SEC
 	match_ended.emit(p_reason)
+
+
+func _tick_match_end_close(delta: float) -> void:
+	_match_end_close_left -= delta
+	if _match_end_close_left <= 0.0 or _get_connected_client_peers().is_empty():
+		_cleanup()
 
 
 func _find_peer_of(p_player_id: StringName) -> int:
@@ -374,7 +402,7 @@ func _sync_role_backup() -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func request_join(submitted_code: String, player_id: StringName, display_name: String) -> void:
-	if not _is_host or _state == null or not multiplayer.is_server():
+	if not _is_host or _is_ending_match or _state == null or not multiplayer.is_server():
 		return
 	var sender: int = multiplayer.get_remote_sender_id()
 	if sender <= 0 or _peer_to_player.has(sender) or _reject_timers.has(sender):
@@ -412,7 +440,7 @@ func request_join(submitted_code: String, player_id: StringName, display_name: S
 
 @rpc("any_peer", "call_remote", "reliable")
 func request_color_change(color_id_str: String) -> void:
-	if not _is_host or _state == null or not multiplayer.is_server():
+	if not _is_host or _is_ending_match or _state == null or not multiplayer.is_server():
 		return
 	var sender: int = multiplayer.get_remote_sender_id()
 	if sender <= 0 or not _peer_to_player.has(sender):
@@ -607,6 +635,8 @@ func notify_match_started(state_dict: Dictionary, assigned_role: int) -> void:
 @rpc("authority", "call_remote", "reliable")
 func notify_match_ended(reason: StringName) -> void:
 	if not _is_host and _is_joined:
+		_stop_rejoin()
+		_cleanup()
 		match_ended.emit(reason)
 
 
@@ -660,6 +690,8 @@ func _cleanup() -> void:
 	_drop_timers.clear()
 	_backup_holder = &""
 	_match_roles.clear()
+	_is_ending_match = false
+	_match_end_close_left = 0.0
 
 
 func _fail_join(code: StringName, message: String) -> void:
