@@ -1,21 +1,34 @@
 class_name SituationLoader
 
-# Loads a situation by its id and checks every field before the match uses it.
+# Loads a situation by its topic and checks every field before the match uses it.
 # Only the host may call this: loaded posts carry their factuality.
 
+# Must be known to sys before game runs
 const RESOURCE_DIR := "res://data/situations/resources/"
 
-# List of all situation ids inside resource folder
-static func list_situation_ids() -> Array[StringName]:
-	var ids: Array[StringName]= []
-	for resource:String in ResourceLoader.list_directory(RESOURCE_DIR):
-		ids.append(StringName(resource.get_basename()))
-	return ids
+# List of all situation ids inside topic folder
+static func list_situation_ids(topic_id: StringName) -> Array[StringName]:
+	var situation_ids: Array[StringName]= []
+	var topic_dir: String = RESOURCE_DIR + topic_id + "/"
+	for situation:String in ResourceLoader.list_directory(topic_dir):
+		if situation.get_extension() == "tres":
+			situation_ids.append(StringName(situation.get_basename()))
+	return situation_ids
+
+# Pick a random situation	
+static func pick_situation_id(topic_id: StringName) -> StringName:
+	var situations: Array[StringName]= list_situation_ids(topic_id)
+	if situations.is_empty():
+		push_error("No situation found")
+		return &""
+	var situation_id: StringName = situations.pick_random()
+	return situation_id
 
 # Returns null, after pushing an error that names the file, when the file is
 # missing, is not a situation, or has a broken field.
-static func load_situation(id: StringName) -> SituationResource:
-	var situation_path: String = RESOURCE_DIR + id + ".tres"
+static func load_situation(topic_id: StringName) -> SituationResource: 
+	var situation_id: StringName = pick_situation_id(topic_id)
+	var situation_path: String = RESOURCE_DIR + topic_id + "/" + situation_id + ".tres"
 
 	if not ResourceLoader.exists(situation_path):
 		push_error("Couldn't find file path " + situation_path)
