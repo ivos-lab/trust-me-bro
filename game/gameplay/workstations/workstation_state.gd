@@ -61,6 +61,7 @@ func complete_activity_check(p_player_id: StringName, p_now: float) -> Workstati
 	if result == null:
 		return null
 
+	result.segment = active.post.segment
 	return result
 
 

@@ -16,6 +16,9 @@ var post_id: StringName
 var workstation_id: StringName
 var source_label: String
 var summary: String
+## Which part of the situation the post is about (WHO, WHAT, ...). WorkstationState copies it
+## from the checked post, so a workstation's check never sets it.
+var segment: SituationSegmentResource.Segment
 
 func _init(
 	p_post_id: StringName,
@@ -37,6 +40,7 @@ func to_dict() -> Dictionary:
 		"source_label": source_label,
 		"summary": summary,
 		"color": color,
+		"segment": segment,
 	}
 
 static func from_dict(p_dict: Dictionary) -> WorkstationResult:
@@ -47,4 +51,5 @@ static func from_dict(p_dict: Dictionary) -> WorkstationResult:
 		p_dict["summary"],
 		p_dict["color"],
 	)
+	result.segment = p_dict["segment"]
 	return result
