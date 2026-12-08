@@ -13,6 +13,8 @@ const CONNECT_TIMEOUT_SEC: float = 5.0
 const REJECT_DISCONNECT_SEC: float = 1.0
 # Spaces the attempts so a phone that returns before the host notices its drop (seat still Connected) is refused once and accepted on a later try.
 const REJOIN_RETRY_SEC: float = 1.0
+# A rejoin attempt that gets no answer gives up fast, so one dead host cannot use up the whole grace window.
+const REJOIN_CONNECT_TIMEOUT_SEC: float = 1.5
 # shortcut: first guesses to tune on real phones. ENet's own defaults wait 5 s to 30 s before a silent peer is dropped.
 const ENET_TIMEOUT_LIMIT: int = 32
 const ENET_TIMEOUT_MIN_MS: int = 3000
@@ -79,7 +81,8 @@ func _process(delta: float) -> void:
 	else:
 		if _is_connecting and _peer != null:
 			_connect_elapsed += delta
-			if _connect_elapsed >= CONNECT_TIMEOUT_SEC:
+			var connect_limit: float = REJOIN_CONNECT_TIMEOUT_SEC if _is_rejoining else CONNECT_TIMEOUT_SEC
+			if _connect_elapsed >= connect_limit:
 				_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
 		if _is_rejoining:
 			_tick_rejoin(delta)
