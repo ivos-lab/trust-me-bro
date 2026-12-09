@@ -12,6 +12,7 @@ const CONNECT_TIMEOUT_SEC: float = 5.0
 # Gives reliable rejection RPCs time to flush before the host disconnects an unadmitted peer.
 const REJECT_DISCONNECT_SEC: float = 1.0
 const HOST_LEFT_REASON: String = "Host left the lobby"
+const HOST_START_FAILED_MSG: String = "Couldn't open the lobby. Please try again."
 
 var _discovery: LanDiscovery = LanDiscovery.new()
 var _peer: ENetMultiplayerPeer = null
@@ -65,7 +66,8 @@ func create_lobby(local_player_id: String, display_name: String) -> void:
 	_cleanup()
 	var enet: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	if enet.create_server(ENET_PORT, MAX_ENET_PEERS) != OK:
-		join_failed.emit("Could not start lobby host (port %d in use)" % ENET_PORT)
+		push_warning("LanTransport: could not start ENet host on port %d." % ENET_PORT)
+		join_failed.emit(HOST_START_FAILED_MSG)
 		return
 
 	_peer = enet
@@ -79,7 +81,7 @@ func create_lobby(local_player_id: String, display_name: String) -> void:
 	_peer_to_player = {1: local_player_id}
 	if not _discovery.start_host(_state.lobby_code, ENET_PORT):
 		_cleanup()
-		join_failed.emit("Could not start lobby discovery (port %d in use)" % LanDiscovery.DISCOVERY_PORT)
+		join_failed.emit(HOST_START_FAILED_MSG)
 		return
 	lobby_created.emit(_state.duplicate_state())
 
