@@ -271,6 +271,23 @@ static func expire_drop(
 	return true
 
 
+## Marks a player's seat Out immediately when they leave a running match on purpose.
+## Returns true only when the seat transitions into Out; lobby state or already-Out seats return false.
+static func leave_player(
+	p_state: LobbyState,
+	p_player_id: StringName
+) -> bool:
+	if p_state == null or p_state.status != LobbyState.Status.IN_MATCH or p_player_id.is_empty():
+		return false
+
+	var player_info: PlayerInfo = p_state.find_player(p_player_id)
+	if player_info == null or player_info.connection_state == PlayerInfo.ConnectionState.OUT:
+		return false
+
+	player_info.change_connection_state(PlayerInfo.ConnectionState.OUT)
+	return true
+
+
 ## Rejoins a player when their connection state is dropped.
 ## Returns the validation result; the seat only becomes connected when it is ok.
 static func rejoin_player(
