@@ -8,9 +8,8 @@ signal color_selected(color_id: StringName)
 const COPY_FEEDBACK_SEC: float = 1.5
 
 @onready var _leave_lobby_button: Button = $Margin/RootBox/TopBar/LeaveLobbyButton
-@onready var _lobby_code_label: Label = $Margin/RootBox/TopBar/CodeBox/CodeRow/LobbyCodeLabel
-@onready var _copy_code_button: Button = $Margin/RootBox/TopBar/CodeBox/CodeRow/CopyCodeButton
-@onready var _host_ip_label: Label = $Margin/RootBox/TopBar/CodeBox/HostIpLabel
+@onready var _lobby_code_label: Label = $Margin/RootBox/TopBar/CodeRow/LobbyCodeLabel
+@onready var _copy_code_button: Button = $Margin/RootBox/TopBar/CodeRow/CopyCodeButton
 @onready var _player_count_label: Label = $Margin/RootBox/TopBar/PlayerCountLabel
 @onready var _player_grid: GridContainer = $Margin/RootBox/ContentRow/PlayerGrid
 @onready var _color_picker: CharacterColorPicker = $Margin/RootBox/ContentRow/CharacterColorPicker
@@ -35,12 +34,7 @@ func _process(delta: float) -> void:
 		_reset_copy_button()
 
 
-func update_lobby(
-	state: LobbyState,
-	local_player_id: String,
-	host_addresses: PackedStringArray = PackedStringArray(),
-	host_notice: String = ""
-) -> void:
+func update_lobby(state: LobbyState, local_player_id: String) -> void:
 	if state == null:
 		return
 
@@ -53,18 +47,6 @@ func update_lobby(
 
 	var is_local_host: bool = state.host_id == local_player_id
 	var can_start: bool = LobbyRules.can_start_match(state, local_player_id)
-
-	# Non-LAN transports pass empty host_addresses and host_notice so this hint stays hidden.
-	var host_info_text: String = ""
-	if is_local_host:
-		if not host_notice.is_empty() and not host_addresses.is_empty():
-			host_info_text = "%s: %s" % [host_notice, ", ".join(host_addresses)]
-		elif not host_notice.is_empty():
-			host_info_text = host_notice
-		elif not host_addresses.is_empty():
-			host_info_text = "Host LAN IP: %s" % ", ".join(host_addresses)
-	_host_ip_label.text = host_info_text
-	_host_ip_label.visible = not host_info_text.is_empty()
 
 	_update_player_seats(state, local_player_id)
 	_color_picker.update_from_lobby(state, local_player_id)

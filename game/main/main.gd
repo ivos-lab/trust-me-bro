@@ -51,20 +51,14 @@ func _show_screen(screen: Screen) -> void:
 
 
 func _update_lobby_screen(state: LobbyState) -> void:
-	_lobby_screen.update_lobby(
-		state,
-		NetworkManager.local_player_id,
-		NetworkManager.get_host_addresses(),
-		NetworkManager.get_host_notice()
-	)
+	_lobby_screen.update_lobby(state, NetworkManager.local_player_id)
 
 
 # --- Menu Handlers ---
 
 func _on_local_requested(display_name: String) -> void:
 	NetworkManager.local_display_name = display_name
-	var supports_lan_ip: bool = not NetworkManager.get_host_addresses().is_empty()
-	_play_hub.prepare(display_name, supports_lan_ip)
+	_play_hub.prepare(display_name)
 	_show_screen(Screen.PLAY_HUB)
 
 
@@ -89,10 +83,9 @@ func _on_lobby_updated(state: LobbyState) -> void:
 			_match_scene.refresh_roster()
 
 
-func _on_join_failed(code: StringName, message: String) -> void:
+func _on_join_failed(message: String) -> void:
 	if _play_hub.visible:
-		var reveal_host_ip: bool = code == LobbyRules.ERR_LOBBY_NOT_FOUND
-		_play_hub.show_error(message, reveal_host_ip)
+		_play_hub.show_error(message)
 	else:
 		_main_menu.show_message(message)
 

@@ -12,7 +12,6 @@ const CONNECT_TIMEOUT_SEC: float = 5.0
 # Gives reliable rejection RPCs time to flush before the host disconnects an unadmitted peer.
 const REJECT_DISCONNECT_SEC: float = 1.0
 const HOST_LEFT_REASON: String = "Host left the lobby"
-const ERR_HOST_START_FAILED: StringName = &"HOST_START_FAILED"
 
 var _discovery: LanDiscovery = LanDiscovery.new()
 var _peer: ENetMultiplayerPeer = null
@@ -24,7 +23,6 @@ var _is_host: bool = false
 var _is_joined: bool = false
 var _is_connecting: bool = false
 var _connect_elapsed: float = 0.0
-var _host_notice: String = ""
 # Maps admitted ENet peer IDs -> player IDs so broadcasts never reach unadmitted peers.
 var _peer_to_player: Dictionary[int, String] = {}
 var _reject_timers: Dictionary[int, float] = {}
@@ -53,7 +51,7 @@ func _process(delta: float) -> void:
 	elif _is_connecting and _peer != null:
 		_connect_elapsed += delta
 		if _connect_elapsed >= CONNECT_TIMEOUT_SEC:
-			_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
+			_fail_join(LobbyRules.MSG_LOBBY_NOT_FOUND)
 
 
 # --- Transport API ---
@@ -61,16 +59,13 @@ func _process(delta: float) -> void:
 func create_lobby(local_player_id: String, display_name: String) -> void:
 	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
 	if not name_check.ok:
-		join_failed.emit(name_check.code, name_check.message)
+		join_failed.emit(name_check.message)
 		return
 
 	_cleanup()
 	var enet: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	if enet.create_server(ENET_PORT, MAX_ENET_PEERS) != OK:
-		join_failed.emit(
-			ERR_HOST_START_FAILED,
-			"Could not start lobby host (port %d in use)" % ENET_PORT
-		)
+		join_failed.emit("Could not start lobby host (port %d in use)" % ENET_PORT)
 		return
 
 	_peer = enet
@@ -83,19 +78,21 @@ func create_lobby(local_player_id: String, display_name: String) -> void:
 	_is_joined = true
 	_peer_to_player = {1: local_player_id}
 	if not _discovery.start_host(_state.lobby_code, ENET_PORT):
-		_host_notice = "Auto-discovery unavailable. Share Host LAN IP"
+		_cleanup()
+		join_failed.emit("Could not start lobby discovery (port %d in use)" % LanDiscovery.DISCOVERY_PORT)
+		return
 	lobby_created.emit(_state.duplicate_state())
 
 
-func join_lobby(local_player_id: String, lobby_code: String, display_name: String, host_ip: String = "") -> void:
+func join_lobby(local_player_id: String, lobby_code: String, display_name: String) -> void:
 	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
 	if not name_check.ok:
-		join_failed.emit(name_check.code, name_check.message)
+		join_failed.emit(name_check.message)
 		return
 
 	var code_check: LobbyRules.ValidationResult = LobbyRules.validate_lobby_code(lobby_code)
 	if not code_check.ok:
-		join_failed.emit(code_check.code, code_check.message)
+		join_failed.emit(code_check.message)
 		return
 
 	_cleanup()
@@ -104,12 +101,8 @@ func join_lobby(local_player_id: String, lobby_code: String, display_name: Strin
 	_pending_name = name_check.value
 	_is_connecting = true
 
-	var ip: String = host_ip.strip_edges()
-	if ip.is_empty():
-		if not _discovery.start_client(code_check.value):
-			_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
-	else:
-		_connect_enet(ip, ENET_PORT)
+	if not _discovery.start_client(code_check.value):
+		_fail_join(LobbyRules.MSG_LOBBY_NOT_FOUND)
 
 
 func select_color(color_id: StringName) -> void:
@@ -156,24 +149,6 @@ func start_match() -> void:
 	match_started.emit(_state.duplicate_state(), _match_roles[_local_id])
 
 
-func get_host_addresses() -> PackedStringArray:
-	var ips: PackedStringArray = PackedStringArray()
-	for addr: String in IP.get_local_addresses():
-		if addr.contains(":") or not addr.contains("."):
-			continue
-		if addr.begins_with("127.") or addr.begins_with("169.254."):
-			continue
-		ips.append(addr)
-
-	if ips.is_empty():
-		ips.append("127.0.0.1")
-	return ips
-
-
-func get_host_notice() -> String:
-	return _host_notice
-
-
 # --- Host (Peer 1) ---
 
 func _on_peer_disconnected(peer_id: int) -> void:
@@ -203,8 +178,8 @@ func _broadcast_state(exclude_peer: int = -1) -> void:
 		sync_lobby_state.rpc_id(peer_id, snapshot)
 
 
-func _reject_peer(peer_id: int, code: StringName, message: String) -> void:
-	reject_join.rpc_id(peer_id, code, message)
+func _reject_peer(peer_id: int, message: String) -> void:
+	reject_join.rpc_id(peer_id, message)
 	_reject_timers[peer_id] = REJECT_DISCONNECT_SEC
 
 
@@ -232,7 +207,7 @@ func request_join(submitted_code: String, player_id: String, display_name: Strin
 
 	var add_check: LobbyRules.ValidationResult = LobbyRules.add_player(_state, submitted_code, player_id, display_name)
 	if not add_check.ok:
-		_reject_peer(sender, add_check.code, add_check.message)
+		_reject_peer(sender, add_check.message)
 		return
 
 	_peer_to_player[sender] = add_check.value
@@ -273,13 +248,13 @@ func _on_discovery_host_found(host_ip: String, port: int) -> void:
 
 func _on_discovery_timed_out() -> void:
 	if _is_connecting and not _is_host:
-		_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
+		_fail_join(LobbyRules.MSG_LOBBY_NOT_FOUND)
 
 
 func _connect_enet(host_ip: String, port: int) -> void:
 	var enet: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	if enet.create_client(host_ip, port) != OK:
-		_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
+		_fail_join(LobbyRules.MSG_LOBBY_NOT_FOUND)
 		return
 
 	_peer = enet
@@ -294,7 +269,7 @@ func _on_connected_to_host() -> void:
 
 func _on_connection_failed() -> void:
 	if _peer != null and multiplayer.multiplayer_peer == _peer and not _is_host:
-		_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
+		_fail_join(LobbyRules.MSG_LOBBY_NOT_FOUND)
 
 
 func _on_host_disconnected() -> void:
@@ -305,7 +280,7 @@ func _on_host_disconnected() -> void:
 	if was_joined:
 		lobby_closed.emit(HOST_LEFT_REASON)
 	else:
-		join_failed.emit(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
+		join_failed.emit(LobbyRules.MSG_LOBBY_NOT_FOUND)
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -319,9 +294,9 @@ func accept_join(state_dict: Dictionary) -> void:
 
 
 @rpc("authority", "call_remote", "reliable")
-func reject_join(code: StringName, message: String) -> void:
+func reject_join(message: String) -> void:
 	if not _is_host:
-		_fail_join(code, message)
+		_fail_join(message)
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -363,12 +338,11 @@ func _cleanup() -> void:
 	_is_joined = false
 	_is_connecting = false
 	_connect_elapsed = 0.0
-	_host_notice = ""
 	_peer_to_player.clear()
 	_reject_timers.clear()
 	_match_roles.clear()
 
 
-func _fail_join(code: StringName, message: String) -> void:
+func _fail_join(message: String) -> void:
 	_cleanup()
-	join_failed.emit(code, message)
+	join_failed.emit(message)
