@@ -6,9 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://cjw24tldnc83u" path="res://ui/menus/play_hub.tscn" id="3_c651c"]
 [ext_resource type="PackedScene" uid="uid://dky0tpxk1bwd" path="res://ui/menus/role_reveal.tscn" id="5_3wy1v"]
 [ext_resource type="PackedScene" uid="uid://cb4cxw8o1crb6" path="res://ui/menus/display_name_prompt.tscn" id="6_dnp01"]
+[ext_resource type="Script" uid="uid://bdt7slyy66j74" path="res://main/dev_settings.gd" id="7_dev01"]
+
+[sub_resource type="Resource" id="Resource_dev_settings"]
+script = ExtResource("7_dev01")
 
 [node name="Main" type="Node" unique_id=588075072]
 script = ExtResource("1_xwkvk")
+dev_settings = SubResource("Resource_dev_settings")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1787905009]
 layer = 10

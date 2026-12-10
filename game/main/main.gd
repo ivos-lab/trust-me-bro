@@ -12,8 +12,8 @@ enum Screen {
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
 
 @export_group("Dev")
-## Enables dev-mode shortcuts in debug builds (such as skipping local profile persistence).
-@export var dev_mode := false
+## Debug-only toggles applied in debug builds; ignored in release builds.
+@export var dev_settings: DevSettings = null
 
 var _profile: PlayerProfile = null
 var _profile_path := ProfileStore.DEFAULT_PATH
@@ -28,7 +28,7 @@ var _match_scene: Match = null
 
 
 func _enter_tree() -> void:
-	DevMode.set_enabled(dev_mode)
+	DevSettings.apply(dev_settings)
 
 
 func _ready() -> void:
@@ -55,7 +55,11 @@ func _ready() -> void:
 	_profile_path = (
 		ProfileStore.resolve_profile_path() if OS.is_debug_build() else ProfileStore.DEFAULT_PATH
 	)
-	_profile = PlayerProfile.new() if DevMode.enabled else ProfileStore.load_profile(_profile_path)
+	_profile = (
+		PlayerProfile.new()
+		if DevSettings.current.skip_profile_save
+		else ProfileStore.load_profile(_profile_path)
+	)
 	var saved_check := LobbyRules.validate_display_name(_profile.display_name)
 	_show_screen(Screen.MAIN_MENU)
 	if saved_check.ok:
@@ -98,7 +102,7 @@ func _save_display_name(display_name: String) -> bool:
 	NetworkManager.local_display_name = display_name
 	_main_menu.set_display_name(display_name)
 
-	if DevMode.enabled:
+	if DevSettings.current.skip_profile_save:
 		return true
 
 	var err := ProfileStore.save_profile(_profile, _profile_path)
