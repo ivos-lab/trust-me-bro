@@ -11,7 +11,12 @@ enum Screen {
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
 
+@export_group("Debug")
+## Skips loading and saving the local profile in debug builds so each editor window starts fresh.
+@export var debug_skip_profile_save := false
+
 var _profile: PlayerProfile = null
+var _profile_path := ProfileStore.DEFAULT_PATH
 var _match_state: MatchState = null
 var _match_scene: Match = null
 
@@ -43,7 +48,14 @@ func _ready() -> void:
 	NetworkManager.match_started.connect(_on_match_started)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
 
-	_profile = ProfileStore.load_profile()
+	_profile_path = (
+		ProfileStore.resolve_profile_path() if OS.is_debug_build() else ProfileStore.DEFAULT_PATH
+	)
+	_profile = (
+		PlayerProfile.new()
+		if _is_debug_profile_save_skipped()
+		else ProfileStore.load_profile(_profile_path)
+	)
 	var saved_check := LobbyRules.validate_display_name(_profile.display_name)
 	_show_screen(Screen.MAIN_MENU)
 	if saved_check.ok:
@@ -86,12 +98,19 @@ func _save_display_name(display_name: String) -> bool:
 	NetworkManager.local_display_name = display_name
 	_main_menu.set_display_name(display_name)
 
-	var err := ProfileStore.save_profile(_profile)
+	if _is_debug_profile_save_skipped():
+		return true
+
+	var err := ProfileStore.save_profile(_profile, _profile_path)
 	if err != OK:
 		push_warning("Failed to save display name (error %d)" % err)
 		_main_menu.show_message("Name set for this session, but could not save to this device.")
 		return false
 	return true
+
+
+func _is_debug_profile_save_skipped() -> bool:
+	return OS.is_debug_build() and debug_skip_profile_save
 
 
 # --- Menu Handlers ---

@@ -2,9 +2,32 @@ class_name ProfileStore
 ## Reads and writes the local player profile JSON with atomic replace and backup fallback.
 
 const DEFAULT_PATH := "user://profile.json"
+const PROFILE_ARG_PREFIX := "--profile="
+const PROFILE_SLOT_PATH_FORMAT := "user://profile_%s.json"
 const SCHEMA_VERSION := 1
 const TMP_SUFFIX := ".tmp"
 const BAK_SUFFIX := ".bak"
+const PROFILE_SLOT_PATTERN := "\\A[A-Za-z0-9_-]{1,32}\\z"
+
+static var _slot_regex: RegEx
+
+
+static func _static_init() -> void:
+	_slot_regex = RegEx.new()
+	if _slot_regex.compile(PROFILE_SLOT_PATTERN) != OK:
+		push_error("ProfileStore failed to compile profile slot regex")
+
+
+static func resolve_profile_path(
+	cmdline_user_args: PackedStringArray = OS.get_cmdline_user_args()
+) -> String:
+	for arg: String in cmdline_user_args:
+		if not arg.begins_with(PROFILE_ARG_PREFIX):
+			continue
+		var slot := arg.trim_prefix(PROFILE_ARG_PREFIX)
+		if _slot_regex.search(slot) != null:
+			return PROFILE_SLOT_PATH_FORMAT % slot
+	return DEFAULT_PATH
 
 
 static func load_profile(path: String = DEFAULT_PATH) -> PlayerProfile:

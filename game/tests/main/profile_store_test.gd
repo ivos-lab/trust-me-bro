@@ -131,6 +131,25 @@ func test_save_profile_unwritable_path_returns_error() -> void:
 	assert_int(save_err).is_not_equal(OK)
 
 
+func test_resolve_profile_path_uses_valid_slot_or_default(
+	case_name: String,
+	args: PackedStringArray,
+	expected_path: String,
+	_test_parameters := [
+		["no args", PackedStringArray(), ProfileStore.DEFAULT_PATH],
+		["numeric slot", PackedStringArray(["--profile=2"]), "user://profile_2.json"],
+		["named slot", PackedStringArray(["--other", "--profile=host_1"]), "user://profile_host_1.json"],
+		["empty slot", PackedStringArray(["--profile="]), ProfileStore.DEFAULT_PATH],
+		["path traversal rejected", PackedStringArray(["--profile=../evil"]), ProfileStore.DEFAULT_PATH],
+		["slash rejected", PackedStringArray(["--profile=a/b"]), ProfileStore.DEFAULT_PATH],
+		["space rejected", PackedStringArray(["--profile=bad name"]), ProfileStore.DEFAULT_PATH],
+	]
+) -> void:
+	var resolved := ProfileStore.resolve_profile_path(args)
+
+	assert_str(resolved).append_failure_message(case_name).is_equal(expected_path)
+
+
 func _seed_backup_profile(display_name: String) -> void:
 	assert_int(ProfileStore.save_profile(PlayerProfile.new(display_name), TEST_PROFILE_PATH)).is_equal(OK)
 	assert_int(ProfileStore.save_profile(PlayerProfile.new("Latest"), TEST_PROFILE_PATH)).is_equal(OK)
