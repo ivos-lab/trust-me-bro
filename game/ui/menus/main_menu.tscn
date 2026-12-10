@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dgbd7cptgg0lo" path="res://ui/menus/main_menu.gd" id="1_5oih7"]
 [ext_resource type="Texture2D" uid="uid://8vj7sgr8w6p0" path="res://assets/textures/ui/icon_edit.svg" id="2_edit"]
 [ext_resource type="Texture2D" uid="uid://cxbw3jc38lyql" path="res://assets/textures/ui/icon_check.svg" id="3_check"]
-[ext_resource type="Theme" uid="uid://dqfdr06665icd" path="res://ui/themes/menu_placeholder_theme.tres" id="4_theme"]
 
 [node name="MainMenu" type="Control" unique_id=1554015020]
 layout_mode = 3
@@ -12,7 +11,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("4_theme")
 script = ExtResource("1_5oih7")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1242541805]
@@ -32,7 +30,6 @@ theme_override_constants/separation = 16
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
-theme_type_variation = &"ProfileBarPanel"
 
 [node name="ProfileRow" type="HBoxContainer" parent="Margin/RootBox/ProfileBar" unique_id=160392863]
 layout_mode = 2
@@ -53,7 +50,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 tooltip_text = "Edit display name"
-theme_type_variation = &"SecondaryButton"
 icon = ExtResource("2_edit")
 icon_alignment = 1
 
@@ -64,7 +60,6 @@ custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 focus_mode = 0
 tooltip_text = "Save display name"
-theme_type_variation = &"PrimaryButton"
 icon = ExtResource("3_check")
 icon_alignment = 1
 

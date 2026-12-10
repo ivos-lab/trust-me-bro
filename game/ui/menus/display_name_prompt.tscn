@@ -1,7 +1,13 @@
 [gd_scene format=3 uid="uid://cb4cxw8o1crb6"]
 
 [ext_resource type="Script" uid="uid://7vcd6oich5ao" path="res://ui/menus/display_name_prompt.gd" id="1_2ilmu"]
-[ext_resource type="Theme" uid="uid://dqfdr06665icd" path="res://ui/themes/menu_placeholder_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_solid_card"]
+bg_color = Color(0.16, 0.16, 0.18, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="DisplayNamePrompt" type="Control" unique_id=100676747]
 layout_mode = 3
@@ -10,7 +16,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_theme")
 script = ExtResource("1_2ilmu")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1301218532]
@@ -40,7 +45,7 @@ custom_minimum_size = Vector2(680, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_type_variation = &"ModalCard"
+theme_override_styles/panel = SubResource("StyleBoxFlat_solid_card")
 
 [node name="CardPadding" type="MarginContainer" parent="Margin/Card" unique_id=784160377]
 layout_mode = 2
@@ -55,7 +60,7 @@ theme_override_constants/separation = 18
 
 [node name="TitleLabel" type="Label" parent="Margin/Card/CardPadding/CardBox" unique_id=1072578697]
 layout_mode = 2
-theme_type_variation = &"ModalTitleLabel"
+theme_override_font_sizes/font_size = 32
 text = "Enter Your Display Name"
 horizontal_alignment = 1
 
@@ -71,7 +76,7 @@ max_length = 16
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_type_variation = &"ErrorLabel"
+theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -79,6 +84,5 @@ autowrap_mode = 3
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_type_variation = &"PrimaryButton"
 theme_override_font_sizes/font_size = 22
 text = "Continue"
