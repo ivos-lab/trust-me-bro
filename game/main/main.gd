@@ -11,9 +11,9 @@ enum Screen {
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
 
-@export_group("Debug")
-## Skips loading and saving the local profile in debug builds so each editor window starts fresh.
-@export var debug_skip_profile_save := false
+@export_group("Dev")
+## Enables dev-mode shortcuts in debug builds (such as skipping local profile persistence).
+@export var dev_mode := false
 
 var _profile: PlayerProfile = null
 var _profile_path := ProfileStore.DEFAULT_PATH
@@ -25,6 +25,10 @@ var _match_scene: Match = null
 @onready var _play_hub: PlayHub = $UILayer/PlayHub
 @onready var _lobby_screen: LobbyScreen = $UILayer/LobbyScreen
 @onready var _role_reveal: RoleReveal = $UILayer/RoleReveal
+
+
+func _enter_tree() -> void:
+	DevMode.set_enabled(dev_mode)
 
 
 func _ready() -> void:
@@ -51,11 +55,7 @@ func _ready() -> void:
 	_profile_path = (
 		ProfileStore.resolve_profile_path() if OS.is_debug_build() else ProfileStore.DEFAULT_PATH
 	)
-	_profile = (
-		PlayerProfile.new()
-		if _is_debug_profile_save_skipped()
-		else ProfileStore.load_profile(_profile_path)
-	)
+	_profile = PlayerProfile.new() if DevMode.enabled else ProfileStore.load_profile(_profile_path)
 	var saved_check := LobbyRules.validate_display_name(_profile.display_name)
 	_show_screen(Screen.MAIN_MENU)
 	if saved_check.ok:
@@ -98,7 +98,7 @@ func _save_display_name(display_name: String) -> bool:
 	NetworkManager.local_display_name = display_name
 	_main_menu.set_display_name(display_name)
 
-	if _is_debug_profile_save_skipped():
+	if DevMode.enabled:
 		return true
 
 	var err := ProfileStore.save_profile(_profile, _profile_path)
@@ -107,10 +107,6 @@ func _save_display_name(display_name: String) -> bool:
 		_main_menu.show_message("Name set for this session, but could not save to this device.")
 		return false
 	return true
-
-
-func _is_debug_profile_save_skipped() -> bool:
-	return OS.is_debug_build() and debug_skip_profile_save
 
 
 # --- Menu Handlers ---
