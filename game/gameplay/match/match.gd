@@ -6,11 +6,13 @@ extends Node
 # Future gameplay systems (level, players, workstations, timer) mount under this scene.
 
 signal leave_requested()
+signal character_position_changed(position: Vector2)
 
 const CHARACTER_SCENE: PackedScene = preload("res://gameplay/player/character.tscn")
 const CHARACTER_SPACING: float = 150.0
 
 var match_state: MatchState = null
+var _local_character: Character = null
 
 # shortcut: temporary debug match roster HUD; replace with [A-16] Gameplay HUD and loaded situation level.
 @onready var _lobby_code_label: Label = $HUD/Root/Margin/RootBox/MatchLobbyCodeLabel
@@ -22,6 +24,12 @@ func _ready() -> void:
 	_leave_button.pressed.connect(leave_requested.emit)
 	_refresh_debug_roster()
 	_spawn_match_players()
+
+
+func _physics_process(_delta: float) -> void:
+	if _local_character == null:
+		return
+	character_position_changed.emit(_local_character.position)
 
 
 func setup(p_match_state: MatchState) -> void:
@@ -67,5 +75,20 @@ func _spawn_match_players()-> void:
 		var character_camera: Camera2D = character_instance.get_node("Camera2D")
 		character_camera.enabled = is_mine
 		character_instance.is_local = is_mine
+		if character_instance.is_local:
+			_local_character = character_instance
 
 		_players.add_child(character_instance)
+
+
+# This phone's own character is moved by input, never by the network.
+func move_character(player_id: String, new_position: Vector2) -> void:
+	if not _players.has_node(player_id):
+		return
+	var character: Character = _players.get_node(player_id)
+	
+	if character.is_local:
+		return
+	
+	character.position = new_position
+		

@@ -17,6 +17,8 @@ signal join_failed(code: StringName, message: String)
 signal match_started(state: LobbyState, local_role: RoleRules.Role)
 @warning_ignore("unused_signal")
 signal lobby_closed(reason: String)
+@warning_ignore("unused_signal")
+signal character_moved(player_id: String,position: Vector2 )
 
 
 @abstract func create_lobby(local_player_id: String, display_name: String) -> void
@@ -25,6 +27,8 @@ signal lobby_closed(reason: String)
 @abstract func select_color(color_id: StringName) -> void
 @abstract func leave_lobby() -> void
 @abstract func start_match() -> void
+@abstract func send_character_position(position: Vector2)-> void
+
 
 
 # Non-LAN transports leave this empty so the UI hides LAN IP instructions automatically.

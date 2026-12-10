@@ -110,6 +110,8 @@ func _on_role_reveal_continue() -> void:
 	_teardown_match_scene()
 	_match_scene = MATCH_SCENE.instantiate()
 	_match_scene.leave_requested.connect(NetworkManager.leave_lobby)
+	_match_scene.character_position_changed.connect(NetworkManager.send_character_position)
+	NetworkManager.character_moved.connect(_match_scene.move_character)
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)
 	_show_screen(Screen.MATCH)
