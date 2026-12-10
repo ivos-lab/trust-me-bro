@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# GdUnit4 keeps its command-line runner in bin/, which the root bin/ rule would skip.
+!/addons/gdUnit4/bin/
+# Files that GdUnit4 test runs write.
+/addons/gdUnit4/GdUnitRunner.cfg
+/reports/
