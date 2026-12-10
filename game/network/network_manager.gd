@@ -12,7 +12,7 @@ const TRANSPORT_NODE_NAME: StringName = &"Transport"
 const ERR_NO_TRANSPORT: StringName = &"NO_TRANSPORT"
 
 var local_player_id: String = ""
-# shortcut: placeholder display name until a dedicated Profile scene/service exists; replace with profile lookup.
+# Fallback for standalone debug scenes; Main overwrites this from ProfileStore.
 var local_display_name: String = ""
 var _transport: NetworkTransport = null
 

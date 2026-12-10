@@ -11,18 +11,21 @@ enum Screen {
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
 
+var _profile: PlayerProfile = null
 var _match_state: MatchState = null
 var _match_scene: Match = null
 
 @onready var _main_menu: MainMenu = $UILayer/MainMenu
+@onready var _display_name_prompt: DisplayNamePrompt = %DisplayNamePrompt
 @onready var _play_hub: PlayHub = $UILayer/PlayHub
 @onready var _lobby_screen: LobbyScreen = $UILayer/LobbyScreen
 @onready var _role_reveal: RoleReveal = $UILayer/RoleReveal
 
 
 func _ready() -> void:
-	_main_menu.set_display_name(NetworkManager.local_display_name)
 	_main_menu.local_requested.connect(_on_local_requested)
+	_main_menu.display_name_changed.connect(_on_display_name_changed)
+	_display_name_prompt.display_name_submitted.connect(_on_display_name_prompt_submitted)
 
 	_play_hub.back_requested.connect(_on_play_hub_back)
 	_play_hub.create_lobby_requested.connect(NetworkManager.create_lobby)
@@ -40,7 +43,18 @@ func _ready() -> void:
 	NetworkManager.match_started.connect(_on_match_started)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
 
+	_profile = ProfileStore.load_profile()
+	var saved_check := LobbyRules.validate_display_name(_profile.display_name)
 	_show_screen(Screen.MAIN_MENU)
+	if saved_check.ok:
+		_profile.display_name = saved_check.value
+		NetworkManager.local_display_name = saved_check.value
+		_main_menu.set_display_name(saved_check.value)
+		_set_name_prompt_open(false)
+	else:
+		_profile.display_name = ""
+		_main_menu.set_display_name("")
+		_set_name_prompt_open(true)
 
 
 func _show_screen(screen: Screen) -> void:
@@ -59,9 +73,41 @@ func _update_lobby_screen(state: LobbyState) -> void:
 	)
 
 
+func _set_name_prompt_open(is_open: bool) -> void:
+	_main_menu.set_interactable(not is_open)
+	if is_open:
+		_display_name_prompt.open()
+	else:
+		_display_name_prompt.close()
+
+
+func _save_display_name(display_name: String) -> bool:
+	_profile.display_name = display_name
+	NetworkManager.local_display_name = display_name
+	_main_menu.set_display_name(display_name)
+
+	var err := ProfileStore.save_profile(_profile)
+	if err != OK:
+		push_warning("Failed to save display name (error %d)" % err)
+		_main_menu.show_message("Name set for this session, but could not save to this device.")
+		return false
+	return true
+
+
 # --- Menu Handlers ---
 
+func _on_display_name_prompt_submitted(display_name: String) -> void:
+	_set_name_prompt_open(false)
+	_save_display_name(display_name)
+
+
+func _on_display_name_changed(display_name: String) -> void:
+	_save_display_name(display_name)
+
+
 func _on_local_requested(display_name: String) -> void:
+	if _profile.display_name != display_name:
+		_save_display_name(display_name)
 	NetworkManager.local_display_name = display_name
 	var supports_lan_ip: bool = not NetworkManager.get_host_addresses().is_empty()
 	_play_hub.prepare(display_name, supports_lan_ip)
