@@ -24,16 +24,17 @@ theme_override_constants/margin_bottom = 32
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="PlaceholderProfileBar" type="HBoxContainer" parent="Margin/RootBox" unique_id=1041212368]
+[node name="ProfileBar" type="HBoxContainer" parent="Margin/RootBox" unique_id=1041212368]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="NameLabel" type="Label" parent="Margin/RootBox/PlaceholderProfileBar" unique_id=160392863]
+[node name="NameLabel" type="Label" parent="Margin/RootBox/ProfileBar" unique_id=160392863]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Name:"
 
-[node name="DisplayNameInput" type="LineEdit" parent="Margin/RootBox/PlaceholderProfileBar" unique_id=1700742845]
+[node name="DisplayNameInput" type="LineEdit" parent="Margin/RootBox/ProfileBar" unique_id=1700742845]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
@@ -59,6 +60,7 @@ layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="LocalButton" type="Button" parent="Margin/RootBox/CenterBox/ModeButtons" unique_id=1105370793]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -74,6 +76,7 @@ disabled = true
 text = "Online"
 
 [node name="StatusLabel" type="Label" parent="Margin/RootBox/CenterBox" unique_id=669531213]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
