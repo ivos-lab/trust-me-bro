@@ -20,6 +20,19 @@ const ERR_PLAYER_NOT_FOUND := &"PLAYER_NOT_FOUND"
 
 const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
 
+# Matches two or more consecutive spaces so display names collapse cleanly.
+const MULTI_SPACE_PATTERN := " {2,}"
+# Uses PCRE2 \A/\z anchors and \p{L} with at most one combining mark (\p{Mn}?) so composed
+# and decomposed Unicode letters (e.g. Peña / Pen\u0303a) pass while stacked Zalgo marks,
+# control chars, emojis, and symbols fail.
+const ALLOWED_NAME_PATTERN := "\\A(?:[\\p{L}]\\p{Mn}?|[0-9 _\\-\\.'])+\\z"
+# Ensures a name contains at least one readable letter or digit, not punctuation alone.
+const LETTER_OR_DIGIT_PATTERN := "[\\p{L}0-9]"
+# Mobile keyboards often insert curly apostrophes instead of straight ASCII ones.
+const RIGHT_CURLY_APOSTROPHE := "\u2019"
+const LEFT_CURLY_APOSTROPHE := "\u2018"
+const STRAIGHT_APOSTROPHE := "'"
+
 static var _multi_space_regex: RegEx
 static var _allowed_name_regex: RegEx
 static var _letter_or_digit_regex: RegEx
@@ -45,11 +58,9 @@ class ValidationResult:
 
 
 static func _static_init() -> void:
-	_multi_space_regex = _compile_regex(" {2,}")
-	# Uses PCRE2 \A/\z anchors and \p{L} so Unicode letters (e.g. ñ) pass while control chars,
-	# combining marks, emojis, and symbols are rejected.
-	_allowed_name_regex = _compile_regex("\\A[\\p{L}0-9 _\\-\\.']+\\z")
-	_letter_or_digit_regex = _compile_regex("[\\p{L}0-9]")
+	_multi_space_regex = _compile_regex(MULTI_SPACE_PATTERN)
+	_allowed_name_regex = _compile_regex(ALLOWED_NAME_PATTERN)
+	_letter_or_digit_regex = _compile_regex(LETTER_OR_DIGIT_PATTERN)
 
 
 static func generate_lobby_code(rng: RandomNumberGenerator = null) -> String:
@@ -72,7 +83,12 @@ static func normalize_code(raw: String) -> String:
 
 
 static func normalize_display_name(raw: String) -> String:
-	var trimmed := raw.replace("\u2019", "'").replace("\u2018", "'").strip_edges()
+	var trimmed := (
+		raw
+		.replace(RIGHT_CURLY_APOSTROPHE, STRAIGHT_APOSTROPHE)
+		.replace(LEFT_CURLY_APOSTROPHE, STRAIGHT_APOSTROPHE)
+		.strip_edges()
+	)
 	return _multi_space_regex.sub(trimmed, " ", true)
 
 
