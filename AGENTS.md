@@ -11,7 +11,7 @@ The game trains civic online reasoning: who is behind a post, what the evidence 
 - [`GLOSSARY.md`](GLOSSARY.md): the game's words, for names in code, scenes, UI text and tests.
 - `docs/adr/`: team decisions that are hard to reverse. Read the ones that touch your area.
 - `docs/research/`: dated notes with sources, written with the `research` skill. Each one describes the day it was written.
-- Linear: each issue's acceptance criteria, plus the Team Conventions, Definition of Done and Testing Conventions documents. This file is the short version, and Linear wins when the two disagree.
+- Linear: each issue's acceptance criteria, plus the Team Conventions, GDScript Code Conventions, Definition of Done and Testing Conventions documents. This file is the short version, and Linear wins when the two disagree.
 
 ## Check your work
 
@@ -39,6 +39,10 @@ A change is done when it meets the issue's acceptance criteria and the Definitio
 - Commit each `.uid` and `.import` file together with its file, and keep a file's UID once it has one. Move, rename and duplicate files inside the editor.
 - Hidden information stays with whoever runs the match. Send roles, private cards and the Peddler's actions only to the player allowed to see them. A leaked role ends the match.
 - Players use touch on a low-end Android phone: no hover, no right-click, no keyboard.
+
+## GDScript
+
+Before writing or editing `.gd` files in `game/`, read and follow the `GDScript Code Conventions` document in Linear. When this file and that document disagree, `GDScript Code Conventions` wins.
 
 ## Code that reads well
 
