@@ -41,7 +41,7 @@ static func load_situation(topic_id: StringName) -> SituationResource:
 		push_error(situation_path + ": file isn't a situation")
 		return null
 
-	var problem: String = find_problem(situation)
+	var problem: String = validate_situation(situation)
 	if not problem.is_empty():
 		push_error(situation_path + ": " + problem)
 		return null
@@ -50,7 +50,7 @@ static func load_situation(topic_id: StringName) -> SituationResource:
 	
 # Returns a message naming the first broken field, or "" when the situation is
 # complete. A claim or text made only of spaces counts as empty.
-static func find_problem(situation: SituationResource) -> String:
+static func validate_situation(situation: SituationResource) -> String:
 	if situation.claim.strip_edges().is_empty():
 		return "claim is empty"
 
