@@ -8,6 +8,7 @@ const MAX_DISPLAY_NAME_LENGTH: int = 16
 
 const ERR_EMPTY_NAME: StringName = &"EMPTY_NAME"
 const ERR_NAME_TOO_LONG: StringName = &"NAME_TOO_LONG"
+const ERR_INVALID_NAME := &"INVALID_NAME"
 const ERR_INVALID_CODE: StringName = &"INVALID_CODE"
 const ERR_LOBBY_NOT_FOUND: StringName = &"LOBBY_NOT_FOUND"
 const ERR_MATCH_IN_PROGRESS: StringName = &"MATCH_IN_PROGRESS"
@@ -18,6 +19,10 @@ const ERR_COLOR_TAKEN := &"COLOR_TAKEN"
 const ERR_PLAYER_NOT_FOUND := &"PLAYER_NOT_FOUND"
 
 const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
+
+static var _multi_space_regex: RegEx
+static var _allowed_name_regex: RegEx
+static var _letter_or_digit_regex: RegEx
 
 
 class ValidationResult:
@@ -37,6 +42,14 @@ class ValidationResult:
 		result.code = p_code
 		result.message = p_message
 		return result
+
+
+static func _static_init() -> void:
+	_multi_space_regex = _compile_regex(" {2,}")
+	# Uses PCRE2 \A/\z anchors and \p{L} so Unicode letters (e.g. ñ) pass while control chars,
+	# combining marks, emojis, and symbols are rejected.
+	_allowed_name_regex = _compile_regex("\\A[\\p{L}0-9 _\\-\\.']+\\z")
+	_letter_or_digit_regex = _compile_regex("[\\p{L}0-9]")
 
 
 static func generate_lobby_code(rng: RandomNumberGenerator = null) -> String:
@@ -59,7 +72,8 @@ static func normalize_code(raw: String) -> String:
 
 
 static func normalize_display_name(raw: String) -> String:
-	return raw.strip_edges()
+	var trimmed := raw.replace("\u2019", "'").replace("\u2018", "'").strip_edges()
+	return _multi_space_regex.sub(trimmed, " ", true)
 
 
 static func validate_lobby_code(raw: String) -> ValidationResult:
@@ -70,15 +84,25 @@ static func validate_lobby_code(raw: String) -> ValidationResult:
 
 
 static func validate_display_name(raw: String) -> ValidationResult:
-	var trimmed: String = normalize_display_name(raw)
-	if trimmed.is_empty():
+	var normalized := normalize_display_name(raw)
+	if normalized.is_empty():
 		return ValidationResult.failure(ERR_EMPTY_NAME, "Please enter a display name")
-	if trimmed.length() > MAX_DISPLAY_NAME_LENGTH:
+	if normalized.length() > MAX_DISPLAY_NAME_LENGTH:
 		return ValidationResult.failure(
 			ERR_NAME_TOO_LONG,
 			"Display name must be %d characters or fewer" % MAX_DISPLAY_NAME_LENGTH
 		)
-	return ValidationResult.success(trimmed)
+	if _allowed_name_regex.search(normalized) == null:
+		return ValidationResult.failure(
+			ERR_INVALID_NAME,
+			"Use only letters, numbers, spaces, or _ - . '"
+		)
+	if _letter_or_digit_regex.search(normalized) == null:
+		return ValidationResult.failure(
+			ERR_INVALID_NAME,
+			"Include at least one letter or number"
+		)
+	return ValidationResult.success(normalized)
 
 
 static func create_lobby(host_id: String, host_name: String, rng: RandomNumberGenerator = null) -> LobbyState:
@@ -201,3 +225,10 @@ static func start_match(state: LobbyState, requester_id: String) -> bool:
 		return false
 	state.status = LobbyState.Status.IN_MATCH
 	return true
+
+
+static func _compile_regex(pattern: String) -> RegEx:
+	var regex := RegEx.new()
+	if regex.compile(pattern) != OK:
+		push_error("LobbyRules: failed to compile regex pattern: %s" % pattern)
+	return regex
