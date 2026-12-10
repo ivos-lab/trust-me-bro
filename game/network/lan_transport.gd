@@ -225,6 +225,12 @@ func get_host_notice() -> String:
 	return _host_notice
 
 
+## Returns the player id of an admitted peer, or &"" for a peer the host never admitted.
+## Only the host fills _peer_to_player, so on a client phone this always returns &"".
+func get_player_id(p_peer_id: int) -> StringName:
+	return _peer_to_player.get(p_peer_id, &"")
+
+
 # --- Host (Peer 1) ---
 
 # Gives both ends the same short ENet timeouts, so a dead phone is noticed in seconds, not tens of seconds.
