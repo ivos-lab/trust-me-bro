@@ -27,6 +27,9 @@ const HOST_LEFT_REASON: String = "Host left the lobby"
 const MATCH_LOST_REASON: String = "Lost connection to the match"
 const ERR_HOST_START_FAILED: StringName = &"HOST_START_FAILED"
 
+# using this topic until host can choose a topic
+const DEFAULT_TOPIC: StringName = &"virus"
+
 var _discovery: LanDiscovery = LanDiscovery.new()
 var _peer: ENetMultiplayerPeer = null
 var _state: LobbyState = null
@@ -60,6 +63,8 @@ var _drop_timers: Dictionary[StringName, float] = {}
 var _backup_holder: StringName = &""
 # Host-only secret role map; never serialized into LobbyState or broadcast to peers.
 var _match_roles: Dictionary[StringName, RoleRules.Role] = {}
+# Host-only: holds the factuality so it won't be sent to other players
+var _situation: SituationResource = null
 # Holds the peer open briefly after match end or intentional match leave until peers disconnect or the flush cap runs out.
 var _is_ending_match := false
 var _is_leaving_match := false
@@ -205,10 +210,16 @@ func start_match() -> void:
 	var roles: Dictionary[StringName, RoleRules.Role] = RoleRules.assign_roles(player_ids)
 	if roles.size() != _state.players.size() or not roles.has(_local_id):
 		return
+
+	var situation: SituationResource = SituationLoader.load_situation(DEFAULT_TOPIC)
+	if situation == null:
+		return
+
 	if not LobbyRules.start_match(_state, _local_id):
 		return
 
 	_match_roles = roles
+	_situation = situation
 	var snapshot: Dictionary = _state.to_dict()
 	for peer_id: int in _get_connected_client_peers():
 		var peer_player_id: StringName = _peer_to_player[peer_id]
@@ -235,6 +246,12 @@ func get_host_addresses() -> PackedStringArray:
 
 func get_host_notice() -> String:
 	return _host_notice
+
+
+## Returns the player id of an admitted peer, or &"" for a peer the host never admitted.
+## Only the host fills _peer_to_player, so on a client phone this always returns &"".
+func get_player_id(p_peer_id: int) -> StringName:
+	return _peer_to_player.get(p_peer_id, &"")
 
 
 # --- Host (Peer 1) ---
@@ -770,6 +787,7 @@ func _cleanup() -> void:
 	_backup_holder = &""
 	_match_roles.clear()
 	_is_ending_match = false
+	_situation = null
 	_is_leaving_match = false
 	_close_flush_left = 0.0
 
