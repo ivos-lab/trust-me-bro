@@ -98,7 +98,7 @@ static func create_lobby(host_id: StringName, host_name: String, rng: RandomNumb
 	state.lobby_code = generate_lobby_code(rng)
 	state.host_id = host_id
 	var initial_color: StringName = pick_random_open_color(state, rng)
-	state.players.append(PlayerInfo.new(host_id, host_name, true, initial_color))
+	state.players.append(PlayerInfo.new(host_id, host_name, true, initial_color, PlayerInfo.ConnectionState.CONNECTED, true))
 	return state
 
 
@@ -324,16 +324,22 @@ static func get_match_outcome(
 	return MatchOutcome.ONGOING
 
 
-## The next host is the earliest seat in join order, other than the current host, that is still connected.
+## The next host is the earliest connected non-host seat in join order that has not hosted yet;
+## if everyone connected has already hosted, it falls back to the earliest connected former host.
 ## Returns an empty id when nobody qualifies. Every phone computes this from its own copy of the state.
 static func pick_next_host(p_state: LobbyState) -> StringName:
 	if p_state == null:
 		return &""
 
+	var fallback_id: StringName = &""
 	for player: PlayerInfo in p_state.players:
-		if player.id != p_state.host_id and player.connection_state == PlayerInfo.ConnectionState.CONNECTED:
+		if player.id == p_state.host_id or player.connection_state != PlayerInfo.ConnectionState.CONNECTED:
+			continue
+		if not player.has_hosted:
 			return player.id
-	return &""
+		if fallback_id.is_empty():
+			fallback_id = player.id
+	return fallback_id
 
 
 ## Says whether the host is the only seat still Connected in a running match.
@@ -366,6 +372,8 @@ static func take_over_host(p_state: LobbyState, p_new_host_id: StringName) -> bo
 	p_state.host_id = p_new_host_id
 	for player: PlayerInfo in p_state.players:
 		player.is_host = player.id == p_new_host_id
-		if player.id != p_new_host_id and player.connection_state == PlayerInfo.ConnectionState.CONNECTED:
+		if player.id == p_new_host_id:
+			player.has_hosted = true
+		elif player.connection_state == PlayerInfo.ConnectionState.CONNECTED:
 			player.change_connection_state(PlayerInfo.ConnectionState.RECONNECTING)
 	return true

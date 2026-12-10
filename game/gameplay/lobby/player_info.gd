@@ -14,6 +14,7 @@ var display_name: String = ""
 var is_host: bool = false
 var color_id: StringName = &""
 var connection_state: ConnectionState = ConnectionState.CONNECTED
+var has_hosted: bool = false
 
 
 func _init(
@@ -21,13 +22,15 @@ func _init(
 	p_display_name: String = "",
 	p_is_host: bool = false,
 	p_color_id: StringName = &"",
-	p_connection_state: ConnectionState = ConnectionState.CONNECTED
+	p_connection_state: ConnectionState = ConnectionState.CONNECTED,
+	p_has_hosted: bool = false
 ) -> void:
 	id = p_id
 	display_name = p_display_name
 	is_host = p_is_host
 	color_id = p_color_id
 	connection_state = p_connection_state
+	has_hosted = p_has_hosted
 
 
 func to_dict() -> Dictionary:
@@ -36,7 +39,8 @@ func to_dict() -> Dictionary:
 		"display_name": display_name,
 		"is_host": is_host,
 		"color_id": String(color_id),
-		"connection_state": int(connection_state)
+		"connection_state": int(connection_state),
+		"has_hosted": has_hosted
 	}
 
 
@@ -54,5 +58,6 @@ static func from_dict(data: Dictionary) -> PlayerInfo:
 		str(data.get("display_name", "")),
 		bool(data.get("is_host", false)),
 		StringName(str(data.get("color_id", ""))),
-		raw_state as ConnectionState
+		raw_state as ConnectionState,
+		bool(data.get("has_hosted", false))
 	)
