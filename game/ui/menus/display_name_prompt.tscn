@@ -20,7 +20,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.65)
 
-[node name="TopMargin" type="MarginContainer" parent="." unique_id=760838146]
+[node name="Margin" type="MarginContainer" parent="." unique_id=760838146]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,41 +33,34 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 24
 
-[node name="Card" type="PanelContainer" parent="TopMargin" unique_id=717943679]
+[node name="Card" type="PanelContainer" parent="Margin" unique_id=717943679]
 custom_minimum_size = Vector2(540, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 0
+size_flags_vertical = 4
 
-[node name="CardPadding" type="MarginContainer" parent="TopMargin/Card" unique_id=784160377]
+[node name="CardPadding" type="MarginContainer" parent="Margin/Card" unique_id=784160377]
 layout_mode = 2
 theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 16
+theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_bottom = 20
 
-[node name="CardBox" type="VBoxContainer" parent="TopMargin/Card/CardPadding" unique_id=1818270624]
+[node name="CardBox" type="VBoxContainer" parent="Margin/Card/CardPadding" unique_id=1818270624]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
-[node name="TitleLabel" type="Label" parent="TopMargin/Card/CardPadding/CardBox" unique_id=1072578697]
+[node name="TitleLabel" type="Label" parent="Margin/Card/CardPadding/CardBox" unique_id=1072578697]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Enter Your Display Name"
 horizontal_alignment = 1
 
-[node name="HintLabel" type="Label" parent="TopMargin/Card/CardPadding/CardBox" unique_id=180283171]
-layout_mode = 2
-theme_override_font_sizes/font_size = 15
-text = "Other players will see this name in the lobby."
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="InputRow" type="HBoxContainer" parent="TopMargin/Card/CardPadding/CardBox" unique_id=1317705053]
+[node name="InputRow" type="HBoxContainer" parent="Margin/Card/CardPadding/CardBox" unique_id=1317705053]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="DisplayNameInput" type="LineEdit" parent="TopMargin/Card/CardPadding/CardBox/InputRow" unique_id=1932407934]
+[node name="DisplayNameInput" type="LineEdit" parent="Margin/Card/CardPadding/CardBox/InputRow" unique_id=1932407934]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
@@ -75,14 +69,14 @@ theme_override_font_sizes/font_size = 18
 placeholder_text = "Your name (1-16 chars)"
 max_length = 16
 
-[node name="ContinueButton" type="Button" parent="TopMargin/Card/CardPadding/CardBox/InputRow" unique_id=1639687693]
+[node name="ContinueButton" type="Button" parent="Margin/Card/CardPadding/CardBox/InputRow" unique_id=1639687693]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Continue"
 
-[node name="ErrorLabel" type="Label" parent="TopMargin/Card/CardPadding/CardBox" unique_id=1972385209]
+[node name="ErrorLabel" type="Label" parent="Margin/Card/CardPadding/CardBox" unique_id=1972385209]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 22)
 layout_mode = 2

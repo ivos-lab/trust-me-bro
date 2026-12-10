@@ -4,6 +4,11 @@ extends Control
 
 signal display_name_submitted(display_name: String)
 
+const BASE_BOTTOM_MARGIN_PX := 24
+
+var _last_keyboard_height_px := -1
+
+@onready var _margin: MarginContainer = %Margin
 @onready var _display_name_input: LineEdit = %DisplayNameInput
 @onready var _continue_button: Button = %ContinueButton
 @onready var _error_label: Label = %ErrorLabel
@@ -14,18 +19,45 @@ func _ready() -> void:
 	_display_name_input.text_submitted.connect(_on_text_submitted)
 	_display_name_input.text_changed.connect(_on_text_changed)
 	_error_label.text = ""
+	set_process(visible and _has_virtual_keyboard())
+
+
+func _process(_delta: float) -> void:
+	_update_keyboard_margin()
 
 
 func open() -> void:
 	_display_name_input.text = ""
 	_error_label.text = ""
 	visible = true
+	if _has_virtual_keyboard():
+		_last_keyboard_height_px = -1
+		_update_keyboard_margin()
+		set_process(true)
 
 
 func close() -> void:
 	if _display_name_input.has_focus():
 		_display_name_input.release_focus()
 	visible = false
+	set_process(false)
+
+
+func _has_virtual_keyboard() -> bool:
+	return DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD)
+
+
+func _update_keyboard_margin() -> void:
+	var keyboard_height_px := DisplayServer.virtual_keyboard_get_height()
+	if keyboard_height_px == _last_keyboard_height_px:
+		return
+	_last_keyboard_height_px = keyboard_height_px
+	var bottom_margin_px := BASE_BOTTOM_MARGIN_PX
+	if keyboard_height_px > 0:
+		var window_height_px := maxi(1, DisplayServer.window_get_size().y)
+		var keyboard_ui_px := int(ceilf(float(keyboard_height_px) * get_viewport_rect().size.y / float(window_height_px)))
+		bottom_margin_px += keyboard_ui_px
+	_margin.add_theme_constant_override("margin_bottom", bottom_margin_px)
 
 
 func _on_text_changed(_new_text: String) -> void:
