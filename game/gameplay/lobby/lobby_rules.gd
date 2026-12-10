@@ -336,8 +336,7 @@ static func pick_next_host(p_state: LobbyState) -> StringName:
 	return &""
 
 
-## Says whether the host is the only seat still Connected in a running match. A host that loses every client
-## at once has lost its own network, so it gives up hosting. In the lobby a leaving player just frees a seat.
+## Says whether the host is the only seat still Connected in a running match.
 static func is_host_alone(p_state: LobbyState) -> bool:
 	if p_state == null or p_state.status != LobbyState.Status.IN_MATCH:
 		return false
@@ -346,6 +345,12 @@ static func is_host_alone(p_state: LobbyState) -> bool:
 		if player.id != p_state.host_id and player.connection_state == PlayerInfo.ConnectionState.CONNECTED:
 			return false
 	return true
+
+
+## Says whether the host should step down after losing clients.
+## True only when the host is alone and at least two clients dropped together (pointing at the host's own network).
+static func should_step_down(p_state: LobbyState, p_recent_drop_count: int) -> bool:
+	return is_host_alone(p_state) and p_recent_drop_count >= 2
 
 
 ## Makes p_new_host_id the host of a running match. Every other seat that was connected becomes Reconnecting,

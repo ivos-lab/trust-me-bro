@@ -21,6 +21,8 @@ const REJOIN_CONNECT_TIMEOUT_SEC: float = 1.5
 const ENET_TIMEOUT_LIMIT: int = 32
 const ENET_TIMEOUT_MIN_MS: int = 3000
 const ENET_TIMEOUT_MAX_MS: int = 5000
+# Covers the spread between ENET_TIMEOUT_MIN_MS and ENET_TIMEOUT_MAX_MS when every client drops together; placeholder to tune on phones.
+const STEP_DOWN_WINDOW_SEC: float = 2.5
 const HOST_LEFT_REASON: String = "Host left the lobby"
 const MATCH_LOST_REASON: String = "Lost connection to the match"
 const ERR_HOST_START_FAILED: StringName = &"HOST_START_FAILED"
@@ -57,6 +59,8 @@ var _peer_to_player: Dictionary[int, StringName] = {}
 var _reject_timers: Dictionary[int, float] = {}
 # Host side: seconds left before a Reconnecting seat becomes Out. Keyed by player ID because peer IDs change on reconnect.
 var _drop_timers: Dictionary[StringName, float] = {}
+# Host side: timestamps (seconds) of recent client drops, to tell simultaneous drops apart from a single last client dropping.
+var _recent_drop_times: Array[float] = []
 # Host side: the player who currently holds the role table backup.
 var _backup_holder: StringName = &""
 # Host-only secret role map; never serialized into LobbyState or broadcast to peers.
@@ -268,13 +272,15 @@ func _on_peer_disconnected(p_peer_id: int) -> void:
 		return
 
 	# In the lobby the seat is removed; in a match it is held for DROP_GRACE_SEC.
+	var recent_drop_count: int = 0
 	if _state.status == LobbyState.Status.LOBBY:
 		_state.remove_player(player_id)
 	elif LobbyRules.drop_player(_state, player_id):
 		_drop_timers[player_id] = LobbyRules.DROP_GRACE_SEC
+		recent_drop_count = _record_client_drop()
 
-	# Nobody is left to tell, and the host's own network is the likely cause.
-	if LobbyRules.is_host_alone(_state):
+	# Nobody is left to tell, and multiple clients dropping together means the host's own network is the likely cause.
+	if LobbyRules.should_step_down(_state, recent_drop_count):
 		# Stop answering the lobby code now, so no phone is sent to a host that is about to close.
 		_discovery.stop()
 		_step_down.call_deferred()
@@ -283,6 +289,17 @@ func _on_peer_disconnected(p_peer_id: int) -> void:
 	_sync_role_backup()
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
+
+
+func _record_client_drop() -> int:
+	var now_sec: float = Time.get_ticks_msec() / 1000.0
+	var kept: Array[float] = []
+	for drop_time: float in _recent_drop_times:
+		if now_sec - drop_time <= STEP_DOWN_WINDOW_SEC:
+			kept.append(drop_time)
+	kept.append(now_sec)
+	_recent_drop_times = kept
+	return _recent_drop_times.size()
 
 
 # The host lost every client at once, so it gives up hosting for good: the next host takes over under the same
@@ -705,6 +722,7 @@ func _cleanup() -> void:
 	_peer_to_player.clear()
 	_reject_timers.clear()
 	_drop_timers.clear()
+	_recent_drop_times.clear()
 	_backup_holder = &""
 	_match_roles.clear()
 	_is_ending_match = false
