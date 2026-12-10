@@ -374,6 +374,7 @@ static func take_over_host(p_state: LobbyState, p_new_host_id: StringName) -> bo
 		player.is_host = player.id == p_new_host_id
 		if player.id == p_new_host_id:
 			player.has_hosted = true
+			player.is_handing_over = false
 		elif player.connection_state == PlayerInfo.ConnectionState.CONNECTED:
-			player.change_connection_state(PlayerInfo.ConnectionState.RECONNECTING)
+			player.change_connection_state(PlayerInfo.ConnectionState.RECONNECTING, true)
 	return true

@@ -15,6 +15,8 @@ var is_host: bool = false
 var color_id: StringName = &""
 var connection_state: ConnectionState = ConnectionState.CONNECTED
 var has_hosted: bool = false
+# True only while this seat is Reconnecting because of a host handover, not a normal drop.
+var is_handing_over: bool = false
 
 
 func _init(
@@ -23,7 +25,8 @@ func _init(
 	p_is_host: bool = false,
 	p_color_id: StringName = &"",
 	p_connection_state: ConnectionState = ConnectionState.CONNECTED,
-	p_has_hosted: bool = false
+	p_has_hosted: bool = false,
+	p_is_handing_over: bool = false
 ) -> void:
 	id = p_id
 	display_name = p_display_name
@@ -31,6 +34,7 @@ func _init(
 	color_id = p_color_id
 	connection_state = p_connection_state
 	has_hosted = p_has_hosted
+	is_handing_over = p_is_handing_over
 
 
 func to_dict() -> Dictionary:
@@ -40,12 +44,14 @@ func to_dict() -> Dictionary:
 		"is_host": is_host,
 		"color_id": String(color_id),
 		"connection_state": int(connection_state),
-		"has_hosted": has_hosted
+		"has_hosted": has_hosted,
+		"is_handing_over": is_handing_over
 	}
 
 
-func change_connection_state(p_connection_state: ConnectionState) -> void:
+func change_connection_state(p_connection_state: ConnectionState, p_is_handing_over: bool = false) -> void:
 	connection_state = p_connection_state
+	is_handing_over = p_is_handing_over if p_connection_state == ConnectionState.RECONNECTING else false
 
 
 static func from_dict(data: Dictionary) -> PlayerInfo:
@@ -59,5 +65,6 @@ static func from_dict(data: Dictionary) -> PlayerInfo:
 		bool(data.get("is_host", false)),
 		StringName(str(data.get("color_id", ""))),
 		raw_state as ConnectionState,
-		bool(data.get("has_hosted", false))
+		bool(data.get("has_hosted", false)),
+		bool(data.get("is_handing_over", false))
 	)

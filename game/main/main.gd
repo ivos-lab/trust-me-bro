@@ -42,7 +42,6 @@ func _ready() -> void:
 	NetworkManager.join_failed.connect(_on_join_failed)
 	NetworkManager.match_started.connect(_on_match_started)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
-	NetworkManager.reconnecting.connect(_on_reconnecting)
 	NetworkManager.match_ended.connect(_on_match_ended)
 
 	_show_screen(Screen.MAIN_MENU)
@@ -152,12 +151,6 @@ func _on_match_ended(reason: StringName) -> void:
 func _on_match_end_return() -> void:
 	_main_menu.clear_message()
 	_show_screen(Screen.MAIN_MENU)
-
-
-func _on_reconnecting() -> void:
-	if _match_scene != null:
-		_match_scene.show_reconnecting()
-	_show_match_if_ready()
 
 
 func _on_lobby_closed(reason: String) -> void:
