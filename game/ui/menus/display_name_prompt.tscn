@@ -1,74 +1,7 @@
 [gd_scene format=3 uid="uid://cb4cxw8o1crb6"]
 
 [ext_resource type="Script" uid="uid://7vcd6oich5ao" path="res://ui/menus/display_name_prompt.gd" id="1_2ilmu"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
-bg_color = Color(0.14117648, 0.16078432, 0.21176471, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.32156864, 0.36862746, 0.45882353, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_color = Color(0, 0, 0, 0.55)
-shadow_size = 24
-shadow_offset = Vector2(0, 8)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input_normal"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(0.078431375, 0.09803922, 0.14117648, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.28235295, 0.32941177, 0.41960785, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input_focus"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(0.078431375, 0.09803922, 0.14117648, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.3764706, 0.64705884, 0.98039216, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
-bg_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
-bg_color = Color(0.11764706, 0.2509804, 0.6862745, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
-bg_color = Color(0.14509805, 0.3882353, 0.92156863, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[ext_resource type="Theme" uid="uid://dqfdr06665icd" path="res://ui/themes/menu_placeholder_theme.tres" id="2_theme"]
 
 [node name="DisplayNamePrompt" type="Control" unique_id=100676747]
 layout_mode = 3
@@ -77,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 script = ExtResource("1_2ilmu")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1301218532]
@@ -106,7 +40,7 @@ custom_minimum_size = Vector2(680, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+theme_type_variation = &"ModalCard"
 
 [node name="CardPadding" type="MarginContainer" parent="Margin/Card" unique_id=784160377]
 layout_mode = 2
@@ -121,8 +55,7 @@ theme_override_constants/separation = 18
 
 [node name="TitleLabel" type="Label" parent="Margin/Card/CardPadding/CardBox" unique_id=1072578697]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9490196, 0.9607843, 0.98039216, 1)
-theme_override_font_sizes/font_size = 32
+theme_type_variation = &"ModalTitleLabel"
 text = "Enter Your Display Name"
 horizontal_alignment = 1
 
@@ -130,11 +63,7 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9490196, 0.9607843, 0.98039216, 1)
-theme_override_colors/font_placeholder_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
 theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBoxFlat_input_normal")
-theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
 placeholder_text = "Your name (1-16 chars)"
 max_length = 16
 
@@ -142,8 +71,7 @@ max_length = 16
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9882353, 0.64705884, 0.64705884, 1)
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"ErrorLabel"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -151,10 +79,6 @@ autowrap_mode = 3
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_type_variation = &"PrimaryButton"
 theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
-theme_override_styles/focus = SubResource("StyleBoxFlat_button_hover")
 text = "Continue"

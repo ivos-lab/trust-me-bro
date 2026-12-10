@@ -1,5 +1,6 @@
 class_name MainMenu
 extends Control
+
 ## Main menu screen with an editable top-left display name bar and mode buttons.
 
 signal local_requested(display_name: String)
@@ -34,7 +35,7 @@ func _input(event: InputEvent) -> void:
 	var is_press := false
 	if event is InputEventMouseButton:
 		var mouse_event := event as InputEventMouseButton
-		is_press = mouse_event.pressed
+		is_press = mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_LEFT
 		press_position = mouse_event.position
 	elif event is InputEventScreenTouch:
 		var touch_event := event as InputEventScreenTouch
@@ -56,11 +57,9 @@ func _notification(what: int) -> void:
 	if _display_name_input.text == _saved_display_name:
 		return
 	var check := LobbyRules.validate_display_name(_display_name_input.text)
-	if not check.ok or check.value == _saved_display_name:
+	if not check.ok:
 		return
-	_display_name_input.text = check.value
-	_saved_display_name = check.value
-	display_name_changed.emit(check.value)
+	_commit_display_name(check.value)
 
 
 func set_interactable(enabled: bool) -> void:
@@ -107,17 +106,19 @@ func _finish_name_edit() -> bool:
 		show_message(check.message)
 		return false
 
-	if _display_name_input.text != check.value:
-		_display_name_input.text = check.value
 	_set_editing_name(false)
-	if check.value == _saved_display_name:
-		clear_message()
-		return true
-
 	clear_message()
-	_saved_display_name = check.value
-	display_name_changed.emit(check.value)
+	_commit_display_name(check.value)
 	return true
+
+
+func _commit_display_name(normalized: String) -> void:
+	if _display_name_input.text != normalized:
+		_display_name_input.text = normalized
+	if normalized == _saved_display_name:
+		return
+	_saved_display_name = normalized
+	display_name_changed.emit(normalized)
 
 
 func _on_edit_name_pressed() -> void:

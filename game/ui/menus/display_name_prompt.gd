@@ -1,11 +1,11 @@
 class_name DisplayNamePrompt
 extends Control
+
 ## First-launch modal that collects a valid display name before main menu use.
 
 signal display_name_submitted(display_name: String)
 
-const BASE_BOTTOM_MARGIN_PX := 24
-
+var _base_bottom_margin_px := 0
 var _last_keyboard_height_px := -1
 
 @onready var _margin: MarginContainer = %Margin
@@ -15,6 +15,7 @@ var _last_keyboard_height_px := -1
 
 
 func _ready() -> void:
+	_base_bottom_margin_px = _margin.get_theme_constant("margin_bottom")
 	_continue_button.pressed.connect(_submit_name)
 	_display_name_input.text_submitted.connect(_on_text_submitted)
 	_display_name_input.text_changed.connect(_on_text_changed)
@@ -52,7 +53,7 @@ func _update_keyboard_margin() -> void:
 	if keyboard_height_px == _last_keyboard_height_px:
 		return
 	_last_keyboard_height_px = keyboard_height_px
-	var bottom_margin_px := BASE_BOTTOM_MARGIN_PX
+	var bottom_margin_px := _base_bottom_margin_px
 	if keyboard_height_px > 0:
 		var window_height_px := maxi(1, DisplayServer.window_get_size().y)
 		var keyboard_ui_px := int(ceilf(float(keyboard_height_px) * get_viewport_rect().size.y / float(window_height_px)))
