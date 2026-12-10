@@ -14,6 +14,9 @@ const REJECT_DISCONNECT_SEC: float = 1.0
 const HOST_LEFT_REASON: String = "Host left the lobby"
 const ERR_HOST_START_FAILED: StringName = &"HOST_START_FAILED"
 
+# using this topic until host can choose a topic
+const DEFAULT_TOPIC: StringName = &"virus"
+
 var _discovery: LanDiscovery = LanDiscovery.new()
 var _peer: ENetMultiplayerPeer = null
 var _state: LobbyState = null
@@ -30,6 +33,8 @@ var _peer_to_player: Dictionary[int, String] = {}
 var _reject_timers: Dictionary[int, float] = {}
 # Host-only secret role map; never serialized into LobbyState or broadcast to peers.
 var _match_roles: Dictionary[String, RoleRules.Role] = {}
+# Host-only: holds the factuality so it won't be sent to other players
+var _situation: SituationResource = null
 
 
 func _ready() -> void:
@@ -143,10 +148,16 @@ func start_match() -> void:
 	var roles: Dictionary[String, RoleRules.Role] = RoleRules.assign_roles(player_ids)
 	if roles.size() != _state.players.size() or not roles.has(_local_id):
 		return
+
+	var situation: SituationResource = SituationLoader.load_situation(DEFAULT_TOPIC)
+	if situation == null:
+		return
+
 	if not LobbyRules.start_match(_state, _local_id):
 		return
 
 	_match_roles = roles
+	_situation = situation
 	var snapshot: Dictionary = _state.to_dict()
 	for peer_id: int in _get_connected_client_peers():
 		var peer_player_id: String = _peer_to_player[peer_id]
@@ -373,6 +384,7 @@ func _cleanup() -> void:
 	_peer_to_player.clear()
 	_reject_timers.clear()
 	_match_roles.clear()
+	_situation = null
 
 
 func _fail_join(code: StringName, message: String) -> void:

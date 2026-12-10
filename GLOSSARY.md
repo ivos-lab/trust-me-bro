@@ -48,6 +48,10 @@ _Avoid_: round, level
 The fictional real-life question a match is about, such as whether classes are suspended. A situation sets the map, the posts and the sources.
 _Avoid_: scenario, level, pack
 
+**Topic**:
+What a group of situations is about, such as a virus outbreak, a class suspension or El Niño. The host picks the topic, and the game picks one of its situations at random. The topic never tells players whether the claim holds.
+_Avoid_: theme, category
+
 **Match timer**:
 The one countdown for a whole match. It pauses during meetings.
 _Avoid_: round timer
@@ -58,7 +62,7 @@ _Avoid_: score bar, trust meter
 
 **Claim**:
 The one statement a situation is about, such as "There is a Ravel virus outbreak in Lunaria City." Checking posts is how players find out whether it holds.
-_Avoid_: headline, topic
+_Avoid_: headline
 
 **Segment**:
 One of the six parts a situation is split into: who, what, when, where, why and how. 
