@@ -18,7 +18,7 @@ const ERR_COLOR_TAKEN := &"COLOR_TAKEN"
 const ERR_PLAYER_NOT_FOUND := &"PLAYER_NOT_FOUND"
 const ERR_INVALID_PLAYER: StringName = &"INVALID_PLAYER"
 
-# How long a Dropped seat is held before it becomes Out. Placeholder value, expected to change.
+# How long a Reconnecting seat is held before it becomes Out. Placeholder value, expected to change.
 const DROP_GRACE_SEC: float = 5.0
 const END_REASON_PEDDLER_OUT: StringName = &"PEDDLER_OUT"
 
@@ -194,7 +194,7 @@ static func validate_join(p_state: LobbyState, p_submitted_code: String, p_playe
 
 
 ## Validates the player's rejoin request.
-## Returns a success result with the player ID if the code matches and the seat is dropped, or a failure result otherwise.
+## Returns a success result with the player ID if the code matches and the seat is Reconnecting, or a failure result otherwise.
 static func validate_rejoin(p_state: LobbyState, p_submitted_code: String, p_player_id: StringName) -> ValidationResult:
 	# The code is checked first so a wrong code learns nothing about which seats exist.
 	var code_check: ValidationResult = validate_code_matches(p_state, p_submitted_code)
@@ -205,7 +205,7 @@ static func validate_rejoin(p_state: LobbyState, p_submitted_code: String, p_pla
 	if player_info == null:
 		return ValidationResult.failure(ERR_INVALID_PLAYER, MSG_SEAT_UNAVAILABLE)
 
-	if player_info.connection_state != PlayerInfo.ConnectionState.DROPPED:
+	if player_info.connection_state != PlayerInfo.ConnectionState.RECONNECTING:
 		return ValidationResult.failure(ERR_INVALID_PLAYER, MSG_SEAT_UNAVAILABLE)
 
 	return ValidationResult.success(p_player_id)
@@ -231,8 +231,8 @@ static func add_player(
 	return join_check
 
 
-## Drops a player when their connection state is connected.
-## Returns true if the player was dropped, false otherwise.
+## Marks a connected player as Reconnecting when they lose connection.
+## Returns true if the player became Reconnecting, false otherwise.
 static func drop_player(
 	p_state: LobbyState,
 	p_player_id: StringName
@@ -247,12 +247,12 @@ static func drop_player(
 	if player_info.connection_state != PlayerInfo.ConnectionState.CONNECTED:
 		return false
 
-	player_info.change_connection_state(PlayerInfo.ConnectionState.DROPPED)
+	player_info.change_connection_state(PlayerInfo.ConnectionState.RECONNECTING)
 	return true
 
 
-## Turns a dropped seat into Out once its grace window has run out.
-## Returns true only when the seat was Dropped; a seat that already rejoined or is already Out is left alone.
+## Turns a Reconnecting seat into Out once its grace window has run out.
+## Returns true only when the seat was Reconnecting; a seat that already rejoined or is already Out is left alone.
 static func expire_drop(
 	p_state: LobbyState,
 	p_player_id: StringName
@@ -264,7 +264,7 @@ static func expire_drop(
 	if player_info == null:
 		return false
 
-	if player_info.connection_state != PlayerInfo.ConnectionState.DROPPED:
+	if player_info.connection_state != PlayerInfo.ConnectionState.RECONNECTING:
 		return false
 
 	player_info.change_connection_state(PlayerInfo.ConnectionState.OUT)
@@ -288,7 +288,7 @@ static func leave_player(
 	return true
 
 
-## Rejoins a player when their connection state is dropped.
+## Rejoins a player when their connection state is Reconnecting.
 ## Returns the validation result; the seat only becomes connected when it is ok.
 static func rejoin_player(
 	p_state: LobbyState,
@@ -365,7 +365,7 @@ static func is_host_alone(p_state: LobbyState) -> bool:
 	return true
 
 
-## Makes p_new_host_id the host of a running match. Every other seat that was connected becomes Dropped,
+## Makes p_new_host_id the host of a running match. Every other seat that was connected becomes Reconnecting,
 ## because their phones still have to find the new host. Returns false when the seat cannot host.
 static func take_over_host(p_state: LobbyState, p_new_host_id: StringName) -> bool:
 	if p_state == null or p_state.status != LobbyState.Status.IN_MATCH:
@@ -379,5 +379,5 @@ static func take_over_host(p_state: LobbyState, p_new_host_id: StringName) -> bo
 	for player: PlayerInfo in p_state.players:
 		player.is_host = player.id == p_new_host_id
 		if player.id != p_new_host_id and player.connection_state == PlayerInfo.ConnectionState.CONNECTED:
-			player.change_connection_state(PlayerInfo.ConnectionState.DROPPED)
+			player.change_connection_state(PlayerInfo.ConnectionState.RECONNECTING)
 	return true

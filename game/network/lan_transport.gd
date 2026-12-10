@@ -54,7 +54,7 @@ var _role_backup: Dictionary[StringName, RoleRules.Role] = {}
 # Maps admitted ENet peer IDs -> player IDs so broadcasts never reach unadmitted peers.
 var _peer_to_player: Dictionary[int, StringName] = {}
 var _reject_timers: Dictionary[int, float] = {}
-# Host side: seconds left before a Dropped seat becomes Out. Keyed by player ID because peer IDs change on reconnect.
+# Host side: seconds left before a Reconnecting seat becomes Out. Keyed by player ID because peer IDs change on reconnect.
 var _drop_timers: Dictionary[StringName, float] = {}
 # Host side: the player who currently holds the role table backup.
 var _backup_holder: StringName = &""
@@ -281,7 +281,7 @@ func _on_peer_disconnected(p_peer_id: int) -> void:
 
 
 # The host lost every client at once, so it gives up hosting for good: the next host takes over under the same
-# lobby code, and this phone comes back through the normal rejoin as a Dropped seat. Deferred, because it
+# lobby code, and this phone comes back through the normal rejoin as a Reconnecting seat. Deferred, because it
 # closes the peer that is still emitting the disconnect.
 func _step_down() -> void:
 	if not _is_host or _state == null or not LobbyRules.is_host_alone(_state):
@@ -582,7 +582,7 @@ func _on_host_disconnected() -> void:
 		join_failed.emit(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
 
 
-# Rejoin reuses the normal join: the host answers a join during a match as a rejoin of a Dropped seat.
+# Rejoin reuses the normal join: the host answers a join during a match as a rejoin of a Reconnecting seat.
 func _start_rejoin() -> void:
 	_is_rejoining = true
 	_rejoin_retry_left = 0.0
@@ -628,7 +628,7 @@ func _become_host() -> void:
 	if not _discovery.start_host(_state.lobby_code, ENET_PORT):
 		_host_notice = "Auto-discovery unavailable. Share Host LAN IP"
 	for player: PlayerInfo in _state.players:
-		if player.connection_state == PlayerInfo.ConnectionState.DROPPED:
+		if player.connection_state == PlayerInfo.ConnectionState.RECONNECTING:
 			_drop_timers[player.id] = LobbyRules.DROP_GRACE_SEC
 	lobby_updated.emit(_state.duplicate_state())
 

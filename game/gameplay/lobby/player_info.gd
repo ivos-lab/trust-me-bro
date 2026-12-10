@@ -4,7 +4,7 @@ extends RefCounted
 
 enum ConnectionState {
 	CONNECTED,
-	DROPPED,
+	RECONNECTING,
 	OUT
 }
 

@@ -64,16 +64,16 @@ _Avoid_: headline, topic
 One of the six parts a situation is split into: who, what, when, where, why and how. 
 _Avoid_: category, aspect
 
-**Dropped**:
+**Reconnecting**:
 A player whose phone lost connection during a match. Their seat is held for the grace period, about 5 seconds and still to be tuned, and they can rejoin until it runs out.
-_Avoid_: disconnected, lagged
+_Avoid_: dropped, disconnected, lagged
 
 **Out**:
 A player whose grace period ran out, or who left on purpose. Out is final for that match: the seat never comes back.
 _Avoid_: kicked, eliminated
 
 **Host handover**:
-When the host's phone drops, the first connected player in join order becomes the new host and the match goes on under the same lobby code. The old host is Dropped like any other player and never gets hosting back. A host that loses every client at once steps down the same way, because its own network is the likely cause.
+When the host's phone loses connection, the first connected player in join order becomes the new host and the match goes on under the same lobby code. The old host is Reconnecting like any other player and never gets hosting back. A host that loses every client at once steps down the same way, because its own network is the likely cause.
 _Avoid_: host migration, failover
 
 ## Posts
