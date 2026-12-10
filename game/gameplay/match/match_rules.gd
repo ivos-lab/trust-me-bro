@@ -11,8 +11,8 @@ const REVEAL_TIMEOUT_SEC: float = 20.0
 
 
 # Done ids that are not connected (dropped players, unknown ids) are ignored.
-static func is_reveal_done(connected_ids: Array[StringName], done_ids: Array[StringName]) -> bool:
-	for player_id: StringName in connected_ids:
+static func is_reveal_done(connected_ids: Array[String], done_ids: Array[String]) -> bool:
+	for player_id: String in connected_ids:
 		if not done_ids.has(player_id):
 			return false
 	return true

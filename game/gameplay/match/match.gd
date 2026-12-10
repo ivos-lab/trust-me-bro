@@ -5,6 +5,8 @@ extends Node
 # Future gameplay systems (level, players, workstations, timer) mount under this scene.
 
 signal leave_requested()
+# shortcut: debug meeting toggle; remove with IV-111 [S-41] Call a meeting.
+signal debug_meeting_requested()
 
 var match_state: MatchState = null
 
@@ -13,9 +15,13 @@ var match_state: MatchState = null
 @onready var _player_grid: GridContainer = $HUD/Root/Margin/RootBox/MatchPlayerGrid
 @onready var _leave_button: Button = $HUD/Root/Margin/RootBox/MatchLeaveButton
 @onready var _match_timer_label: MatchTimerLabel = %MatchTimerLabel
+@onready var _debug_meeting_button: Button = $HUD/Root/Margin/RootBox/HBoxContainer/DebugMeetingButton
+
 
 func _ready() -> void:
 	_leave_button.pressed.connect(leave_requested.emit)
+	_debug_meeting_button.visible = OS.is_debug_build()
+	_debug_meeting_button.pressed.connect(debug_meeting_requested.emit)
 	_refresh_debug_roster()
 
 
@@ -46,3 +52,12 @@ func _refresh_debug_roster() -> void:
 		seat.visible = has_player
 		if has_player:
 			seat.set_player(lobby.players[i], match_state.local_player_id)
+
+
+# Display only: MatchSync owns and ticks the timer. The reveal pause shows the frozen time; only a meeting shows "Paused".
+func _process(_delta: float) -> void:
+	if match_state == null or match_state.timer == null:
+		return
+	var timer: MatchTimerState = match_state.timer
+	var is_meeting: bool = timer.pause_reasons.has(MatchTimerRules.PAUSE_MEETING)
+	_match_timer_label.set_time_left_sec(timer.time_left_sec, is_meeting)

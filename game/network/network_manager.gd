@@ -6,15 +6,19 @@ signal lobby_updated(state: LobbyState)
 signal join_failed(code: StringName, message: String)
 signal match_started(state: LobbyState, local_role: RoleRules.Role)
 signal lobby_closed(reason: String)
+signal match_ended(reason: StringName)
 
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
 const TRANSPORT_NODE_NAME: StringName = &"Transport"
+# Fixed child name guarantees identical /root/NetworkManager/MatchSync RPC paths across peers.
+const MATCH_SYNC_NODE_NAME: StringName = &"MatchSync"
 const ERR_NO_TRANSPORT: StringName = &"NO_TRANSPORT"
 
 var local_player_id: String = ""
 # shortcut: placeholder display name until a dedicated Profile scene/service exists; replace with profile lookup.
 var local_display_name: String = ""
 var _transport: NetworkTransport = null
+var _match_sync: MatchSync = null
 
 
 func _ready() -> void:
@@ -22,6 +26,10 @@ func _ready() -> void:
 	local_player_id = "player_" + crypto.generate_random_bytes(8).hex_encode()
 	var suffix: int = int(local_player_id.substr(7, 4).hex_to_int()) % 900 + 100
 	local_display_name = "Player %d" % suffix
+	_match_sync = MatchSync.new()
+	_match_sync.name = MATCH_SYNC_NODE_NAME
+	add_child(_match_sync)
+	_match_sync.match_ended.connect(match_ended.emit)
 	set_transport(LanTransport.new())
 
 
@@ -34,10 +42,16 @@ func set_transport(transport: NetworkTransport) -> void:
 
 	_transport = transport
 	if _transport == null:
+		_match_sync.setup(null)
+		_match_sync.clear()
 		return
 
 	_transport.name = TRANSPORT_NODE_NAME
 	add_child(_transport)
+	_match_sync.setup(_transport)
+	# Connected before the re-emits below, so the timer exists when Main handles match_started.
+	_transport.match_started.connect(_on_transport_match_started)
+	_transport.lobby_closed.connect(_on_transport_lobby_closed)
 	_transport.lobby_created.connect(lobby_created.emit)
 	_transport.lobby_joined.connect(lobby_joined.emit)
 	_transport.lobby_updated.connect(lobby_updated.emit)
@@ -86,3 +100,24 @@ func get_host_addresses() -> PackedStringArray:
 
 func get_host_notice() -> String:
 	return _transport.get_host_notice() if _transport != null else ""
+
+
+func get_match_timer() -> MatchTimerState:
+	return _match_sync.get_timer()
+
+
+func report_reveal_done() -> void:
+	_match_sync.report_reveal_done()
+
+
+# shortcut: debug meeting toggle; remove with IV-111 [S-41] Call a meeting.
+func toggle_debug_meeting() -> void:
+	_match_sync.toggle_debug_meeting()
+
+
+func _on_transport_match_started(_state: LobbyState, _local_role: RoleRules.Role) -> void:
+	_match_sync.start_match()
+
+
+func _on_transport_lobby_closed(_reason: String) -> void:
+	_match_sync.clear()

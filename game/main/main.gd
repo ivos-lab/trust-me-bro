@@ -38,6 +38,7 @@ func _ready() -> void:
 	NetworkManager.lobby_updated.connect(_on_lobby_updated)
 	NetworkManager.join_failed.connect(_on_join_failed)
 	NetworkManager.match_started.connect(_on_match_started)
+	NetworkManager.match_ended.connect(_on_match_ended)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
 
 	_show_screen(Screen.MAIN_MENU)
@@ -100,6 +101,7 @@ func _on_join_failed(code: StringName, message: String) -> void:
 func _on_match_started(state: LobbyState, local_role: RoleRules.Role) -> void:
 	_teardown_match_scene()
 	_match_state = MatchState.new(state, NetworkManager.local_player_id, local_role)
+	_match_state.timer = NetworkManager.get_match_timer()
 	_role_reveal.show_role(local_role)
 	_show_screen(Screen.ROLE_REVEAL)
 
@@ -107,12 +109,19 @@ func _on_match_started(state: LobbyState, local_role: RoleRules.Role) -> void:
 func _on_role_reveal_continue() -> void:
 	if _match_state == null:
 		return
+	NetworkManager.report_reveal_done()
 	_teardown_match_scene()
 	_match_scene = MATCH_SCENE.instantiate()
 	_match_scene.leave_requested.connect(NetworkManager.leave_lobby)
+	_match_scene.debug_meeting_requested.connect(NetworkManager.toggle_debug_meeting)
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)
 	_show_screen(Screen.MATCH)
+
+
+# Results screen comes with IV-83 [S-20] Win on time-up; nothing else happens at 0:00 yet.
+func _on_match_ended(reason: StringName) -> void:
+	print("Match ended: %s" % reason)
 
 
 func _on_lobby_closed(reason: String) -> void:

@@ -34,3 +34,22 @@ func get_host_addresses() -> PackedStringArray:
 # Optional host-only notice (e.g. LAN auto-discovery unavailable); empty when none.
 func get_host_notice() -> String:
 	return ""
+
+
+func is_host() -> bool:
+	return false
+
+
+# Returns the player id of an admitted peer, or "" for a peer the host never admitted.
+func get_player_id(_peer_id: int) -> String:
+	return ""
+
+
+# Host only. Peers of admitted players that are still connected, without the host itself.
+func get_admitted_peer_ids() -> Array[int]:
+	return []
+
+
+# Host only. Player ids that are still connected, including the host's own.
+func get_connected_player_ids() -> Array[String]:
+	return []
