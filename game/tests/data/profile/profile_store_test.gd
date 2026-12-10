@@ -36,17 +36,35 @@ func test_save_and_load_profile_round_trip_preserves_display_name(
 	assert_bool(FileAccess.file_exists(TEST_PROFILE_PATH + ProfileStore.TMP_SUFFIX)).is_false()
 
 
-func test_overwrite_updates_backup_and_corrupt_primary_falls_back_to_backup() -> void:
-	assert_int(ProfileStore.save_profile(PlayerProfile.new("First Name"), TEST_PROFILE_PATH)).is_equal(OK)
-	assert_int(ProfileStore.save_profile(PlayerProfile.new("Second Name"), TEST_PROFILE_PATH)).is_equal(OK)
-	assert_int(ProfileStore.save_profile(PlayerProfile.new("Third Name"), TEST_PROFILE_PATH)).is_equal(OK)
+func test_save_profile_overwrite_creates_backup_of_previous_profile() -> void:
+	ProfileStore.save_profile(PlayerProfile.new("First Name"), TEST_PROFILE_PATH)
+	ProfileStore.save_profile(PlayerProfile.new("Second Name"), TEST_PROFILE_PATH)
 
+	var save_err := ProfileStore.save_profile(PlayerProfile.new("Third Name"), TEST_PROFILE_PATH)
+
+	assert_int(save_err).is_equal(OK)
 	assert_bool(FileAccess.file_exists(TEST_PROFILE_PATH + ProfileStore.BAK_SUFFIX)).is_true()
+	assert_str(ProfileStore.load_profile(TEST_PROFILE_PATH + ProfileStore.BAK_SUFFIX).display_name).is_equal("Second Name")
+
+
+func test_load_profile_corrupt_primary_falls_back_to_backup() -> void:
+	_seed_backup_profile("Second Name")
 	_write_raw_text(TEST_PROFILE_PATH, "{broken json")
 
 	var loaded := ProfileStore.load_profile(TEST_PROFILE_PATH)
 
 	assert_str(loaded.display_name).is_equal("Second Name")
+
+
+func test_save_profile_corrupt_primary_preserves_valid_backup() -> void:
+	_seed_backup_profile(FALLBACK_NAME)
+	_write_raw_text(TEST_PROFILE_PATH, "{broken json")
+
+	var save_err := ProfileStore.save_profile(PlayerProfile.new("Recovered Name"), TEST_PROFILE_PATH)
+
+	assert_int(save_err).is_equal(OK)
+	assert_str(ProfileStore.load_profile(TEST_PROFILE_PATH).display_name).is_equal("Recovered Name")
+	assert_str(ProfileStore.load_profile(TEST_PROFILE_PATH + ProfileStore.BAK_SUFFIX).display_name).is_equal(FALLBACK_NAME)
 
 
 func test_corrupt_primary_field_types_fall_back_to_backup(
@@ -151,13 +169,12 @@ func test_resolve_profile_path_uses_valid_slot_or_default(
 
 
 func _seed_backup_profile(display_name: String) -> void:
-	assert_int(ProfileStore.save_profile(PlayerProfile.new(display_name), TEST_PROFILE_PATH)).is_equal(OK)
-	assert_int(ProfileStore.save_profile(PlayerProfile.new("Latest"), TEST_PROFILE_PATH)).is_equal(OK)
+	ProfileStore.save_profile(PlayerProfile.new(display_name), TEST_PROFILE_PATH)
+	ProfileStore.save_profile(PlayerProfile.new("Latest"), TEST_PROFILE_PATH)
 
 
 func _write_raw_text(path: String, content: String) -> void:
 	var file := FileAccess.open(path, FileAccess.WRITE)
-	assert_object(file).is_not_null()
 	file.store_string(content)
 	file.close()
 

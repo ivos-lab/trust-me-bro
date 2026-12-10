@@ -1,4 +1,5 @@
 class_name ProfileStore
+
 ## Reads and writes the local player profile JSON with atomic replace and backup fallback.
 
 const DEFAULT_PATH := "user://profile.json"
@@ -7,6 +8,7 @@ const PROFILE_SLOT_PATH_FORMAT := "user://profile_%s.json"
 const SCHEMA_VERSION := 1
 const TMP_SUFFIX := ".tmp"
 const BAK_SUFFIX := ".bak"
+# Allows short safe filenames for --profile=<slot> without path separators or traversal.
 const PROFILE_SLOT_PATTERN := "\\A[A-Za-z0-9_-]{1,32}\\z"
 
 static var _slot_regex: RegEx
@@ -84,7 +86,8 @@ static func save_profile(profile: PlayerProfile, path: String = DEFAULT_PATH) ->
 			return flush_err
 		return ERR_FILE_CANT_WRITE
 
-	if FileAccess.file_exists(path):
+	# Back up only a valid primary profile so a corrupt primary never wipes a working backup.
+	if _try_load_from_file(path) != null:
 		var backup_err := DirAccess.copy_absolute(abs_path, abs_bak)
 		if backup_err != OK:
 			_remove_file_if_exists(abs_tmp)
@@ -129,10 +132,7 @@ static func _is_supported_version(raw_version: Variant) -> bool:
 		var version_float: float = raw_version
 		if not is_finite(version_float) or version_float != floorf(version_float):
 			return false
-		if version_float < 1.0 or version_float > float(SCHEMA_VERSION):
-			return false
-		var version := int(version_float)
-		return version >= 1 and version <= SCHEMA_VERSION
+		return version_float >= 1.0 and version_float <= float(SCHEMA_VERSION)
 	return false
 
 
