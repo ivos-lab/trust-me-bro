@@ -84,22 +84,30 @@ The person, page or office behind a post. Checking who is behind a post means ch
 A false post. A Peddler fake is planted on purpose. A situation fake comes from a townsperson who believes it.
 _Avoid_: hoax
 
+**Save**:
+To keep a post to carry to workstations. A player saves up to 3 posts, and a save clears when that player gives a verdict on the post or drops it. Saving locks nothing for other players.
+_Avoid_: bookmark, pin
+
 ## Checking
 
 **Workstation**:
 A place on the map where a player checks a post.
 _Avoid_: station, terminal
 
+**Post list**:
+The list a player picks a post from when they open a workstation. Saved posts come first, then every other post in the feed.
+_Avoid_: picker, menu
+
 **Check**:
 A short, one-gesture activity a player runs on one post at a workstation. Each workstation's check answers one question: who is behind the post, what the evidence is, or what other sources say.
 _Avoid_: task, puzzle
 
 **Result**:
-What a check shows about a post. Green backs the post, red shows it is wrong, and yellow if it lacks evidence.
+What a check shows about a post. Green backs the post, red shows it is wrong, and yellow if it lacks evidence. Only the player who ran the check sees the result.
 _Avoid_: sticker, stamp, answer
 
 **Verdict**:
-A player's call on a post: Share, Report or Undecided. Share and Report close the post. Undecided keeps it open.
+A player's own call on a post: Share, Report or Undecided. A verdict never stops other players from checking the post. A player can check the post again afterwards but earns no new points for it.
 _Avoid_: stamp, answer
 
 **Notebook**:

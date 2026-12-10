@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://42hffdfncihm"]
+
+[ext_resource type="Script" uid="uid://by484d458gnhm" path="res://debug/test_scenes/workstation_demo/scripts/workstation_demo.gd" id="1_demo"]
+[ext_resource type="PackedScene" uid="uid://c1x6stjwiggso" path="res://debug/test_scenes/workstation_demo/scenes/sample_workstation.tscn" id="2_workstation"]
+[ext_resource type="PackedScene" uid="uid://c6uccvtgrxjjj" path="res://debug/test_scenes/workstation_demo/scenes/debug_panel.tscn" id="3_debug_panel"]
+[ext_resource type="PackedScene" path="res://debug/test_scenes/workstation_demo/scenes/sample_drag_workstation.tscn" id="4_drag_workstation"]
+
+[node name="WorkstationDemo" type="Node" unique_id=346717011]
+script = ExtResource("1_demo")
+
+[node name="SampleWorkstation" parent="." unique_id=1900515758 instance=ExtResource("2_workstation")]
+position = Vector2(220, 260)
+
+[node name="SampleDragWorkstation" parent="." unique_id=1655210894 instance=ExtResource("4_drag_workstation")]
+position = Vector2(520, 260)
+
+[node name="DebugPanel" parent="." unique_id=2037974679 instance=ExtResource("3_debug_panel")]
