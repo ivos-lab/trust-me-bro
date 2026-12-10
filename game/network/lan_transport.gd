@@ -70,6 +70,8 @@ var _situation: SituationResource = null
 # Host side: holds the peer open after match end until clients disconnect or MATCH_END_FLUSH_SEC runs out.
 var _is_ending_match := false
 var _match_end_close_left := 0.0
+# Host side after handover: stays true until at least one Reconnecting player rejoins this new host.
+var _is_waiting_for_first_rejoin: bool = false
 
 
 func _ready() -> void:
@@ -372,11 +374,26 @@ func _tick_drop_timers(delta: float) -> void:
 func _expire_seat(p_player_id: StringName) -> void:
 	if _is_ending_match or _state == null or not LobbyRules.expire_drop(_state, p_player_id):
 		return
+	# Before anyone has rejoined a handover host, do not judge match outcome (a disconnected phone could fake a Peddler-out win).
+	if _is_waiting_for_first_rejoin:
+		if not _has_reconnecting_seat():
+			_cleanup()
+			lobby_closed.emit(MATCH_LOST_REASON)
+		return
 	_sync_role_backup()
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
 	if LobbyRules.get_match_outcome(_state, _match_roles) == LobbyRules.MatchOutcome.CITIZENS_WIN:
 		_end_match(LobbyRules.END_REASON_PEDDLER_OUT)
+
+
+func _has_reconnecting_seat() -> bool:
+	if _state == null:
+		return false
+	for player: PlayerInfo in _state.players:
+		if player.connection_state == PlayerInfo.ConnectionState.RECONNECTING:
+			return true
+	return false
 
 
 func _end_match(p_reason: StringName) -> void:
@@ -465,6 +482,7 @@ func request_join(submitted_code: String, player_id: StringName, display_name: S
 			return
 		_peer_to_player[sender] = StringName(rejoin_check.value)
 		_drop_timers.erase(StringName(rejoin_check.value))
+		_is_waiting_for_first_rejoin = false
 
 	accept_join.rpc_id(sender, _state.to_dict())
 	_sync_role_backup()
@@ -604,6 +622,7 @@ func _become_host() -> void:
 	for player: PlayerInfo in _state.players:
 		if player.connection_state == PlayerInfo.ConnectionState.RECONNECTING:
 			_drop_timers[player.id] = LobbyRules.DROP_GRACE_SEC
+	_is_waiting_for_first_rejoin = not _drop_timers.is_empty()
 	lobby_updated.emit(_state.duplicate_state())
 
 
@@ -727,6 +746,7 @@ func _cleanup() -> void:
 	_match_roles.clear()
 	_is_ending_match = false
 	_match_end_close_left = 0.0
+	_is_waiting_for_first_rejoin = false
 	_situation = null
 
 
