@@ -63,6 +63,12 @@ func _show_screen(screen: Screen) -> void:
 	_match_end_screen.visible = screen == Screen.MATCH_END
 
 
+# The match screen only exists after Role Reveal's Continue; before that, the player stays on Role Reveal.
+func _show_match_if_ready() -> void:
+	if _match_scene != null:
+		_show_screen(Screen.MATCH)
+
+
 func _update_lobby_screen(state: LobbyState) -> void:
 	_lobby_screen.update_lobby(
 		state,
@@ -96,7 +102,7 @@ func _on_lobby_entered(state: LobbyState) -> void:
 		_match_state.lobby = state
 		if _match_scene != null:
 			_match_scene.refresh_roster()
-		_show_screen(Screen.MATCH)
+		_show_match_if_ready()
 		return
 	_show_screen(Screen.LOBBY)
 
@@ -151,7 +157,7 @@ func _on_match_end_return() -> void:
 func _on_reconnecting() -> void:
 	if _match_scene != null:
 		_match_scene.show_reconnecting()
-	_show_screen(Screen.MATCH)
+	_show_match_if_ready()
 
 
 func _on_lobby_closed(reason: String) -> void:
