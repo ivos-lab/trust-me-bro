@@ -1,4 +1,4 @@
-class_name DisplayNamePrompt
+class_name DisplayNameModal
 extends Control
 
 ## First-launch modal that collects a valid display name before main menu use.

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b6pu6cb0wnwts" path="res://ui/menus/lobby_screen.tscn" id="3_3wy1v"]
 [ext_resource type="PackedScene" uid="uid://cjw24tldnc83u" path="res://ui/menus/play_hub.tscn" id="3_c651c"]
 [ext_resource type="PackedScene" uid="uid://dky0tpxk1bwd" path="res://ui/menus/role_reveal.tscn" id="5_3wy1v"]
-[ext_resource type="PackedScene" uid="uid://cb4cxw8o1crb6" path="res://ui/menus/display_name_prompt.tscn" id="6_dnp01"]
+[ext_resource type="PackedScene" uid="uid://cb4cxw8o1crb6" path="res://ui/menus/display_name_modal.tscn" id="6_dnp01"]
 
 [node name="Main" type="Node" unique_id=588075072]
 script = ExtResource("1_xwkvk")
@@ -15,7 +15,7 @@ layer = 10
 
 [node name="MainMenu" parent="UILayer" unique_id=1554015020 instance=ExtResource("2_c651c")]
 
-[node name="DisplayNamePrompt" parent="UILayer" unique_id=1264891345 instance=ExtResource("6_dnp01")]
+[node name="DisplayNameModal" parent="UILayer" unique_id=1264891345 instance=ExtResource("6_dnp01")]
 unique_name_in_owner = true
 visible = false
 

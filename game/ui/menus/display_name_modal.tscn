@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cb4cxw8o1crb6"]
 
-[ext_resource type="Script" uid="uid://7vcd6oich5ao" path="res://ui/menus/display_name_prompt.gd" id="1_2ilmu"]
+[ext_resource type="Script" uid="uid://7vcd6oich5ao" path="res://ui/menus/display_name_modal.gd" id="1_2ilmu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_solid_card"]
 bg_color = Color(0.16, 0.16, 0.18, 1)
@@ -9,7 +9,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="DisplayNamePrompt" type="Control" unique_id=100676747]
+[node name="DisplayNameModal" type="Control" unique_id=100676747]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

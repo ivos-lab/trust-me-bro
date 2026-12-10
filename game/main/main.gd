@@ -21,7 +21,7 @@ var _match_state: MatchState = null
 var _match_scene: Match = null
 
 @onready var _main_menu: MainMenu = $UILayer/MainMenu
-@onready var _display_name_prompt: DisplayNamePrompt = %DisplayNamePrompt
+@onready var _display_name_modal: DisplayNameModal = %DisplayNameModal
 @onready var _play_hub: PlayHub = $UILayer/PlayHub
 @onready var _lobby_screen: LobbyScreen = $UILayer/LobbyScreen
 @onready var _role_reveal: RoleReveal = $UILayer/RoleReveal
@@ -30,7 +30,7 @@ var _match_scene: Match = null
 func _ready() -> void:
 	_main_menu.local_requested.connect(_on_local_requested)
 	_main_menu.display_name_changed.connect(_on_display_name_changed)
-	_display_name_prompt.display_name_submitted.connect(_on_display_name_prompt_submitted)
+	_display_name_modal.display_name_submitted.connect(_on_display_name_modal_submitted)
 
 	_play_hub.back_requested.connect(_on_play_hub_back)
 	_play_hub.create_lobby_requested.connect(NetworkManager.create_lobby)
@@ -63,11 +63,11 @@ func _ready() -> void:
 		_profile.display_name = saved_check.value
 		NetworkManager.local_display_name = saved_check.value
 		_main_menu.set_display_name(saved_check.value)
-		_set_name_prompt_open(false)
+		_set_name_modal_open(false)
 	else:
 		_profile.display_name = ""
 		_main_menu.set_display_name("")
-		_set_name_prompt_open(true)
+		_set_name_modal_open(true)
 
 
 func _show_screen(screen: Screen) -> void:
@@ -86,12 +86,12 @@ func _update_lobby_screen(state: LobbyState) -> void:
 	)
 
 
-func _set_name_prompt_open(is_open: bool) -> void:
+func _set_name_modal_open(is_open: bool) -> void:
 	_main_menu.set_interactable(not is_open)
 	if is_open:
-		_display_name_prompt.open()
+		_display_name_modal.open()
 	else:
-		_display_name_prompt.close()
+		_display_name_modal.close()
 
 
 func _load_dev_settings() -> Resource:
@@ -122,8 +122,8 @@ func _save_display_name(display_name: String) -> bool:
 
 # --- Menu Handlers ---
 
-func _on_display_name_prompt_submitted(display_name: String) -> void:
-	_set_name_prompt_open(false)
+func _on_display_name_modal_submitted(display_name: String) -> void:
+	_set_name_modal_open(false)
 	_save_display_name(display_name)
 
 
