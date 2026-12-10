@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DevSettings" format=3 uid="uid://d1lqo1k4ucew6"]
+
+[ext_resource type="Script" uid="uid://bdt7slyy66j74" path="res://debug/tools/dev_settings.gd" id="1_dev01"]
+
+[resource]
+script = ExtResource("1_dev01")
+skip_profile_save = false

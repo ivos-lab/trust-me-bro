@@ -10,11 +10,11 @@ enum Screen {
 }
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
+# Optional debug-only resource loaded dynamically so game/debug/ can be excluded on export.
+const DEV_SETTINGS_PATH := "res://debug/tools/dev_settings.tres"
+const PROP_SKIP_PROFILE_SAVE := &"skip_profile_save"
 
-@export_group("Dev")
-## Debug-only toggles applied in debug builds; ignored in release builds.
-@export var dev_settings: DevSettings = null
-
+var _dev_settings: Resource = null
 var _profile: PlayerProfile = null
 var _profile_path := ProfileStore.DEFAULT_PATH
 var _match_state: MatchState = null
@@ -25,10 +25,6 @@ var _match_scene: Match = null
 @onready var _play_hub: PlayHub = $UILayer/PlayHub
 @onready var _lobby_screen: LobbyScreen = $UILayer/LobbyScreen
 @onready var _role_reveal: RoleReveal = $UILayer/RoleReveal
-
-
-func _enter_tree() -> void:
-	DevSettings.apply(dev_settings)
 
 
 func _ready() -> void:
@@ -52,12 +48,13 @@ func _ready() -> void:
 	NetworkManager.match_started.connect(_on_match_started)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
 
+	_dev_settings = _load_dev_settings()
 	_profile_path = (
 		ProfileStore.resolve_profile_path() if OS.is_debug_build() else ProfileStore.DEFAULT_PATH
 	)
 	_profile = (
 		PlayerProfile.new()
-		if DevSettings.current.skip_profile_save
+		if _should_skip_profile_save()
 		else ProfileStore.load_profile(_profile_path)
 	)
 	var saved_check := LobbyRules.validate_display_name(_profile.display_name)
@@ -97,12 +94,22 @@ func _set_name_prompt_open(is_open: bool) -> void:
 		_display_name_prompt.close()
 
 
+func _load_dev_settings() -> Resource:
+	if not OS.is_debug_build() or not ResourceLoader.exists(DEV_SETTINGS_PATH):
+		return null
+	return load(DEV_SETTINGS_PATH)
+
+
+func _should_skip_profile_save() -> bool:
+	return _dev_settings != null and _dev_settings.get(PROP_SKIP_PROFILE_SAVE) == true
+
+
 func _save_display_name(display_name: String) -> bool:
 	_profile.display_name = display_name
 	NetworkManager.local_display_name = display_name
 	_main_menu.set_display_name(display_name)
 
-	if DevSettings.current.skip_profile_save:
+	if _should_skip_profile_save():
 		return true
 
 	var err := ProfileStore.save_profile(_profile, _profile_path)
