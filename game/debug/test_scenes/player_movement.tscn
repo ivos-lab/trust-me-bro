@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://o4v2t4bmhrmg"]
 
-[ext_resource type="PackedScene" uid="uid://dcj5ccig5y2rt" path="res://gameplay/player/player.tscn" id="1_j1c3g"]
+[ext_resource type="PackedScene" uid="uid://dcj5ccig5y2rt" path="res://gameplay/player/character.tscn" id="1_j1c3g"]
 [ext_resource type="PackedScene" uid="uid://dt02eokbfrdyj" path="res://ui/touch_control.tscn" id="2_dcbav"]
 [ext_resource type="Texture2D" uid="uid://da4opy1ybo54x" path="res://assets/mock_assets/sprout_lands_basic_pack/tilesets/grass.png" id="3_fpt1v"]
 [ext_resource type="Texture2D" uid="uid://bhirr4inttr7w" path="res://assets/mock_assets/sprout_lands_basic_pack/tilesets/tilled_dirt_wide_v2.png" id="4_q3ppg"]

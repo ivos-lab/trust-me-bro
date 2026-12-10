@@ -1,10 +1,14 @@
 class_name Match
 extends Node
 
+
 # Real match root holding MatchState (public roster with colors + private local_role).
 # Future gameplay systems (level, players, workstations, timer) mount under this scene.
 
 signal leave_requested()
+
+const CHARACTER_SCENE: PackedScene = preload("res://gameplay/player/character.tscn")
+const CHARACTER_SPACING: float = 150.0
 
 var match_state: MatchState = null
 
@@ -12,11 +16,12 @@ var match_state: MatchState = null
 @onready var _lobby_code_label: Label = $HUD/Root/Margin/RootBox/MatchLobbyCodeLabel
 @onready var _player_grid: GridContainer = $HUD/Root/Margin/RootBox/MatchPlayerGrid
 @onready var _leave_button: Button = $HUD/Root/Margin/RootBox/MatchLeaveButton
-
+@onready var _players: Node2D = $Players
 
 func _ready() -> void:
 	_leave_button.pressed.connect(leave_requested.emit)
 	_refresh_debug_roster()
+	_spawn_match_players()
 
 
 func setup(p_match_state: MatchState) -> void:
@@ -46,3 +51,21 @@ func _refresh_debug_roster() -> void:
 		seat.visible = has_player
 		if has_player:
 			seat.set_player(lobby.players[i], match_state.local_player_id)
+
+
+func _spawn_match_players()-> void:
+	if match_state == null or match_state.lobby == null:
+		return
+		
+	for player: PlayerInfo in match_state.lobby.players:
+		var character_instance: Character = CHARACTER_SCENE.instantiate()
+		character_instance.name = player.id
+		character_instance.position = Vector2(_players.get_child_count() * CHARACTER_SPACING, 0)
+
+		# Only this phone's own character keeps its camera on.
+		var is_mine: bool = player.id == match_state.local_player_id
+		var character_camera: Camera2D = character_instance.get_node("Camera2D")
+		character_camera.enabled = is_mine
+		character_instance.is_local = is_mine
+
+		_players.add_child(character_instance)
