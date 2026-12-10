@@ -18,7 +18,7 @@ func _ready() -> void:
 	_continue_button.pressed.connect(_submit_name)
 	_display_name_input.text_submitted.connect(_on_text_submitted)
 	_display_name_input.text_changed.connect(_on_text_changed)
-	_error_label.text = ""
+	_set_error("")
 	set_process(visible and _has_virtual_keyboard())
 
 
@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 
 func open() -> void:
 	_display_name_input.text = ""
-	_error_label.text = ""
+	_set_error("")
 	visible = true
 	if _has_virtual_keyboard():
 		_last_keyboard_height_px = -1
@@ -60,8 +60,13 @@ func _update_keyboard_margin() -> void:
 	_margin.add_theme_constant_override("margin_bottom", bottom_margin_px)
 
 
+func _set_error(message: String) -> void:
+	_error_label.text = message
+	_error_label.visible = not message.is_empty()
+
+
 func _on_text_changed(_new_text: String) -> void:
-	_error_label.text = ""
+	_set_error("")
 
 
 func _on_text_submitted(_new_text: String) -> void:
@@ -74,10 +79,10 @@ func _submit_name() -> void:
 
 	var check := LobbyRules.validate_display_name(_display_name_input.text)
 	if not check.ok:
-		_error_label.text = check.message
+		_set_error(check.message)
 		return
 
 	_display_name_input.text = check.value
-	_error_label.text = ""
+	_set_error("")
 	close()
 	display_name_submitted.emit(check.value)
