@@ -92,3 +92,4 @@ theme_override_font_sizes/font_size = 22
 text = "Leave Match"
 
 [node name="Players" type="Node2D" parent="." unique_id=1181435130]
+y_sort_enabled = true
