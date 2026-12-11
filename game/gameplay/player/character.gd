@@ -18,6 +18,7 @@ func _physics_process(delta: float) -> void:
 	process_movement()
 	move_and_slide()
 	follow_target(delta)
+	play_remote_animation()
 
 
 func process_movement() -> void:
@@ -46,5 +47,14 @@ func play_animation(direction: Vector2) -> void:
 func follow_target(delta: float)-> void:
 	if is_local:
 		return
-	var weight: float = 1 - exp(-CATCH_UP_SPEED * delta)
+	var weight: float = 1 - exp(- CATCH_UP_SPEED * delta)
 	position = position.lerp(target_position, weight)
+
+
+func play_remote_animation()-> void:
+	if is_local:
+		return
+	var direction: Vector2 = target_position - position
+	if direction.length() < 1:
+		direction = Vector2.ZERO
+	play_animation(direction)
