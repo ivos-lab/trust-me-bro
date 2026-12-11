@@ -2,16 +2,22 @@ class_name Character
 extends CharacterBody2D
 
 const SPEED: float = 300.0
+const CATCH_UP_SPEED: int = 10
 
 @onready var character: AnimatedSprite2D = $Character
 
 var last_direction: String = "right"
 var is_local: bool = false
+var target_position: Vector2 = Vector2.ZERO
 
 
-func _physics_process(_delta: float) -> void:
+func _ready()-> void:
+	target_position = position
+
+func _physics_process(delta: float) -> void:
 	process_movement()
 	move_and_slide()
+	follow_target(delta)
 
 
 func process_movement() -> void:
@@ -35,4 +41,10 @@ func play_animation(direction: Vector2) -> void:
 		character.play("walk_"+ last_direction)
 	else:
 		character.play("idle_"+last_direction)
-	
+
+
+func follow_target(delta: float)-> void:
+	if is_local:
+		return
+	var weight: float = 1 - exp(-CATCH_UP_SPEED * delta)
+	position = position.lerp(target_position, weight)

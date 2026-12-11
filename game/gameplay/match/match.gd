@@ -90,5 +90,4 @@ func move_character(player_id: String, new_position: Vector2) -> void:
 	if character.is_local:
 		return
 	
-	character.position = new_position
-		
+	character.target_position = new_position
