@@ -14,22 +14,22 @@ const REJECT_DISCONNECT_SEC: float = 1.0
 # Keeps the host peer open briefly after match end so reliable notify_match_ended RPCs reach clients instead of triggering handover.
 const MATCH_END_FLUSH_SEC := 3.0
 # Keeps a departing host peer open briefly so reliable notify_handover reaches clients before close().
-const HANDOVER_FLUSH_SEC: float = 0.06
+const HANDOVER_FLUSH_SEC := 0.06
 # Allows a localhost or busy-socket handover host to retry binding ENET_PORT briefly while the old host closes.
-const HOST_BIND_RETRY_SEC: float = 0.5
-const HOST_BIND_RETRY_INTERVAL_SEC: float = 0.03
+const HOST_BIND_RETRY_SEC := 0.5
+const HOST_BIND_RETRY_INTERVAL_SEC := 0.03
 # Spaces the attempts so a phone that returns before the host notices its drop (seat still Connected) is refused once and accepted on a later try.
-const REJOIN_RETRY_SEC: float = 1.0
+const REJOIN_RETRY_SEC := 1.0
 # A rejoin attempt that gets no answer gives up fast, so one dead host cannot use up the whole grace window.
-const REJOIN_CONNECT_TIMEOUT_SEC: float = 1.5
+const REJOIN_CONNECT_TIMEOUT_SEC := 1.5
 # TEMP: first-guess ENet timeouts (ENet's defaults wait 5 s to 30 s before dropping a silent peer); replace with values tuned on real phones.
-const ENET_TIMEOUT_LIMIT: int = 32
-const ENET_TIMEOUT_MIN_MS: int = 3000
-const ENET_TIMEOUT_MAX_MS: int = 5000
+const ENET_TIMEOUT_LIMIT := 32
+const ENET_TIMEOUT_MIN_MS := 3000
+const ENET_TIMEOUT_MAX_MS := 5000
 # Covers the spread between ENET_TIMEOUT_MIN_MS and ENET_TIMEOUT_MAX_MS when every client drops together; placeholder to tune on phones.
-const STEP_DOWN_WINDOW_SEC: float = 2.5
+const STEP_DOWN_WINDOW_SEC := 2.5
 const HOST_LEFT_REASON: String = "Host left the lobby"
-const MATCH_LOST_REASON: String = "Lost connection to the match"
+const MATCH_LOST_REASON := "Lost connection to the match"
 const ERR_HOST_START_FAILED: StringName = &"HOST_START_FAILED"
 
 # using this topic until host can choose a topic
@@ -38,7 +38,7 @@ const DEFAULT_TOPIC: StringName = &"virus"
 var _discovery: LanDiscovery = LanDiscovery.new()
 var _peer: ENetMultiplayerPeer = null
 var _state: LobbyState = null
-var _local_id: StringName = &""
+var _local_id := &""
 var _pending_code: String = ""
 var _pending_name: String = ""
 var _is_host: bool = false
@@ -48,17 +48,17 @@ var _connect_elapsed: float = 0.0
 var _host_notice: String = ""
 # Client side: what a phone needs to reclaim its seat. _cleanup() must not clear these,
 # because every retry runs _cleanup() through _start_join().
-var _rejoin_code: String = ""
-var _rejoin_name: String = ""
-var _is_rejoining: bool = false
-var _rejoin_retry_left: float = 0.0
+var _rejoin_code := ""
+var _rejoin_name := ""
+var _is_rejoining := false
+var _rejoin_retry_left := 0.0
 # Counts the whole rejoin window; LobbyRules.DROP_GRACE_SEC after the drop, the phone gives up.
-var _rejoin_elapsed: float = 0.0
+var _rejoin_elapsed := 0.0
 # Client side, for a host handover: the last state this phone synced, and whether it is next in line to host.
 var _handover_state: LobbyState = null
-var _is_handover_candidate: bool = false
+var _is_handover_candidate := false
 # Client side: non-empty when the host announced a planned handover to this player ID.
-var _planned_handover_host_id: StringName = &""
+var _planned_handover_host_id := &""
 # Client side: the secret role table. Only the phone next in line to host holds it, and it is never shown.
 var _role_backup: Dictionary[StringName, RoleRules.Role] = {}
 # Maps admitted ENet peer IDs -> player IDs so broadcasts never reach unadmitted peers.
@@ -69,7 +69,7 @@ var _drop_timers: Dictionary[StringName, float] = {}
 # Host side: timestamps (seconds) of recent client drops, to tell simultaneous drops apart from a single last client dropping.
 var _recent_drop_times: Array[float] = []
 # Host side: the player who currently holds the role table backup.
-var _backup_holder: StringName = &""
+var _backup_holder := &""
 # Host-only secret role map; never serialized into LobbyState or broadcast to peers.
 var _match_roles: Dictionary[StringName, RoleRules.Role] = {}
 # Host-only: holds the factuality so it won't be sent to other players
@@ -78,18 +78,18 @@ var _situation: SituationResource = null
 var _is_ending_match := false
 var _match_end_close_left := 0.0
 # Host side: holds the peer open briefly during planned handover until clients disconnect or HANDOVER_FLUSH_SEC runs out.
-var _is_closing_for_handover: bool = false
-var _handover_close_left: float = 0.0
-var _handover_close_rejoin: bool = false
-var _handover_rejoin_code: String = ""
-var _handover_rejoin_name: String = ""
+var _is_closing_for_handover := false
+var _handover_close_left := 0.0
+var _handover_close_rejoin := false
+var _handover_rejoin_code := ""
+var _handover_rejoin_name := ""
 # Next-host side: retries ENET_PORT bind briefly if the departing host has not released the port yet.
 var _pending_host_state: LobbyState = null
 var _pending_host_roles: Dictionary[StringName, RoleRules.Role] = {}
-var _host_bind_retry_left: float = 0.0
-var _host_bind_attempt_cooldown: float = 0.0
+var _host_bind_retry_left := 0.0
+var _host_bind_attempt_cooldown := 0.0
 # Host side after handover: stays true until at least one Reconnecting player rejoins this new host.
-var _is_waiting_for_first_rejoin: bool = false
+var _is_waiting_for_first_rejoin := false
 
 
 func _ready() -> void:
@@ -148,7 +148,7 @@ func create_lobby(local_player_id: StringName, display_name: String) -> void:
 
 	_stop_rejoin()
 	_cleanup()
-	var enet: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	var enet := ENetMultiplayerPeer.new()
 	if enet.create_server(ENET_PORT, MAX_ENET_PEERS) != OK:
 		join_failed.emit(
 			ERR_HOST_START_FAILED,
@@ -309,7 +309,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 		return
 
 	# In the lobby the seat is removed; in a match it is held for DROP_GRACE_SEC.
-	var recent_drop_count: int = 0
+	var recent_drop_count := 0
 	if _state.status == LobbyState.Status.LOBBY:
 		_state.remove_player(player_id)
 	elif LobbyRules.drop_player(_state, player_id):
@@ -535,7 +535,7 @@ func _sync_role_backup() -> void:
 	var next_peer: int = _find_peer_of(next_host)
 	if next_peer <= 0:
 		return
-	var serialized: Dictionary = {}
+	var serialized := {}
 	for player_id: StringName in _match_roles.keys():
 		serialized[String(player_id)] = int(_match_roles[player_id])
 	receive_role_backup.rpc_id(next_peer, serialized)
@@ -616,7 +616,7 @@ func _on_discovery_timed_out() -> void:
 
 
 func _connect_enet(host_ip: String, port: int) -> void:
-	var enet: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	var enet := ENetMultiplayerPeer.new()
 	if enet.create_client(host_ip, port) != OK:
 		_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
 		return
@@ -717,7 +717,7 @@ func _tick_host_bind_retry(delta: float) -> void:
 
 
 func _try_start_host_server(last_state: LobbyState, roles: Dictionary[StringName, RoleRules.Role]) -> bool:
-	var enet: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	var enet := ENetMultiplayerPeer.new()
 	if enet.create_server(ENET_PORT, MAX_ENET_PEERS) != OK:
 		return false
 	_peer = enet

@@ -21,15 +21,15 @@ const ERR_DUPLICATE_PLAYER: StringName = &"DUPLICATE_PLAYER"
 const ERR_INVALID_COLOR := &"INVALID_COLOR"
 const ERR_COLOR_TAKEN := &"COLOR_TAKEN"
 const ERR_PLAYER_NOT_FOUND := &"PLAYER_NOT_FOUND"
-const ERR_INVALID_PLAYER: StringName = &"INVALID_PLAYER"
+const ERR_INVALID_PLAYER := &"INVALID_PLAYER"
 
 # How long a Reconnecting seat is held before it becomes Out. Placeholder value, expected to change.
-const DROP_GRACE_SEC: float = 5.0
-const END_REASON_PEDDLER_OUT: StringName = &"PEDDLER_OUT"
+const DROP_GRACE_SEC := 5.0
+const END_REASON_PEDDLER_OUT := &"PEDDLER_OUT"
 
 const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
 # One message for every seat problem, so a refusal never says which player IDs exist or are connected.
-const MSG_SEAT_UNAVAILABLE: String = "Seat not available"
+const MSG_SEAT_UNAVAILABLE := "Seat not available"
 
 
 class ValidationResult:
@@ -331,7 +331,7 @@ static func pick_next_host(state: LobbyState) -> StringName:
 	if state == null:
 		return &""
 
-	var fallback_id: StringName = &""
+	var fallback_id := &""
 	for player: PlayerInfo in state.players:
 		if player.id == state.host_id or player.connection_state != PlayerInfo.ConnectionState.CONNECTED:
 			continue

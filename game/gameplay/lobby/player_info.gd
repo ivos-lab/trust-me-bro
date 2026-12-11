@@ -9,14 +9,14 @@ enum ConnectionState {
 }
 
 # Public lobby roster data only; secret match roles never live here.
-var id: StringName = &""
+var id := &""
 var display_name: String = ""
 var is_host: bool = false
-var color_id: StringName = &""
+var color_id := &""
 var connection_state: ConnectionState = ConnectionState.CONNECTED
-var has_hosted: bool = false
+var has_hosted := false
 # True only while this seat is Reconnecting because of a host handover, not a normal drop.
-var is_handing_over: bool = false
+var is_handing_over := false
 
 
 func _init(
