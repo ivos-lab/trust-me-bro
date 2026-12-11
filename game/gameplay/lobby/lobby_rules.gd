@@ -237,7 +237,7 @@ static func drop_player(
 	state: LobbyState,
 	player_id: StringName
 ) -> bool:
-	if player_id.is_empty():
+	if state == null or player_id.is_empty():
 		return false
 
 	var player_info: PlayerInfo = state.find_player(player_id)
