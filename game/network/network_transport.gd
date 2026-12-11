@@ -33,7 +33,7 @@ signal match_ended(reason: StringName)
 @abstract func start_match() -> void
 
 
-# shortcut: debug-only; transports override it to cut their own connection.
+# TEMP: debug-only hook each transport overrides to cut its own connection; remove with NetworkManager.debug_drop_connection.
 func debug_drop_connection() -> void:
 	pass
 

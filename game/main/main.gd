@@ -47,7 +47,7 @@ func _ready() -> void:
 	_show_screen(Screen.MAIN_MENU)
 
 
-# shortcut: F9 simulates a dropped connection on a desktop test window; remove after the real phone test.
+# TEMP: F9 simulates a dropped connection on a desktop test window; remove after the real phone test.
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key_event: InputEventKey = event as InputEventKey
 	if OS.is_debug_build() and key_event != null and key_event.pressed and key_event.keycode == KEY_F9:

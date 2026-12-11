@@ -22,7 +22,7 @@ const HOST_BIND_RETRY_INTERVAL_SEC: float = 0.03
 const REJOIN_RETRY_SEC: float = 1.0
 # A rejoin attempt that gets no answer gives up fast, so one dead host cannot use up the whole grace window.
 const REJOIN_CONNECT_TIMEOUT_SEC: float = 1.5
-# shortcut: first guesses to tune on real phones. ENet's own defaults wait 5 s to 30 s before a silent peer is dropped.
+# TEMP: first-guess ENet timeouts (ENet's defaults wait 5 s to 30 s before dropping a silent peer); replace with values tuned on real phones.
 const ENET_TIMEOUT_LIMIT: int = 32
 const ENET_TIMEOUT_MIN_MS: int = 3000
 const ENET_TIMEOUT_MAX_MS: int = 5000
@@ -750,7 +750,7 @@ func _try_start_host_server(last_state: LobbyState, roles: Dictionary[StringName
 	return true
 
 
-# shortcut: debug-only; a real drop comes from the network. Remove with NetworkManager.debug_drop_connection.
+# TEMP: debug-only drop simulation, since a real drop comes from the network; remove with NetworkManager.debug_drop_connection.
 func debug_drop_connection() -> void:
 	if _peer != null and not _is_host:
 		_peer.disconnect_peer(1)

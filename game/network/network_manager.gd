@@ -79,7 +79,7 @@ func leave_lobby() -> void:
 		_transport.leave_lobby()
 
 
-# shortcut: debug-only way to simulate a dropped connection; remove once drops are tested on real phones.
+# TEMP: debug-only way to simulate a dropped connection; remove once drops are tested on real phones.
 func debug_drop_connection() -> void:
 	if _transport != null:
 		_transport.debug_drop_connection()

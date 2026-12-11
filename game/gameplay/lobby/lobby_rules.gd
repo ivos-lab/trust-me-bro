@@ -1,6 +1,11 @@
 class_name LobbyRules
 extends RefCounted
 
+enum MatchOutcome {
+	ONGOING,
+	CITIZENS_WIN,
+}
+
 # Excludes visually ambiguous characters (0, O, 1, I, L) for verbal/phone sharing.
 const CODE_ALPHABET: String = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 const CODE_LENGTH: int = 5
@@ -21,11 +26,6 @@ const ERR_INVALID_PLAYER: StringName = &"INVALID_PLAYER"
 # How long a Reconnecting seat is held before it becomes Out. Placeholder value, expected to change.
 const DROP_GRACE_SEC: float = 5.0
 const END_REASON_PEDDLER_OUT: StringName = &"PEDDLER_OUT"
-
-enum MatchOutcome {
-	ONGOING,
-	CITIZENS_WIN,
-}
 
 const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
 # One message for every seat problem, so a refusal never says which player IDs exist or are connected.
