@@ -176,31 +176,6 @@ func join_lobby(local_player_id: StringName, lobby_code: String, display_name: S
 	_start_join(local_player_id, lobby_code, display_name, host_ip)
 
 
-func _start_join(local_player_id: StringName, lobby_code: String, display_name: String, host_ip: String = "") -> void:
-	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
-	if not name_check.ok:
-		join_failed.emit(name_check.code, name_check.message)
-		return
-
-	var code_check: LobbyRules.ValidationResult = LobbyRules.validate_lobby_code(lobby_code)
-	if not code_check.ok:
-		join_failed.emit(code_check.code, code_check.message)
-		return
-
-	_cleanup()
-	_local_id = local_player_id
-	_pending_code = code_check.value
-	_pending_name = name_check.value
-	_is_connecting = true
-
-	var ip: String = host_ip.strip_edges()
-	if ip.is_empty():
-		if not _discovery.start_client(code_check.value):
-			_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
-	else:
-		_connect_enet(ip, ENET_PORT)
-
-
 func select_color(color_id: StringName) -> void:
 	if _is_host:
 		_apply_color_change(_local_id, color_id)
@@ -281,6 +256,12 @@ func get_host_notice() -> String:
 ## Only the host fills _peer_to_player, so on a client phone this always returns &"".
 func get_player_id(peer_id: int) -> StringName:
 	return _peer_to_player.get(peer_id, &"")
+
+
+# TEMP: debug-only drop simulation, since a real drop comes from the network; remove with NetworkManager.debug_drop_connection.
+func debug_drop_connection() -> void:
+	if _peer != null and not _is_host:
+		_peer.disconnect_peer(1)
 
 
 # --- Host (Peer 1) ---
@@ -601,6 +582,31 @@ func _apply_color_change(player_id: StringName, color_id: StringName) -> void:
 
 # --- Client ---
 
+func _start_join(local_player_id: StringName, lobby_code: String, display_name: String, host_ip: String = "") -> void:
+	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
+	if not name_check.ok:
+		join_failed.emit(name_check.code, name_check.message)
+		return
+
+	var code_check: LobbyRules.ValidationResult = LobbyRules.validate_lobby_code(lobby_code)
+	if not code_check.ok:
+		join_failed.emit(code_check.code, code_check.message)
+		return
+
+	_cleanup()
+	_local_id = local_player_id
+	_pending_code = code_check.value
+	_pending_name = name_check.value
+	_is_connecting = true
+
+	var ip: String = host_ip.strip_edges()
+	if ip.is_empty():
+		if not _discovery.start_client(code_check.value):
+			_fail_join(LobbyRules.ERR_LOBBY_NOT_FOUND, LobbyRules.MSG_LOBBY_NOT_FOUND)
+	else:
+		_connect_enet(ip, ENET_PORT)
+
+
 func _on_discovery_host_found(host_ip: String, port: int) -> void:
 	if _is_connecting and not _is_host:
 		_connect_enet(host_ip, port)
@@ -741,12 +747,6 @@ func _try_start_host_server(last_state: LobbyState, roles: Dictionary[StringName
 	_is_waiting_for_first_rejoin = not _drop_timers.is_empty()
 	lobby_updated.emit(_state.duplicate_state())
 	return true
-
-
-# TEMP: debug-only drop simulation, since a real drop comes from the network; remove with NetworkManager.debug_drop_connection.
-func debug_drop_connection() -> void:
-	if _peer != null and not _is_host:
-		_peer.disconnect_peer(1)
 
 
 func _tick_rejoin(delta: float) -> void:
