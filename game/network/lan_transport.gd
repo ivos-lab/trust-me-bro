@@ -386,7 +386,7 @@ func _finish_handover_close() -> void:
 	if rejoin_after and not rejoin_code.is_empty():
 		_rejoin_code = rejoin_code
 		_rejoin_name = rejoin_name
-		_start_rejoin(false)
+		_start_rejoin()
 
 
 # The host lost every client at once, so it gives up hosting for good: the next host takes over under the same
@@ -408,7 +408,7 @@ func _stop_hosting_to_rejoin() -> void:
 	_rejoin_name = host_seat.display_name
 	# _cleanup() also wipes the role table, so a phone that is no longer host holds no one else's role.
 	_cleanup()
-	_start_rejoin(false)
+	_start_rejoin()
 
 
 func _get_connected_client_peers(exclude_peer: int = -1) -> Array[int]:
@@ -655,7 +655,7 @@ func _on_host_disconnected() -> void:
 		var expected_host: StringName = planned_next_host if not planned_next_host.is_empty() else LobbyRules.pick_next_host(last_state)
 		# Without a planned handover notice, a phone cannot tell its own drop from the host leaving, so it waits for discovery timeout.
 		_is_handover_candidate = expected_host == _local_id and not _role_backup.is_empty()
-		_start_rejoin(planned_next_host.is_empty())
+		_start_rejoin()
 	elif was_joined:
 		lobby_closed.emit(HOST_LEFT_REASON)
 	else:
@@ -663,12 +663,10 @@ func _on_host_disconnected() -> void:
 
 
 # Rejoin reuses the normal join: the host answers a join during a match as a rejoin of a Reconnecting seat.
-func _start_rejoin(emit_reconnecting: bool = true) -> void:
+func _start_rejoin() -> void:
 	_is_rejoining = true
 	_rejoin_retry_left = 0.0
 	_rejoin_elapsed = 0.0
-	if emit_reconnecting:
-		reconnecting.emit()
 
 
 func _stop_rejoin() -> void:
