@@ -10,15 +10,19 @@ const MATCH_TIMER_SYNC_SEC: float = 1.0
 # Clients clamp each frame's delta to this, so a phone back from the background cannot jump ahead.
 const CLIENT_MAX_TICK_SEC: float = 1.0
 
-const PAUSE_MEETING: StringName = &"meeting"
-const PAUSE_REVEAL: StringName = &"reveal"
+# Sent to other phones as ints, and every phone runs the same build.
+# Add new reasons at the end so the existing values keep their meaning.
+enum PauseReason {
+	MEETING,
+	REVEAL,
+}
 
 
 static func create_timer() -> MatchTimerState:
 	var timer: MatchTimerState = MatchTimerState.new()
 	timer.duration_sec = MATCH_DURATION_SEC
 	timer.time_left_sec = MATCH_DURATION_SEC
-	timer.pause_reasons = [PAUSE_REVEAL]
+	timer.pause_reasons = [PauseReason.REVEAL]
 	return timer
 
 
@@ -36,7 +40,7 @@ static func tick(timer: MatchTimerState, delta: float) -> float:
 
 
 # Returns true when something changed, so the caller knows to notify the other phones.
-static func pause(timer: MatchTimerState, reason: StringName) -> bool:
+static func pause(timer: MatchTimerState, reason: PauseReason) -> bool:
 	if timer.pause_reasons.has(reason):
 		return false
 	timer.pause_reasons.append(reason)
@@ -45,7 +49,7 @@ static func pause(timer: MatchTimerState, reason: StringName) -> bool:
 
 
 # Returns true when something changed. Other reasons keep the timer paused.
-static func resume(timer: MatchTimerState, reason: StringName) -> bool:
+static func resume(timer: MatchTimerState, reason: PauseReason) -> bool:
 	if not timer.pause_reasons.has(reason):
 		return false
 	timer.pause_reasons.erase(reason)
@@ -75,7 +79,7 @@ static func bump_revision(timer: MatchTimerState) -> void:
 
 
 # data is untrusted network input from the host:
-# - Ignore it unless it is well-formed: a finite numeric time_left_sec, an int revision, an Array of reason strings.
+# - Ignore it unless it is well-formed: a finite numeric time_left_sec, an int revision, an Array of PauseReason ints.
 # - Higher revision than local: adopt time_left_sec, pause_reasons and revision.
 # - Equal revision: adopt time_left_sec only (a heartbeat).
 # - Lower revision: ignore everything (a late packet).
@@ -92,11 +96,11 @@ static func apply_snapshot(timer: MatchTimerState, data: Dictionary) -> bool:
 	var time_left_sec: float = float(raw_time)
 	if is_nan(time_left_sec) or is_inf(time_left_sec):
 		return false
-	var pause_reasons: Array[StringName] = []
+	var pause_reasons: Array[PauseReason] = []
 	for item: Variant in raw_reasons:
-		if not (item is String or item is StringName):
+		if not item is int or not PauseReason.values().has(item):
 			return false
-		pause_reasons.append(StringName(item))
+		pause_reasons.append(item)
 
 	var revision: int = raw_revision
 	if revision < timer.revision:

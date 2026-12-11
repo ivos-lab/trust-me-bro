@@ -55,14 +55,14 @@ func toggle_debug_meeting() -> void:
 		request_debug_meeting_toggle.rpc_id(1)
 
 
-## Host only. A meeting calls this with MatchTimerRules.PAUSE_MEETING.
-func pause_timer(reason: StringName) -> void:
+## Host only. A meeting calls this with MatchTimerRules.PauseReason.MEETING.
+func pause_timer(reason: MatchTimerRules.PauseReason) -> void:
 	if _is_host and _timer != null and MatchTimerRules.pause(_timer, reason):
 		_notify_timer_changed()
 
 
 ## Host only.
-func resume_timer(reason: StringName) -> void:
+func resume_timer(reason: MatchTimerRules.PauseReason) -> void:
 	if _is_host and _timer != null and MatchTimerRules.resume(_timer, reason):
 		_notify_timer_changed()
 
@@ -84,10 +84,10 @@ func _process(delta: float) -> void:
 		MatchTimerRules.tick(_timer, minf(delta, MatchTimerRules.CLIENT_MAX_TICK_SEC))
 		return
 
-	if _timer.pause_reasons.has(MatchTimerRules.PAUSE_REVEAL):
+	if _timer.pause_reasons.has(MatchTimerRules.PauseReason.REVEAL):
 		_reveal_left_sec -= delta
 		if _reveal_left_sec <= 0.0:
-			resume_timer(MatchTimerRules.PAUSE_REVEAL)
+			resume_timer(MatchTimerRules.PauseReason.REVEAL)
 
 	MatchTimerRules.tick(_timer, delta)
 	if MatchTimerRules.is_expired(_timer):
@@ -128,7 +128,7 @@ func request_reveal_done() -> void:
 	if not _reveal_done_ids.has(player_id):
 		_reveal_done_ids.append(player_id)
 	if MatchRules.is_reveal_done(_transport.get_connected_player_ids(), _reveal_done_ids):
-		resume_timer(MatchTimerRules.PAUSE_REVEAL)
+		resume_timer(MatchTimerRules.PauseReason.REVEAL)
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -137,10 +137,10 @@ func request_debug_meeting_toggle() -> void:
 		return
 	if _get_sender_player_id().is_empty():
 		return
-	if _timer.pause_reasons.has(MatchTimerRules.PAUSE_MEETING):
-		resume_timer(MatchTimerRules.PAUSE_MEETING)
+	if _timer.pause_reasons.has(MatchTimerRules.PauseReason.MEETING):
+		resume_timer(MatchTimerRules.PauseReason.MEETING)
 	else:
-		pause_timer(MatchTimerRules.PAUSE_MEETING)
+		pause_timer(MatchTimerRules.PauseReason.MEETING)
 
 
 # --- Host to phones ---

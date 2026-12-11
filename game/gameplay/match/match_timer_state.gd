@@ -6,14 +6,14 @@ extends RefCounted
 
 var duration_sec: float = 0.0
 var time_left_sec: float = 0.0
-var pause_reasons: Array[StringName] = []
+var pause_reasons: Array[MatchTimerRules.PauseReason] = []
 var revision: int = 0
 
 
 func to_dict() -> Dictionary:
-	var serialized_reasons: Array[String] = []
-	for reason: StringName in pause_reasons:
-		serialized_reasons.append(String(reason))
+	var serialized_reasons: Array[int] = []
+	for reason: MatchTimerRules.PauseReason in pause_reasons:
+		serialized_reasons.append(reason)
 
 	return {
 		"duration_sec": duration_sec,
@@ -37,7 +37,7 @@ static func from_dict(data: Dictionary) -> MatchTimerState:
 	var raw_reasons: Variant = data.get("pause_reasons", [])
 	if raw_reasons is Array:
 		for item: Variant in raw_reasons:
-			if item is String or item is StringName:
-				state.pause_reasons.append(StringName(item))
+			if item is int:
+				state.pause_reasons.append(item)
 
 	return state

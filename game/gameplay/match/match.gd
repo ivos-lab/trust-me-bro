@@ -59,5 +59,5 @@ func _process(_delta: float) -> void:
 	if match_state == null or match_state.timer == null:
 		return
 	var timer: MatchTimerState = match_state.timer
-	var is_meeting: bool = timer.pause_reasons.has(MatchTimerRules.PAUSE_MEETING)
+	var is_meeting: bool = timer.pause_reasons.has(MatchTimerRules.PauseReason.MEETING)
 	_match_timer_label.set_time_left_sec(timer.time_left_sec, is_meeting)
