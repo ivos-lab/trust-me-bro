@@ -9,10 +9,10 @@ var local_role := RoleRules.Role.NONE
 
 
 func _init(
-	p_lobby: LobbyState = null,
-	p_local_player_id: StringName = &"",
-	p_local_role: RoleRules.Role = RoleRules.Role.NONE
+	lobby_state: LobbyState = null,
+	player_id: StringName = &"",
+	role: RoleRules.Role = RoleRules.Role.NONE
 ) -> void:
-	lobby = p_lobby
-	local_player_id = p_local_player_id
-	local_role = p_local_role
+	lobby = lobby_state
+	local_player_id = player_id
+	local_role = role

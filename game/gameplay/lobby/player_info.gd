@@ -20,21 +20,21 @@ var is_handing_over: bool = false
 
 
 func _init(
-	p_id: StringName = &"",
-	p_display_name: String = "",
-	p_is_host: bool = false,
-	p_color_id: StringName = &"",
-	p_connection_state: ConnectionState = ConnectionState.CONNECTED,
-	p_has_hosted: bool = false,
-	p_is_handing_over: bool = false
+	player_id: StringName = &"",
+	player_name: String = "",
+	starts_as_host: bool = false,
+	chosen_color_id: StringName = &"",
+	initial_state: ConnectionState = ConnectionState.CONNECTED,
+	hosted_before: bool = false,
+	handing_over: bool = false
 ) -> void:
-	id = p_id
-	display_name = p_display_name
-	is_host = p_is_host
-	color_id = p_color_id
-	connection_state = p_connection_state
-	has_hosted = p_has_hosted
-	is_handing_over = p_is_handing_over
+	id = player_id
+	display_name = player_name
+	is_host = starts_as_host
+	color_id = chosen_color_id
+	connection_state = initial_state
+	has_hosted = hosted_before
+	is_handing_over = handing_over
 
 
 func to_dict() -> Dictionary:
@@ -49,9 +49,9 @@ func to_dict() -> Dictionary:
 	}
 
 
-func change_connection_state(p_connection_state: ConnectionState, p_is_handing_over: bool = false) -> void:
-	connection_state = p_connection_state
-	is_handing_over = p_is_handing_over if p_connection_state == ConnectionState.RECONNECTING else false
+func change_connection_state(new_state: ConnectionState, handing_over: bool = false) -> void:
+	connection_state = new_state
+	is_handing_over = handing_over if new_state == ConnectionState.RECONNECTING else false
 
 
 static func from_dict(data: Dictionary) -> PlayerInfo:

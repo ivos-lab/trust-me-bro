@@ -279,31 +279,31 @@ func get_host_notice() -> String:
 
 ## Returns the player id of an admitted peer, or &"" for a peer the host never admitted.
 ## Only the host fills _peer_to_player, so on a client phone this always returns &"".
-func get_player_id(p_peer_id: int) -> StringName:
-	return _peer_to_player.get(p_peer_id, &"")
+func get_player_id(peer_id: int) -> StringName:
+	return _peer_to_player.get(peer_id, &"")
 
 
 # --- Host (Peer 1) ---
 
 # Gives both ends the same short ENet timeouts, so a dead phone is noticed in seconds, not tens of seconds.
-func _on_peer_connected(p_peer_id: int) -> void:
+func _on_peer_connected(peer_id: int) -> void:
 	if _peer == null or multiplayer.multiplayer_peer != _peer:
 		return
-	var packet_peer: ENetPacketPeer = _peer.get_peer(p_peer_id)
+	var packet_peer: ENetPacketPeer = _peer.get_peer(peer_id)
 	if packet_peer != null:
 		packet_peer.set_timeout(ENET_TIMEOUT_LIMIT, ENET_TIMEOUT_MIN_MS, ENET_TIMEOUT_MAX_MS)
 
 
-func _on_peer_disconnected(p_peer_id: int) -> void:
-	_reject_timers.erase(p_peer_id)
+func _on_peer_disconnected(peer_id: int) -> void:
+	_reject_timers.erase(peer_id)
 	if _peer == null or \
 		multiplayer.multiplayer_peer != _peer or \
 		not _is_host or \
-		not _peer_to_player.has(p_peer_id):
+		not _peer_to_player.has(peer_id):
 		return
 
-	var player_id: StringName = _peer_to_player[p_peer_id]
-	_peer_to_player.erase(p_peer_id)
+	var player_id: StringName = _peer_to_player[peer_id]
+	_peer_to_player.erase(peer_id)
 	if _is_ending_match or _is_closing_for_handover:
 		# Defer closing _peer until the flush tick on the next frame, outside this signal emission.
 		return
@@ -462,8 +462,8 @@ func _tick_drop_timers(delta: float) -> void:
 
 
 # A seat whose grace ran out becomes Out for good; losing the Peddler ends the match.
-func _expire_seat(p_player_id: StringName) -> void:
-	if _is_ending_match or _state == null or not LobbyRules.expire_drop(_state, p_player_id):
+func _expire_seat(player_id: StringName) -> void:
+	if _is_ending_match or _state == null or not LobbyRules.expire_drop(_state, player_id):
 		return
 	# Before anyone has rejoined a handover host, do not judge match outcome (a disconnected phone could fake a Peddler-out win).
 	if _is_waiting_for_first_rejoin:
@@ -487,7 +487,7 @@ func _has_reconnecting_seat() -> bool:
 	return false
 
 
-func _end_match(p_reason: StringName) -> void:
+func _end_match(reason: StringName) -> void:
 	if _is_ending_match:
 		return
 	_is_ending_match = true
@@ -496,14 +496,14 @@ func _end_match(p_reason: StringName) -> void:
 	_drop_timers.clear()
 	var client_peers := _get_connected_client_peers()
 	for peer_id: int in client_peers:
-		notify_match_ended.rpc_id(peer_id, p_reason)
+		notify_match_ended.rpc_id(peer_id, reason)
 	if _peer != null and _peer.host != null:
 		_peer.host.flush()
 	if client_peers.is_empty():
 		_cleanup()
 	else:
 		_match_end_close_left = MATCH_END_FLUSH_SEC
-	match_ended.emit(p_reason)
+	match_ended.emit(reason)
 
 
 func _tick_match_end_close(delta: float) -> void:
@@ -512,9 +512,9 @@ func _tick_match_end_close(delta: float) -> void:
 		_cleanup()
 
 
-func _find_peer_of(p_player_id: StringName) -> int:
+func _find_peer_of(player_id: StringName) -> int:
 	for peer_id: int in _peer_to_player.keys():
-		if peer_id != 1 and _peer_to_player[peer_id] == p_player_id:
+		if peer_id != 1 and _peer_to_player[peer_id] == player_id:
 			return peer_id
 	return -1
 
