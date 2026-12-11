@@ -550,11 +550,6 @@ func request_join(submitted_code: String, player_id: StringName, display_name: S
 	if sender <= 0 or _peer_to_player.has(sender) or _reject_timers.has(sender):
 		return
 
-	# Check if the game is in the lobby now
-	if _state == null:
-		return
-
-
 	# Then save the person's peer id to their player id mapping.
 	# If in the lobby, store the player ID as the peer ID.
 	if _state.status == LobbyState.Status.LOBBY:
