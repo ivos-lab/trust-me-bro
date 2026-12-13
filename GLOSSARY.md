@@ -77,7 +77,7 @@ A player whose grace period ran out, or who left on purpose. Out is final for th
 _Avoid_: kicked, eliminated
 
 **Host handover**:
-When the host's phone loses connection, the first connected player in join order becomes the new host and the match goes on under the same lobby code. The old host is Reconnecting like any other player and never gets hosting back. A host that loses every client at once steps down the same way, because its own network is the likely cause.
+When the host's phone loses connection, the first connected player in join order who has not hosted yet becomes the new host and the match goes on under the same lobby code. The old host is Reconnecting like any other player, goes to the back of the line, and only hosts again if no one else can. A host that loses every client at once steps down the same way, because its own network is the likely cause. Players see no reconnecting notice while seats move to the new host; only a failed handover shows a lost connection.
 _Avoid_: host migration, failover
 
 ## Posts

@@ -57,7 +57,7 @@ func _format_player_label(player: PlayerInfo, local_player_id: StringName) -> St
 		tags.append("Host")
 	if player.id == local_player_id:
 		tags.append("You")
-	if player.connection_state == PlayerInfo.ConnectionState.RECONNECTING:
+	if player.connection_state == PlayerInfo.ConnectionState.RECONNECTING and not player.is_handing_over:
 		tags.append("Reconnecting")
 	elif player.connection_state == PlayerInfo.ConnectionState.OUT:
 		tags.append("Out")

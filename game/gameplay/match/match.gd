@@ -19,8 +19,8 @@ func _ready() -> void:
 	_refresh_debug_roster()
 
 
-func setup(p_match_state: MatchState) -> void:
-	match_state = p_match_state
+func setup(state: MatchState) -> void:
+	match_state = state
 	if is_node_ready():
 		_refresh_debug_roster()
 
@@ -28,11 +28,6 @@ func setup(p_match_state: MatchState) -> void:
 func refresh_roster() -> void:
 	if is_node_ready():
 		_refresh_debug_roster()
-
-
-func show_reconnecting() -> void:
-	if is_node_ready():
-		_lobby_code_label.text = "Reconnecting..."
 
 
 # Privacy invariant: never render match_state.local_role in this HUD.
