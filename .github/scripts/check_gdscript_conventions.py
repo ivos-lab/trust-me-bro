@@ -8,14 +8,20 @@ import sys
 RPC_MODES = {"any_peer", "authority"}
 RPC_SYNC = {"call_remote", "call_local"}
 RPC_TRANSFER = {"reliable", "unreliable", "unreliable_ordered"}
+RPC_OPTIONS_ERROR = (
+    "@rpc must list 3 options in order: mode, sync, transfer (rpc-options)"
+)
 
 RPC_START_RE = re.compile(r"^@rpc(?=\s|\(|$)")
+ANNOTATION_CALL_RE = re.compile(r"^@[A-Za-z_][A-Za-z0-9_]*\s*\(")
+ANNOTATION_BARE_RE = re.compile(r"^@[A-Za-z_][A-Za-z0-9_]*\s*")
 FUNC_NAME_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z_][A-Za-z0-9_]*)\b")
-EXTENDS_REFCOUNTED_RE = re.compile(r"^extends\s+RefCounted(?:\s*(?:#.*)?)$")
-PUSH_ERROR_NOT_IMPL_RE = re.compile(
-    r'\bpush_error\s*\([^)]*["\'][^"\']*not implemented[^"\']*["\']',
-    re.IGNORECASE,
+EXTENDS_REFCOUNTED_RE = re.compile(
+    r"^(?:(?:@abstract\s+)?(?:class_name|class)\s+[A-Za-z_][A-Za-z0-9_]*\s+)?"
+    r"extends\s+RefCounted(?:\s*:)?$"
 )
+PUSH_ERROR_START_RE = re.compile(r"\bpush_error\s*\(")
+STRING_TOKEN_RE = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
 STRING_LITERAL_RE = re.compile(r'^["\']([a-z_]+)["\']$')
 
 
@@ -40,6 +46,45 @@ def _strip_comment(line: str) -> str:
     return line
 
 
+def _read_paren_group(
+    lines: list[str], start_index: int, after_open: str
+) -> tuple[str, int, str, bool]:
+    """Read from after '(' to its matching ')', ignoring quotes and comments."""
+    depth = 1
+    chunks: list[str] = []
+    end_index = start_index
+    segment = after_open
+
+    while True:
+        in_quote = ""
+        escaped = False
+        for pos, char in enumerate(segment):
+            if escaped:
+                escaped = False
+                continue
+            if char == "\\" and in_quote:
+                escaped = True
+                continue
+            if char in ('"', "'"):
+                if not in_quote:
+                    in_quote = char
+                elif in_quote == char:
+                    in_quote = ""
+            elif not in_quote:
+                if char == "(":
+                    depth += 1
+                elif char == ")":
+                    depth -= 1
+                    if depth == 0:
+                        chunks.append(segment[:pos])
+                        return " ".join(chunks), end_index, segment[pos + 1 :], True
+        chunks.append(segment)
+        if end_index + 1 >= len(lines):
+            return " ".join(chunks), end_index, "", False
+        end_index += 1
+        segment = _strip_comment(lines[end_index]).strip()
+
+
 def _validate_rpc_args(raw_args: str) -> bool:
     parts = [part.strip() for part in raw_args.split(",") if part.strip()]
     if len(parts) not in (3, 4):
@@ -60,9 +105,24 @@ def _find_rpc_func(lines: list[str], start_index: int, inline_tail: str) -> tupl
     if tail_match:
         return start_index + 1, tail_match.group(1)
 
-    for index in range(start_index + 1, len(lines)):
+    index = start_index + 1
+    while index < len(lines):
         stripped = _strip_comment(lines[index]).strip()
-        if not stripped or stripped.startswith("@"):
+        if not stripped:
+            index += 1
+            continue
+        if stripped.startswith("@"):
+            ann_match = ANNOTATION_CALL_RE.match(stripped)
+            if ann_match:
+                _, index, tail, _ = _read_paren_group(
+                    lines, index, stripped[ann_match.end() :]
+                )
+            else:
+                tail = ANNOTATION_BARE_RE.sub("", stripped)
+            tail_match = FUNC_NAME_RE.match(tail.strip())
+            if tail_match:
+                return index + 1, tail_match.group(1)
+            index += 1
             continue
         func_match = FUNC_NAME_RE.match(stripped)
         if func_match:
@@ -88,17 +148,24 @@ def check_text(path: str, text: str) -> list[str]:
         code_only = _strip_comment(raw_line)
         code_stripped = code_only.strip()
 
-        if EXTENDS_REFCOUNTED_RE.match(raw_line):
+        if EXTENDS_REFCOUNTED_RE.match(code_stripped):
             errors.append(
                 f"{path}:{line_no}: Error: Omit redundant 'extends RefCounted' "
                 "(no-extends-refcounted)"
             )
 
-        if PUSH_ERROR_NOT_IMPL_RE.search(code_only):
-            errors.append(
-                f"{path}:{line_no}: Error: Use @abstract instead of "
-                'push_error("not implemented") (no-push-error-not-implemented)'
+        for push_match in PUSH_ERROR_START_RE.finditer(code_only):
+            args_text, _, _, _ = _read_paren_group(
+                lines, index, code_only[push_match.end() :]
             )
+            if any(
+                "not implemented" in token.group(0).lower()
+                for token in STRING_TOKEN_RE.finditer(args_text)
+            ):
+                errors.append(
+                    f"{path}:{line_no}: Error: Use @abstract instead of "
+                    'push_error("not implemented") (no-push-error-not-implemented)'
+                )
 
         if RPC_START_RE.match(code_stripped):
             after_rpc = code_stripped[4:].lstrip()
@@ -106,28 +173,18 @@ def check_text(path: str, text: str) -> list[str]:
             inline_tail = ""
 
             if not after_rpc.startswith("("):
-                errors.append(
-                    f"{path}:{line_no}: Error: @rpc must list 3 options in order: "
-                    "mode, sync, transfer (rpc-options)"
-                )
+                errors.append(f"{path}:{line_no}: Error: {RPC_OPTIONS_ERROR}")
                 inline_tail = after_rpc
             else:
-                collected = after_rpc[1:]
-                while ")" not in collected and end_index + 1 < len(lines):
-                    end_index += 1
-                    collected += " " + _strip_comment(lines[end_index]).strip()
-
-                if ")" not in collected:
+                args_text, end_index, inline_tail, closed = _read_paren_group(
+                    lines, index, after_rpc[1:]
+                )
+                if not closed:
                     errors.append(
                         f"{path}:{line_no}: Error: Unclosed @rpc annotation (rpc-options)"
                     )
-                else:
-                    args_text, inline_tail = collected.split(")", 1)
-                    if not _validate_rpc_args(args_text):
-                        errors.append(
-                            f"{path}:{line_no}: Error: @rpc must list 3 options in order: "
-                            "mode, sync, transfer (rpc-options)"
-                        )
+                elif not _validate_rpc_args(args_text):
+                    errors.append(f"{path}:{line_no}: Error: {RPC_OPTIONS_ERROR}")
 
             rpc_func = _find_rpc_func(lines, end_index, inline_tail)
             if rpc_func and rpc_func[1].startswith("_"):

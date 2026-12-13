@@ -44,9 +44,17 @@ func request_other() -> void:
 @rpc
 func bare_rpc() -> void:
 \tpass
+
+@rpc("any_peer", "call_remote", "fast")
+func unknown_option() -> void:
+\tpass
+
+@rpc("any_peer", "call_remote", "reliable", "bad")
+func invalid_channel() -> void:
+\tpass
 """
         errors = check_text("sample.gd", source)
-        self.assertEqual(len(errors), 3)
+        self.assertEqual(len(errors), 5)
         for error in errors:
             self.assertIn("rpc-options", error)
 
@@ -61,27 +69,61 @@ func _sync_secret(value: int) -> void:
         self.assertEqual(len(errors), 1)
         self.assertIn("rpc-private-name", errors[0])
 
-    def test_extends_refcounted_fails_but_other_extends_and_comments_pass(self) -> None:
+    def test_rpc_private_function_name_fails_after_multiline_annotation(self) -> None:
+        source = """\
+@rpc("authority", "call_remote", "reliable")
+@warning_ignore(
+\t"unused_parameter",
+)
+func _sync_secret(value: int) -> void:
+\tpass
+"""
+        errors = check_text("sample.gd", source)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("rpc-private-name", errors[0])
+
+    def test_extends_refcounted_all_forms_fail_and_valid_code_passes(self) -> None:
         source = """\
 class_name Rules
 extends RefCounted
 # extends RefCounted
+class_name InlineRules extends RefCounted
+class Inner extends RefCounted:
+\tpass
+class IndentedInner:
+\textends RefCounted
 """
         errors = check_text("sample.gd", source)
-        self.assertEqual(len(errors), 1)
-        self.assertIn("no-extends-refcounted", errors[0])
-        self.assertEqual(check_text("node.gd", "class_name Foo\nextends Node\n"), [])
+        self.assertEqual(len(errors), 4)
+        for error in errors:
+            self.assertIn("no-extends-refcounted", error)
+        self.assertEqual(
+            check_text(
+                "node.gd",
+                'class_name Foo extends Node\nvar text := "extends RefCounted"\n',
+            ),
+            [],
+        )
 
-    def test_push_error_not_implemented_fails_case_insensitively(self) -> None:
+    def test_push_error_not_implemented_single_and_multiline_fail(self) -> None:
         source = """\
 func do_work() -> void:
 \tpush_error("Not Implemented yet")
+\tpush_error(
+\t\t"not implemented"
+\t)
+\tpush_error(
+\t\t# not implemented
+\t\t"Invalid player id"
+\t)
 \t# push_error("not implemented")
+\tpush_error("a" if not implemented else "b")
 \tpush_error("Invalid player id")
 """
         errors = check_text("sample.gd", source)
-        self.assertEqual(len(errors), 1)
-        self.assertIn("no-push-error-not-implemented", errors[0])
+        self.assertEqual(len(errors), 2)
+        for error in errors:
+            self.assertIn("no-push-error-not-implemented", error)
 
 
 if __name__ == "__main__":

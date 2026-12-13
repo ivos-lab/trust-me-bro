@@ -1,12 +1,17 @@
 extends SceneTree
 
-const SKIP_DIRS := {".godot": true, "addons": true, "debug": true, "reports": true}
+const SKIP_PATHS := {
+	"res://.godot": true,
+	"res://addons": true,
+	"res://debug": true,
+	"res://reports": true,
+}
 const EXTENSIONS := {"gd": true, "tscn": true, "tres": true}
 
 
 func _initialize() -> void:
-	var checked := 0
-	var failed := 0
+	var resources_checked := 0
+	var resources_failed := 0
 	var queue: Array[String] = ["res://"]
 
 	while not queue.is_empty():
@@ -14,20 +19,24 @@ func _initialize() -> void:
 		var dir := DirAccess.open(dir_path)
 		if dir == null:
 			push_error("FAIL open dir: %s" % dir_path)
-			failed += 1
+			resources_failed += 1
 			continue
-		for name: String in dir.get_directories():
-			if not SKIP_DIRS.has(name):
-				queue.append(dir_path.path_join(name))
-		for name: String in dir.get_files():
-			if not EXTENSIONS.has(name.get_extension()):
+		for dir_name: String in dir.get_directories():
+			var child_path := dir_path.path_join(dir_name)
+			if not SKIP_PATHS.has(child_path):
+				queue.append(child_path)
+		for file_name: String in dir.get_files():
+			if not EXTENSIONS.has(file_name.get_extension()):
 				continue
-			var res_path := dir_path.path_join(name)
-			checked += 1
+			var res_path := dir_path.path_join(file_name)
+			resources_checked += 1
 			var res := ResourceLoader.load(res_path)
-			if res == null or (res is GDScript and not res.is_abstract() and not res.can_instantiate()):
+			var is_broken_script: bool = (
+				res is GDScript and not res.is_abstract() and not res.can_instantiate()
+			)
+			if res == null or is_broken_script:
 				push_error("FAIL load: %s" % res_path)
-				failed += 1
+				resources_failed += 1
 
-	print("Resource load check: %d checked, %d failed" % [checked, failed])
-	quit(1 if failed > 0 or checked == 0 else 0)
+	print("Resource load check: %d checked, %d failed" % [resources_checked, resources_failed])
+	quit(1 if resources_failed > 0 or resources_checked == 0 else 0)
