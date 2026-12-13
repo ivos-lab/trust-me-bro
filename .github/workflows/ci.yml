@@ -65,6 +65,23 @@ jobs:
             exit 1
           fi
 
+      - name: Load-check all scripts, scenes, and resources
+        timeout-minutes: 2
+        run: |
+          set +e
+          godot --headless --path game --script "${{ github.workspace }}/.github/scripts/check_godot_resources.gd" > resource_check.log 2>&1
+          status=$?
+          set -e
+          cat resource_check.log
+          if [ "$status" -ne 0 ]; then
+            echo "Error: Resource load check exited with code $status"
+            exit "$status"
+          fi
+          if grep -nE "SCRIPT ERROR|^ERROR:" resource_check.log; then
+            echo "Error: Resource load check reported Godot errors."
+            exit 1
+          fi
+
       - name: Headless boot smoke test
         timeout-minutes: 2
         run: |
