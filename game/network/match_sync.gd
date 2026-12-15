@@ -162,5 +162,6 @@ func notify_match_ended(reason: StringName) -> void:
 	if _is_host or _timer == null or _has_ended:
 		return
 	_has_ended = true
-	_timer.time_left_sec = 0.0
+	if reason == MatchRules.END_REASON_TIME_UP:
+		MatchTimerRules.expire(_timer)
 	match_ended.emit(reason)

@@ -39,6 +39,12 @@ static func tick(timer: MatchTimerState, delta: float) -> float:
 	return time_left - timer.time_left_sec
 
 
+# Runs the clock out. A client calls this when the host says time is up.
+# Does not change revision: the host never announced a new state, it only ended the match.
+static func expire(timer: MatchTimerState) -> void:
+	timer.time_left_sec = 0.0
+
+
 # Returns true when something changed, so the caller knows to notify the other phones.
 static func pause(timer: MatchTimerState, reason: PauseReason) -> bool:
 	if timer.pause_reasons.has(reason):
