@@ -119,9 +119,10 @@ func _on_role_reveal_continue() -> void:
 	_show_screen(Screen.MATCH)
 
 
-# Results screen comes with IV-83 [S-20] Win on time-up; nothing else happens at 0:00 yet.
+# TEMP: log-only stub for the match end; replace with IV-83 [S-20] Win on time-up.
 func _on_match_ended(reason: StringName) -> void:
-	print("Match ended: %s" % reason)
+	if OS.is_debug_build():
+		print("Match ended: %s" % reason)
 
 
 func _on_lobby_closed(reason: String) -> void:

@@ -115,7 +115,7 @@ func report_reveal_done() -> void:
 	_match_sync.report_reveal_done()
 
 
-# shortcut: debug meeting toggle; remove with IV-111 [S-41] Call a meeting.
+# TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
 func toggle_debug_meeting() -> void:
 	_match_sync.toggle_debug_meeting()
 
