@@ -9,22 +9,6 @@ var pause_reasons: Array[MatchTimerRules.PauseReason] = []
 var revision := 0
 
 
-## Trusted input only (a local copy). Network input goes through MatchTimerRules.apply_snapshot().
-static func from_dict(data: Dictionary) -> MatchTimerState:
-	var state := MatchTimerState.new()
-	state.duration_sec = float(data.get("duration_sec", 0.0))
-	state.time_left_sec = float(data.get("time_left_sec", 0.0))
-	state.revision = int(data.get("revision", 0))
-
-	var raw_reasons: Variant = data.get("pause_reasons", [])
-	if raw_reasons is Array:
-		for item: Variant in raw_reasons:
-			if item is int:
-				state.pause_reasons.append(item)
-
-	return state
-
-
 func to_dict() -> Dictionary:
 	var serialized_reasons: Array[int] = []
 	for reason: MatchTimerRules.PauseReason in pause_reasons:
@@ -36,7 +20,3 @@ func to_dict() -> Dictionary:
 		"pause_reasons": serialized_reasons,
 		"revision": revision,
 	}
-
-
-func duplicate_state() -> MatchTimerState:
-	return MatchTimerState.from_dict(to_dict())

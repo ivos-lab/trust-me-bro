@@ -75,11 +75,6 @@ static func is_running(timer: MatchTimerState) -> bool:
 	return not is_paused(timer) and not is_expired(timer)
 
 
-# Match time for other rules (the workstations' p_now). Frozen while paused.
-static func get_elapsed_sec(timer: MatchTimerState) -> float:
-	return timer.duration_sec - timer.time_left_sec
-
-
 static func bump_revision(timer: MatchTimerState) -> void:
 	timer.revision += 1
 
