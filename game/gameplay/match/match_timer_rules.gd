@@ -1,13 +1,9 @@
 class_name MatchTimerRules
 
 ## Pure match clock rules with no node, UI, or network dependencies.
-## There is one MatchTimerState per match; workstations and checks only read match time, never own a timer.
+## There is one MatchTimerState per match; workstations and checks only read match time,
+## never own a timer.
 ## Invariant: only create_timer() and apply_snapshot() can raise time_left_sec.
-
-const MATCH_DURATION_SEC: float = 240.0
-const MATCH_TIMER_SYNC_SEC: float = 1.0
-# Clients clamp each frame's delta to this, so a phone back from the background cannot jump ahead.
-const CLIENT_MAX_TICK_SEC: float = 1.0
 
 # Sent to other phones as ints, and every phone runs the same build.
 # Add new reasons at the end so the existing values keep their meaning.
@@ -15,6 +11,11 @@ enum PauseReason {
 	MEETING,
 	REVEAL,
 }
+
+const MATCH_DURATION_SEC: float = 240.0
+const MATCH_TIMER_SYNC_SEC: float = 1.0
+# Clients clamp each frame's delta to this, so a phone back from the background cannot jump ahead.
+const CLIENT_MAX_TICK_SEC: float = 1.0
 
 
 static func create_timer() -> MatchTimerState:
@@ -84,7 +85,8 @@ static func bump_revision(timer: MatchTimerState) -> void:
 
 
 # data is untrusted network input from the host:
-# - Ignore it unless it is well-formed: a finite numeric time_left_sec, an int revision, an Array of PauseReason ints.
+# - Ignore it unless it is well-formed: a finite numeric time_left_sec, an int revision,
+#   an Array of PauseReason ints.
 # - Higher revision than local: adopt time_left_sec, pause_reasons and revision.
 # - Equal revision: adopt time_left_sec only (a heartbeat).
 # - Lower revision: ignore everything (a late packet).
@@ -95,8 +97,9 @@ static func apply_snapshot(timer: MatchTimerState, data: Dictionary) -> bool:
 	var raw_revision: Variant = data.get("revision")
 	var raw_reasons: Variant = data.get("pause_reasons")
 
-	# validate the data first ensure Variant types are correct
-	if not (raw_time is float or raw_time is int) or not raw_revision is int or not raw_reasons is Array:
+	# Validate the Variant types first.
+	var is_time_number: bool = raw_time is float or raw_time is int
+	if not is_time_number or not raw_revision is int or not raw_reasons is Array:
 		return false
 	var time_left_sec: float = float(raw_time)
 	if is_nan(time_left_sec) or is_inf(time_left_sec):
