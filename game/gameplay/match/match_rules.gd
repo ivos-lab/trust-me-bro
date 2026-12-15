@@ -3,10 +3,10 @@ class_name MatchRules
 ## Pure match lifecycle rules with no node, UI, or network dependencies.
 ## A match ends at most once; each end carries one of these reasons.
 
-const END_REASON_TIME_UP: StringName = &"TIME_UP"
+const END_REASON_TIME_UP := &"TIME_UP"
 
 # The clock starts when every connected player is done with the role reveal, or after this long.
-const REVEAL_TIMEOUT_SEC: float = 20.0
+const REVEAL_TIMEOUT_SEC := 20.0
 
 
 # Done ids that are not connected (dropped players, unknown ids) are ignored.

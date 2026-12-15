@@ -12,14 +12,14 @@ enum PauseReason {
 	REVEAL,
 }
 
-const MATCH_DURATION_SEC: float = 240.0
-const MATCH_TIMER_SYNC_SEC: float = 1.0
+const MATCH_DURATION_SEC := 240.0
+const MATCH_TIMER_SYNC_SEC := 1.0
 # Clients clamp each frame's delta to this, so a phone back from the background cannot jump ahead.
-const CLIENT_MAX_TICK_SEC: float = 1.0
+const CLIENT_MAX_TICK_SEC := 1.0
 
 
 static func create_timer() -> MatchTimerState:
-	var timer: MatchTimerState = MatchTimerState.new()
+	var timer := MatchTimerState.new()
 	timer.duration_sec = MATCH_DURATION_SEC
 	timer.time_left_sec = MATCH_DURATION_SEC
 	timer.pause_reasons = [PauseReason.REVEAL]
@@ -98,10 +98,10 @@ static func apply_snapshot(timer: MatchTimerState, data: Dictionary) -> bool:
 	var raw_reasons: Variant = data.get("pause_reasons")
 
 	# Validate the Variant types first.
-	var is_time_number: bool = raw_time is float or raw_time is int
+	var is_time_number := raw_time is float or raw_time is int
 	if not is_time_number or not raw_revision is int or not raw_reasons is Array:
 		return false
-	var time_left_sec: float = float(raw_time)
+	var time_left_sec := float(raw_time)
 	if is_nan(time_left_sec) or is_inf(time_left_sec):
 		return false
 	var pause_reasons: Array[PauseReason] = []

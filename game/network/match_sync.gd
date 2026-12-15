@@ -10,10 +10,10 @@ signal match_ended(reason: StringName)
 
 var _transport: NetworkTransport = null
 var _timer: MatchTimerState = null
-var _is_host: bool = false
-var _has_ended: bool = false
-var _sync_left_sec: float = 0.0
-var _reveal_left_sec: float = 0.0
+var _is_host := false
+var _has_ended := false
+var _sync_left_sec := 0.0
+var _reveal_left_sec := 0.0
 var _reveal_done_ids: Array[String] = []
 
 

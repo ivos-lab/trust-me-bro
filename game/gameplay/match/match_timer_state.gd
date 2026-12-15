@@ -3,15 +3,15 @@ class_name MatchTimerState
 ## Public match clock data. Only MatchTimerRules changes it.
 ## Invariant: to_dict() holds exactly these four fields, so nothing private can ride along.
 
-var duration_sec: float = 0.0
-var time_left_sec: float = 0.0
+var duration_sec := 0.0
+var time_left_sec := 0.0
 var pause_reasons: Array[MatchTimerRules.PauseReason] = []
-var revision: int = 0
+var revision := 0
 
 
 ## Trusted input only (a local copy). Network input goes through MatchTimerRules.apply_snapshot().
 static func from_dict(data: Dictionary) -> MatchTimerState:
-	var state: MatchTimerState = MatchTimerState.new()
+	var state := MatchTimerState.new()
 	state.duration_sec = float(data.get("duration_sec", 0.0))
 	state.time_left_sec = float(data.get("time_left_sec", 0.0))
 	state.revision = int(data.get("revision", 0))

@@ -1,10 +1,10 @@
 class_name MatchTimerLabel
 extends Label
 
-const PAUSED_TEXT: String = "Paused"
+const PAUSED_TEXT := "Paused"
 
-var _shown_second: int = -1
-var _shown_paused: bool = false
+var _shown_second := -1
+var _shown_paused := false
 
 
 func set_time_left_sec(seconds: float, is_paused: bool) -> void:
