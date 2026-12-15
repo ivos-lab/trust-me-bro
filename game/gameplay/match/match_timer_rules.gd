@@ -100,7 +100,8 @@ static func apply_snapshot(timer: MatchTimerState, data: Dictionary) -> bool:
 	for item: Variant in raw_reasons:
 		if not item is int or not PauseReason.values().has(item):
 			return false
-		pause_reasons.append(item)
+		if not pause_reasons.has(item):
+			pause_reasons.append(item)
 
 	var revision: int = raw_revision
 	if revision < timer.revision:
