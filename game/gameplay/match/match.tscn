@@ -85,15 +85,16 @@ size_flags_vertical = 1
 preview_color_id = &"orange"
 preview_text = "Player 6"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Root/Margin/RootBox" unique_id=2037205763]
+[node name="TimerRow" type="HBoxContainer" parent="HUD/Root/Margin/RootBox" unique_id=2037205763]
 layout_mode = 2
 
-[node name="MatchTimerLabel" parent="HUD/Root/Margin/RootBox/HBoxContainer" unique_id=1985476034 instance=ExtResource("3_4jm0m")]
+[node name="MatchTimerLabel" parent="HUD/Root/Margin/RootBox/TimerRow" unique_id=1985476034 instance=ExtResource("3_4jm0m")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="DebugMeetingButton" type="Button" parent="HUD/Root/Margin/RootBox/HBoxContainer" unique_id=1267335743]
+[node name="DebugMeetingButton" type="Button" parent="HUD/Root/Margin/RootBox/TimerRow" unique_id=1267335743]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Debug Meeting"
 
