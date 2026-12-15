@@ -10,7 +10,10 @@ const REVEAL_TIMEOUT_SEC: float = 20.0
 
 
 # Done ids that are not connected (dropped players, unknown ids) are ignored.
+# An empty connected_ids is never done: nobody is left to have finished the reveal.
 static func is_reveal_done(connected_ids: Array[String], done_ids: Array[String]) -> bool:
+	if connected_ids.is_empty():
+		return false
 	for player_id: String in connected_ids:
 		if not done_ids.has(player_id):
 			return false
