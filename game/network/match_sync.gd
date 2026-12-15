@@ -67,6 +67,16 @@ func resume_timer(reason: MatchTimerRules.PauseReason) -> void:
 		_notify_timer_changed()
 
 
+## Host only. Call when the player list changes: a player who left cannot hold up the reveal.
+func resume_reveal_if_done() -> void:
+	if not _is_host or _timer == null or _has_ended:
+		return
+	if not _timer.pause_reasons.has(MatchTimerRules.PauseReason.REVEAL):
+		return
+	if MatchRules.is_reveal_done(_transport.get_connected_player_ids(), _reveal_done_ids):
+		resume_timer(MatchTimerRules.PauseReason.REVEAL)
+
+
 ## Host only. Ends the match at most once.
 func end_match(reason: StringName) -> void:
 	if not _is_host or _has_ended:
@@ -127,8 +137,7 @@ func request_reveal_done() -> void:
 		return
 	if not _reveal_done_ids.has(player_id):
 		_reveal_done_ids.append(player_id)
-	if MatchRules.is_reveal_done(_transport.get_connected_player_ids(), _reveal_done_ids):
-		resume_timer(MatchTimerRules.PauseReason.REVEAL)
+	resume_reveal_if_done()
 
 
 @rpc("any_peer", "call_local", "reliable")
