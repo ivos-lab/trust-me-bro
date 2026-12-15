@@ -1,4 +1,7 @@
+# gdlint: disable=max-public-methods
 extends GdUnitTestSuite
+
+# One behaviour per test means more test methods than gdlint's 20 public method limit.
 
 # AC 3: a match lasts 4 minutes. A literal, so changing MATCH_DURATION_SEC fails this suite.
 const FOUR_MINUTES_SEC := 240.0
