@@ -57,13 +57,13 @@ func toggle_debug_meeting() -> void:
 
 ## Host only. A meeting calls this with MatchTimerRules.PauseReason.MEETING.
 func pause_timer(reason: MatchTimerRules.PauseReason) -> void:
-	if _is_host and _timer != null and MatchTimerRules.pause(_timer, reason):
+	if _is_host and _timer != null and not _has_ended and MatchTimerRules.pause(_timer, reason):
 		_notify_timer_changed()
 
 
 ## Host only.
 func resume_timer(reason: MatchTimerRules.PauseReason) -> void:
-	if _is_host and _timer != null and MatchTimerRules.resume(_timer, reason):
+	if _is_host and _timer != null and not _has_ended and MatchTimerRules.resume(_timer, reason):
 		_notify_timer_changed()
 
 
@@ -147,13 +147,13 @@ func request_debug_meeting_toggle() -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func notify_match_timer_changed(timer_dict: Dictionary) -> void:
-	if not _is_host and _timer != null:
+	if not _is_host and _timer != null and not _has_ended:
 		MatchTimerRules.apply_snapshot(_timer, timer_dict)
 
 
 @rpc("authority", "call_remote", "unreliable_ordered")
 func sync_match_timer(timer_dict: Dictionary) -> void:
-	if not _is_host and _timer != null:
+	if not _is_host and _timer != null and not _has_ended:
 		MatchTimerRules.apply_snapshot(_timer, timer_dict)
 
 
