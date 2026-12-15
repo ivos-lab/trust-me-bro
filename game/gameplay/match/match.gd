@@ -41,6 +41,7 @@ func setup(p_match_state: MatchState) -> void:
 func refresh_roster() -> void:
 	if is_node_ready():
 		_refresh_debug_roster()
+		_remove_missing_players()
 
 
 # Privacy invariant: never render match_state.local_role in this HUD.
@@ -79,6 +80,14 @@ func _spawn_match_players()-> void:
 			_local_character = character_instance
 
 		_players.add_child(character_instance)
+
+
+func _remove_missing_players() -> void:
+	if match_state == null or match_state.lobby == null:
+		return
+	for character: Character in _players.get_children():
+		if not match_state.lobby.has_player(character.name):
+			character.queue_free()
 
 
 # This phone's own character is moved by input, never by the network.
