@@ -1,8 +1,7 @@
 class_name MatchTimerState
-extends RefCounted
 
-# Public match clock data. Only MatchTimerRules changes it.
-# Invariant: to_dict() holds exactly these four fields, so nothing private can ride along.
+## Public match clock data. Only MatchTimerRules changes it.
+## Invariant: to_dict() holds exactly these four fields, so nothing private can ride along.
 
 var duration_sec: float = 0.0
 var time_left_sec: float = 0.0

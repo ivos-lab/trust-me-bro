@@ -1,5 +1,4 @@
 class_name MatchTimerRules
-extends RefCounted
 
 ## Pure match clock rules with no node, UI, or network dependencies.
 ## There is one MatchTimerState per match; workstations and checks only read match time, never own a timer.
