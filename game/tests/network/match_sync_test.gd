@@ -9,6 +9,12 @@ extends GdUnitTestSuite
 const FOUR_MINUTES_SEC := 240
 const PART_WAY_SEC := 90
 const PAUSED_REVISION := 3
+const UNUSED_PORT := 42999
+
+
+# Tests that give the test node a different network peer put the default one back.
+func after_test() -> void:
+	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 
 
 func test_start_match_host_starts_the_clock_for_four_minutes() -> void:
@@ -219,6 +225,133 @@ func test_sync_time_left_seconds_outside_the_match_are_clamped() -> void:
 	assert_int(sync.get_seconds_left()).is_equal(0)
 
 
+func test_connected_to_server_phone_hears_the_new_host_from_its_first_update() -> void:
+	var sync: MatchSync = _create_started_sync(auto_free(StubTransport.new()))
+	sync.notify_pause_changed(PART_WAY_SEC, true, PAUSED_REVISION)
+
+	sync.multiplayer.connected_to_server.emit()
+	sync.sync_time_left(PART_WAY_SEC - 1, false, 0)
+
+	assert_int(sync.get_seconds_left()).is_equal(PART_WAY_SEC - 1)
+	assert_bool(sync.is_timer_paused()).is_false()
+
+
+func test_take_over_clock_starts_from_the_last_time_the_phone_heard() -> void:
+	var sync: MatchSync = _create_phone_that_only_listens(auto_free(StubTransport.new()))
+	sync.sync_time_left(PART_WAY_SEC, false, 0)
+
+	sync.take_over_clock()
+
+	assert_bool(sync._timer.is_stopped()).is_false()
+	assert_bool(sync._timer.paused).is_false()
+	assert_float(sync._timer.time_left).is_equal_approx(float(PART_WAY_SEC), 0.1)
+
+
+func test_take_over_clock_during_a_meeting_stays_paused() -> void:
+	var sync: MatchSync = _create_phone_that_only_listens(auto_free(StubTransport.new()))
+	sync.notify_pause_changed(PART_WAY_SEC, true, PAUSED_REVISION)
+
+	sync.take_over_clock()
+
+	assert_bool(sync._timer.paused).is_true()
+	assert_float(sync._timer.time_left).is_equal_approx(float(PART_WAY_SEC), 0.1)
+
+
+func test_take_over_clock_new_host_ends_the_match_at_time_up() -> void:
+	var transport: StubTransport = auto_free(StubTransport.new())
+	var sync: MatchSync = _create_phone_that_only_listens(transport)
+	sync.take_over_clock()
+
+	sync._timer.timeout.emit()
+
+	assert_array(transport.ended_reasons).contains_exactly([LobbyRules.END_REASON_TIME_UP])
+
+
+func test_take_over_clock_no_time_left_ends_the_match() -> void:
+	var transport: StubTransport = auto_free(StubTransport.new())
+	var sync: MatchSync = _create_phone_that_only_listens(transport)
+	sync.sync_time_left(0, false, 0)
+
+	sync.take_over_clock()
+
+	assert_array(transport.ended_reasons).contains_exactly([LobbyRules.END_REASON_TIME_UP])
+
+
+func test_take_over_clock_without_a_match_does_nothing() -> void:
+	var sync: MatchSync = _create_sync(auto_free(StubTransport.new()))
+
+	sync.take_over_clock()
+
+	assert_bool(sync._timer.is_stopped()).is_true()
+
+
+func test_start_match_phone_that_joined_does_not_start_the_clock() -> void:
+	var sync: MatchSync = _create_sync(auto_free(StubTransport.new()))
+	_become_client()
+
+	sync.start_match()
+
+	assert_bool(sync._timer.is_stopped()).is_true()
+	assert_int(sync.get_seconds_left()).is_equal(FOUR_MINUTES_SEC)
+
+
+func test_process_phone_without_a_peer_stops_the_clock() -> void:
+	var sync: MatchSync = _create_started_sync(auto_free(StubTransport.new()))
+	multiplayer.multiplayer_peer = null
+
+	sync._process(0.0)
+
+	assert_bool(sync._timer.is_stopped()).is_true()
+
+
+func test_process_phone_that_rejoined_as_a_client_stops_the_clock() -> void:
+	var sync: MatchSync = _create_started_sync(auto_free(StubTransport.new()))
+	_become_client()
+
+	sync._process(0.0)
+
+	assert_bool(sync._timer.is_stopped()).is_true()
+
+
+func test_process_phone_that_stopped_hosting_in_a_meeting_stops_the_clock() -> void:
+	var sync: MatchSync = _create_started_sync(auto_free(StubTransport.new()))
+	sync.pause_timer()
+	multiplayer.multiplayer_peer = null
+
+	sync._process(0.0)
+
+	assert_bool(sync._timer.is_stopped()).is_true()
+
+
+func test_timeout_phone_that_stopped_hosting_does_not_end_the_match() -> void:
+	var transport: StubTransport = auto_free(StubTransport.new())
+	var sync: MatchSync = _create_started_sync(transport)
+	multiplayer.multiplayer_peer = null
+
+	sync._timer.timeout.emit()
+
+	assert_array(transport.ended_reasons).is_empty()
+
+
+func test_timeout_phone_that_joined_does_not_end_the_match() -> void:
+	var transport: StubTransport = auto_free(StubTransport.new())
+	var sync: MatchSync = _create_started_sync(transport)
+	_become_client()
+
+	sync._timer.timeout.emit()
+
+	assert_array(transport.ended_reasons).is_empty()
+
+
+func test_toggle_debug_meeting_without_a_peer_does_nothing() -> void:
+	var sync: MatchSync = _create_started_sync(auto_free(StubTransport.new()))
+	multiplayer.multiplayer_peer = null
+
+	sync.toggle_debug_meeting()
+
+	assert_bool(sync.is_timer_paused()).is_false()
+
+
 func _create_sync(transport: StubTransport) -> MatchSync:
 	var sync: MatchSync = auto_free(MatchSync.new())
 	add_child(sync)
@@ -230,6 +363,20 @@ func _create_started_sync(transport: StubTransport) -> MatchSync:
 	var sync: MatchSync = _create_sync(transport)
 	sync.start_match()
 	return sync
+
+
+# A joined phone never starts the clock; the test node has no peer, so this stops it by hand.
+func _create_phone_that_only_listens(transport: StubTransport) -> MatchSync:
+	var sync: MatchSync = _create_started_sync(transport)
+	sync._timer.stop()
+	return sync
+
+
+# The test node has no peer of its own, so this gives it the one a joined phone has.
+func _become_client() -> void:
+	var client := ENetMultiplayerPeer.new()
+	client.create_client("127.0.0.1", UNUSED_PORT)
+	multiplayer.multiplayer_peer = client
 
 
 func _record_time_changes(sync: MatchSync) -> Array:

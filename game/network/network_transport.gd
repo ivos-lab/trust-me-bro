@@ -20,6 +20,9 @@ signal lobby_closed(reason: String)
 # The host decided the match is over; the reason is a LobbyRules.END_REASON_* code.
 @warning_ignore("unused_signal")
 signal match_ended(reason: StringName)
+# This phone took over as host after a host handover; the match goes on under it.
+@warning_ignore("unused_signal")
+signal became_host
 
 
 @abstract func create_lobby(local_player_id: StringName, display_name: String) -> void

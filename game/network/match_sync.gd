@@ -24,11 +24,19 @@ func _ready() -> void:
 	_timer.one_shot = true
 	_timer.timeout.connect(_on_timer_timeout)
 	add_child(_timer)
+	multiplayer.connected_to_server.connect(_on_connected_to_server)
+	multiplayer.peer_connected.connect(_on_peer_connected)
 
 
 # Host only. Timer has no tick signal, so this watches for the shown second to change.
 func _process(_delta: float) -> void:
-	if not _is_active or _is_paused or _timer.is_stopped() or not multiplayer.is_server():
+	if not _is_active or _timer.is_stopped():
+		return
+	if not _is_host():
+		# A phone that stopped hosting (handover, step-down) no longer owns the clock.
+		_timer.stop()
+		return
+	if _is_paused:
 		return
 	var seconds: int = ceili(_timer.time_left)
 	if seconds == _seconds_left:
@@ -49,7 +57,7 @@ func start_match() -> void:
 	_revision = 0
 	_seconds_left = ceili(MatchTimerRules.MATCH_DURATION_SEC)
 	_timer.paused = false
-	if multiplayer.is_server():
+	if _is_host():
 		_timer.start(MatchTimerRules.MATCH_DURATION_SEC)
 	time_changed.emit(_seconds_left, false)
 
@@ -67,10 +75,22 @@ func is_timer_paused() -> bool:
 	return _is_paused
 
 
+## New host only. The old host's clock is gone, so this phone starts it again from the last
+## time it was told, keeping a meeting pause.
+func take_over_clock() -> void:
+	if not _is_active:
+		return
+	if _seconds_left <= 0:
+		_transport.end_match(LobbyRules.END_REASON_TIME_UP)
+		return
+	_timer.start(float(_seconds_left))
+	_timer.paused = _is_paused
+
+
 ## Every phone, debug builds only. Asks the host to start or stop a stand-in meeting.
 # TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
 func toggle_debug_meeting() -> void:
-	if OS.is_debug_build() and _is_active:
+	if OS.is_debug_build() and _is_active and multiplayer.has_multiplayer_peer():
 		request_debug_meeting_toggle.rpc_id(1)
 
 
@@ -88,7 +108,7 @@ func resume_timer() -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func request_debug_meeting_toggle() -> void:
-	if not OS.is_debug_build() or not _is_active or not multiplayer.is_server():
+	if not OS.is_debug_build() or not _is_active or not _is_host():
 		return
 	if _get_sender_player_id().is_empty():
 		return
@@ -108,7 +128,7 @@ func sync_time_left(seconds: int, paused: bool, revision: int) -> void:
 
 
 func _set_paused(paused: bool) -> void:
-	if not _is_active or not multiplayer.is_server() or paused == _is_paused:
+	if not _is_active or not _is_host() or paused == _is_paused:
 		return
 	if _timer.is_stopped():
 		return
@@ -133,8 +153,25 @@ func _apply_time(seconds: int, paused: bool, revision: int) -> void:
 
 
 func _on_timer_timeout() -> void:
-	if _is_active and multiplayer.is_server():
+	if _is_active and _is_host():
 		_transport.end_match(LobbyRules.END_REASON_TIME_UP)
+
+
+# A new host numbers its pauses from its own copy, so a phone that reconnects starts counting again.
+func _on_connected_to_server() -> void:
+	_revision = 0
+
+
+# A phone that (re)connects mid-match has missed every pause, and nothing else is sent while the
+# clock is paused, so the host hands it the current time and pause right away.
+func _on_peer_connected(peer_id: int) -> void:
+	if _is_active and _is_host():
+		notify_pause_changed.rpc_id(peer_id, _seconds_left, _is_paused, _revision)
+
+
+# Checked at call time, never cached: a phone has no peer between hosting and rejoining.
+func _is_host() -> bool:
+	return multiplayer.has_multiplayer_peer() and multiplayer.is_server()
 
 
 # Returns the admitted player behind the caller, or &"" for a peer the host never admitted.

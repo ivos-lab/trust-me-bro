@@ -54,6 +54,7 @@ func set_transport(transport: NetworkTransport) -> void:
 	_transport.match_started.connect(_on_transport_match_started)
 	_transport.lobby_closed.connect(_on_transport_lobby_closed)
 	_transport.match_ended.connect(_on_transport_match_ended)
+	_transport.became_host.connect(_match_sync.take_over_clock)
 	_transport.lobby_created.connect(lobby_created.emit)
 	_transport.lobby_joined.connect(lobby_joined.emit)
 	_transport.lobby_updated.connect(lobby_updated.emit)
