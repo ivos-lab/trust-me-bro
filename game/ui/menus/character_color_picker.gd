@@ -19,7 +19,7 @@ func _ready() -> void:
 		_color_buttons[button.color_id] = button
 
 
-func update_from_lobby(state: LobbyState, local_player_id: String) -> void:
+func update_from_lobby(state: LobbyState, local_player_id: StringName) -> void:
 	if state == null:
 		return
 

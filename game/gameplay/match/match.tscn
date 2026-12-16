@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dw7nr83ij1xk4" path="res://gameplay/match/match.gd" id="1_mg30v"]
 [ext_resource type="PackedScene" uid="uid://c748tm4se7ddh" path="res://ui/widgets/player_seat_card.tscn" id="2_6v3fu"]
+[ext_resource type="PackedScene" uid="uid://dt02eokbfrdyj" path="res://ui/hud/touch_control.tscn" id="3_4jm0m"]
 
 [node name="Match" type="Node" unique_id=684164606]
 script = ExtResource("1_mg30v")
@@ -90,3 +91,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 text = "Leave Match"
+
+[node name="Players" type="Node2D" parent="." unique_id=1181435130]
+y_sort_enabled = true
+
+[node name="TouchControl" parent="." unique_id=743746597 instance=ExtResource("3_4jm0m")]

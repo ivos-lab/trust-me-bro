@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 
 func update_lobby(
 	state: LobbyState,
-	local_player_id: String,
+	local_player_id: StringName,
 	host_addresses: PackedStringArray = PackedStringArray(),
 	host_notice: String = ""
 ) -> void:
@@ -83,7 +83,7 @@ func update_lobby(
 
 
 # Updates the scene's Seat1-Seat6 PlayerSeatCard nodes in place to avoid a 1-frame queue_free() layout jump.
-func _update_player_seats(state: LobbyState, local_player_id: String) -> void:
+func _update_player_seats(state: LobbyState, local_player_id: StringName) -> void:
 	var seats: Array[Node] = _player_grid.get_children()
 	for i: int in range(seats.size()):
 		if not (seats[i] is PlayerSeatCard):
