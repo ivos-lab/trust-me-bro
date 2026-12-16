@@ -15,6 +15,8 @@ const REJECT_DISCONNECT_SEC: float = 1.0
 const MATCH_END_FLUSH_SEC := 3.0
 # Keeps a departing host peer open briefly so reliable notify_handover reaches clients before close().
 const HANDOVER_FLUSH_SEC := 0.06
+# Fallback cap for intentional match leave: covers 1-2 ENet reliable retransmits on noisy Wi-Fi while staying well under DROP_GRACE_SEC.
+const LEAVE_FLUSH_SEC := 1.5
 # Allows a localhost or busy-socket handover host to retry binding ENET_PORT briefly while the old host closes.
 const HOST_BIND_RETRY_SEC := 0.5
 const HOST_BIND_RETRY_INTERVAL_SEC := 0.03
@@ -74,9 +76,10 @@ var _backup_holder := &""
 var _match_roles: Dictionary[StringName, RoleRules.Role] = {}
 # Host-only: holds the factuality so it won't be sent to other players
 var _situation: SituationResource = null
-# Host side: holds the peer open after match end until clients disconnect or MATCH_END_FLUSH_SEC runs out.
+# Holds the peer open briefly after match end or intentional match leave until peers disconnect or the flush cap runs out.
 var _is_ending_match := false
-var _match_end_close_left := 0.0
+var _is_leaving_match := false
+var _close_flush_left := 0.0
 # Host side: holds the peer open briefly during planned handover until clients disconnect or HANDOVER_FLUSH_SEC runs out.
 var _is_closing_for_handover := false
 var _handover_close_left := 0.0
@@ -116,10 +119,10 @@ func _notification(what: int) -> void:
 
 func _process(delta: float) -> void:
 	_discovery.poll(delta)
+	if _is_ending_match or _is_leaving_match:
+		_tick_close_flush(delta)
+		return
 	if _is_host:
-		if _is_ending_match:
-			_tick_match_end_close(delta)
-			return
 		if _is_closing_for_handover:
 			_tick_handover_close(delta)
 			return
@@ -185,22 +188,27 @@ func select_color(color_id: StringName) -> void:
 
 func leave_lobby() -> void:
 	var was_active: bool = _is_joined or _is_connecting or _is_rejoining
+	if not was_active:
+		return
 	var was_in_match: bool = _state != null and _state.status == LobbyState.Status.IN_MATCH
-	if _is_host and _peer != null and was_in_match:
-		if not _begin_planned_handover(false):
-			_stop_rejoin()
-			_cleanup()
-	else:
-		_stop_rejoin()
-		if _is_host and _peer != null:
-			for peer_id: int in _get_connected_client_peers():
-				notify_lobby_closed.rpc_id(peer_id, HOST_LEFT_REASON)
-			if _peer.host != null:
-				_peer.host.flush()
-		_cleanup()
+	var was_joined: bool = _is_joined
+	_stop_rejoin()
 
-	if was_active:
+	if was_in_match and was_joined and _peer != null:
+		if _is_host:
+			_leave_match_as_host()
+		else:
+			_leave_match_as_client()
 		lobby_closed.emit("")
+		return
+
+	if _is_host and _peer != null and not was_in_match:
+		for peer_id: int in _get_connected_client_peers():
+			notify_lobby_closed.rpc_id(peer_id, HOST_LEFT_REASON)
+		_flush_peer()
+
+	_cleanup()
+	lobby_closed.emit("")
 
 
 func start_match() -> void:
@@ -285,7 +293,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 
 	var player_id: StringName = _peer_to_player[peer_id]
 	_peer_to_player.erase(peer_id)
-	if _is_ending_match or _is_closing_for_handover:
+	if _is_ending_match or _is_closing_for_handover or _is_leaving_match:
 		# Defer closing _peer until the flush tick on the next frame, outside this signal emission.
 		return
 
@@ -452,6 +460,10 @@ func _expire_seat(player_id: StringName) -> void:
 			_cleanup()
 			lobby_closed.emit(MATCH_LOST_REASON)
 		return
+	_broadcast_seat_out()
+
+
+func _broadcast_seat_out() -> void:
 	_sync_role_backup()
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
@@ -471,26 +483,49 @@ func _has_reconnecting_seat() -> bool:
 func _end_match(reason: StringName) -> void:
 	if _is_ending_match:
 		return
+	var should_emit_local := _is_joined
 	_is_ending_match = true
+	_is_leaving_match = false
+	_close_flush_left = 0.0
 	_is_joined = false
 	_discovery.stop()
 	_drop_timers.clear()
 	var client_peers := _get_connected_client_peers()
 	for peer_id: int in client_peers:
 		notify_match_ended.rpc_id(peer_id, reason)
-	if _peer != null and _peer.host != null:
-		_peer.host.flush()
+	_flush_peer()
 	if client_peers.is_empty():
 		_cleanup()
 	else:
-		_match_end_close_left = MATCH_END_FLUSH_SEC
-	match_ended.emit(reason)
+		_close_flush_left = MATCH_END_FLUSH_SEC
+	if should_emit_local:
+		match_ended.emit(reason)
 
 
-func _tick_match_end_close(delta: float) -> void:
-	_match_end_close_left -= delta
-	if _match_end_close_left <= 0.0 or _get_connected_client_peers().is_empty():
+func _leave_match_as_host() -> void:
+	LobbyRules.leave_player(_state, _local_id)
+	_broadcast_state()
+	if LobbyRules.get_match_outcome(_state, _match_roles) == LobbyRules.MatchOutcome.CITIZENS_WIN:
+		_is_joined = false
+		_end_match(LobbyRules.END_REASON_PEDDLER_OUT)
+		return
+	if _begin_planned_handover(false):
+		return
+	_is_joined = false
+	_discovery.stop()
+	_drop_timers.clear()
+	var client_peers := _get_connected_client_peers()
+	if client_peers.is_empty():
 		_cleanup()
+		return
+	for peer_id: int in client_peers:
+		var packet_peer: ENetPacketPeer = _peer.get_peer(peer_id)
+		if packet_peer != null:
+			# Disconnect after ENet delivers the queued state update so clients see the host as Out before handover.
+			packet_peer.peer_disconnect_later()
+	_flush_peer()
+	_is_leaving_match = true
+	_close_flush_left = LEAVE_FLUSH_SEC
 
 
 func _find_peer_of(player_id: StringName) -> int:
@@ -525,7 +560,7 @@ func _sync_role_backup() -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func request_join(submitted_code: String, player_id: StringName, display_name: String) -> void:
-	if not _is_host or _is_ending_match or _is_closing_for_handover or _state == null or not multiplayer.is_server():
+	if not _is_host or _is_ending_match or _is_closing_for_handover or _is_leaving_match or _state == null or not multiplayer.is_server():
 		return
 	var sender: int = multiplayer.get_remote_sender_id()
 	if sender <= 0 or _peer_to_player.has(sender) or _reject_timers.has(sender):
@@ -559,12 +594,33 @@ func request_join(submitted_code: String, player_id: StringName, display_name: S
 
 @rpc("any_peer", "call_remote", "reliable")
 func request_color_change(color_id_str: String) -> void:
-	if not _is_host or _is_ending_match or _is_closing_for_handover or _state == null or not multiplayer.is_server():
+	if not _is_host or _is_ending_match or _is_closing_for_handover or _is_leaving_match or _state == null or not multiplayer.is_server():
 		return
 	var sender: int = multiplayer.get_remote_sender_id()
 	if sender <= 0 or not _peer_to_player.has(sender):
 		return
 	_apply_color_change(_peer_to_player[sender], StringName(color_id_str))
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_leave_match() -> void:
+	if not _is_host or _is_ending_match or _is_closing_for_handover or _is_leaving_match or _state == null or not multiplayer.is_server():
+		return
+	if _state.status != LobbyState.Status.IN_MATCH:
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if sender <= 0 or not _peer_to_player.has(sender):
+		return
+
+	var player_id: StringName = _peer_to_player[sender]
+	_peer_to_player.erase(sender)
+	_drop_timers.erase(player_id)
+	if _peer != null and multiplayer.get_peers().has(sender):
+		_peer.disconnect_peer(sender, false)
+	if not LobbyRules.leave_player(_state, player_id):
+		return
+
+	_broadcast_seat_out()
 
 
 func _apply_color_change(player_id: StringName, color_id: StringName) -> void:
@@ -646,6 +702,9 @@ func _on_connection_failed() -> void:
 
 func _on_host_disconnected() -> void:
 	if _peer == null or multiplayer.multiplayer_peer != _peer or _is_host:
+		return
+	if _is_leaving_match:
+		_cleanup()
 		return
 	var was_joined: bool = _is_joined
 	# Read before _cleanup() wipes _state: only a match in progress is worth coming back to.
@@ -747,6 +806,14 @@ func _try_start_host_server(last_state: LobbyState, roles: Dictionary[StringName
 	_is_waiting_for_first_rejoin = not _drop_timers.is_empty()
 	lobby_updated.emit(_state.duplicate_state())
 	return true
+
+
+func _leave_match_as_client() -> void:
+	_is_joined = false
+	_is_leaving_match = true
+	_close_flush_left = LEAVE_FLUSH_SEC
+	request_leave_match.rpc_id(1)
+	_flush_peer()
 
 
 func _tick_rejoin(delta: float) -> void:
@@ -851,6 +918,17 @@ func notify_handover(next_host_id: StringName) -> void:
 
 # --- Shared ---
 
+func _flush_peer() -> void:
+	if _peer != null and _peer.host != null:
+		_peer.host.flush()
+
+
+func _tick_close_flush(delta: float) -> void:
+	_close_flush_left -= delta
+	if _close_flush_left <= 0.0 or (_is_host and _get_connected_client_peers().is_empty()):
+		_cleanup()
+
+
 func _cleanup() -> void:
 	_discovery.stop()
 	var old_peer: ENetMultiplayerPeer = _peer
@@ -875,7 +953,6 @@ func _cleanup() -> void:
 	_backup_holder = &""
 	_match_roles.clear()
 	_is_ending_match = false
-	_match_end_close_left = 0.0
 	_is_closing_for_handover = false
 	_handover_close_left = 0.0
 	_handover_close_rejoin = false
@@ -888,6 +965,8 @@ func _cleanup() -> void:
 	_is_waiting_for_first_rejoin = false
 	_planned_handover_host_id = &""
 	_situation = null
+	_is_leaving_match = false
+	_close_flush_left = 0.0
 
 
 func _fail_join(code: StringName, message: String) -> void:
