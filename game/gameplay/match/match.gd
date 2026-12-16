@@ -19,8 +19,8 @@ func _ready() -> void:
 	_refresh_debug_roster()
 
 
-func setup(p_match_state: MatchState) -> void:
-	match_state = p_match_state
+func setup(state: MatchState) -> void:
+	match_state = state
 	if is_node_ready():
 		_refresh_debug_roster()
 

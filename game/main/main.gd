@@ -7,6 +7,7 @@ enum Screen {
 	LOBBY,
 	ROLE_REVEAL,
 	MATCH,
+	MATCH_END,
 }
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
@@ -18,6 +19,7 @@ var _match_scene: Match = null
 @onready var _play_hub: PlayHub = $UILayer/PlayHub
 @onready var _lobby_screen: LobbyScreen = $UILayer/LobbyScreen
 @onready var _role_reveal: RoleReveal = $UILayer/RoleReveal
+@onready var _match_end_screen: MatchEndScreen = %MatchEndScreen
 
 
 func _ready() -> void:
@@ -32,6 +34,7 @@ func _ready() -> void:
 	_lobby_screen.start_match_requested.connect(NetworkManager.start_match)
 	_lobby_screen.color_selected.connect(NetworkManager.select_color)
 	_role_reveal.continue_requested.connect(_on_role_reveal_continue)
+	_match_end_screen.return_to_menu_requested.connect(_on_match_end_return)
 
 	NetworkManager.lobby_created.connect(_on_lobby_entered)
 	NetworkManager.lobby_joined.connect(_on_lobby_entered)
@@ -39,8 +42,16 @@ func _ready() -> void:
 	NetworkManager.join_failed.connect(_on_join_failed)
 	NetworkManager.match_started.connect(_on_match_started)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
+	NetworkManager.match_ended.connect(_on_match_ended)
 
 	_show_screen(Screen.MAIN_MENU)
+
+
+# TEMP: F9 simulates a dropped connection on a desktop test window; remove after the real phone test.
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key_event: InputEventKey = event as InputEventKey
+	if OS.is_debug_build() and key_event != null and key_event.pressed and key_event.keycode == KEY_F9:
+		NetworkManager.debug_drop_connection()
 
 
 func _show_screen(screen: Screen) -> void:
@@ -48,6 +59,13 @@ func _show_screen(screen: Screen) -> void:
 	_play_hub.visible = screen == Screen.PLAY_HUB
 	_lobby_screen.visible = screen == Screen.LOBBY
 	_role_reveal.visible = screen == Screen.ROLE_REVEAL
+	_match_end_screen.visible = screen == Screen.MATCH_END
+
+
+# The match screen only exists after Role Reveal's Continue; before that, the player stays on Role Reveal.
+func _show_match_if_ready() -> void:
+	if _match_scene != null:
+		_show_screen(Screen.MATCH)
 
 
 func _update_lobby_screen(state: LobbyState) -> void:
@@ -78,6 +96,13 @@ func _on_play_hub_back() -> void:
 
 func _on_lobby_entered(state: LobbyState) -> void:
 	_update_lobby_screen(state)
+	# A rejoin is accepted as a join, but the player belongs back in the running match.
+	if state.status == LobbyState.Status.IN_MATCH and _match_state != null:
+		_match_state.lobby = state
+		if _match_scene != null:
+			_match_scene.refresh_roster()
+		_show_match_if_ready()
+		return
 	_show_screen(Screen.LOBBY)
 
 
@@ -113,6 +138,19 @@ func _on_role_reveal_continue() -> void:
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)
 	_show_screen(Screen.MATCH)
+
+
+func _on_match_ended(reason: StringName) -> void:
+	# Transport owns closing the peer after flushing notify_match_ended to clients.
+	_teardown_match_scene()
+	_match_state = null
+	_match_end_screen.show_result(reason)
+	_show_screen(Screen.MATCH_END)
+
+
+func _on_match_end_return() -> void:
+	_main_menu.clear_message()
+	_show_screen(Screen.MAIN_MENU)
 
 
 func _on_lobby_closed(reason: String) -> void:
