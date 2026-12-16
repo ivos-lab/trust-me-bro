@@ -34,8 +34,8 @@ func _physics_process(_delta: float) -> void:
 	character_position_changed.emit(_local_character.position)
 
 
-func setup(p_match_state: MatchState) -> void:
-	match_state = p_match_state
+func setup(state: MatchState) -> void:
+	match_state = state
 	if is_node_ready():
 		_refresh_debug_roster()
 
@@ -81,6 +81,8 @@ func _spawn_match_players() -> void:
 		return
 
 	for player: PlayerInfo in match_state.lobby.players:
+		if player.connection_state == PlayerInfo.ConnectionState.OUT:
+			continue
 		var character_instance: Character = CHARACTER_SCENE.instantiate()
 		character_instance.name = player.id
 		character_instance.position = Vector2(_players.get_child_count() * CHARACTER_SPACING_PX, 0)
@@ -97,5 +99,6 @@ func _remove_missing_players() -> void:
 	if match_state == null or match_state.lobby == null:
 		return
 	for character: Character in _players.get_children():
-		if not match_state.lobby.has_player(character.name):
+		var player: PlayerInfo = match_state.lobby.find_player(character.name)
+		if player == null or player.connection_state == PlayerInfo.ConnectionState.OUT:
 			character.queue_free()
