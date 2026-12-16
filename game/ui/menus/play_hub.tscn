@@ -126,13 +126,6 @@ theme_override_font_sizes/font_size = 22
 placeholder_text = "Lobby Code (e.g. K7M2P)"
 max_length = 12
 
-[node name="HostIpInput" type="LineEdit" parent="Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox" unique_id=1896880933]
-visible = false
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-placeholder_text = "Host IP (e.g. 192.168.1.5)"
-
 [node name="JoinLobbyButton" type="Button" parent="Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox" unique_id=1867240415]
 custom_minimum_size = Vector2(0, 62)
 layout_mode = 2

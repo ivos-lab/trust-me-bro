@@ -69,7 +69,7 @@ func test_cleanup_drops_an_end_that_was_held_for_a_rejoin() -> void:
 
 ## The match is already over when a phone takes over as host, so ending it must not break the
 ## host start that is still running.
-# gdlint: ignore=unused-argument
+# gdlint: disable=unused-argument
 func test_try_start_host_server_match_over_on_takeover_ends_without_a_script_error(
 	do_skip := not _is_enet_port_free(), skip_reason := "ENet port is in use"
 ) -> void:
@@ -88,6 +88,7 @@ func test_try_start_host_server_match_over_on_takeover_ends_without_a_script_err
 	assert_array(ended).contains_exactly([LobbyRules.END_REASON_TIME_UP])
 
 
+# gdlint: enable=unused-argument
 func _create_host_in_match() -> LanTransport:
 	var transport: LanTransport = auto_free(LanTransport.new())
 	add_child(transport)

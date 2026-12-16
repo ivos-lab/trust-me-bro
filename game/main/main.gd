@@ -11,11 +11,18 @@ enum Screen {
 }
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
+# Optional debug-only resource loaded dynamically so game/debug/ can be excluded on export.
+const DEV_SETTINGS_PATH := "res://debug/tools/dev_settings.tres"
+const PROP_SKIP_PROFILE_SAVE := &"skip_profile_save"
 
+var _dev_settings: Resource = null
+var _profile: PlayerProfile = null
+var _profile_path := ProfileStore.DEFAULT_PATH
 var _match_state: MatchState = null
 var _match_scene: Match = null
 
 @onready var _main_menu: MainMenu = $UILayer/MainMenu
+@onready var _display_name_modal: DisplayNameModal = %DisplayNameModal
 @onready var _play_hub: PlayHub = $UILayer/PlayHub
 @onready var _lobby_screen: LobbyScreen = $UILayer/LobbyScreen
 @onready var _role_reveal: RoleReveal = $UILayer/RoleReveal
@@ -23,8 +30,9 @@ var _match_scene: Match = null
 
 
 func _ready() -> void:
-	_main_menu.set_display_name(NetworkManager.local_display_name)
 	_main_menu.local_requested.connect(_on_local_requested)
+	_main_menu.display_name_changed.connect(_on_display_name_changed)
+	_display_name_modal.display_name_submitted.connect(_on_display_name_modal_submitted)
 
 	_play_hub.back_requested.connect(_on_play_hub_back)
 	_play_hub.create_lobby_requested.connect(NetworkManager.create_lobby)
@@ -45,7 +53,26 @@ func _ready() -> void:
 	NetworkManager.match_ended.connect(_on_match_ended)
 	NetworkManager.match_time_changed.connect(_on_match_time_changed)
 
+	_dev_settings = _load_dev_settings()
+	_profile_path = (
+		ProfileStore.resolve_profile_path() if OS.is_debug_build() else ProfileStore.DEFAULT_PATH
+	)
+	_profile = (
+		PlayerProfile.new()
+		if _should_skip_profile_save()
+		else ProfileStore.load_profile(_profile_path)
+	)
+	var saved_check := LobbyRules.validate_display_name(_profile.display_name)
 	_show_screen(Screen.MAIN_MENU)
+	if saved_check.ok:
+		_profile.display_name = saved_check.value
+		NetworkManager.local_display_name = saved_check.value
+		_main_menu.set_display_name(saved_check.value)
+		_set_name_modal_open(false)
+	else:
+		_profile.display_name = ""
+		_main_menu.set_display_name("")
+		_set_name_modal_open(true)
 
 
 # TEMP: F9 simulates a dropped connection on a desktop test window; remove after the real phone test.
@@ -70,20 +97,59 @@ func _show_match_if_ready() -> void:
 
 
 func _update_lobby_screen(state: LobbyState) -> void:
-	_lobby_screen.update_lobby(
-		state,
-		NetworkManager.local_player_id,
-		NetworkManager.get_host_addresses(),
-		NetworkManager.get_host_notice()
-	)
+	_lobby_screen.update_lobby(state, NetworkManager.local_player_id)
+
+
+func _set_name_modal_open(is_open: bool) -> void:
+	_main_menu.set_interactable(not is_open)
+	if is_open:
+		_display_name_modal.open()
+	else:
+		_display_name_modal.close()
+
+
+func _load_dev_settings() -> Resource:
+	if not OS.is_debug_build() or not ResourceLoader.exists(DEV_SETTINGS_PATH):
+		return null
+	return load(DEV_SETTINGS_PATH)
+
+
+func _should_skip_profile_save() -> bool:
+	return _dev_settings != null and _dev_settings.get(PROP_SKIP_PROFILE_SAVE) == true
+
+
+func _save_display_name(display_name: String) -> bool:
+	_profile.display_name = display_name
+	NetworkManager.local_display_name = display_name
+	_main_menu.set_display_name(display_name)
+
+	if _should_skip_profile_save():
+		return true
+
+	var err := ProfileStore.save_profile(_profile, _profile_path)
+	if err != OK:
+		push_warning("Failed to save display name (error %d)" % err)
+		_main_menu.show_message("Name set for this session, but could not save to this device.")
+		return false
+	return true
 
 
 # --- Menu Handlers ---
 
+func _on_display_name_modal_submitted(display_name: String) -> void:
+	_set_name_modal_open(false)
+	_save_display_name(display_name)
+
+
+func _on_display_name_changed(display_name: String) -> void:
+	_save_display_name(display_name)
+
+
 func _on_local_requested(display_name: String) -> void:
+	if _profile.display_name != display_name:
+		_save_display_name(display_name)
 	NetworkManager.local_display_name = display_name
-	var supports_lan_ip: bool = not NetworkManager.get_host_addresses().is_empty()
-	_play_hub.prepare(display_name, supports_lan_ip)
+	_play_hub.prepare(display_name)
 	_show_screen(Screen.PLAY_HUB)
 
 
@@ -115,10 +181,9 @@ func _on_lobby_updated(state: LobbyState) -> void:
 			_match_scene.refresh_roster()
 
 
-func _on_join_failed(code: StringName, message: String) -> void:
+func _on_join_failed(message: String) -> void:
 	if _play_hub.visible:
-		var reveal_host_ip: bool = code == LobbyRules.ERR_LOBBY_NOT_FOUND
-		_play_hub.show_error(message, reveal_host_ip)
+		_play_hub.show_error(message)
 	else:
 		_main_menu.show_message(message)
 
@@ -136,7 +201,9 @@ func _on_role_reveal_continue() -> void:
 	_teardown_match_scene()
 	_match_scene = MATCH_SCENE.instantiate()
 	_match_scene.leave_requested.connect(NetworkManager.leave_lobby)
+	_match_scene.character_position_changed.connect(NetworkManager.send_character_position)
 	_match_scene.debug_meeting_requested.connect(NetworkManager.toggle_debug_meeting)
+	NetworkManager.character_moved.connect(_match_scene.move_character)
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)
 	_match_scene.set_match_time(

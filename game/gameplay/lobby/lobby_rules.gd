@@ -13,6 +13,7 @@ const MAX_DISPLAY_NAME_LENGTH: int = 16
 
 const ERR_EMPTY_NAME: StringName = &"EMPTY_NAME"
 const ERR_NAME_TOO_LONG: StringName = &"NAME_TOO_LONG"
+const ERR_INVALID_NAME := &"INVALID_NAME"
 const ERR_INVALID_CODE: StringName = &"INVALID_CODE"
 const ERR_LOBBY_NOT_FOUND: StringName = &"LOBBY_NOT_FOUND"
 const ERR_MATCH_IN_PROGRESS: StringName = &"MATCH_IN_PROGRESS"
@@ -32,6 +33,23 @@ const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
 # One message for every seat problem, so a refusal never says which player IDs exist or are connected.
 const MSG_SEAT_UNAVAILABLE := "Seat not available"
 
+# Matches two or more consecutive spaces so display names collapse cleanly.
+const MULTI_SPACE_PATTERN := " {2,}"
+# Uses PCRE2 \A/\z anchors and \p{L} with at most one combining mark (\p{Mn}?) so composed
+# and decomposed Unicode letters (e.g. Peña / Pen\u0303a) pass while stacked Zalgo marks,
+# control chars, emojis, and symbols fail.
+const ALLOWED_NAME_PATTERN := "\\A(?:[\\p{L}]\\p{Mn}?|[0-9 _\\-\\.'])+\\z"
+# Ensures a name contains at least one readable letter or digit, not punctuation alone.
+const LETTER_OR_DIGIT_PATTERN := "[\\p{L}0-9]"
+# Mobile keyboards often insert curly apostrophes instead of straight ASCII ones.
+const RIGHT_CURLY_APOSTROPHE := "\u2019"
+const LEFT_CURLY_APOSTROPHE := "\u2018"
+const STRAIGHT_APOSTROPHE := "'"
+
+static var _multi_space_regex: RegEx
+static var _allowed_name_regex: RegEx
+static var _letter_or_digit_regex: RegEx
+
 
 class ValidationResult:
 	var ok: bool = false
@@ -50,6 +68,12 @@ class ValidationResult:
 		result.code = error_code
 		result.message = error_message
 		return result
+
+
+static func _static_init() -> void:
+	_multi_space_regex = _compile_regex(MULTI_SPACE_PATTERN)
+	_allowed_name_regex = _compile_regex(ALLOWED_NAME_PATTERN)
+	_letter_or_digit_regex = _compile_regex(LETTER_OR_DIGIT_PATTERN)
 
 
 static func generate_lobby_code(rng: RandomNumberGenerator = null) -> String:
@@ -72,7 +96,13 @@ static func normalize_code(raw: String) -> String:
 
 
 static func normalize_display_name(raw: String) -> String:
-	return raw.strip_edges()
+	var trimmed := (
+		raw
+		.replace(RIGHT_CURLY_APOSTROPHE, STRAIGHT_APOSTROPHE)
+		.replace(LEFT_CURLY_APOSTROPHE, STRAIGHT_APOSTROPHE)
+		.strip_edges()
+	)
+	return _multi_space_regex.sub(trimmed, " ", true)
 
 
 static func validate_lobby_code(raw: String) -> ValidationResult:
@@ -83,15 +113,25 @@ static func validate_lobby_code(raw: String) -> ValidationResult:
 
 
 static func validate_display_name(raw: String) -> ValidationResult:
-	var trimmed: String = normalize_display_name(raw)
-	if trimmed.is_empty():
+	var normalized := normalize_display_name(raw)
+	if normalized.is_empty():
 		return ValidationResult.failure(ERR_EMPTY_NAME, "Please enter a display name")
-	if trimmed.length() > MAX_DISPLAY_NAME_LENGTH:
+	if normalized.length() > MAX_DISPLAY_NAME_LENGTH:
 		return ValidationResult.failure(
 			ERR_NAME_TOO_LONG,
 			"Display name must be %d characters or fewer" % MAX_DISPLAY_NAME_LENGTH
 		)
-	return ValidationResult.success(trimmed)
+	if _allowed_name_regex.search(normalized) == null:
+		return ValidationResult.failure(
+			ERR_INVALID_NAME,
+			"Use only letters, numbers, spaces, or _ - . '"
+		)
+	if _letter_or_digit_regex.search(normalized) == null:
+		return ValidationResult.failure(
+			ERR_INVALID_NAME,
+			"Include at least one letter or number"
+		)
+	return ValidationResult.success(normalized)
 
 
 static func create_lobby(host_id: StringName, host_name: String, rng: RandomNumberGenerator = null) -> LobbyState:
@@ -396,3 +436,10 @@ static func take_over_host(state: LobbyState, new_host_id: StringName) -> bool:
 		elif player.connection_state == PlayerInfo.ConnectionState.CONNECTED:
 			player.change_connection_state(PlayerInfo.ConnectionState.RECONNECTING, true)
 	return true
+
+
+static func _compile_regex(pattern: String) -> RegEx:
+	var regex := RegEx.new()
+	if regex.compile(pattern) != OK:
+		push_error("LobbyRules: failed to compile regex pattern: %s" % pattern)
+	return regex

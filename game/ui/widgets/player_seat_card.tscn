@@ -28,7 +28,9 @@ size_flags_vertical = 4
 
 [node name="NameLabel" type="Label" parent="Padding/Row" unique_id=1306136213]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
 text = "Waiting for player..."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3

@@ -400,10 +400,7 @@ class StubTransport:
 		pass
 
 	func join_lobby(
-		_local_player_id: StringName,
-		_lobby_code: String,
-		_display_name: String,
-		_host_ip: String = ""
+		_local_player_id: StringName, _lobby_code: String, _display_name: String
 	) -> void:
 		pass
 
