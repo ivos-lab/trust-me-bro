@@ -124,7 +124,7 @@ func select_color(color_id: StringName) -> void:
 		request_color_change.rpc_id(1, String(color_id))
 
 
-func send_character_position(position: Vector2)-> void:
+func send_character_position(position: Vector2) -> void:
 	if _is_host:
 		_apply_character_movement(_local_id, position)
 	elif _is_joined and _peer != null:
@@ -274,8 +274,9 @@ func request_color_change(color_id_str: String) -> void:
 		return
 	_apply_color_change(_peer_to_player[sender], StringName(color_id_str))
 
+
 @rpc("any_peer", "call_remote", "unreliable_ordered")
-func request_character_move(position: Vector2)-> void:
+func request_character_move(position: Vector2) -> void:
 	if not _is_host or _state == null or not multiplayer.is_server():
 		return
 	var sender: int = multiplayer.get_remote_sender_id()
@@ -286,7 +287,7 @@ func request_character_move(position: Vector2)-> void:
 	if not position.is_finite():
 		return
 	_apply_character_movement(_peer_to_player[sender], position)
-	
+
 
 func _apply_color_change(player_id: String, color_id: StringName) -> void:
 	if _state == null:
@@ -301,7 +302,7 @@ func _apply_color_change(player_id: String, color_id: StringName) -> void:
 	lobby_updated.emit(_state.duplicate_state())
 
 
-func _apply_character_movement(player_id: String, position: Vector2)-> void:
+func _apply_character_movement(player_id: String, position: Vector2) -> void:
 	if _state == null:
 		return
 	var player: PlayerInfo = _state.find_player(player_id)
@@ -310,7 +311,8 @@ func _apply_character_movement(player_id: String, position: Vector2)-> void:
 	character_moved.emit(player_id, position)
 	for peer_id: int in _get_connected_client_peers():
 		sync_character_position.rpc_id(peer_id, player_id, position)
-	
+
+
 # --- Client ---
 
 func _on_discovery_host_found(host_ip: String, port: int) -> void:
@@ -380,7 +382,7 @@ func sync_lobby_state(state_dict: Dictionary) -> void:
 
 # runs in client only
 @rpc("authority", "call_remote", "unreliable_ordered")
-func sync_character_position(player_id: String, position: Vector2)-> void:
+func sync_character_position(player_id: String, position: Vector2) -> void:
 	if not _is_host and _is_joined:
 		character_moved.emit(player_id, position)
 

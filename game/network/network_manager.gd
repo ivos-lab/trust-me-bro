@@ -72,7 +72,7 @@ func select_color(color_id: StringName) -> void:
 		_transport.select_color(color_id)
 
 
-func send_character_position(position: Vector2)-> void:
+func send_character_position(position: Vector2) -> void:
 	if _transport != null:
 		_transport.send_character_position(position)
 

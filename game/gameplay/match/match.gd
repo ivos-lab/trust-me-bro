@@ -8,8 +8,9 @@ extends Node
 signal leave_requested()
 signal character_position_changed(position: Vector2)
 
-const CHARACTER_SCENE: PackedScene = preload("res://gameplay/player/character.tscn")
-const CHARACTER_SPACING: float = 150.0
+const CHARACTER_SCENE := preload("res://gameplay/player/character.tscn")
+# Spreads characters in a row so they don't all spawn on the same spot.
+const CHARACTER_SPACING_PX := 150.0
 
 var match_state: MatchState = null
 var _local_character: Character = null
@@ -19,6 +20,7 @@ var _local_character: Character = null
 @onready var _player_grid: GridContainer = $HUD/Root/Margin/RootBox/MatchPlayerGrid
 @onready var _leave_button: Button = $HUD/Root/Margin/RootBox/MatchLeaveButton
 @onready var _players: Node2D = $Players
+
 
 func _ready() -> void:
 	_leave_button.pressed.connect(leave_requested.emit)
@@ -44,6 +46,18 @@ func refresh_roster() -> void:
 		_remove_missing_players()
 
 
+# This phone's own character is moved by input, never by the network.
+func move_character(player_id: String, new_position: Vector2) -> void:
+	if not _players.has_node(player_id):
+		return
+	var character: Character = _players.get_node(player_id)
+
+	if character.is_local:
+		return
+
+	character.target_position = new_position
+
+
 # Privacy invariant: never render match_state.local_role in this HUD.
 func _refresh_debug_roster() -> void:
 	if match_state == null or match_state.lobby == null:
@@ -62,14 +76,14 @@ func _refresh_debug_roster() -> void:
 			seat.set_player(lobby.players[i], match_state.local_player_id)
 
 
-func _spawn_match_players()-> void:
+func _spawn_match_players() -> void:
 	if match_state == null or match_state.lobby == null:
 		return
-		
+
 	for player: PlayerInfo in match_state.lobby.players:
 		var character_instance: Character = CHARACTER_SCENE.instantiate()
 		character_instance.name = player.id
-		character_instance.position = Vector2(_players.get_child_count() * CHARACTER_SPACING, 0)
+		character_instance.position = Vector2(_players.get_child_count() * CHARACTER_SPACING_PX, 0)
 
 		var is_mine: bool = player.id == match_state.local_player_id
 		character_instance.is_local = is_mine
@@ -85,15 +99,3 @@ func _remove_missing_players() -> void:
 	for character: Character in _players.get_children():
 		if not match_state.lobby.has_player(character.name):
 			character.queue_free()
-
-
-# This phone's own character is moved by input, never by the network.
-func move_character(player_id: String, new_position: Vector2) -> void:
-	if not _players.has_node(player_id):
-		return
-	var character: Character = _players.get_node(player_id)
-	
-	if character.is_local:
-		return
-	
-	character.target_position = new_position
