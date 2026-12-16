@@ -13,7 +13,7 @@ signal character_moved(player_id: String, position: Vector2)
 const TRANSPORT_NODE_NAME: StringName = &"Transport"
 
 var local_player_id: StringName = &""
-# shortcut: placeholder display name until a dedicated Profile scene/service exists; replace with profile lookup.
+# Fallback for standalone debug scenes; Main overwrites this from ProfileStore.
 var local_display_name: String = ""
 var _transport: NetworkTransport = null
 
