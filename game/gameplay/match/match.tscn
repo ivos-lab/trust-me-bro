@@ -3,9 +3,15 @@
 [ext_resource type="Script" uid="uid://dw7nr83ij1xk4" path="res://gameplay/match/match.gd" id="1_mg30v"]
 [ext_resource type="PackedScene" uid="uid://c748tm4se7ddh" path="res://ui/widgets/player_seat_card.tscn" id="2_6v3fu"]
 [ext_resource type="PackedScene" uid="uid://dky0tpxk1bwd" path="res://ui/menus/role_reveal.tscn" id="3_rrevl"]
+[ext_resource type="Script" path="res://gameplay/feed/feed_sync.gd" id="4_fsync"]
+[ext_resource type="PackedScene" path="res://gameplay/feed/feed_hud.tscn" id="5_fhud"]
 
 [node name="Match" type="Node" unique_id=684164606]
 script = ExtResource("1_mg30v")
+
+[node name="FeedSync" type="Node" parent="." unique_id=1498123401]
+unique_name_in_owner = true
+script = ExtResource("4_fsync")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=976919392]
 
@@ -91,6 +97,9 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 text = "Leave Match"
+
+[node name="FeedHud" parent="HUD" unique_id=1498123402 instance=ExtResource("5_fhud")]
+unique_name_in_owner = true
 
 [node name="RoleRevealOverlay" type="CanvasLayer" parent="." unique_id=1942618307]
 layer = 10
