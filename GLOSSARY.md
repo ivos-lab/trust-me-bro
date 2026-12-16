@@ -68,6 +68,18 @@ _Avoid_: headline
 One of the six parts a situation is split into: who, what, when, where, why and how. 
 _Avoid_: category, aspect
 
+**Reconnecting**:
+A player whose phone lost connection during a match. Their seat is held for the grace period, about 5 seconds and still to be tuned, and they can rejoin until it runs out.
+_Avoid_: dropped, disconnected, lagged
+
+**Out**:
+A player whose grace period ran out, or who left on purpose. Out is final for that match: the seat never comes back.
+_Avoid_: kicked, eliminated
+
+**Host handover**:
+When the host's phone loses connection, the first connected player in join order who has not hosted yet becomes the new host and the match goes on under the same lobby code. The old host is Reconnecting like any other player, goes to the back of the line, and only hosts again if no one else can. A host that loses every client at once steps down the same way, because its own network is the likely cause. Players see no reconnecting notice while seats move to the new host; only a failed handover shows a lost connection.
+_Avoid_: host migration, failover
+
 ## Posts
 **Factuality**:
 Whether a post is true, false or lacks evidence, as written in the situation's data. Players never see it directly; checks and results are how they find it out. Only the host reads it.

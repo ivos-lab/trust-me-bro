@@ -34,8 +34,8 @@ func _process(_delta: float) -> void:
 	_match_timer_label.set_time_left_sec(timer.time_left_sec, is_meeting)
 
 
-func setup(p_match_state: MatchState) -> void:
-	match_state = p_match_state
+func setup(state: MatchState) -> void:
+	match_state = state
 	if is_node_ready():
 		_refresh_debug_roster()
 
