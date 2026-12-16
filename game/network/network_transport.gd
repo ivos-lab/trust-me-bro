@@ -12,7 +12,7 @@ signal lobby_joined(state: LobbyState)
 @warning_ignore("unused_signal")
 signal lobby_updated(state: LobbyState)
 @warning_ignore("unused_signal")
-signal join_failed(code: StringName, message: String)
+signal join_failed(message: String)
 @warning_ignore("unused_signal")
 signal match_started(state: LobbyState, local_role: RoleRules.Role)
 @warning_ignore("unused_signal")
@@ -25,7 +25,7 @@ signal character_moved(player_id: String, position: Vector2)
 
 
 @abstract func create_lobby(local_player_id: StringName, display_name: String) -> void
-@abstract func join_lobby(local_player_id: StringName, lobby_code: String, display_name: String, host_ip: String = "") -> void
+@abstract func join_lobby(local_player_id: StringName, lobby_code: String, display_name: String) -> void
 @abstract func get_player_id(peer_id: int) -> StringName
 @abstract func select_color(color_id: StringName) -> void
 @abstract func leave_lobby() -> void
@@ -35,13 +35,3 @@ signal character_moved(player_id: String, position: Vector2)
 # TEMP: debug-only hook each transport overrides to cut its own connection; remove with NetworkManager.debug_drop_connection.
 func debug_drop_connection() -> void:
 	pass
-
-
-# Non-LAN transports leave this empty so the UI hides LAN IP instructions automatically.
-func get_host_addresses() -> PackedStringArray:
-	return PackedStringArray()
-
-
-# Optional host-only notice (e.g. LAN auto-discovery unavailable); empty when none.
-func get_host_notice() -> String:
-	return ""

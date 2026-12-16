@@ -3,7 +3,7 @@ extends Node
 signal lobby_created(state: LobbyState)
 signal lobby_joined(state: LobbyState)
 signal lobby_updated(state: LobbyState)
-signal join_failed(code: StringName, message: String)
+signal join_failed(message: String)
 signal match_started(state: LobbyState, local_role: RoleRules.Role)
 signal lobby_closed(reason: String)
 signal match_ended(reason: StringName)
@@ -11,7 +11,6 @@ signal character_moved(player_id: String, position: Vector2)
 
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
 const TRANSPORT_NODE_NAME: StringName = &"Transport"
-const ERR_NO_TRANSPORT: StringName = &"NO_TRANSPORT"
 
 var local_player_id: StringName = &""
 # shortcut: placeholder display name until a dedicated Profile scene/service exists; replace with profile lookup.
@@ -56,16 +55,16 @@ func create_lobby() -> void:
 	_transport.create_lobby(local_player_id, local_display_name)
 
 
-func join_lobby(lobby_code: String, host_ip: String = "") -> void:
+func join_lobby(lobby_code: String) -> void:
 	if not _ensure_transport():
 		return
-	_transport.join_lobby(local_player_id, lobby_code, local_display_name, host_ip)
+	_transport.join_lobby(local_player_id, lobby_code, local_display_name)
 
 
 func _ensure_transport() -> bool:
 	if _transport != null:
 		return true
-	join_failed.emit(ERR_NO_TRANSPORT, "No network transport available")
+	join_failed.emit("No network transport available")
 	return false
 
 
@@ -93,14 +92,6 @@ func debug_drop_connection() -> void:
 func start_match() -> void:
 	if _transport != null:
 		_transport.start_match()
-
-
-func get_host_addresses() -> PackedStringArray:
-	return _transport.get_host_addresses() if _transport != null else PackedStringArray()
-
-
-func get_host_notice() -> String:
-	return _transport.get_host_notice() if _transport != null else ""
 
 
 func get_player_id(peer_id: int) -> StringName:
