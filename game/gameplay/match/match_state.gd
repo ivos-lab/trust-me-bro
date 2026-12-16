@@ -6,8 +6,6 @@ class_name MatchState
 var lobby: LobbyState = null
 var local_player_id: StringName = &""
 var local_role := RoleRules.Role.NONE
-# Public. Only timer.to_dict() ever crosses the network, never this object.
-var timer: MatchTimerState = null
 
 
 func _init(

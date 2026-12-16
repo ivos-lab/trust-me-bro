@@ -28,6 +28,8 @@ signal match_ended(reason: StringName)
 @abstract func select_color(color_id: StringName) -> void
 @abstract func leave_lobby() -> void
 @abstract func start_match() -> void
+# Host only. Ends the match for every phone; reason is a LobbyRules.END_REASON_* code.
+@abstract func end_match(reason: StringName) -> void
 
 
 # TEMP: debug-only hook each transport overrides to cut its own connection; remove with NetworkManager.debug_drop_connection.
@@ -43,12 +45,3 @@ func get_host_addresses() -> PackedStringArray:
 # Optional host-only notice (e.g. LAN auto-discovery unavailable); empty when none.
 func get_host_notice() -> String:
 	return ""
-
-
-func is_host() -> bool:
-	return false
-
-
-# Host only. Peers of admitted players that are still connected, without the host itself.
-func get_admitted_peer_ids() -> Array[int]:
-	return []

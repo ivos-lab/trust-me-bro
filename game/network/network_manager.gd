@@ -7,6 +7,7 @@ signal join_failed(code: StringName, message: String)
 signal match_started(state: LobbyState, local_role: RoleRules.Role)
 signal lobby_closed(reason: String)
 signal match_ended(reason: StringName)
+signal match_time_changed(seconds: int, paused: bool)
 
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
 const TRANSPORT_NODE_NAME: StringName = &"Transport"
@@ -29,7 +30,7 @@ func _ready() -> void:
 	_match_sync = MatchSync.new()
 	_match_sync.name = MATCH_SYNC_NODE_NAME
 	add_child(_match_sync)
-	_match_sync.match_ended.connect(match_ended.emit)
+	_match_sync.time_changed.connect(match_time_changed.emit)
 	set_transport(LanTransport.new())
 
 
@@ -52,6 +53,7 @@ func set_transport(transport: NetworkTransport) -> void:
 	# Connected before the re-emits below, so the timer exists when Main handles match_started.
 	_transport.match_started.connect(_on_transport_match_started)
 	_transport.lobby_closed.connect(_on_transport_lobby_closed)
+	_transport.match_ended.connect(_on_transport_match_ended)
 	_transport.lobby_created.connect(lobby_created.emit)
 	_transport.lobby_joined.connect(lobby_joined.emit)
 	_transport.lobby_updated.connect(lobby_updated.emit)
@@ -113,8 +115,12 @@ func get_player_id(peer_id: int) -> StringName:
 	return _transport.get_player_id(peer_id) if _transport != null else &""
 
 
-func get_match_timer() -> MatchTimerState:
-	return _match_sync.get_timer()
+func get_match_seconds_left() -> int:
+	return _match_sync.get_seconds_left()
+
+
+func is_match_paused() -> bool:
+	return _match_sync.is_timer_paused()
 
 
 # TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
@@ -127,4 +133,9 @@ func _on_transport_match_started(_state: LobbyState, _local_role: RoleRules.Role
 
 
 func _on_transport_lobby_closed(_reason: String) -> void:
+	_match_sync.clear()
+
+
+# The clock is over with the match, so a late time update has nothing left to change.
+func _on_transport_match_ended(_reason: StringName) -> void:
 	_match_sync.clear()

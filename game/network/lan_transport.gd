@@ -242,6 +242,15 @@ func start_match() -> void:
 	match_started.emit(_state.duplicate_state(), _match_roles[_local_id])
 
 
+## Host only. Ends the match for every phone; reason is a LobbyRules.END_REASON_* code.
+func end_match(reason: StringName) -> void:
+	if not _is_host or _is_closing_for_handover or _is_leaving_match or _state == null:
+		return
+	if _state.status != LobbyState.Status.IN_MATCH:
+		return
+	_end_match(reason)
+
+
 func get_host_addresses() -> PackedStringArray:
 	var ips: PackedStringArray = PackedStringArray()
 	for addr: String in IP.get_local_addresses():
@@ -260,10 +269,6 @@ func get_host_notice() -> String:
 	return _host_notice
 
 
-func is_host() -> bool:
-	return _is_host
-
-
 ## Returns the player id of an admitted peer, or &"" for a peer the host never admitted.
 ## Only the host fills _peer_to_player, so on a client phone this always returns &"".
 func get_player_id(peer_id: int) -> StringName:
@@ -274,10 +279,6 @@ func get_player_id(peer_id: int) -> StringName:
 func debug_drop_connection() -> void:
 	if _peer != null and not _is_host:
 		_peer.disconnect_peer(1)
-
-
-func get_admitted_peer_ids() -> Array[int]:
-	return _get_connected_client_peers()
 
 
 # --- Host (Peer 1) ---

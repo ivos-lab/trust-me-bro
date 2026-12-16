@@ -1,137 +1,144 @@
 class_name MatchSync
 extends Node
 
-## Carries the match clock and the match end between the host and the other phones.
+## Carries the match clock between the host and the other phones.
 ## Mounted at /root/NetworkManager/MatchSync on every phone from boot, so RPC paths line up.
-## The host owns the timer; other phones keep a local copy, count it down, and only ask.
-## The timer object is changed in place and never replaced during a match: Main and Match hold it.
+## The host's Timer is the clock. The host tells every phone the whole seconds left when the
+## shown second changes and when a meeting pauses or resumes it; the other phones only show them.
+## The transport owns the match end: at time-up the host only asks it to end the match.
 
-signal match_ended(reason: StringName)
+# Every phone. The shown second changed, or a pause started or ended.
+signal time_changed(seconds: int, paused: bool)
 
 var _transport: NetworkTransport = null
-var _timer: MatchTimerState = null
-var _is_host := false
-var _has_ended := false
-var _sync_left_sec := 0.0
+var _timer: Timer = null
+var _is_active := false
+var _seconds_left := 0
+var _is_paused := false
+# Raised on every pause or resume, so a late unreliable update never undoes one.
+var _revision := 0
 
 
-func _process(delta: float) -> void:
-	if _timer == null or _has_ended:
+func _ready() -> void:
+	_timer = Timer.new()
+	_timer.one_shot = true
+	_timer.timeout.connect(_on_timer_timeout)
+	add_child(_timer)
+
+
+# Host only. Timer has no tick signal, so this watches for the shown second to change.
+func _process(_delta: float) -> void:
+	if not _is_active or _is_paused or _timer.is_stopped() or not multiplayer.is_server():
 		return
-	if not _is_host:
-		MatchTimerRules.tick(_timer, minf(delta, MatchTimerRules.CLIENT_MAX_TICK_SEC))
+	var seconds: int = ceili(_timer.time_left)
+	if seconds == _seconds_left:
 		return
-
-	MatchTimerRules.tick(_timer, delta)
-	if MatchTimerRules.is_expired(_timer):
-		end_match(MatchRules.END_REASON_TIME_UP)
-		return
-
-	_sync_left_sec -= delta
-	if _sync_left_sec <= 0.0:
-		_sync_left_sec = MatchTimerRules.MATCH_TIMER_SYNC_SEC
-		var snapshot: Dictionary = _timer.to_dict()
-		for peer_id: int in _transport.get_admitted_peer_ids():
-			sync_match_timer.rpc_id(peer_id, snapshot)
+	_seconds_left = seconds
+	sync_time_left.rpc(seconds, false, _revision)
+	time_changed.emit(seconds, false)
 
 
 func setup(transport: NetworkTransport) -> void:
 	_transport = transport
 
 
-## Every phone. Called when the match starts, before Main reads the timer.
+## Every phone. Called when the match starts, before Main reads the time.
 func start_match() -> void:
-	_timer = MatchTimerRules.create_timer()
-	_is_host = _transport != null and _transport.is_host()
-	_has_ended = false
-	_sync_left_sec = MatchTimerRules.MATCH_TIMER_SYNC_SEC
+	_is_active = true
+	_is_paused = false
+	_revision = 0
+	_seconds_left = ceili(MatchTimerRules.MATCH_DURATION_SEC)
+	_timer.paused = false
+	if multiplayer.is_server():
+		_timer.start(MatchTimerRules.MATCH_DURATION_SEC)
+	time_changed.emit(_seconds_left, false)
 
 
 func clear() -> void:
-	_timer = null
-	_is_host = false
-	_has_ended = false
+	_is_active = false
+	_timer.stop()
 
 
-func get_timer() -> MatchTimerState:
-	return _timer
+func get_seconds_left() -> int:
+	return _seconds_left
+
+
+func is_timer_paused() -> bool:
+	return _is_paused
 
 
 ## Every phone, debug builds only. Asks the host to start or stop a stand-in meeting.
 # TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
 func toggle_debug_meeting() -> void:
-	if OS.is_debug_build() and _timer != null:
+	if OS.is_debug_build() and _is_active:
 		request_debug_meeting_toggle.rpc_id(1)
 
 
-## Host only. A meeting calls this with MatchTimerRules.PauseReason.MEETING.
-func pause_timer(reason: MatchTimerRules.PauseReason) -> void:
-	if _is_host and _timer != null and not _has_ended and MatchTimerRules.pause(_timer, reason):
-		_notify_timer_changed()
+## Host only. A meeting calls this.
+func pause_timer() -> void:
+	_set_paused(true)
 
 
 ## Host only.
-func resume_timer(reason: MatchTimerRules.PauseReason) -> void:
-	if _is_host and _timer != null and not _has_ended and MatchTimerRules.resume(_timer, reason):
-		_notify_timer_changed()
-
-
-## Host only. Ends the match at most once.
-func end_match(reason: StringName) -> void:
-	if not _is_host or _has_ended:
-		return
-	_has_ended = true
-	for peer_id: int in _transport.get_admitted_peer_ids():
-		notify_match_ended.rpc_id(peer_id, reason)
-	match_ended.emit(reason)
+func resume_timer() -> void:
+	_set_paused(false)
 
 
 # --- Phone to host ---
 
 @rpc("any_peer", "call_local", "reliable")
 func request_debug_meeting_toggle() -> void:
-	if not OS.is_debug_build() or not _is_host or _timer == null or _has_ended:
+	if not OS.is_debug_build() or not _is_active or not multiplayer.is_server():
 		return
 	if _get_sender_player_id().is_empty():
 		return
-	if _timer.pause_reasons.has(MatchTimerRules.PauseReason.MEETING):
-		resume_timer(MatchTimerRules.PauseReason.MEETING)
-	else:
-		pause_timer(MatchTimerRules.PauseReason.MEETING)
+	_set_paused(not _is_paused)
 
 
 # --- Host to phones ---
 
 @rpc("authority", "call_remote", "reliable")
-func notify_match_timer_changed(timer_dict: Dictionary) -> void:
-	if not _is_host and _timer != null and not _has_ended:
-		MatchTimerRules.apply_snapshot(_timer, timer_dict)
+func notify_pause_changed(seconds: int, paused: bool, revision: int) -> void:
+	_apply_time(seconds, paused, revision)
 
 
 @rpc("authority", "call_remote", "unreliable_ordered")
-func sync_match_timer(timer_dict: Dictionary) -> void:
-	if not _is_host and _timer != null and not _has_ended:
-		MatchTimerRules.apply_snapshot(_timer, timer_dict)
+func sync_time_left(seconds: int, paused: bool, revision: int) -> void:
+	_apply_time(seconds, paused, revision)
 
 
-@rpc("authority", "call_remote", "reliable")
-func notify_match_ended(reason: StringName) -> void:
-	if _is_host or _timer == null or _has_ended:
+func _set_paused(paused: bool) -> void:
+	if not _is_active or not multiplayer.is_server() or paused == _is_paused:
 		return
-	_has_ended = true
-	if reason == MatchRules.END_REASON_TIME_UP:
-		MatchTimerRules.expire(_timer)
-	match_ended.emit(reason)
+	if _timer.is_stopped():
+		return
+	_is_paused = paused
+	_timer.paused = paused
+	_revision += 1
+	notify_pause_changed.rpc(_seconds_left, paused, _revision)
+	time_changed.emit(_seconds_left, paused)
 
 
-func _notify_timer_changed() -> void:
-	var snapshot: Dictionary = _timer.to_dict()
-	for peer_id: int in _transport.get_admitted_peer_ids():
-		notify_match_timer_changed.rpc_id(peer_id, snapshot)
+# A packet older than the last pause or resume this phone heard is stale, so it changes nothing.
+func _apply_time(seconds: int, paused: bool, revision: int) -> void:
+	if not _is_active or revision < _revision:
+		return
+	var seconds_shown: int = clampi(seconds, 0, ceili(MatchTimerRules.MATCH_DURATION_SEC))
+	var is_changed: bool = seconds_shown != _seconds_left or paused != _is_paused
+	_revision = revision
+	_seconds_left = seconds_shown
+	_is_paused = paused
+	if is_changed:
+		time_changed.emit(seconds_shown, paused)
 
 
-# Returns the admitted player behind the caller, or "" for a peer the host never admitted.
-func _get_sender_player_id() -> String:
+func _on_timer_timeout() -> void:
+	if _is_active and multiplayer.is_server():
+		_transport.end_match(LobbyRules.END_REASON_TIME_UP)
+
+
+# Returns the admitted player behind the caller, or &"" for a peer the host never admitted.
+func _get_sender_player_id() -> StringName:
 	var sender: int = multiplayer.get_remote_sender_id()
 	if sender == 0:
 		sender = multiplayer.get_unique_id()

@@ -6,7 +6,7 @@ extends Node
 
 signal leave_requested()
 # TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
-signal debug_meeting_requested()
+signal debug_meeting_requested
 
 var match_state: MatchState = null
 
@@ -25,19 +25,15 @@ func _ready() -> void:
 	_refresh_debug_roster()
 
 
-# Display only: MatchSync owns and ticks the timer. A meeting shows "Paused".
-func _process(_delta: float) -> void:
-	if match_state == null or match_state.timer == null:
-		return
-	var timer: MatchTimerState = match_state.timer
-	var is_meeting: bool = timer.pause_reasons.has(MatchTimerRules.PauseReason.MEETING)
-	_match_timer_label.set_time_left_sec(timer.time_left_sec, is_meeting)
-
-
 func setup(state: MatchState) -> void:
 	match_state = state
 	if is_node_ready():
 		_refresh_debug_roster()
+
+
+# Display only: the parent passes in the clock, and a meeting shows "Paused".
+func set_match_time(seconds: int, paused: bool) -> void:
+	_match_timer_label.set_time(seconds, paused)
 
 
 func refresh_roster() -> void:

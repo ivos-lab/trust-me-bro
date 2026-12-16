@@ -43,6 +43,7 @@ func _ready() -> void:
 	NetworkManager.match_started.connect(_on_match_started)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
 	NetworkManager.match_ended.connect(_on_match_ended)
+	NetworkManager.match_time_changed.connect(_on_match_time_changed)
 
 	_show_screen(Screen.MAIN_MENU)
 
@@ -125,7 +126,6 @@ func _on_join_failed(code: StringName, message: String) -> void:
 func _on_match_started(state: LobbyState, local_role: RoleRules.Role) -> void:
 	_teardown_match_scene()
 	_match_state = MatchState.new(state, NetworkManager.local_player_id, local_role)
-	_match_state.timer = NetworkManager.get_match_timer()
 	_role_reveal.show_role(local_role)
 	_show_screen(Screen.ROLE_REVEAL)
 
@@ -139,7 +139,15 @@ func _on_role_reveal_continue() -> void:
 	_match_scene.debug_meeting_requested.connect(NetworkManager.toggle_debug_meeting)
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)
+	_match_scene.set_match_time(
+		NetworkManager.get_match_seconds_left(), NetworkManager.is_match_paused()
+	)
 	_show_screen(Screen.MATCH)
+
+
+func _on_match_time_changed(seconds: int, paused: bool) -> void:
+	if _match_scene != null:
+		_match_scene.set_match_time(seconds, paused)
 
 
 func _on_match_ended(reason: StringName) -> void:
