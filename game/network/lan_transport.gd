@@ -266,6 +266,20 @@ func get_player_id(peer_id: int) -> StringName:
 	return _peer_to_player.get(peer_id, &"")
 
 
+func is_host() -> bool:
+	return _is_host
+
+
+func get_admitted_peer_ids() -> Array[int]:
+	if not _is_host:
+		return []
+	return _get_connected_client_peers()
+
+
+func get_host_situation() -> SituationResource:
+	return _situation if _is_host else null
+
+
 # TEMP: debug-only drop simulation, since a real drop comes from the network; remove with NetworkManager.debug_drop_connection.
 func debug_drop_connection() -> void:
 	if _peer != null and not _is_host:

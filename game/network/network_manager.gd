@@ -60,13 +60,6 @@ func join_lobby(lobby_code: String, host_ip: String = "") -> void:
 	_transport.join_lobby(local_player_id, lobby_code, local_display_name, host_ip)
 
 
-func _ensure_transport() -> bool:
-	if _transport != null:
-		return true
-	join_failed.emit(ERR_NO_TRANSPORT, "No network transport available")
-	return false
-
-
 func select_color(color_id: StringName) -> void:
 	if _transport != null:
 		_transport.select_color(color_id)
@@ -98,3 +91,24 @@ func get_host_notice() -> String:
 
 func get_player_id(peer_id: int) -> StringName:
 	return _transport.get_player_id(peer_id) if _transport != null else &""
+
+
+func is_host() -> bool:
+	return _transport.is_host() if _transport != null else false
+
+
+func get_admitted_peer_ids() -> Array[int]:
+	if _transport == null:
+		return []
+	return _transport.get_admitted_peer_ids()
+
+
+func get_host_situation() -> SituationResource:
+	return _transport.get_host_situation() if _transport != null else null
+
+
+func _ensure_transport() -> bool:
+	if _transport != null:
+		return true
+	join_failed.emit(ERR_NO_TRANSPORT, "No network transport available")
+	return false
