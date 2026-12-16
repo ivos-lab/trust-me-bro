@@ -7,6 +7,7 @@ signal join_failed(code: StringName, message: String)
 signal match_started(state: LobbyState, local_role: RoleRules.Role)
 signal lobby_closed(reason: String)
 signal match_ended(reason: StringName)
+signal character_moved(player_id: String, position: Vector2)
 
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
 const TRANSPORT_NODE_NAME: StringName = &"Transport"
@@ -46,6 +47,7 @@ func set_transport(transport: NetworkTransport) -> void:
 	_transport.match_started.connect(match_started.emit)
 	_transport.lobby_closed.connect(lobby_closed.emit)
 	_transport.match_ended.connect(match_ended.emit)
+	_transport.character_moved.connect(character_moved.emit)
 
 
 func create_lobby() -> void:
@@ -70,6 +72,11 @@ func _ensure_transport() -> bool:
 func select_color(color_id: StringName) -> void:
 	if _transport != null:
 		_transport.select_color(color_id)
+
+
+func send_character_position(position: Vector2) -> void:
+	if _transport != null:
+		_transport.send_character_position(position)
 
 
 func leave_lobby() -> void:
