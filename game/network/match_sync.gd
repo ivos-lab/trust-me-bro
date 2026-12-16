@@ -13,8 +13,6 @@ var _timer: MatchTimerState = null
 var _is_host := false
 var _has_ended := false
 var _sync_left_sec := 0.0
-var _reveal_left_sec := 0.0
-var _reveal_done_ids: Array[String] = []
 
 
 func _process(delta: float) -> void:
@@ -23,11 +21,6 @@ func _process(delta: float) -> void:
 	if not _is_host:
 		MatchTimerRules.tick(_timer, minf(delta, MatchTimerRules.CLIENT_MAX_TICK_SEC))
 		return
-
-	if _timer.pause_reasons.has(MatchTimerRules.PauseReason.REVEAL):
-		_reveal_left_sec -= delta
-		if _reveal_left_sec <= 0.0:
-			resume_timer(MatchTimerRules.PauseReason.REVEAL)
 
 	MatchTimerRules.tick(_timer, delta)
 	if MatchTimerRules.is_expired(_timer):
@@ -52,25 +45,16 @@ func start_match() -> void:
 	_is_host = _transport != null and _transport.is_host()
 	_has_ended = false
 	_sync_left_sec = MatchTimerRules.MATCH_TIMER_SYNC_SEC
-	_reveal_left_sec = MatchRules.REVEAL_TIMEOUT_SEC
-	_reveal_done_ids.clear()
 
 
 func clear() -> void:
 	_timer = null
 	_is_host = false
 	_has_ended = false
-	_reveal_done_ids.clear()
 
 
 func get_timer() -> MatchTimerState:
 	return _timer
-
-
-## Every phone. Tells the host this player finished the role reveal.
-func report_reveal_done() -> void:
-	if _timer != null:
-		request_reveal_done.rpc_id(1)
 
 
 ## Every phone, debug builds only. Asks the host to start or stop a stand-in meeting.
@@ -92,16 +76,6 @@ func resume_timer(reason: MatchTimerRules.PauseReason) -> void:
 		_notify_timer_changed()
 
 
-## Host only. Call when the player list changes: a player who left cannot hold up the reveal.
-func resume_reveal_if_done() -> void:
-	if not _is_host or _timer == null or _has_ended:
-		return
-	if not _timer.pause_reasons.has(MatchTimerRules.PauseReason.REVEAL):
-		return
-	if MatchRules.is_reveal_done(_transport.get_connected_player_ids(), _reveal_done_ids):
-		resume_timer(MatchTimerRules.PauseReason.REVEAL)
-
-
 ## Host only. Ends the match at most once.
 func end_match(reason: StringName) -> void:
 	if not _is_host or _has_ended:
@@ -113,18 +87,6 @@ func end_match(reason: StringName) -> void:
 
 
 # --- Phone to host ---
-
-@rpc("any_peer", "call_local", "reliable")
-func request_reveal_done() -> void:
-	if not _is_host or _timer == null or _has_ended:
-		return
-	var player_id: String = _get_sender_player_id()
-	if player_id.is_empty():
-		return
-	if not _reveal_done_ids.has(player_id):
-		_reveal_done_ids.append(player_id)
-	resume_reveal_if_done()
-
 
 @rpc("any_peer", "call_local", "reliable")
 func request_debug_meeting_toggle() -> void:

@@ -25,8 +25,7 @@ func _ready() -> void:
 	_refresh_debug_roster()
 
 
-# Display only: MatchSync owns and ticks the timer.
-# The reveal pause shows the frozen time; only a meeting shows "Paused".
+# Display only: MatchSync owns and ticks the timer. A meeting shows "Paused".
 func _process(_delta: float) -> void:
 	if match_state == null or match_state.timer == null:
 		return

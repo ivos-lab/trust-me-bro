@@ -109,7 +109,6 @@ func _on_match_started(state: LobbyState, local_role: RoleRules.Role) -> void:
 func _on_role_reveal_continue() -> void:
 	if _match_state == null:
 		return
-	NetworkManager.report_reveal_done()
 	_teardown_match_scene()
 	_match_scene = MATCH_SCENE.instantiate()
 	_match_scene.leave_requested.connect(NetworkManager.leave_lobby)

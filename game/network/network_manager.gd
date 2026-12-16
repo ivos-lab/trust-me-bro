@@ -52,7 +52,6 @@ func set_transport(transport: NetworkTransport) -> void:
 	# Connected before the re-emits below, so the timer exists when Main handles match_started.
 	_transport.match_started.connect(_on_transport_match_started)
 	_transport.lobby_closed.connect(_on_transport_lobby_closed)
-	_transport.lobby_updated.connect(_on_transport_lobby_updated)
 	_transport.lobby_created.connect(lobby_created.emit)
 	_transport.lobby_joined.connect(lobby_joined.emit)
 	_transport.lobby_updated.connect(lobby_updated.emit)
@@ -111,10 +110,6 @@ func get_match_timer() -> MatchTimerState:
 	return _match_sync.get_timer()
 
 
-func report_reveal_done() -> void:
-	_match_sync.report_reveal_done()
-
-
 # TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
 func toggle_debug_meeting() -> void:
 	_match_sync.toggle_debug_meeting()
@@ -126,8 +121,3 @@ func _on_transport_match_started(_state: LobbyState, _local_role: RoleRules.Role
 
 func _on_transport_lobby_closed(_reason: String) -> void:
 	_match_sync.clear()
-
-
-# A player who dropped during the role reveal must not hold up the clock for everyone else.
-func _on_transport_lobby_updated(_state: LobbyState) -> void:
-	_match_sync.resume_reveal_if_done()

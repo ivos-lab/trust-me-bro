@@ -9,7 +9,6 @@ class_name MatchTimerRules
 # Add new reasons at the end so the existing values keep their meaning.
 enum PauseReason {
 	MEETING,
-	REVEAL,
 }
 
 const MATCH_DURATION_SEC := 240.0
@@ -22,7 +21,6 @@ static func create_timer() -> MatchTimerState:
 	var timer := MatchTimerState.new()
 	timer.duration_sec = MATCH_DURATION_SEC
 	timer.time_left_sec = MATCH_DURATION_SEC
-	timer.pause_reasons = [PauseReason.REVEAL]
 	return timer
 
 

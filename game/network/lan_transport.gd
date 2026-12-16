@@ -199,15 +199,6 @@ func get_admitted_peer_ids() -> Array[int]:
 	return _get_connected_client_peers()
 
 
-func get_connected_player_ids() -> Array[String]:
-	var connected: PackedInt32Array = multiplayer.get_peers()
-	var result: Array[String] = []
-	for peer_id: int in _peer_to_player.keys():
-		if peer_id == 1 or connected.has(peer_id):
-			result.append(_peer_to_player[peer_id])
-	return result
-
-
 # --- Host (Peer 1) ---
 
 func _on_peer_disconnected(peer_id: int) -> void:

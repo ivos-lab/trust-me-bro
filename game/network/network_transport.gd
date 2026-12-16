@@ -44,8 +44,3 @@ func is_host() -> bool:
 # Host only. Peers of admitted players that are still connected, without the host itself.
 func get_admitted_peer_ids() -> Array[int]:
 	return []
-
-
-# Host only. Player ids that are still connected, including the host's own.
-func get_connected_player_ids() -> Array[String]:
-	return []
