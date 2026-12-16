@@ -4,7 +4,7 @@ Swappable multiplayer transport layer for **Trust Me Bro**.
 
 - **`NetworkManager`** (`network_manager.gd`, Autoload without `class_name`): Single entry point for `Main` and future gameplay systems. Generates an in-memory `local_player_id` and mounts the active `NetworkTransport` as child `Transport` so RPC paths match across peers.
 - **`NetworkTransport`** (`network_transport.gd`): `@abstract` typed contract (`create_lobby`, `join_lobby`, `leave_lobby`, `start_match` + lobby signals).
-- **`LanTransport`** (`lan_transport.gd`): LAN P2P transport over `ENetMultiplayerPeer` (`42425`) with host-authoritative lobby RPCs.
+- **`LanTransport`** (`lan_transport.gd`): LAN P2P transport over `ENetMultiplayerPeer` (`42425`) with host-authoritative lobby RPCs. During a match the host holds a Reconnecting seat for `LobbyRules.DROP_GRACE_SEC`; a phone that loses the host retries for the same time, and if the host is gone the next host in join order takes over (it keeps a private copy of the role table for that). A host that loses every client at once steps down and rejoins as a normal phone, so only one host answers the lobby code.
 - **`LanDiscovery`** (`lan_discovery.gd`): Plain `RefCounted` helper for UDP broadcast discovery (`42424`) so joiners can find a host by 5-character lobby code on LAN.
 
 ## Android Export Permissions
