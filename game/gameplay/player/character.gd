@@ -4,15 +4,18 @@ extends CharacterBody2D
 const SPEED: float = 300.0
 const CATCH_UP_SPEED: int = 10
 
-@onready var character: AnimatedSprite2D = $Character
+@onready var character_sprite: AnimatedSprite2D = $Character
+@onready var _camera: Camera2D = $Camera2D
 
 var last_direction: String = "right"
 var is_local: bool = false
 var target_position: Vector2 = Vector2.ZERO
 
 
-func _ready()-> void:
+func _ready() -> void:
 	target_position = position
+	# Only this phone's own character keeps its camera on.
+	_camera.enabled = is_local
 
 func _physics_process(delta: float) -> void:
 	process_movement()
@@ -34,14 +37,14 @@ func process_movement() -> void:
 func play_animation(direction: Vector2) -> void:
 	if direction.x > 0:
 		last_direction = "right"
-		character.play("walk_right")
+		character_sprite.play("walk_right")
 	elif direction.x < 0:
 		last_direction = "left"
-		character.play("walk_left")
+		character_sprite.play("walk_left")
 	elif direction.y > 0 or direction.y < 0:
-		character.play("walk_"+ last_direction)
+		character_sprite.play("walk_"+ last_direction)
 	else:
-		character.play("idle_"+last_direction)
+		character_sprite.play("idle_"+last_direction)
 
 
 func follow_target(delta: float)-> void:

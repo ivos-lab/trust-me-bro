@@ -71,10 +71,7 @@ func _spawn_match_players()-> void:
 		character_instance.name = player.id
 		character_instance.position = Vector2(_players.get_child_count() * CHARACTER_SPACING, 0)
 
-		# Only this phone's own character keeps its camera on.
 		var is_mine: bool = player.id == match_state.local_player_id
-		var character_camera: Camera2D = character_instance.get_node("Camera2D")
-		character_camera.enabled = is_mine
 		character_instance.is_local = is_mine
 		if character_instance.is_local:
 			_local_character = character_instance
