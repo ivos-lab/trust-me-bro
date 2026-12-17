@@ -94,10 +94,19 @@ static func validate_situation(situation: SituationResource) -> String:
 # Factuality never goes in here: this is the only shape of a post that may be
 # sent to other players' phones.
 static func to_safe_post(post: PostResource) -> Dictionary:
+	var comments: Array[Dictionary] = []
+	for comment: CommentResource in post.comments:
+		comments.append({
+			"commenter": comment.commenter,
+			"text": comment.text,
+		})
+
 	return {
 		"source": post.source,
 		"posted_at": post.posted_at,
 		"segment": post.segment,
 		"text": post.text,
 		"likes": post.likes,
+		"shares": post.shares,
+		"comments": comments,
 	}
