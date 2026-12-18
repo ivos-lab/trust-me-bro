@@ -49,7 +49,13 @@ static func load_situation(topic_id: StringName) -> SituationResource:
 		push_error(situation_path + ": " + problem)
 		return null
 
-	return situation
+	var situation_copy: SituationResource = situation.duplicate(true)
+	for i: int in range(situation_copy.posts.size()):
+		var post: PostResource = situation_copy.posts[i]
+		if String(post.id).strip_edges().is_empty():
+			post.id = StringName("post_%03d" % (i + 1))
+
+	return situation_copy
 	
 # Returns a message naming the first broken field, or "" when the situation is
 # complete. A claim or text made only of spaces counts as empty.
@@ -137,6 +143,7 @@ static func to_safe_post(post: PostResource) -> Dictionary:
 		})
 
 	return {
+		"id": String(post.id),
 		"source": post.source,
 		"posted_at": post.posted_at,
 		"segment": post.segment,

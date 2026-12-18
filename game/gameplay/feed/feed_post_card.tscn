@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://b3tq51bxdkw0x"]
+
+[ext_resource type="Script" uid="uid://cw850f2e72tj0" path="res://gameplay/feed/feed_post_card.gd" id="1_feed_post_card"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.16, 0.18, 0.22, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.36, 0.44, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="FeedPostCard" type="PanelContainer" unique_id=308142568]
+offset_right = 440.0
+offset_bottom = 146.0
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+script = ExtResource("1_feed_post_card")
+
+[node name="Padding" type="MarginContainer" parent="." unique_id=1783762210]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="ContentBox" type="VBoxContainer" parent="Padding" unique_id=1168598742]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="Padding/ContentBox" unique_id=1683914278]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SourceLabel" type="Label" parent="Padding/ContentBox/HeaderRow" unique_id=610801410]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68, 0.86, 1, 1)
+theme_override_colors/font_outline_color = Color(0.68, 0.86, 1, 0.4)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 19
+text = "@doc_ella_peds"
+autowrap_mode = 3
+
+[node name="PostedAtLabel" type="Label" parent="Padding/ContentBox/HeaderRow" unique_id=1809770239]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.7, 0.74, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+text = "3 hours ago"
+horizontal_alignment = 2
+
+[node name="BodyLabel" type="Label" parent="Padding/ContentBox" unique_id=1228822047]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 18
+text = "Clinic cases doubled this week. Check the official bulletin before sharing."
+autowrap_mode = 3
+
+[node name="FooterRow" type="HBoxContainer" parent="Padding/ContentBox" unique_id=160710019]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="LikesLabel" type="Label" parent="Padding/ContentBox/FooterRow" unique_id=763276658]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.72, 0.77, 0.85, 1)
+theme_override_font_sizes/font_size = 15
+text = "1,185 likes"
+
+[node name="ActionRow" type="HBoxContainer" parent="Padding/ContentBox/FooterRow" unique_id=739794769]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8

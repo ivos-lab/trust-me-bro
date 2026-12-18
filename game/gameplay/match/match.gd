@@ -15,6 +15,7 @@ const CHARACTER_SPACING_PX := 150.0
 
 var match_state: MatchState = null
 var _should_show_role_reveal := false
+var _host_feed_started := false
 var _local_character: Character = null
 
 # shortcut: temporary debug match roster HUD;
@@ -25,6 +26,8 @@ var _local_character: Character = null
 @onready var _match_timer_label: MatchTimerLabel = %MatchTimerLabel
 @onready var _debug_meeting_button: Button = %DebugMeetingButton
 @onready var _role_reveal: RoleReveal = %RoleReveal
+@onready var _feed_sync: FeedSync = %FeedSync
+@onready var _feed_hud: FeedHud = %FeedHud
 @onready var _players: Node2D = $Players
 
 
@@ -33,10 +36,15 @@ func _ready() -> void:
 	_debug_meeting_button.visible = OS.is_debug_build()
 	_debug_meeting_button.pressed.connect(debug_meeting_requested.emit)
 	_role_reveal.continue_requested.connect(_on_role_reveal_continue)
+	_feed_sync.post_landed.connect(_feed_hud.add_post)
+	_feed_sync.feed_reset.connect(_on_feed_reset)
+	_feed_hud.set_posts(_feed_sync.get_posts_newest_first())
+	# TEMP: host feed runs without pause wiring; connect MatchSync pause/resume to _feed_sync.
 	_refresh_debug_roster()
 	_spawn_match_players()
 	if _should_show_role_reveal:
 		_show_role_reveal()
+	_start_host_feed_if_needed()
 
 
 func _physics_process(_delta: float) -> void:
@@ -56,6 +64,7 @@ func setup(state: MatchState) -> void:
 			_show_role_reveal()
 		else:
 			_role_reveal.visible = false
+		_start_host_feed_if_needed()
 
 
 # Display only: the parent passes in the clock, and a meeting shows "Paused".
@@ -91,6 +100,23 @@ func _show_role_reveal() -> void:
 
 func _on_role_reveal_continue() -> void:
 	_role_reveal.visible = false
+
+
+func _on_feed_reset() -> void:
+	_feed_hud.set_posts(_feed_sync.get_posts_newest_first())
+
+
+func _start_host_feed_if_needed() -> void:
+	if _host_feed_started or match_state == null or not is_node_ready():
+		return
+	if not NetworkManager.is_host():
+		return
+	var situation := NetworkManager.get_host_situation()
+	if situation == null:
+		return
+	_host_feed_started = true
+	_feed_sync.setup_host(situation.posts)
+	_feed_sync.start_feed()
 
 
 # Privacy invariant: never render match_state.local_role in this HUD.
