@@ -63,6 +63,21 @@ func test_continue_hides_role_reveal_and_refresh_roster_keeps_it_hidden() -> voi
 	assert_bool(role_reveal.visible).is_false()
 
 
+func test_setup_with_invalid_role_keeps_role_reveal_hidden() -> void:
+	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
+	match_scene.setup(_create_match_state(RoleRules.Role.NONE))
+	add_child(match_scene)
+
+	var role_reveal: RoleReveal = match_scene.get_node("%RoleReveal")
+	assert_bool(role_reveal.visible).is_false()
+
+	match_scene.setup(_create_match_state(RoleRules.Role.CITIZEN))
+	assert_bool(role_reveal.visible).is_true()
+
+	match_scene.setup(_create_match_state(RoleRules.Role.NONE))
+	assert_bool(role_reveal.visible).is_false()
+
+
 func _assert_hud_contains_no_role_text(root: Node) -> void:
 	for child: Node in root.get_children():
 		if child is Label:
