@@ -40,6 +40,24 @@ func test_setup_host_start_pause_and_resume_schedule_posts() -> void:
 	assert_int(feed_sync.get_posts_newest_first().size()).is_equal(6)
 
 
+func test_host_methods_stop_when_no_longer_host() -> void:
+	var feed_sync: FeedSync = auto_free(FeedSync.new())
+	add_child(feed_sync)
+
+	# Without an injected test peer provider, FeedSync checks NetworkManager.is_host() (false here).
+	feed_sync.setup_host(_make_pool(4))
+	feed_sync.start_feed()
+	assert_int(feed_sync.get_posts_newest_first().size()).is_equal(0)
+
+	# Even if the scheduler was already running before host step-down, _process() must not tick it.
+	feed_sync._scheduler.start()
+	feed_sync._process(30.0)
+	var manual_post := feed_sync.land_post(_make_post(&"fake_002", "Rumor", "Should not land"))
+
+	assert_object(manual_post).is_null()
+	assert_int(feed_sync.get_posts_newest_first().size()).is_equal(0)
+
+
 func test_land_post_injects_public_post_and_rejects_duplicates() -> void:
 	var feed_sync: FeedSync = auto_free(FeedSync.new())
 	add_child(feed_sync)

@@ -18,7 +18,7 @@ var _peer_ids_provider := Callable()
 func _process(delta: float) -> void:
 	if _scheduler == null or not _scheduler.is_running():
 		return
-	if is_inside_tree() and multiplayer.has_multiplayer_peer() and not multiplayer.is_server():
+	if not _is_host_authority():
 		return
 	var landed := _scheduler.tick(delta)
 	for post: FeedPost in landed:
@@ -35,7 +35,7 @@ func setup_host(posts: Array[PostResource], peer_ids_provider: Callable = Callab
 
 ## Host only. Drops the first wave immediately and begins scheduling later waves.
 func start_feed() -> void:
-	if _scheduler == null:
+	if _scheduler == null or not _is_host_authority():
 		return
 	var landed := _scheduler.start()
 	for post: FeedPost in landed:
@@ -54,7 +54,7 @@ func resume_feed() -> void:
 
 ## Single host choke-point to land a post (also used by Peddler fakes in IV-98).
 func land_post(post: PostResource) -> FeedPost:
-	if _scheduler == null:
+	if _scheduler == null or not _is_host_authority():
 		return null
 	var landed := _scheduler.land_post(post)
 	if landed == null:
@@ -113,3 +113,11 @@ func _get_admitted_peer_ids() -> Array[int]:
 					peer_ids.append(value)
 		return peer_ids
 	return NetworkManager.get_admitted_peer_ids()
+
+
+func _is_host_authority() -> bool:
+	if not _peer_ids_provider.is_valid() and not NetworkManager.is_host():
+		return false
+	if is_inside_tree() and multiplayer.has_multiplayer_peer() and not multiplayer.is_server():
+		return false
+	return true
