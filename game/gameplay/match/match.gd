@@ -5,32 +5,52 @@ extends Node
 # Future gameplay systems (level, players, workstations, timer) mount under this scene.
 
 signal leave_requested
+signal character_position_changed(position: Vector2)
+# TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
+signal debug_meeting_requested
+
+const CHARACTER_SCENE := preload("res://gameplay/player/character.tscn")
+# Spreads characters in a row so they don't all spawn on the same spot.
+const CHARACTER_SPACING_PX := 150.0
 
 var match_state: MatchState = null
 var _should_show_role_reveal := false
 var _host_feed_started := false
+var _local_character: Character = null
 
 # shortcut: temporary debug match roster HUD;
 # replace with [A-16] Gameplay HUD and loaded situation level.
 @onready var _lobby_code_label: Label = $HUD/Root/Margin/RootBox/MatchLobbyCodeLabel
 @onready var _player_grid: GridContainer = $HUD/Root/Margin/RootBox/MatchPlayerGrid
 @onready var _leave_button: Button = $HUD/Root/Margin/RootBox/MatchLeaveButton
+@onready var _match_timer_label: MatchTimerLabel = %MatchTimerLabel
+@onready var _debug_meeting_button: Button = %DebugMeetingButton
 @onready var _role_reveal: RoleReveal = %RoleReveal
 @onready var _feed_sync: FeedSync = %FeedSync
 @onready var _feed_hud: FeedHud = %FeedHud
+@onready var _players: Node2D = $Players
 
 
 func _ready() -> void:
 	_leave_button.pressed.connect(leave_requested.emit)
+	_debug_meeting_button.visible = OS.is_debug_build()
+	_debug_meeting_button.pressed.connect(debug_meeting_requested.emit)
 	_role_reveal.continue_requested.connect(_on_role_reveal_continue)
 	_feed_sync.post_landed.connect(_feed_hud.add_post)
 	_feed_sync.feed_reset.connect(_on_feed_reset)
 	_feed_hud.set_posts(_feed_sync.get_posts_newest_first())
 	# TEMP: host feed runs without pause wiring; connect MatchSync pause/resume to _feed_sync.
 	_refresh_debug_roster()
+	_spawn_match_players()
 	if _should_show_role_reveal:
 		_show_role_reveal()
 	_start_host_feed_if_needed()
+
+
+func _physics_process(_delta: float) -> void:
+	if _local_character == null:
+		return
+	character_position_changed.emit(_local_character.position)
 
 
 func setup(state: MatchState) -> void:
@@ -47,9 +67,27 @@ func setup(state: MatchState) -> void:
 		_start_host_feed_if_needed()
 
 
+# Display only: the parent passes in the clock, and a meeting shows "Paused".
+func set_match_time(seconds: int, paused: bool) -> void:
+	_match_timer_label.set_time(seconds, paused)
+
+
 func refresh_roster() -> void:
 	if is_node_ready():
 		_refresh_debug_roster()
+		_remove_missing_players()
+
+
+# This phone's own character is moved by input, never by the network.
+func move_character(player_id: String, new_position: Vector2) -> void:
+	if not _players.has_node(player_id):
+		return
+	var character: Character = _players.get_node(player_id)
+
+	if character.is_local:
+		return
+
+	character.target_position = new_position
 
 
 func _show_role_reveal() -> void:
@@ -97,3 +135,31 @@ func _refresh_debug_roster() -> void:
 		seat.visible = has_player
 		if has_player:
 			seat.set_player(lobby.players[i], match_state.local_player_id)
+
+
+func _spawn_match_players() -> void:
+	if match_state == null or match_state.lobby == null:
+		return
+
+	for player: PlayerInfo in match_state.lobby.players:
+		if player.connection_state == PlayerInfo.ConnectionState.OUT:
+			continue
+		var character_instance: Character = CHARACTER_SCENE.instantiate()
+		character_instance.name = player.id
+		character_instance.position = Vector2(_players.get_child_count() * CHARACTER_SPACING_PX, 0)
+
+		var is_mine: bool = player.id == match_state.local_player_id
+		character_instance.is_local = is_mine
+		if character_instance.is_local:
+			_local_character = character_instance
+
+		_players.add_child(character_instance)
+
+
+func _remove_missing_players() -> void:
+	if match_state == null or match_state.lobby == null:
+		return
+	for character: Character in _players.get_children():
+		var player: PlayerInfo = match_state.lobby.find_player(character.name)
+		if player == null or player.connection_state == PlayerInfo.ConnectionState.OUT:
+			character.queue_free()

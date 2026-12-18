@@ -47,6 +47,145 @@ func test_generate_lobby_code_any_seed_uses_only_code_alphabet(
 		assert_str(LobbyRules.CODE_ALPHABET).contains(character)
 
 
+func test_validate_display_name_empty_or_whitespace_fails_with_empty_name(
+	case_name: String,
+	raw_name: String,
+	_test_parameters := [
+		["empty string", ""],
+		["spaces only", "   "],
+		["tabs and newlines only", "\t\n  "],
+	]
+) -> void:
+	var result := LobbyRules.validate_display_name(raw_name)
+
+	assert_bool(result.ok).append_failure_message(case_name).is_false()
+	assert_str(result.code).append_failure_message(case_name).is_equal(LobbyRules.ERR_EMPTY_NAME)
+	assert_str(result.message).append_failure_message(case_name).is_equal("Please enter a display name")
+
+
+func test_normalize_display_name_trims_edges() -> void:
+	var normalized := LobbyRules.normalize_display_name("  Juan  ")
+
+	assert_str(normalized).is_equal("Juan")
+
+
+func test_normalize_display_name_collapses_repeated_spaces() -> void:
+	var normalized := LobbyRules.normalize_display_name("Juan   Dela   Cruz")
+
+	assert_str(normalized).is_equal("Juan Dela Cruz")
+
+
+func test_normalize_display_name_replaces_curly_apostrophes() -> void:
+	var normalized := LobbyRules.normalize_display_name("\u2018O\u2019Brien\u2019")
+
+	assert_str(normalized).is_equal("'O'Brien'")
+
+
+func test_validate_display_name_accepts_length_boundaries(
+	case_name: String,
+	raw_name: String,
+	expected_name: String,
+	_test_parameters := [
+		["1 char minimum", "A", "A"],
+		[
+			"16 char maximum",
+			"a".repeat(LobbyRules.MAX_DISPLAY_NAME_LENGTH),
+			"a".repeat(LobbyRules.MAX_DISPLAY_NAME_LENGTH),
+		],
+		[
+			"16 chars after edge trimming",
+			"  " + "a".repeat(LobbyRules.MAX_DISPLAY_NAME_LENGTH) + "  ",
+			"a".repeat(LobbyRules.MAX_DISPLAY_NAME_LENGTH),
+		],
+		[
+			"16 chars after collapsing spaces",
+			"a".repeat(8) + "   " + "b".repeat(7),
+			"a".repeat(8) + " " + "b".repeat(7),
+		],
+	]
+) -> void:
+	var result := LobbyRules.validate_display_name(raw_name)
+
+	assert_bool(result.ok).append_failure_message(case_name).is_true()
+	assert_str(result.value).append_failure_message(case_name).is_equal(expected_name)
+
+
+func test_validate_display_name_accepts_allowed_characters(
+	case_name: String,
+	raw_name: String,
+	_test_parameters := [
+		["Filipino tilde lowercase", "Peña"],
+		["decomposed Filipino tilde", "Pen\u0303a"],
+		["Filipino tilde uppercase", "Ñoño"],
+		["accented Unicode letter", "José"],
+		["digits and allowed punctuation", "Player_1-A.B's"],
+		["digits only", "12345"],
+	]
+) -> void:
+	var result := LobbyRules.validate_display_name(raw_name)
+
+	assert_bool(result.ok).append_failure_message(case_name).is_true()
+	assert_str(result.value).append_failure_message(case_name).is_equal(raw_name)
+
+
+func test_validate_display_name_normalizes_valid_input(
+	case_name: String,
+	raw_name: String,
+	expected_name: String,
+	_test_parameters := [
+		["trimmed and collapsed spaces", "  Juan   Dela   Cruz  ", "Juan Dela Cruz"],
+		["right curly apostrophe", "O\u2019Brien", "O'Brien"],
+		["left and right curly apostrophes", "\u2018Ali\u2019", "'Ali'"],
+	]
+) -> void:
+	var result := LobbyRules.validate_display_name(raw_name)
+
+	assert_bool(result.ok).append_failure_message(case_name).is_true()
+	assert_str(result.value).append_failure_message(case_name).is_equal(expected_name)
+
+
+func test_validate_display_name_disallowed_characters_fail_with_invalid_name(
+	case_name: String,
+	raw_name: String,
+	_test_parameters := [
+		["internal tab", "Juan\tCruz"],
+		["internal newline", "Juan\nCruz"],
+		["zero-width space", "Juan\u200BCruz"],
+		["symbols", "Player!@#"],
+		["emoji", "Player😀"],
+		["stacked combining marks", "Pen\u0303\u0301a"],
+		["orphan combining mark", "\u0303a"],
+	]
+) -> void:
+	var result := LobbyRules.validate_display_name(raw_name)
+
+	assert_bool(result.ok).append_failure_message(case_name).is_false()
+	assert_str(result.code).append_failure_message(case_name).is_equal(LobbyRules.ERR_INVALID_NAME)
+	assert_str(result.message).append_failure_message(case_name).is_equal(
+		"Use only letters, numbers, spaces, or _ - . '"
+	)
+
+
+func test_validate_display_name_punctuation_only_fails_with_invalid_name(
+	case_name: String,
+	raw_name: String,
+	_test_parameters := [
+		["hyphens only", "---"],
+		["underscores only", "___"],
+		["periods only", "..."],
+		["apostrophes only", "'''"],
+		["mixed punctuation and spaces", "- _ . '"],
+	]
+) -> void:
+	var result := LobbyRules.validate_display_name(raw_name)
+
+	assert_bool(result.ok).append_failure_message(case_name).is_false()
+	assert_str(result.code).append_failure_message(case_name).is_equal(LobbyRules.ERR_INVALID_NAME)
+	assert_str(result.message).append_failure_message(case_name).is_equal(
+		"Include at least one letter or number"
+	)
+
+
 func test_validate_display_name_too_long_fails_with_name_too_long() -> void:
 	var long_name := "a".repeat(LobbyRules.MAX_DISPLAY_NAME_LENGTH + 1)
 

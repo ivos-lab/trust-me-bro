@@ -2,9 +2,10 @@ class_name RoleReveal
 extends Control
 
 ## Private in-match role reveal modal shown when a match starts.
-# shortcut: plain unstyled role reveal controls; apply [A-3] Godot Theme and [A-15] Role reveal screen art once ready.
+# shortcut: plain unstyled role reveal controls;
+# apply [A-3] Godot Theme and [A-15] Role reveal screen art once ready.
 
-signal continue_requested()
+signal continue_requested
 
 const CITIZEN_DESCRIPTION := "Check posts at workstations, give verdicts, and find the Peddler."
 const PEDDLER_DESCRIPTION := "Blend in, plant fakes at the pisonet, and interfere with checks."
