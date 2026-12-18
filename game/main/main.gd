@@ -115,7 +115,7 @@ func _on_join_failed(code: StringName, message: String) -> void:
 func _on_match_started(state: LobbyState, local_role: RoleRules.Role) -> void:
 	_teardown_match_scene()
 	_match_state = MatchState.new(state, NetworkManager.local_player_id, local_role)
-	_match_scene = MATCH_SCENE.instantiate() as Match
+	_match_scene = MATCH_SCENE.instantiate()
 	_match_scene.leave_requested.connect(NetworkManager.leave_lobby)
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)
