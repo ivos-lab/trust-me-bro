@@ -6,6 +6,9 @@ class_name SituationLoader
 # Must be known to sys before game runs
 const RESOURCE_DIR := "res://data/situations/resources/"
 
+const COMMENTS_MIN: int = 3
+const COMMENTS_MAX: int = 5
+
 # List of all situation ids inside topic folder
 static func list_situation_ids(topic_id: StringName) -> Array[StringName]:
 	var situation_ids: Array[StringName]= []
@@ -88,16 +91,57 @@ static func validate_situation(situation: SituationResource) -> String:
 			return "posts[" + str(i) + "].factuality is not a real Factuality"
 		if post.likes < 0:
 			return "posts[" + str(i) + "].likes is negative"
+		if post.shares < 0:
+			return "posts[" + str(i) + "].shares is negative"
+
+		var comments_problem: String = _validate_comments(post.comments)
+		if not comments_problem.is_empty():
+			return "posts[" + str(i) + "]." + comments_problem
 
 	return ""
+
+
+# Returns a message naming the first broken comment field, or "" when every
+# comment is complete. A name or text made only of spaces counts as empty.
+static func _validate_comments(comments: Array[CommentResource]) -> String:
+	if comments.size() < COMMENTS_MIN or comments.size() > COMMENTS_MAX:
+		return (
+			"comments has "
+			+ str(comments.size())
+			+ " items, expected "
+			+ str(COMMENTS_MIN)
+			+ " to "
+			+ str(COMMENTS_MAX)
+		)
+
+	for i: int in range(comments.size()):
+		var comment: CommentResource = comments[i]
+		if comment == null:
+			return "comments[" + str(i) + "] is missing"
+		if comment.commenter.strip_edges().is_empty():
+			return "comments[" + str(i) + "].commenter is empty"
+		if comment.text.strip_edges().is_empty():
+			return "comments[" + str(i) + "].text is empty"
+
+	return ""
+
 
 # Factuality never goes in here: this is the only shape of a post that may be
 # sent to other players' phones.
 static func to_safe_post(post: PostResource) -> Dictionary:
+	var comments: Array[Dictionary] = []
+	for comment: CommentResource in post.comments:
+		comments.append({
+			"commenter": comment.commenter,
+			"text": comment.text,
+		})
+
 	return {
 		"source": post.source,
 		"posted_at": post.posted_at,
 		"segment": post.segment,
 		"text": post.text,
 		"likes": post.likes,
+		"shares": post.shares,
+		"comments": comments,
 	}

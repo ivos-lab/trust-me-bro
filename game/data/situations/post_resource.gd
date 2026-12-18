@@ -12,6 +12,8 @@ enum Factuality {
 @export var segment: SituationSegmentResource.Segment # who, what etch
 @export var text: String # name of who, detail of what etch
 @export var likes: int # number of likes
+@export var shares: int # number of shares
+@export var comments: Array[CommentResource]
 @export var factuality: Factuality
 
 ### Used for the workstation checks

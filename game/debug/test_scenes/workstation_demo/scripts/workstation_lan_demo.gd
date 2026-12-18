@@ -2,14 +2,13 @@ extends Node
 
 ## Runs the sample workstations over LAN between several game windows on one computer.
 ##
-## One window hosts a lobby; the others join it by code at 127.0.0.1. Workstations turn on
+## One window hosts a lobby; the others join it by code. Workstations turn on
 ## as soon as a window is in the lobby, without starting a match, because a match needs at
 ## least four players. Only the host builds WorkstationState and shows factuality; the other
 ## windows only register their workstations with WorkstationSync.
 
 const SITUATION_PATH := "res://data/situations/resources/lunaria_outbreak.tres"
 const SAVED_POST_COUNT := 2
-const LOCAL_HOST_IP := "127.0.0.1"
 # How often the host redraws who is checking what.
 const HOST_REFRESH_SEC := 0.25
 
@@ -74,7 +73,7 @@ func _on_host_pressed() -> void:
 
 func _on_join_pressed() -> void:
 	_status_label.text = "Joining %s..." % _code_edit.text
-	NetworkManager.join_lobby(_code_edit.text.strip_edges().to_upper(), LOCAL_HOST_IP)
+	NetworkManager.join_lobby(_code_edit.text.strip_edges().to_upper())
 
 
 func _on_lobby_created(p_state: LobbyState) -> void:
@@ -99,8 +98,8 @@ func _on_lobby_updated(p_state: LobbyState) -> void:
 	])
 
 
-func _on_join_failed(p_code: StringName, p_message: String) -> void:
-	_status_label.text = "Join failed (%s): %s" % [p_code, p_message]
+func _on_join_failed(p_message: String) -> void:
+	_status_label.text = "Join failed: %s" % p_message
 
 
 func _on_lobby_closed(p_reason: String) -> void:
@@ -205,7 +204,7 @@ func _build_lobby_bar() -> void:
 	bar.add_child(_code_edit)
 
 	_join_button = Button.new()
-	_join_button.text = "Join at 127.0.0.1"
+	_join_button.text = "Join lobby"
 	_join_button.pressed.connect(_on_join_pressed)
 	bar.add_child(_join_button)
 
