@@ -8,7 +8,7 @@ extends Node
 signal leave_requested()
 signal character_position_changed(position: Vector2)
 
-const CHARACTER_SCENE := preload("res://gameplay/player/character.tscn")
+const CHARACTER_SCENE := preload("res://gameplay/character/character.tscn")
 # Spreads characters in a row so they don't all spawn on the same spot.
 const CHARACTER_SPACING_PX := 150.0
 

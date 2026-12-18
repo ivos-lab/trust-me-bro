@@ -6,7 +6,7 @@ const SPEED_PX_PER_SEC := 300.0
 # Higher follows the network position faster; lower looks smoother.
 const CATCH_UP_SPEED_PER_SEC := 10.0
 
-var is_local := false
+var is_local : bool = false
 var target_position := Vector2.ZERO
 var _last_direction := "right"
 
