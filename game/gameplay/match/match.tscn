@@ -93,7 +93,7 @@ theme_override_font_sizes/font_size = 22
 text = "Leave Match"
 
 [node name="RoleRevealOverlay" type="CanvasLayer" parent="." unique_id=1942618307]
-layer = 10
+layer = 5
 
 [node name="RoleReveal" parent="RoleRevealOverlay" unique_id=1867328928 instance=ExtResource("3_rrevl")]
 unique_name_in_owner = true

@@ -54,12 +54,14 @@ text = "Your Role"
 horizontal_alignment = 1
 
 [node name="RoleTitleLabel" type="Label" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=1682900251]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "Citizen"
 horizontal_alignment = 1
 
 [node name="RoleDescriptionLabel" type="Label" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=1239808593]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
@@ -68,6 +70,7 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="ContinueButton" type="Button" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=34251277]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 62)
 layout_mode = 2
 size_flags_horizontal = 4
