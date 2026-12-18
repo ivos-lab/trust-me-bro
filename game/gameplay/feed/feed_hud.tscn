@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://de0153ce5bw8v"]
 
-[ext_resource type="Script" path="res://gameplay/feed/feed_hud.gd" id="1_feed_hud"]
+[ext_resource type="Script" uid="uid://bsj0qsb2heb4l" path="res://gameplay/feed/feed_hud.gd" id="1_feed_hud"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drawer"]
 bg_color = Color(0.1, 0.12, 0.16, 0.96)
@@ -49,7 +49,7 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[node name="FeedHud" type="Control"]
+[node name="FeedHud" type="Control" unique_id=1939965964]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,7 +59,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_feed_hud")
 
-[node name="SafeAreaRoot" type="Control" parent="."]
+[node name="SafeAreaRoot" type="Control" parent="." unique_id=1201758104]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -69,7 +69,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="DrawerPanel" type="PanelContainer" parent="SafeAreaRoot"]
+[node name="DrawerPanel" type="PanelContainer" parent="SafeAreaRoot" unique_id=346864752]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -83,31 +83,30 @@ offset_right = -24.0
 offset_bottom = -132.0
 grow_horizontal = 0
 grow_vertical = 2
-mouse_filter = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_drawer")
 
-[node name="DrawerPadding" type="MarginContainer" parent="SafeAreaRoot/DrawerPanel"]
+[node name="DrawerPadding" type="MarginContainer" parent="SafeAreaRoot/DrawerPanel" unique_id=136657098]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 14
 
-[node name="DrawerColumn" type="VBoxContainer" parent="SafeAreaRoot/DrawerPanel/DrawerPadding"]
+[node name="DrawerColumn" type="VBoxContainer" parent="SafeAreaRoot/DrawerPanel/DrawerPadding" unique_id=1010683246]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="HeaderRow" type="HBoxContainer" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn"]
+[node name="HeaderRow" type="HBoxContainer" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn" unique_id=2119957577]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TitleLabel" type="Label" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/HeaderRow"]
+[node name="TitleLabel" type="Label" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/HeaderRow" unique_id=811182364]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Feed"
 vertical_alignment = 1
 
-[node name="PostCountLabel" type="Label" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/HeaderRow"]
+[node name="PostCountLabel" type="Label" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/HeaderRow" unique_id=252879023]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -116,7 +115,7 @@ theme_override_font_sizes/font_size = 20
 text = "(0)"
 vertical_alignment = 1
 
-[node name="CloseButton" type="Button" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/HeaderRow"]
+[node name="CloseButton" type="Button" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/HeaderRow" unique_id=1803601354]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(56, 48)
 layout_mode = 2
@@ -124,25 +123,23 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 20
 text = "X"
 
-[node name="HeaderDivider" type="HSeparator" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn"]
+[node name="HeaderDivider" type="HSeparator" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn" unique_id=867802055]
 layout_mode = 2
 
-[node name="FeedScroll" type="ScrollContainer" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn"]
+[node name="FeedScroll" type="ScrollContainer" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn" unique_id=605368621]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-follow_focus = false
 horizontal_scroll_mode = 0
 
-[node name="ScrollContent" type="VBoxContainer" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/FeedScroll"]
+[node name="ScrollContent" type="VBoxContainer" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/FeedScroll" unique_id=181506236]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 1
 theme_override_constants/separation = 0
 
-[node name="EmptyLabel" type="Label" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/FeedScroll/ScrollContent"]
+[node name="EmptyLabel" type="Label" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/FeedScroll/ScrollContent" unique_id=1698354200]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 120)
+custom_minimum_size = Vector2(1, 120)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.72, 0.77, 0.85, 1)
@@ -152,14 +149,13 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="CardList" type="VBoxContainer" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/FeedScroll/ScrollContent"]
+[node name="CardList" type="VBoxContainer" parent="SafeAreaRoot/DrawerPanel/DrawerPadding/DrawerColumn/FeedScroll/ScrollContent" unique_id=1649638035]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 1
 theme_override_constants/separation = 10
 
-[node name="PhoneToggleButton" type="Button" parent="SafeAreaRoot"]
+[node name="PhoneToggleButton" type="Button" parent="SafeAreaRoot" unique_id=764535490]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 1
@@ -182,7 +178,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_phone_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_phone_normal")
 text = "Feed"
 
-[node name="UnreadBadge" type="PanelContainer" parent="SafeAreaRoot/PhoneToggleButton"]
+[node name="UnreadBadge" type="PanelContainer" parent="SafeAreaRoot/PhoneToggleButton" unique_id=2069263162]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(32, 32)
@@ -198,10 +194,9 @@ grow_horizontal = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
 
-[node name="UnreadCountLabel" type="Label" parent="SafeAreaRoot/PhoneToggleButton/UnreadBadge"]
+[node name="UnreadCountLabel" type="Label" parent="SafeAreaRoot/PhoneToggleButton/UnreadBadge" unique_id=1936478049]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "0"
