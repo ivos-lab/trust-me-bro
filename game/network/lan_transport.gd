@@ -92,6 +92,8 @@ var _host_bind_retry_left := 0.0
 var _host_bind_attempt_cooldown := 0.0
 # Host side after handover: stays true until at least one Reconnecting player rejoins this new host.
 var _is_waiting_for_first_rejoin := false
+# Host side after handover: an end_match() reason held until the first phone rejoins.
+var _pending_end_reason := &""
 
 
 func _ready() -> void:
@@ -246,6 +248,18 @@ func start_match() -> void:
 			notify_match_started.rpc_id(peer_id, snapshot, int(peer_role))
 	_sync_role_backup()
 	match_started.emit(_state.duplicate_state(), _match_roles[_local_id])
+
+
+## Host only. Ends the match for every phone; reason is a LobbyRules.END_REASON_* code.
+func end_match(reason: StringName) -> void:
+	if not _is_host or _is_closing_for_handover or _is_leaving_match or _state == null:
+		return
+	if _state.status != LobbyState.Status.IN_MATCH:
+		return
+	if _is_waiting_for_first_rejoin:
+		_pending_end_reason = reason
+		return
+	_end_match(reason)
 
 
 ## Returns the player id of an admitted peer, or &"" for a peer the host never admitted.
@@ -490,6 +504,11 @@ func _end_match(reason: StringName) -> void:
 		match_ended.emit(reason)
 
 
+func _end_match_held_for_rejoin() -> void:
+	if not _pending_end_reason.is_empty():
+		_end_match(_pending_end_reason)
+
+
 func _leave_match_as_host() -> void:
 	LobbyRules.leave_player(_state, _local_id)
 	_broadcast_state()
@@ -578,6 +597,7 @@ func request_join(submitted_code: String, player_id: StringName, display_name: S
 	_sync_role_backup()
 	_broadcast_state(sender)
 	lobby_updated.emit(_state.duplicate_state())
+	_end_match_held_for_rejoin()
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -815,6 +835,8 @@ func _try_start_host_server(last_state: LobbyState, roles: Dictionary[StringName
 			_drop_timers[player.id] = LobbyRules.DROP_GRACE_SEC
 	_is_waiting_for_first_rejoin = not _drop_timers.is_empty()
 	lobby_updated.emit(_state.duplicate_state())
+	# Last, because a match that is already over ends here and clears _state.
+	became_host.emit()
 	return true
 
 
@@ -979,6 +1001,7 @@ func _cleanup() -> void:
 	_host_bind_retry_left = 0.0
 	_host_bind_attempt_cooldown = 0.0
 	_is_waiting_for_first_rejoin = false
+	_pending_end_reason = &""
 	_planned_handover_host_id = &""
 	_situation = null
 	_is_leaving_match = false

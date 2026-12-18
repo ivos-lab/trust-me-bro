@@ -54,6 +54,7 @@ func _ready() -> void:
 	NetworkManager.match_started.connect(_on_match_started)
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
 	NetworkManager.match_ended.connect(_on_match_ended)
+	NetworkManager.match_time_changed.connect(_on_match_time_changed)
 
 	_dev_settings = _load_dev_settings()
 	_profile_path = (
@@ -209,10 +210,19 @@ func _on_role_reveal_continue() -> void:
 	_match_scene = MATCH_SCENE.instantiate()
 	_match_scene.leave_requested.connect(NetworkManager.leave_lobby)
 	_match_scene.character_position_changed.connect(NetworkManager.send_character_position)
+	_match_scene.debug_meeting_requested.connect(NetworkManager.toggle_debug_meeting)
 	NetworkManager.character_moved.connect(_match_scene.move_character)
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)
+	_match_scene.set_match_time(
+		NetworkManager.get_match_seconds_left(), NetworkManager.is_match_paused()
+	)
 	_show_screen(Screen.MATCH)
+
+
+func _on_match_time_changed(seconds: int, paused: bool) -> void:
+	if _match_scene != null:
+		_match_scene.set_match_time(seconds, paused)
 
 
 func _on_match_ended(reason: StringName) -> void:

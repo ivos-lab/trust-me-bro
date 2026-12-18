@@ -27,6 +27,7 @@ const ERR_INVALID_PLAYER := &"INVALID_PLAYER"
 # How long a Reconnecting seat is held before it becomes Out. Placeholder value, expected to change.
 const DROP_GRACE_SEC := 5.0
 const END_REASON_PEDDLER_OUT := &"PEDDLER_OUT"
+const END_REASON_TIME_UP := &"TIME_UP"
 
 const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
 # One message for every seat problem, so a refusal never says which player IDs exist or are connected.

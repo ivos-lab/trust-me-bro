@@ -7,6 +7,8 @@ extends Node
 
 signal leave_requested()
 signal character_position_changed(position: Vector2)
+# TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
+signal debug_meeting_requested
 
 const CHARACTER_SCENE := preload("res://gameplay/character/character.tscn")
 # Spreads characters in a row so they don't all spawn on the same spot.
@@ -19,11 +21,15 @@ var _local_character: Character = null
 @onready var _lobby_code_label: Label = $HUD/Root/Margin/RootBox/MatchLobbyCodeLabel
 @onready var _player_grid: GridContainer = $HUD/Root/Margin/RootBox/MatchPlayerGrid
 @onready var _leave_button: Button = $HUD/Root/Margin/RootBox/MatchLeaveButton
+@onready var _match_timer_label: MatchTimerLabel = %MatchTimerLabel
+@onready var _debug_meeting_button: Button = %DebugMeetingButton
 @onready var _players: Node2D = $Players
 
 
 func _ready() -> void:
 	_leave_button.pressed.connect(leave_requested.emit)
+	_debug_meeting_button.visible = OS.is_debug_build()
+	_debug_meeting_button.pressed.connect(debug_meeting_requested.emit)
 	_refresh_debug_roster()
 	_spawn_match_players()
 
@@ -38,6 +44,11 @@ func setup(state: MatchState) -> void:
 	match_state = state
 	if is_node_ready():
 		_refresh_debug_roster()
+
+
+# Display only: the parent passes in the clock, and a meeting shows "Paused".
+func set_match_time(seconds: int, paused: bool) -> void:
+	_match_timer_label.set_time(seconds, paused)
 
 
 func refresh_roster() -> void:
