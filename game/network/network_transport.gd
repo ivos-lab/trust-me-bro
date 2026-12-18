@@ -22,6 +22,9 @@ signal lobby_closed(reason: String)
 signal match_ended(reason: StringName)
 @warning_ignore("unused_signal")
 signal character_moved(player_id: String, position: Vector2)
+# This phone took over as host after a host handover; the match goes on under it.
+@warning_ignore("unused_signal")
+signal became_host
 
 
 @abstract func create_lobby(local_player_id: StringName, display_name: String) -> void
@@ -30,6 +33,8 @@ signal character_moved(player_id: String, position: Vector2)
 @abstract func select_color(color_id: StringName) -> void
 @abstract func leave_lobby() -> void
 @abstract func start_match() -> void
+# Host only. Ends the match for every phone; reason is a LobbyRules.END_REASON_* code.
+@abstract func end_match(reason: StringName) -> void
 
 
 # TEMP: debug-only hook each transport overrides to cut its own connection; remove with NetworkManager.debug_drop_connection.
