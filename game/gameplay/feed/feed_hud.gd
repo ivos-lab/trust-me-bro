@@ -6,8 +6,10 @@ extends Control
 signal drawer_opened
 signal drawer_closed
 
-const POST_CARD_SCENE: PackedScene = preload("res://gameplay/feed/feed_post_card.tscn")
+const POST_CARD_SCENE := preload("res://gameplay/feed/feed_post_card.tscn")
+# Keeps the unread badge to three characters ("99+") on a 96x96 phone button.
 const MAX_BADGE_COUNT := 99
+# Brief scale pop gives visual feedback when a post lands while the drawer is closed.
 const POP_SCALE := Vector2(1.14, 1.14)
 const POP_UP_SEC := 0.10
 const POP_DOWN_SEC := 0.14
@@ -15,7 +17,6 @@ const POP_DOWN_SEC := 0.14
 var _is_drawer_open := false
 var _unread_count := 0
 var _post_count := 0
-var _pending_posts: Array[FeedPost] = []
 var _pop_tween: Tween = null
 
 @onready var _safe_area_root: Control = %SafeAreaRoot
@@ -35,9 +36,6 @@ func _ready() -> void:
 	_phone_toggle_button.pressed.connect(_on_phone_toggle_pressed)
 	_close_button.pressed.connect(_on_close_pressed)
 	_apply_safe_area()
-	if not _pending_posts.is_empty():
-		_populate_cards(_pending_posts)
-		_pending_posts.clear()
 	_drawer_panel.visible = _is_drawer_open
 	_update_post_count()
 	_update_empty_state()
@@ -46,13 +44,6 @@ func _ready() -> void:
 
 func set_posts(posts_newest_first: Array[FeedPost]) -> void:
 	_unread_count = 0
-	if not is_node_ready():
-		_pending_posts.clear()
-		for post: FeedPost in posts_newest_first:
-			if post != null:
-				_pending_posts.append(post)
-		_post_count = _pending_posts.size()
-		return
 	_clear_cards()
 	_populate_cards(posts_newest_first)
 	_feed_scroll.scroll_vertical = 0
@@ -63,12 +54,6 @@ func set_posts(posts_newest_first: Array[FeedPost]) -> void:
 
 func add_post(post: FeedPost) -> void:
 	if post == null:
-		return
-	if not is_node_ready():
-		_pending_posts.push_front(post)
-		_post_count = _pending_posts.size()
-		if not _is_drawer_open:
-			_unread_count += 1
 		return
 	var was_scrolled := _is_drawer_open and _feed_scroll.scroll_vertical > 0
 	var card := _create_card(post)
@@ -147,7 +132,7 @@ func _apply_safe_area() -> void:
 
 
 func _create_card(post: FeedPost) -> FeedPostCard:
-	var card := POST_CARD_SCENE.instantiate() as FeedPostCard
+	var card: FeedPostCard = POST_CARD_SCENE.instantiate()
 	card.set_post(post)
 	return card
 
@@ -210,7 +195,7 @@ func _update_unread_badge() -> void:
 	_unread_badge.visible = has_unread
 	if has_unread:
 		_unread_count_label.text = (
-			"99+" if _unread_count > MAX_BADGE_COUNT else str(_unread_count)
+			"%d+" % MAX_BADGE_COUNT if _unread_count > MAX_BADGE_COUNT else str(_unread_count)
 		)
 	else:
 		_unread_count_label.text = "0"

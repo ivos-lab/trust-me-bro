@@ -26,8 +26,7 @@ func _ready() -> void:
 	_feed_sync.post_landed.connect(_feed_hud.add_post)
 	_feed_sync.feed_reset.connect(_on_feed_reset)
 	_feed_hud.set_posts(_feed_sync.get_posts_newest_first())
-	# TEMP: once PR #17 (IV-78) merges, connect MatchSync pause/resume signals to
-	# _feed_sync.pause_feed() and _feed_sync.resume_feed().
+	# TEMP: host feed runs without pause wiring; connect MatchSync pause/resume to _feed_sync.
 	_refresh_debug_roster()
 	if _should_show_role_reveal:
 		_show_role_reveal()

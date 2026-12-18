@@ -3,10 +3,12 @@ class_name FeedScheduler
 ## Host-only wave and stagger post scheduler.
 ## Pure logic with injected RandomNumberGenerator for deterministic GdUnit4 tests.
 
+# Wave sizes (1-4) and cadence (14-21 s at 6 players) keep posts arriving in readable bursts.
 const MIN_WAVE_POSTS := 1
 const MAX_WAVE_POSTS := 4
 const MIN_WAVE_GAP_SEC := 14.0
 const MAX_WAVE_GAP_SEC := 21.0
+# Short intra-wave stagger avoids dumping multiple posts onto the feed in one frame.
 const MIN_STAGGER_SEC := 0.8
 const MAX_STAGGER_SEC := 1.5
 

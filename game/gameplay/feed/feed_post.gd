@@ -12,28 +12,12 @@ const _REQUIRED_KEYS: Array[String] = [
 	"landed_at_sec",
 ]
 
-var id: StringName = &""
+var id := &""
 var source := ""
 var text := ""
 var posted_at := ""
 var likes := 0
 var landed_at_sec := 0.0
-
-
-func _init(
-	p_id: StringName = &"",
-	p_source: String = "",
-	p_text: String = "",
-	p_posted_at: String = "",
-	p_likes: int = 0,
-	p_landed_at_sec: float = 0.0
-) -> void:
-	id = p_id
-	source = p_source
-	text = p_text
-	posted_at = p_posted_at
-	likes = p_likes
-	landed_at_sec = p_landed_at_sec
 
 
 static func from_resource(post: PostResource, landed_at: float) -> FeedPost:
@@ -80,6 +64,22 @@ static func _is_finite_number(value: Variant) -> bool:
 	if not (value is int or value is float):
 		return false
 	return is_finite(float(value))
+
+
+func _init(
+	p_id: StringName = &"",
+	p_source: String = "",
+	p_text: String = "",
+	p_posted_at: String = "",
+	p_likes: int = 0,
+	p_landed_at_sec: float = 0.0
+) -> void:
+	id = p_id
+	source = p_source
+	text = p_text
+	posted_at = p_posted_at
+	likes = p_likes
+	landed_at_sec = p_landed_at_sec
 
 
 func to_dict() -> Dictionary:

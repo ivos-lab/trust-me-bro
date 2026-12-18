@@ -46,10 +46,10 @@ static func load_situation(topic_id: StringName) -> SituationResource:
 		push_error(situation_path + ": " + problem)
 		return null
 
-	var situation_copy: SituationResource = situation.duplicate(true) as SituationResource
+	var situation_copy: SituationResource = situation.duplicate(true)
 	for i: int in range(situation_copy.posts.size()):
 		var post: PostResource = situation_copy.posts[i]
-		if post.id.is_empty():
+		if String(post.id).strip_edges().is_empty():
 			post.id = StringName("post_%03d" % (i + 1))
 
 	return situation_copy
