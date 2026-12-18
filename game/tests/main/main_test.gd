@@ -1,0 +1,109 @@
+extends GdUnitTestSuite
+
+const MAIN_SCENE := preload("res://main/main.tscn")
+const HOST_ID := &"host"
+const HOST_NAME := "Host"
+const PLAYER_ID_FORMAT := "player_%d"
+const PLAYER_NAME_FORMAT := "Player %d"
+const FIXED_SEED := 42
+
+
+func test_match_started_instantiates_match_immediately_with_role_reveal() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+
+	main._on_match_started(_create_in_match_lobby(), RoleRules.Role.PEDDLER)
+
+	var match_node: Match = main.get_node_or_null("Match")
+	assert_object(match_node).is_not_null()
+	assert_bool(match_node.is_inside_tree()).is_true()
+
+	var role_reveal: RoleReveal = match_node.get_node("%RoleReveal")
+	var main_menu: Control = main.get_node("UILayer/MainMenu")
+	var lobby_screen: Control = main.get_node("UILayer/LobbyScreen")
+	assert_bool(role_reveal.visible).is_true()
+	assert_bool(main_menu.visible).is_false()
+	assert_bool(lobby_screen.visible).is_false()
+
+
+func test_rejoin_in_match_keeps_single_match_and_dismissed_role_reveal() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+	var lobby := _create_in_match_lobby()
+
+	main._on_match_started(lobby, RoleRules.Role.CITIZEN)
+	var match_node: Match = main.get_node("Match")
+	var role_reveal: RoleReveal = match_node.get_node("%RoleReveal")
+	role_reveal.continue_requested.emit()
+	assert_bool(role_reveal.visible).is_false()
+
+	main._on_lobby_entered(lobby.duplicate_state())
+
+	var lobby_screen: Control = main.get_node("UILayer/LobbyScreen")
+	assert_int(_count_match_children(main)).is_equal(1)
+	assert_object(main.get_node("Match")).is_same(match_node)
+	assert_bool(role_reveal.visible).is_false()
+	assert_bool(lobby_screen.visible).is_false()
+
+
+func test_match_ended_tears_down_match_and_role_reveal() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+
+	main._on_match_started(_create_in_match_lobby(), RoleRules.Role.PEDDLER)
+	var match_node: Match = main.get_node("Match")
+	var role_reveal: RoleReveal = match_node.get_node("%RoleReveal")
+
+	main._on_match_ended(LobbyRules.END_REASON_PEDDLER_OUT)
+
+	var match_end_screen: Control = main.get_node("%MatchEndScreen")
+	assert_object(main.get_node_or_null("Match")).is_null()
+	assert_bool(match_end_screen.visible).is_true()
+
+	await get_tree().process_frame
+
+	assert_bool(is_instance_valid(match_node)).is_false()
+	assert_bool(is_instance_valid(role_reveal)).is_false()
+
+
+func test_lobby_closed_tears_down_match_and_shows_main_menu() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+
+	main._on_match_started(_create_in_match_lobby(), RoleRules.Role.CITIZEN)
+	var match_node: Match = main.get_node("Match")
+	var role_reveal: RoleReveal = match_node.get_node("%RoleReveal")
+
+	main._on_lobby_closed("Host left")
+
+	var main_menu: Control = main.get_node("UILayer/MainMenu")
+	assert_object(main.get_node_or_null("Match")).is_null()
+	assert_bool(main_menu.visible).is_true()
+
+	await get_tree().process_frame
+
+	assert_bool(is_instance_valid(match_node)).is_false()
+	assert_bool(is_instance_valid(role_reveal)).is_false()
+
+
+func _count_match_children(main: Main) -> int:
+	var count := 0
+	for child: Node in main.get_children():
+		if child is Match:
+			count += 1
+	return count
+
+
+func _create_in_match_lobby() -> LobbyState:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = FIXED_SEED
+	var lobby := LobbyRules.create_lobby(HOST_ID, HOST_NAME, rng)
+	for index: int in range(1, LobbyState.DEFAULT_MIN_PLAYERS):
+		LobbyRules.add_player(
+			lobby,
+			lobby.lobby_code,
+			StringName(PLAYER_ID_FORMAT % index),
+			PLAYER_NAME_FORMAT % index
+		)
+	lobby.status = LobbyState.Status.IN_MATCH
+	return lobby

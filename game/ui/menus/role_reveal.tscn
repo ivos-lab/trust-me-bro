@@ -11,6 +11,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_msg3m")
 
+[node name="Backdrop" type="ColorRect" parent="." unique_id=712489135]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78)
+
 [node name="Margin" type="MarginContainer" parent="." unique_id=620017976]
 layout_mode = 0
 anchor_right = 1.0
@@ -45,12 +54,14 @@ text = "Your Role"
 horizontal_alignment = 1
 
 [node name="RoleTitleLabel" type="Label" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=1682900251]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "Citizen"
 horizontal_alignment = 1
 
 [node name="RoleDescriptionLabel" type="Label" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=1239808593]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
@@ -59,6 +70,7 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="ContinueButton" type="Button" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=34251277]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 62)
 layout_mode = 2
 size_flags_horizontal = 4
