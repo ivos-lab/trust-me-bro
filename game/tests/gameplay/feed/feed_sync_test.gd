@@ -10,8 +10,10 @@ func test_setup_host_start_pause_and_resume_schedule_posts() -> void:
 
 	var reset_events: Array[bool] = []
 	var landed_posts: Array[FeedPost] = []
-	feed_sync.feed_reset.connect(func() -> void: reset_events.append(true))
-	feed_sync.post_landed.connect(func(post: FeedPost) -> void: landed_posts.append(post))
+	var on_reset := func() -> void: reset_events.append(true)
+	var on_landed := func(post: FeedPost) -> void: landed_posts.append(post)
+	feed_sync.feed_reset.connect(on_reset)
+	feed_sync.post_landed.connect(on_landed)
 
 	feed_sync.setup_host(_make_pool(6), _empty_peers)
 	assert_int(reset_events.size()).is_equal(1)
@@ -38,6 +40,8 @@ func test_setup_host_start_pause_and_resume_schedule_posts() -> void:
 
 	assert_int(landed_posts.size()).is_equal(6)
 	assert_int(feed_sync.get_posts_newest_first().size()).is_equal(6)
+	feed_sync.feed_reset.disconnect(on_reset)
+	feed_sync.post_landed.disconnect(on_landed)
 
 
 func test_host_methods_stop_when_no_longer_host() -> void:
@@ -70,7 +74,8 @@ func test_land_post_injects_public_post_and_rejects_duplicates() -> void:
 
 	feed_sync.setup_host([], _empty_peers)
 	var emitted: Array[FeedPost] = []
-	feed_sync.post_landed.connect(func(post: FeedPost) -> void: emitted.append(post))
+	var on_landed := func(post: FeedPost) -> void: emitted.append(post)
+	feed_sync.post_landed.connect(on_landed)
 
 	var landed := feed_sync.land_post(fake_post)
 	assert_object(landed).is_not_null()
@@ -85,6 +90,7 @@ func test_land_post_injects_public_post_and_rejects_duplicates() -> void:
 	assert_object(feed_sync.land_post(null)).is_null()
 	assert_object(feed_sync.land_post(_make_post(&"", "S", "T"))).is_null()
 	assert_int(emitted.size()).is_equal(1)
+	feed_sync.post_landed.disconnect(on_landed)
 
 
 func test_notify_post_landed_strips_factuality_and_ignores_duplicates_or_invalid() -> void:
@@ -92,7 +98,8 @@ func test_notify_post_landed_strips_factuality_and_ignores_duplicates_or_invalid
 	add_child(feed_sync)
 
 	var emitted: Array[FeedPost] = []
-	feed_sync.post_landed.connect(func(post: FeedPost) -> void: emitted.append(post))
+	var on_landed := func(post: FeedPost) -> void: emitted.append(post)
+	feed_sync.post_landed.connect(on_landed)
 
 	var valid_dict := {
 		"id": "post_001",
@@ -155,6 +162,7 @@ func test_notify_post_landed_strips_factuality_and_ignores_duplicates_or_invalid
 	feed_sync.notify_post_landed(nan_time_dict)
 	assert_int(emitted.size()).is_equal(1)
 	assert_int(feed_sync.get_posts_newest_first().size()).is_equal(1)
+	feed_sync.post_landed.disconnect(on_landed)
 
 
 func test_build_post_options_marks_saved_ids_newest_first() -> void:
@@ -183,7 +191,7 @@ func test_build_post_options_marks_saved_ids_newest_first() -> void:
 
 func test_feed_hud_integration_tracks_unread_and_newest_first_order() -> void:
 	var feed_sync: FeedSync = auto_free(FeedSync.new())
-	var feed_hud: FeedHud = auto_free(FEED_HUD_SCENE.instantiate() as FeedHud)
+	var feed_hud: FeedHud = auto_free(FEED_HUD_SCENE.instantiate())
 	add_child(feed_sync)
 	add_child(feed_hud)
 
@@ -206,19 +214,22 @@ func test_feed_hud_integration_tracks_unread_and_newest_first_order() -> void:
 	feed_sync.land_post(_make_post(&"post_003", "Source 3", "Third post"))
 	assert_int(feed_hud.get_unread_count()).is_equal(0)
 
-	var card_list := feed_hud.get_node("%CardList") as VBoxContainer
+	var card_list: VBoxContainer = feed_hud.get_node("%CardList")
 	assert_int(card_list.get_child_count()).is_equal(3)
-	assert_str(String((card_list.get_child(0) as FeedPostCard).get_post_id())).is_equal("post_003")
-	assert_str(String((card_list.get_child(1) as FeedPostCard).get_post_id())).is_equal("post_002")
-	assert_str(String((card_list.get_child(2) as FeedPostCard).get_post_id())).is_equal("post_001")
+	var first_card: FeedPostCard = card_list.get_child(0)
+	var second_card: FeedPostCard = card_list.get_child(1)
+	var third_card: FeedPostCard = card_list.get_child(2)
+	assert_str(String(first_card.get_post_id())).is_equal("post_003")
+	assert_str(String(second_card.get_post_id())).is_equal("post_002")
+	assert_str(String(third_card.get_post_id())).is_equal("post_001")
 
 
 func test_match_mounts_feed_sync_and_wires_feed_hud() -> void:
-	var match_scene: Match = auto_free(MATCH_SCENE.instantiate() as Match)
+	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
 	add_child(match_scene)
 
-	var feed_sync := match_scene.get_node("FeedSync") as FeedSync
-	var feed_hud := match_scene.get_node("HUD/FeedHud") as FeedHud
+	var feed_sync: FeedSync = match_scene.get_node("FeedSync")
+	var feed_hud: FeedHud = match_scene.get_node("HUD/FeedHud")
 
 	assert_object(feed_sync).is_not_null()
 	assert_object(feed_hud).is_not_null()
@@ -236,9 +247,10 @@ func test_match_mounts_feed_sync_and_wires_feed_hud() -> void:
 	feed_sync.notify_post_landed(post_dict)
 
 	assert_int(feed_hud.get_unread_count()).is_equal(1)
-	var card_list := feed_hud.get_node("%CardList") as VBoxContainer
+	var card_list: VBoxContainer = feed_hud.get_node("%CardList")
 	assert_int(card_list.get_child_count()).is_equal(1)
-	assert_str(String((card_list.get_child(0) as FeedPostCard).get_post_id())).is_equal("post_010")
+	var first_card: FeedPostCard = card_list.get_child(0)
+	assert_str(String(first_card.get_post_id())).is_equal("post_010")
 
 
 func _empty_peers() -> Array[int]:

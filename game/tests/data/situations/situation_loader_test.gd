@@ -80,7 +80,7 @@ func _find_cached_situation_by_claim(claim: String) -> SituationResource:
 			+ String(situation_id)
 			+ ".tres"
 		)
-		var candidate: SituationResource = load(path) as SituationResource
+		var candidate: SituationResource = load(path)
 		if candidate != null and candidate.claim == claim:
 			return candidate
 	return null
