@@ -72,10 +72,16 @@ func _ready() -> void:
 		_set_name_modal_open(true)
 
 
-# TEMP: F9 simulates a dropped connection on a desktop test window; remove after the real phone test.
+# TEMP: F9 simulates a dropped connection on desktop;
+# remove after the real phone test.
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key_event: InputEventKey = event as InputEventKey
-	if OS.is_debug_build() and key_event != null and key_event.pressed and key_event.keycode == KEY_F9:
+	if (
+		OS.is_debug_build()
+		and key_event != null
+		and key_event.pressed
+		and key_event.keycode == KEY_F9
+	):
 		NetworkManager.debug_drop_connection()
 
 
@@ -126,6 +132,7 @@ func _save_display_name(display_name: String) -> bool:
 
 # --- Menu Handlers ---
 
+
 func _on_display_name_modal_submitted(display_name: String) -> void:
 	_set_name_modal_open(false)
 	_save_display_name(display_name)
@@ -150,6 +157,7 @@ func _on_play_hub_back() -> void:
 
 
 # --- Network Handlers ---
+
 
 func _on_lobby_entered(state: LobbyState) -> void:
 	_update_lobby_screen(state)

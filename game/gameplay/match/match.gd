@@ -1,7 +1,6 @@
 class_name Match
 extends Node
 
-
 # Real match root holding MatchState (public roster with colors + private local_role).
 # Future gameplay systems (level, players, workstations, timer) mount under this scene.
 
