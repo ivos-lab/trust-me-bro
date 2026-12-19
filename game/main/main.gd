@@ -194,6 +194,7 @@ func _on_lobby_updated(state: LobbyState) -> void:
 		return
 	_lobby_room.lobby_state = state
 	_lobby_room.spawn_lobby_players()
+	_lobby_room.remove_missing_players() 
 
 
 func _on_join_failed(message: String) -> void:

@@ -46,3 +46,12 @@ func move_character(player_id: String, new_position: Vector2)-> void:
 	if character.is_local:
 		return
 	character.target_position = new_position
+
+
+func remove_missing_players()-> void:
+	if lobby_state == null:
+		return
+		
+	for character: Character in _players.get_children():
+		if not lobby_state.has_player(character.name):
+			character.queue_free()
