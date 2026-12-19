@@ -13,21 +13,19 @@ var local_character: Character = null
 var local_player_id: StringName = &""
 
 
-func _ready() -> void:
-	_spawn_lobby_players()
-
-
 func _physics_process(_delta: float) -> void:
 	if local_character == null:
 		return
 	character_moved.emit(local_character.position)
 
 
-func _spawn_lobby_players () -> void:
+func spawn_lobby_players () -> void:
 	if lobby_state == null:
 		return
-	
+
 	for player:PlayerInfo in lobby_state.players:
+		if _players.has_node(String(player.id)):
+			continue
 		var character_instance: Character = CHARACTER_SCENE.instantiate()
 		character_instance.name = player.id
 		

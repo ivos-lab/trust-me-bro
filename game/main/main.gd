@@ -178,6 +178,7 @@ func _on_lobby_entered(state: LobbyState) -> void:
 		_lobby_room.lobby_state = state
 		_lobby_room.local_player_id = NetworkManager.local_player_id
 		add_child(_lobby_room)
+		_lobby_room.spawn_lobby_players()
 	_show_screen(Screen.LOBBY)
 
 
@@ -187,6 +188,10 @@ func _on_lobby_updated(state: LobbyState) -> void:
 		_match_state.lobby = state
 		if _match_scene != null:
 			_match_scene.refresh_roster()
+	if _lobby_room == null:
+		return
+	_lobby_room.lobby_state = state
+	_lobby_room.spawn_lobby_players()
 
 
 func _on_join_failed(message: String) -> void:
