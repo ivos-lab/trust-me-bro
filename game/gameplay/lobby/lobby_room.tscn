@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://c8rwvtvvon677"]
 
 [ext_resource type="Script" uid="uid://c1ync13x4fqw" path="res://gameplay/lobby/lobby_room.gd" id="1_iefg7"]
+[ext_resource type="PackedScene" uid="uid://dt02eokbfrdyj" path="res://ui/hud/touch_control.tscn" id="2_enauc"]
 
 [node name="LobbyRoom" type="Node2D" unique_id=1882163040]
 script = ExtResource("1_iefg7")
 
 [node name="Players" type="Node2D" parent="." unique_id=2085412891]
+
+[node name="TouchControl" parent="." unique_id=743746597 instance=ExtResource("2_enauc")]
