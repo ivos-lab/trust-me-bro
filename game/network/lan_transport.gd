@@ -638,7 +638,7 @@ func request_character_move(position: Vector2) -> void:
 	var sender: int = multiplayer.get_remote_sender_id()
 	if sender <= 0 or not _peer_to_player.has(sender):
 		return
-	if _state.status != LobbyState.Status.IN_MATCH:
+	if _state.status != LobbyState.Status.IN_MATCH and _state.status != LobbyState.Status.LOBBY :
 		return
 	if not position.is_finite():
 		return

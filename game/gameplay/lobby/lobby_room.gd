@@ -2,7 +2,7 @@ class_name LobbyRoom
 extends Node
 
 
-signal character_moved(position: Vector2)
+signal character_position_changed(position: Vector2)
 
 @onready var _players: Node2D = $Players
 
@@ -16,7 +16,7 @@ var local_player_id: StringName = &""
 func _physics_process(_delta: float) -> void:
 	if local_character == null:
 		return
-	character_moved.emit(local_character.position)
+	character_position_changed.emit(local_character.position)
 
 
 func spawn_lobby_players () -> void:
@@ -35,4 +35,14 @@ func spawn_lobby_players () -> void:
 			local_character = character_instance
 			
 		_players.add_child(character_instance)
+
+
+func move_character(player_id: String, new_position: Vector2)-> void:
+	if not _players.has_node(player_id):
+		return
 	
+	var character: Character = _players.get_node(player_id)
+	
+	if character.is_local:
+		return
+	character.target_position = new_position

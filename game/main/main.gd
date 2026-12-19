@@ -179,6 +179,8 @@ func _on_lobby_entered(state: LobbyState) -> void:
 		_lobby_room.local_player_id = NetworkManager.local_player_id
 		add_child(_lobby_room)
 		_lobby_room.spawn_lobby_players()
+		_lobby_room.character_position_changed.connect(NetworkManager.send_character_position)
+		NetworkManager.character_moved.connect(_lobby_room.move_character)
 	_show_screen(Screen.LOBBY)
 
 
