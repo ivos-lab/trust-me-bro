@@ -1,5 +1,5 @@
 class_name LobbyRoom
-extends Node
+extends Node2D
 
 
 signal character_position_changed(position: Vector2)

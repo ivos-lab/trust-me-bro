@@ -173,7 +173,8 @@ func _on_lobby_entered(state: LobbyState) -> void:
 			_match_scene.refresh_roster()
 		_show_match_if_ready()
 		return
-	if state!= null and state.status == LobbyState.Status.LOBBY :
+	if state!= null and state.status == LobbyState.Status.LOBBY:
+		_teardown_lobby_room()
 		_lobby_room = LOBBY_SCENE.instantiate()
 		_lobby_room.lobby_state = state
 		_lobby_room.local_player_id = NetworkManager.local_player_id
@@ -206,6 +207,7 @@ func _on_join_failed(message: String) -> void:
 
 func _on_match_started(state: LobbyState, local_role: RoleRules.Role) -> void:
 	_teardown_match_scene()
+	_teardown_lobby_room()
 	_match_state = MatchState.new(state, NetworkManager.local_player_id, local_role)
 	_role_reveal.show_role(local_role)
 	_show_screen(Screen.ROLE_REVEAL)
@@ -248,8 +250,10 @@ func _on_match_end_return() -> void:
 
 func _on_lobby_closed(reason: String) -> void:
 	_teardown_match_scene()
+	_teardown_lobby_room()
 	_match_state = null
 	_show_screen(Screen.MAIN_MENU)
+	
 	if not reason.is_empty():
 		_main_menu.show_message(reason)
 	else:
@@ -260,3 +264,9 @@ func _teardown_match_scene() -> void:
 	if _match_scene != null:
 		_match_scene.queue_free()
 		_match_scene = null
+
+
+func _teardown_lobby_room()-> void:
+	if _lobby_room != null:
+		_lobby_room.queue_free()
+		_lobby_room = null
