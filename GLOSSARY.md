@@ -1,10 +1,10 @@
 # Trust Me Bro glossary
 
-The words this project uses for the game's ideas. Use them in code, scenes, UI text and tests, and skip the words listed under _Avoid_. This file names the general ideas only. Specific situations, workstations and card types live in the game's data files.
+The words this project uses for the game's ideas. Use them in code, scenes, UI text and tests, and skip the words listed under _Avoid_. This file names the game's shared concepts, active workstations, and evidence card types. Specific situations, posts, and source records live in the game's data files.
 
 ## How the words fit together
 
-Players join a **lobby** and play a **match** about one **situation**. Each player gets a secret **role**: most are **Citizens**, and one is the **Peddler**. **Posts** land in the **feed**, and some of them are **fakes**. Citizens take posts to **workstations** and run **checks**. Each check gives a **result**, and results become **evidence cards** in the player's **notebook**. Citizens then give each post a **verdict**. The Peddler uploads fakes at a **pisonet** and **interferes** with checks. Any player can call a **meeting** to present evidence cards and **vote**. Play pushes the **blue/red bar** toward one side, and the side ahead when the **match timer** runs out wins.
+Players join a **lobby** and play a **match** about one **situation**. Each player gets a secret **role**: most are **Citizens**, and one is the **Peddler**. **Posts** land in the **feed**, and some of them are **fakes**. Citizens take posts to **workstations** and run **checks**: each check finishes a short **minigame** and shows one **record** beside the post. Players can **compare records** across workstations, **tear** a **planted fake**, and give each post a **verdict**. Earned **check cards** and **trace cards** go into the player's **notebook** as **evidence cards**. The Peddler uploads fake posts at a **Pisonet** and **interferes** with checks by placing planted fakes or triggering a **brownout**. Any player can call a **meeting** to present evidence cards and **vote**. Play pushes the **blue/red bar** toward one side, and the side ahead when the **match timer** runs out wins.
 
 ## People
 
@@ -82,7 +82,7 @@ _Avoid_: host migration, failover
 
 ## Posts
 **Factuality**:
-Whether a post is true, false or lacks evidence, as written in the situation's data. Players never see it directly; checks and results are how they find it out. Only the host reads it.
+Whether a post is true, false or lacks evidence, as written in the situation's data. Players never see it directly; checks and records are how they find it out. Only the host reads it.
 _Avoid_: truth, label, verdict, answer
 
 **Feed**:
@@ -107,7 +107,7 @@ _Avoid_: bookmark, pin
 ## Checking
 
 **Workstation**:
-A place on the map where a player checks a post.
+A place on the map where a player checks a **post**. The 8 active workstations are **Barangay Hall**, **Print Shop**, **Pisonet** (East and West share one **record** pool and count as one workstation type for the cross-check bonus), **Sari-Sari Store**, **Radio Booth**, **Health Center**, **Supermarket**, and **Barangay Gym**. All 8 support one-record **checks**, Peddler planting, and **tears**. Supermarket and Barangay Gym return **Nothing here** on current situations until future situations add records for them.
 _Avoid_: station, terminal
 
 **Post list**:
@@ -115,36 +115,72 @@ The list a player picks a post from when they open a workstation. Saved posts co
 _Avoid_: picker, menu
 
 **Check**:
-A short, one-gesture activity a player runs on one post at a workstation. Each workstation's check answers one question: who is behind the post, what the evidence is, or what other sources say.
+Running a **workstation** on one carried **post**: finish a short touch **minigame**, then inspect one **record** beside the post. Each post has 2 to 4 eligible workstations; ineligible workstations return **Nothing here**.
 _Avoid_: task, puzzle
 
-**Result**:
-What a check shows about a post. Green backs the post, red shows it is wrong, and yellow if it lacks evidence. Only the player who ran the check sees the result.
-_Avoid_: sticker, stamp, answer
+**Minigame**:
+A short, Among Us-style touch activity (1 to 2 gestures, 2 to 6 seconds) finished at a **workstation** before its **record** appears. It never decides a post's **factuality** or a **verdict**.
+_Avoid_: puzzle, quiz
+
+**Record**:
+The single genuine or Peddler-planted piece of evidence shown beside the carried **post** after finishing a **workstation**'s **minigame**. There is no shared Seal, Age, or Copies detail, no 3 to 5 card selection, no filler cards, and no automatic green, red, or yellow result. Each workstation has its own presentation and one consistent fake clue:
+- **Barangay Hall**: issuing office missing from the town directory
+- **Print Shop**: mismatched typeface on a disputed line
+- **Pisonet**: changed domain ending in `website_url`
+- **Sari-Sari Store**: claims firsthand (`Eyewitness`), then contradicts as secondhand
+- **Radio Booth**: claimed `aired_at` falls outside the fixed broadcast schedule
+- **Health Center**: mismatched `advisory_date` year in the fixed header
+- **Supermarket**: Store Stock Sign contradicts the stocked or empty shelf sprite behind it
+- **Barangay Gym**: Event Banner contradicts the crowded or empty covered-court sprite behind it
+_Avoid_: result, result card, filler card, sticker, stamp
+
+**Compare records**:
+A temporary side-by-side view showing the carried **post** with **records** inspected across **workstations** during the current investigation. It clears once a **verdict** is submitted.
+_Avoid_: result card, notebook entry
 
 **Verdict**:
-A player's own call on a post: Share, Report or Undecided. A verdict never stops other players from checking the post. A player can check the post again afterwards but earns no new points for it.
+A player's final judgment on a carried **post**: **Share**, **Report**, or **Undecided**. Submitting a verdict closes that post for that player only and never stops other players from checking it. **Close** leaves the **workstation** without submitting a verdict.
 _Avoid_: stamp, answer
 
+**Tear**:
+Removing a displayed **record** for a **post** with no **verdict** yet before submitting one. Each player has 2 tears per **match**, gets an immediate private outcome, and removes the record for everyone viewing it with no scrap, stub, or visitor strip. Tearing a **planted fake** unlocks genuine records again, refunds the tear, and awards a place-only **trace card** (unless the **Peddler** tore their own fake); tearing a genuine record spends 1 tear and restores it after the next **meeting** ends. The cleared slot offers **Check again** alongside **Close** and verdicts. Players cannot tear records from the **notebook**.
+_Avoid_: tear down, rip, delete, sealed tear card
+
 **Notebook**:
-A player's own collection of results and evidence cards.
-_Avoid_: hand, inventory
+A player's own collection of earned **evidence cards** (**check cards** and **trace cards**). Inspected **records** do not persist in the notebook, and players cannot **tear** records from it.
+_Avoid_: hand, inventory, result card
 
 ## The Peddler's moves
 
 **Pisonet**:
-A coin-operated computer shop on the map, and the only place where the Peddler uploads a fake.
-_Avoid_: internet cafe, computer shop
+A coin-operated computer shop on the map, with East and West locations that share one **record** pool and count as one **workstation** type for the cross-check bonus. It is the only place where the **Peddler** uploads a **fake** post, and it runs on battery during a **brownout** so **checks**, **tears**, and fake uploads continue. Pisonet keeps no sign-in logs.
+_Avoid_: internet cafe, computer shop, sign-in log, log card
 
 **Interfere**:
-The Peddler's move at a workstation that makes its check harder to read.
+A **Peddler** move that disrupts checking: placing a **planted fake** at a **workstation** or triggering a **brownout**.
 _Avoid_: sabotage, hack
+
+**Planted fake**:
+A fake **record** the **Peddler** plants at a **workstation** for a **post**. At most one workstation can be compromised per post at a time, and planting is blocked everywhere during a **brownout**. Players spot a planted fake through that workstation's one consistent fake clue, not universal Seal or Age flaws.
+_Avoid_: look-alike, spoof, decoy
+
+**Brownout**:
+A town-wide power cut triggered when the **Peddler** flips a power box. Print Shop, Radio Booth, Health Center, and Supermarket close; Barangay Hall, Sari-Sari Store, and Barangay Gym stay open; and **Pisonet** runs on battery so **checks**, **tears**, and fake uploads continue. Planting fake **records** is blocked everywhere during a brownout.
+_Avoid_: blackout, power outage
 
 ## Meetings
 
 **Evidence card**:
-A piece of evidence in a player's notebook that the player can present at a meeting.
-_Avoid_: clue, item
+A card in a player's **notebook** that the player can present at a **meeting**: either a **check card** or a **trace card**. There are no log cards or sealed tear cards.
+_Avoid_: clue, item, result card, log card, sealed tear card
+
+**Check card**:
+An **evidence card** earned on a correct **Share** or **Report** **verdict**. It shows the checked **workstation**(s), the **post**, and the submitted verdict.
+_Avoid_: result card
+
+**Trace card**:
+A purple **evidence card** earned when **tearing** a **planted fake** (unless the **Peddler** tore their own fake). It shows only the **workstation** where the fake was torn, never a player name.
+_Avoid_: sealed tear card, log card, stub, visitor strip
 
 **Meeting**:
 A pause in the match, called by ringing the bell, where players present evidence cards, talk and vote.
@@ -155,5 +191,5 @@ Each player's pick of a suspect, or a skip, at the end of a meeting. A tie or a 
 _Avoid_: eject
 
 **Spectator**:
-A Citizen who was voted out. They watch the rest of the match.
+A **Citizen** who was voted out. They can still check **workstations**, but they cannot contribute to the score anymore.
 _Avoid_: ghost, dead player
