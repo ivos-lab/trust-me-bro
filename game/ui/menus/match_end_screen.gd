@@ -3,7 +3,7 @@ extends Control
 
 ## Standalone placeholder end screen shown when a match ends.
 
-# TEMP: placeholder end screen layout; replace with final end screen art, match summary, and play-again flow once ready.
+# TEMP: placeholder end screen layout; replace with final art, match summary, and play-again flow.
 
 signal return_to_menu_requested
 

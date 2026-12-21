@@ -15,6 +15,6 @@ func _ready() -> void:
 	pressed.connect(func() -> void: picked.emit(_post_id))
 
 
-func show_option(p_option: PostOption) -> void:
-	_post_id = p_option.post_id
-	text = ("Saved · %s" % p_option.label) if p_option.is_saved else p_option.label
+func show_option(option: PostOption) -> void:
+	_post_id = option.post_id
+	text = ("Saved · %s" % option.label) if option.is_saved else option.label

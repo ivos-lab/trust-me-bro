@@ -1,5 +1,6 @@
 class_name LobbyRules
-extends RefCounted
+
+## Pure lobby, seat, rejoin, and host-handover rules with no node or network dependencies.
 
 enum MatchOutcome {
 	ONGOING,
@@ -7,18 +8,18 @@ enum MatchOutcome {
 }
 
 # Excludes visually ambiguous characters (0, O, 1, I, L) for verbal/phone sharing.
-const CODE_ALPHABET: String = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
-const CODE_LENGTH: int = 5
-const MAX_DISPLAY_NAME_LENGTH: int = 16
+const CODE_ALPHABET := "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+const CODE_LENGTH := 5
+const MAX_DISPLAY_NAME_LENGTH := 16
 
-const ERR_EMPTY_NAME: StringName = &"EMPTY_NAME"
-const ERR_NAME_TOO_LONG: StringName = &"NAME_TOO_LONG"
+const ERR_EMPTY_NAME := &"EMPTY_NAME"
+const ERR_NAME_TOO_LONG := &"NAME_TOO_LONG"
 const ERR_INVALID_NAME := &"INVALID_NAME"
-const ERR_INVALID_CODE: StringName = &"INVALID_CODE"
-const ERR_LOBBY_NOT_FOUND: StringName = &"LOBBY_NOT_FOUND"
-const ERR_MATCH_IN_PROGRESS: StringName = &"MATCH_IN_PROGRESS"
-const ERR_LOBBY_FULL: StringName = &"LOBBY_FULL"
-const ERR_DUPLICATE_PLAYER: StringName = &"DUPLICATE_PLAYER"
+const ERR_INVALID_CODE := &"INVALID_CODE"
+const ERR_LOBBY_NOT_FOUND := &"LOBBY_NOT_FOUND"
+const ERR_MATCH_IN_PROGRESS := &"MATCH_IN_PROGRESS"
+const ERR_LOBBY_FULL := &"LOBBY_FULL"
+const ERR_DUPLICATE_PLAYER := &"DUPLICATE_PLAYER"
 const ERR_INVALID_COLOR := &"INVALID_COLOR"
 const ERR_COLOR_TAKEN := &"COLOR_TAKEN"
 const ERR_PLAYER_NOT_FOUND := &"PLAYER_NOT_FOUND"
@@ -29,8 +30,8 @@ const DROP_GRACE_SEC := 5.0
 const END_REASON_PEDDLER_OUT := &"PEDDLER_OUT"
 const END_REASON_TIME_UP := &"TIME_UP"
 
-const MSG_LOBBY_NOT_FOUND: String = "Lobby not found"
-# One message for every seat problem, so a refusal never says which player IDs exist or are connected.
+const MSG_LOBBY_NOT_FOUND := "Lobby not found"
+# One message for every seat problem, so refusals never reveal which IDs exist or are connected.
 const MSG_SEAT_UNAVAILABLE := "Seat not available"
 
 # Matches two or more consecutive spaces so display names collapse cleanly.
@@ -51,25 +52,6 @@ static var _allowed_name_regex: RegEx
 static var _letter_or_digit_regex: RegEx
 
 
-class ValidationResult:
-	var ok: bool = false
-	var value: String = ""
-	var code: StringName = &""
-	var message: String = ""
-
-	static func success(result_value: String = "") -> ValidationResult:
-		var result: ValidationResult = ValidationResult.new()
-		result.ok = true
-		result.value = result_value
-		return result
-
-	static func failure(error_code: StringName, error_message: String) -> ValidationResult:
-		var result: ValidationResult = ValidationResult.new()
-		result.code = error_code
-		result.message = error_message
-		return result
-
-
 static func _static_init() -> void:
 	_multi_space_regex = _compile_regex(MULTI_SPACE_PATTERN)
 	_allowed_name_regex = _compile_regex(ALLOWED_NAME_PATTERN)
@@ -82,7 +64,7 @@ static func generate_lobby_code(rng: RandomNumberGenerator = null) -> String:
 		generator = RandomNumberGenerator.new()
 		generator.randomize()
 
-	var code: String = ""
+	var code := ""
 	var alphabet_size: int = CODE_ALPHABET.length()
 	for i: int in range(CODE_LENGTH):
 		var idx: int = generator.randi_range(0, alphabet_size - 1)
@@ -133,7 +115,7 @@ static func validate_display_name(raw: String) -> ValidationResult:
 static func create_lobby(
 	host_id: StringName, host_name: String, rng: RandomNumberGenerator = null
 ) -> LobbyState:
-	var state: LobbyState = LobbyState.new()
+	var state := LobbyState.new()
 	state.lobby_code = generate_lobby_code(rng)
 	state.host_id = host_id
 	var initial_color: StringName = pick_random_open_color(state, rng)
@@ -239,7 +221,7 @@ static func validate_join(
 
 
 ## Validates the player's rejoin request.
-## Returns a success result with the player ID if the code matches and the seat is Reconnecting, or a failure result otherwise.
+## Returns success with the player ID if the code matches and the seat is Reconnecting.
 static func validate_rejoin(
 	state: LobbyState, submitted_code: String, player_id: StringName
 ) -> ValidationResult:
@@ -298,7 +280,7 @@ static func drop_player(state: LobbyState, player_id: StringName) -> bool:
 
 
 ## Turns a Reconnecting seat into Out once its grace window has run out.
-## Returns true only when the seat was Reconnecting; a seat that already rejoined or is already Out is left alone.
+## Returns true only when the seat was Reconnecting; already-rejoined or Out seats are untouched.
 static func expire_drop(state: LobbyState, player_id: StringName) -> bool:
 	if state == null or player_id.is_empty():
 		return false
@@ -315,7 +297,7 @@ static func expire_drop(state: LobbyState, player_id: StringName) -> bool:
 
 
 ## Marks a player's seat Out immediately when they leave a running match on purpose.
-## Returns true only when the seat transitions into Out; lobby state or already-Out seats return false.
+## Returns true only on a transition into Out; lobby or already-Out seats return false.
 static func leave_player(state: LobbyState, player_id: StringName) -> bool:
 	if state == null or state.status != LobbyState.Status.IN_MATCH or player_id.is_empty():
 		return false
@@ -380,7 +362,7 @@ static func get_match_outcome(
 
 ## The next host is the earliest connected non-host seat in join order that has not hosted yet;
 ## if everyone connected has already hosted, it falls back to the earliest connected former host.
-## Returns an empty id when nobody qualifies. Every phone computes this from its own copy of the state.
+## Returns an empty ID when nobody qualifies. Every phone computes this from its own state copy.
 static func pick_next_host(state: LobbyState) -> StringName:
 	if state == null:
 		return &""
@@ -414,12 +396,12 @@ static func is_host_alone(state: LobbyState) -> bool:
 
 
 ## Says whether the host should step down after losing clients.
-## True only when the host is alone and at least two clients dropped together (pointing at the host's own network).
+## True only when the host is alone and at least two clients dropped together.
 static func should_step_down(state: LobbyState, recent_drop_count: int) -> bool:
 	return is_host_alone(state) and recent_drop_count >= 2
 
 
-## Makes new_host_id the host of a running match. Every other seat that was connected becomes Reconnecting,
+## Makes new_host_id the host of a running match. Every other connected seat becomes Reconnecting,
 ## because their phones still have to find the new host. Returns false when the seat cannot host.
 static func take_over_host(state: LobbyState, new_host_id: StringName) -> bool:
 	if state == null or state.status != LobbyState.Status.IN_MATCH:
@@ -445,3 +427,22 @@ static func _compile_regex(pattern: String) -> RegEx:
 	if regex.compile(pattern) != OK:
 		push_error("LobbyRules: failed to compile regex pattern: %s" % pattern)
 	return regex
+
+
+class ValidationResult:
+	var ok := false
+	var value := ""
+	var code := &""
+	var message := ""
+
+	static func success(result_value: String = "") -> ValidationResult:
+		var result := ValidationResult.new()
+		result.ok = true
+		result.value = result_value
+		return result
+
+	static func failure(error_code: StringName, error_message: String) -> ValidationResult:
+		var result := ValidationResult.new()
+		result.code = error_code
+		result.message = error_message
+		return result

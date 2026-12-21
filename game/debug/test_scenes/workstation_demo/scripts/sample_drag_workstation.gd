@@ -3,8 +3,8 @@ extends Workstation
 
 ## Sample client-side workstation for the debug demo.
 ##
-## Check opens the post list. Placeholder activity: drag the post card onto the records tray. A drop inside the tray
-## finishes the activity; a drop anywhere else sends the card back to its start.
+## Check opens the post list. Placeholder activity: drag the post card onto the records tray.
+## A drop inside the tray finishes the activity; dropping elsewhere returns the card to its start.
 
 const SNAP_BACK_SEC := 0.2
 const RESULT_COLORS := {
@@ -40,9 +40,9 @@ func _ready() -> void:
 	_workstation_canvas.visible = false
 
 
-func open_activity(p_post_label: String) -> void:
+func open_activity(post_label: String) -> void:
 	_message_label.text = ""
-	_post_label.text = "Checking: %s" % p_post_label
+	_post_label.text = "Checking: %s" % post_label
 	_hint_label.text = "Drag the post card onto the records tray."
 	_result_label.text = ""
 	_result_label.remove_theme_color_override("font_color")
@@ -53,13 +53,13 @@ func open_activity(p_post_label: String) -> void:
 	_workstation_canvas.visible = true
 
 
-func show_activity_result(p_result: WorkstationResult) -> void:
-	var color_name: String = WorkstationResult.ResultType.keys()[p_result.color]
-	var segment_name: String = SituationSegmentResource.Segment.keys()[p_result.segment]
+func show_activity_result(result: WorkstationResult) -> void:
+	var color_name: String = WorkstationResult.ResultType.keys()[result.color]
+	var segment_name: String = SituationSegmentResource.Segment.keys()[result.segment]
 	_result_label.text = (
-		"%s · %s · %s\n%s" % [color_name, segment_name, p_result.source_label, p_result.summary]
+		"%s · %s · %s\n%s" % [color_name, segment_name, result.source_label, result.summary]
 	)
-	_result_label.add_theme_color_override("font_color", RESULT_COLORS[p_result.color])
+	_result_label.add_theme_color_override("font_color", RESULT_COLORS[result.color])
 	_set_drag_controls_visible(false)
 
 
@@ -73,9 +73,9 @@ func close_activity() -> void:
 	_open_button.visible = true
 
 
-func show_refusal(p_message: String) -> void:
+func show_refusal(message: String) -> void:
 	close_activity()
-	_message_label.text = p_message
+	_message_label.text = message
 
 
 func _on_open_pressed() -> void:
@@ -91,15 +91,15 @@ func _on_post_list_cancelled() -> void:
 
 
 # Touch arrives as emulated mouse events, so one handler covers finger and mouse.
-func _on_card_gui_input(p_event: InputEvent) -> void:
-	if p_event is InputEventMouseButton and p_event.button_index == MOUSE_BUTTON_LEFT:
-		if p_event.pressed:
+func _on_card_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
 			_is_dragging = true
 		elif _is_dragging:
 			_is_dragging = false
 			_drop_card()
-	elif p_event is InputEventMouseMotion and _is_dragging:
-		_post_card.position += p_event.relative
+	elif event is InputEventMouseMotion and _is_dragging:
+		_post_card.position += event.relative
 
 
 func _drop_card() -> void:
@@ -119,7 +119,7 @@ func _reset_card() -> void:
 		_post_card.position = _card_start_position
 
 
-func _set_drag_controls_visible(p_visible: bool) -> void:
-	_hint_label.visible = p_visible
-	_drop_zone.visible = p_visible
-	_post_card.visible = p_visible
+func _set_drag_controls_visible(is_visible: bool) -> void:
+	_hint_label.visible = is_visible
+	_drop_zone.visible = is_visible
+	_post_card.visible = is_visible

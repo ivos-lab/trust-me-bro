@@ -9,14 +9,15 @@ var workstation_id: StringName
 
 
 static func result_type_from_factuality(
-	p_factuality: PostResource.Factuality
+	factuality: PostResource.Factuality
 ) -> WorkstationResult.ResultType:
-	if p_factuality == PostResource.Factuality.TRUE:
-		return WorkstationResult.ResultType.GREEN
-	elif p_factuality == PostResource.Factuality.FALSE:
-		return WorkstationResult.ResultType.RED
-	else:
-		return WorkstationResult.ResultType.YELLOW
+	match factuality:
+		PostResource.Factuality.TRUE:
+			return WorkstationResult.ResultType.GREEN
+		PostResource.Factuality.FALSE:
+			return WorkstationResult.ResultType.RED
+		_:
+			return WorkstationResult.ResultType.YELLOW
 
 
 func _init(p_workstation_id: StringName) -> void:
@@ -24,5 +25,5 @@ func _init(p_workstation_id: StringName) -> void:
 
 
 ## Each workstation's own rule: one post in, its honest result out.
-## p_now is the match time in seconds. Evidence that has not landed by p_now must not show.
-@abstract func _compute_result(p_post: PostResource, p_now: float) -> WorkstationResult
+## now is the match time in seconds. Evidence that has not landed by now must not show.
+@abstract func _compute_result(post: PostResource, now: float) -> WorkstationResult

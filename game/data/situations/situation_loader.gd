@@ -1,13 +1,13 @@
 class_name SituationLoader
 
-# Loads a situation by its topic and checks every field before the match uses it.
-# Only the host may call this: loaded posts carry their factuality.
+## Loads a situation by its topic and checks every field before the match uses it.
+## Only the host may call this: loaded posts carry their factuality.
 
-# Must be known to sys before game runs
+# Must be known before the game runs.
 const RESOURCE_DIR := "res://data/situations/resources/"
 
-const COMMENTS_MIN: int = 3
-const COMMENTS_MAX: int = 5
+const COMMENTS_MIN := 3
+const COMMENTS_MAX := 5
 
 
 # List of all situation ids inside topic folder

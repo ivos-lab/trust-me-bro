@@ -21,6 +21,21 @@ var summary: String
 var segment: SituationSegmentResource.Segment
 
 
+static func from_dict(data: Dictionary) -> WorkstationResult:
+	var result := (
+		WorkstationResult
+		. new(
+			data["post_id"],
+			data["workstation_id"],
+			data["source_label"],
+			data["summary"],
+			data["color"],
+		)
+	)
+	result.segment = data["segment"]
+	return result
+
+
 func _init(
 	p_post_id: StringName,
 	p_workstation_id: StringName,
@@ -44,18 +59,3 @@ func to_dict() -> Dictionary:
 		"color": color,
 		"segment": segment,
 	}
-
-
-static func from_dict(p_dict: Dictionary) -> WorkstationResult:
-	var result := (
-		WorkstationResult
-		. new(
-			p_dict["post_id"],
-			p_dict["workstation_id"],
-			p_dict["source_label"],
-			p_dict["summary"],
-			p_dict["color"],
-		)
-	)
-	result.segment = p_dict["segment"]
-	return result

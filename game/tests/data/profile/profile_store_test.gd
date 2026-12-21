@@ -1,5 +1,7 @@
 extends GdUnitTestSuite
 
+## Tests for ProfileStore persistence, backup fallback, and profile slot resolution.
+
 const TEST_PROFILE_PATH := "user://test_profile_store.json"
 const TEST_BLOCKER_PATH := "user://test_profile_store_blocker"
 const FALLBACK_NAME := "Backup Player"

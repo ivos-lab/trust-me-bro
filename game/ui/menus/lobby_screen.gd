@@ -1,11 +1,16 @@
 class_name LobbyScreen
 extends Control
 
+## Lobby screen showing the room code, player seats, color picker, and start button.
+
 signal leave_requested
 signal start_match_requested
 signal color_selected(color_id: StringName)
 
-const COPY_FEEDBACK_SEC: float = 1.5
+const COPY_FEEDBACK_SEC := 1.5
+
+var _current_code := ""
+var _copy_reset_sec := 0.0
 
 @onready var _leave_lobby_button: Button = $Margin/RootBox/TopBar/LeaveLobbyButton
 @onready var _lobby_code_label: Label = $Margin/RootBox/TopBar/CodeRow/LobbyCodeLabel
@@ -15,9 +20,6 @@ const COPY_FEEDBACK_SEC: float = 1.5
 @onready var _color_picker: CharacterColorPicker = $Margin/RootBox/ContentRow/CharacterColorPicker
 @onready var _status_hint_label: Label = $Margin/RootBox/BottomBar/StatusHintLabel
 @onready var _start_match_button: Button = $Margin/RootBox/BottomBar/StartMatchButton
-
-var _current_code: String = ""
-var _copy_reset_sec: float = 0.0
 
 
 func _ready() -> void:
@@ -60,14 +62,14 @@ func update_lobby(state: LobbyState, local_player_id: StringName) -> void:
 		_status_hint_label.text = "Ready to start"
 	else:
 		var needed: int = maxi(0, state.min_players - state.players.size())
-		var suffix: String = "player" if needed == 1 else "players"
+		var suffix := "player" if needed == 1 else "players"
 		_status_hint_label.text = (
 			"Need %d more %s to start (%d-%d)"
 			% [needed, suffix, state.min_players, state.max_players]
 		)
 
 
-# Updates the scene's Seat1-Seat6 PlayerSeatCard nodes in place to avoid a 1-frame queue_free() layout jump.
+# Updates Seat1-Seat6 PlayerSeatCard nodes in place to avoid a 1-frame queue_free() layout jump.
 func _update_player_seats(state: LobbyState, local_player_id: StringName) -> void:
 	var seats: Array[Node] = _player_grid.get_children()
 	for i: int in range(seats.size()):

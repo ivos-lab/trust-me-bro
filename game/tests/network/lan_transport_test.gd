@@ -1,6 +1,7 @@
 extends GdUnitTestSuite
 
-# These tests set the transport's private state directly, because a real host needs a network peer.
+## Tests for LanTransport match-end and host-handover lifecycle behavior.
+## Sets private state directly because a real host needs a network peer.
 
 const HOST_ID := &"player_host"
 const NEXT_HOST_ID := &"player_next"
@@ -106,7 +107,10 @@ func _create_state_in_match() -> LobbyState:
 	LobbyRules.add_player(state, state.lobby_code, NEXT_HOST_ID, PLAYER_NAME_FORMAT % 1)
 	for index: int in range(2, LobbyState.DEFAULT_MIN_PLAYERS):
 		LobbyRules.add_player(
-			state, state.lobby_code, PLAYER_ID_FORMAT % index, PLAYER_NAME_FORMAT % index
+			state,
+			state.lobby_code,
+			StringName(PLAYER_ID_FORMAT % index),
+			PLAYER_NAME_FORMAT % index
 		)
 	LobbyRules.start_match(state, HOST_ID)
 	return state

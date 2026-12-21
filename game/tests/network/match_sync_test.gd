@@ -1,7 +1,8 @@
 # gdlint: disable=max-public-methods
 extends GdUnitTestSuite
 
-# One behaviour per test means more test methods than gdlint's 20 public method limit.
+## Tests for MatchSync host clock ownership, pause revisions, and handover takeover.
+## One behaviour per test means more test methods than gdlint's 20 public method limit.
 
 # MatchSync runs on a test node with no network peer, so multiplayer.is_server() is true: it plays
 # the host. The RPC entry points are called directly to play a phone that hears from the host.
@@ -390,7 +391,7 @@ func _record_time_changes(sync: MatchSync) -> Array:
 ## Records the reasons it was asked to end a match with. Nothing else is needed here.
 class StubTransport:
 	extends NetworkTransport
-	var admitted_player_id: StringName = &"player_test"
+	var admitted_player_id := &"player_test"
 	var ended_reasons: Array[StringName] = []
 
 	func end_match(reason: StringName) -> void:
@@ -408,6 +409,9 @@ class StubTransport:
 		return admitted_player_id
 
 	func select_color(_color_id: StringName) -> void:
+		pass
+
+	func send_character_position(_position: Vector2) -> void:
 		pass
 
 	func leave_lobby() -> void:

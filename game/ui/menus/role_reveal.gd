@@ -1,8 +1,9 @@
 class_name RoleReveal
 extends Control
 
-# Standalone private role reveal screen shown when a match starts.
-# shortcut: plain unstyled role reveal controls; apply [A-3] Godot Theme and [A-15] Role reveal screen art once ready.
+## Standalone private role reveal screen shown when a match starts.
+
+# TEMP: plain unstyled role reveal controls; apply the game theme and final art once ready.
 
 signal continue_requested
 
@@ -10,8 +11,9 @@ const CITIZEN_DESCRIPTION := "Check posts at workstations, give verdicts, and fi
 const PEDDLER_DESCRIPTION := "Blend in, plant fakes at the pisonet, and interfere with checks."
 
 @onready var _role_title_label: Label = $Margin/Center/Card/CardPadding/CardBox/RoleTitleLabel
-@onready
-var _role_description_label: Label = $Margin/Center/Card/CardPadding/CardBox/RoleDescriptionLabel
+@onready var _role_description_label: Label = get_node(
+	"Margin/Center/Card/CardPadding/CardBox/RoleDescriptionLabel"
+)
 @onready var _continue_button: Button = $Margin/Center/Card/CardPadding/CardBox/ContinueButton
 
 

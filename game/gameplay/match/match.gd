@@ -1,12 +1,12 @@
 class_name Match
 extends Node
 
-# Real match root holding MatchState (public roster with colors + private local_role).
-# Future gameplay systems (level, players, workstations, timer) mount under this scene.
+## Real match root holding MatchState (public roster with colors + private local_role).
+## Future gameplay systems (level, players, workstations, timer) mount under this scene.
 
 signal leave_requested
 signal character_position_changed(position: Vector2)
-# TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
+# TEMP: debug meeting toggle; replace with the call-a-meeting flow.
 signal debug_meeting_requested
 
 const CHARACTER_SCENE := preload("res://gameplay/player/character.tscn")
@@ -16,7 +16,7 @@ const CHARACTER_SPACING_PX := 150.0
 var match_state: MatchState = null
 var _local_character: Character = null
 
-# shortcut: temporary debug match roster HUD; replace with [A-16] Gameplay HUD and loaded situation level.
+# TEMP: temporary debug match roster HUD; replace with gameplay HUD and loaded situation level.
 @onready var _lobby_code_label: Label = $HUD/Root/Margin/RootBox/MatchLobbyCodeLabel
 @onready var _player_grid: GridContainer = $HUD/Root/Margin/RootBox/MatchPlayerGrid
 @onready var _leave_button: Button = $HUD/Root/Margin/RootBox/MatchLeaveButton
@@ -57,10 +57,11 @@ func refresh_roster() -> void:
 
 
 # This phone's own character is moved by input, never by the network.
-func move_character(player_id: String, new_position: Vector2) -> void:
-	if not _players.has_node(player_id):
+func move_character(player_id: StringName, new_position: Vector2) -> void:
+	var player_path := NodePath(player_id)
+	if not _players.has_node(player_path):
 		return
-	var character: Character = _players.get_node(player_id)
+	var character: Character = _players.get_node(player_path)
 
 	if character.is_local:
 		return

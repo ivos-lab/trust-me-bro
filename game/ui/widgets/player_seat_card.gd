@@ -2,7 +2,7 @@
 class_name PlayerSeatCard
 extends PanelContainer
 
-# Reusable player seat card shared by LobbyScreen and the Match debug roster.
+## Reusable player seat card shared by LobbyScreen and the Match debug roster.
 
 const DEFAULT_EMPTY_TEXT := "Waiting for player..."
 

@@ -13,6 +13,6 @@ const SUMMARIES := {
 }
 
 
-func _compute_result(p_post: PostResource, _p_now: float) -> WorkstationResult:
-	var color := result_type_from_factuality(p_post.factuality)
-	return WorkstationResult.new(p_post.id, workstation_id, SOURCE_LABEL, SUMMARIES[color], color)
+func _compute_result(post: PostResource, _now: float) -> WorkstationResult:
+	var color := result_type_from_factuality(post.factuality)
+	return WorkstationResult.new(post.id, workstation_id, SOURCE_LABEL, SUMMARIES[color], color)

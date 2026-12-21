@@ -1,7 +1,7 @@
 class_name RoleRules
 
-# Pure match role rules with no node, UI, or network dependencies.
-# Guarantee: every valid 4-to-6-player match assigns exactly 1 Peddler and N - 1 Citizens.
+## Pure match role rules with no node, UI, or network dependencies.
+## Guarantee: every valid 4-to-6-player match assigns exactly 1 Peddler and N - 1 Citizens.
 
 enum Role {
 	NONE,

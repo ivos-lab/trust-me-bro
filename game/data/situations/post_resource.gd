@@ -1,6 +1,8 @@
 class_name PostResource
 extends Resource
 
+## One post inside a situation, including host-only factuality.
+
 enum Factuality {
 	TRUE,
 	FALSE,
@@ -16,6 +18,6 @@ enum Factuality {
 @export var comments: Array[CommentResource]
 @export var factuality: Factuality
 
-### Used for the workstation checks
+# Used for workstation checks.
 
 var id: StringName

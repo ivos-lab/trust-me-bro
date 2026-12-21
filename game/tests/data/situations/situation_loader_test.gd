@@ -1,5 +1,7 @@
 extends GdUnitTestSuite
 
+## Tests for SituationLoader validation and safe client post serialization.
+
 const VIRUS_DIR := "res://data/situations/resources/virus/"
 
 
