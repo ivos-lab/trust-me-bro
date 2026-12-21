@@ -29,6 +29,7 @@ var _local_character: Character = null
 @onready var _feed_sync: FeedSync = %FeedSync
 @onready var _feed_hud: FeedHud = %FeedHud
 @onready var _players: Node2D = $Players
+@onready var _touch_control: CanvasLayer = $TouchControl
 
 
 func _ready() -> void:
@@ -44,11 +45,13 @@ func _ready() -> void:
 	_spawn_match_players()
 	if _should_show_role_reveal:
 		_show_role_reveal()
+	else:
+		_sync_local_controls()
 	_start_host_feed_if_needed()
 
 
 func _physics_process(_delta: float) -> void:
-	if _local_character == null:
+	if _local_character == null or _role_reveal.visible:
 		return
 	character_position_changed.emit(_local_character.position)
 
@@ -60,10 +63,13 @@ func setup(state: MatchState) -> void:
 	)
 	if is_node_ready():
 		_refresh_debug_roster()
+		_remove_missing_players()
+		_spawn_match_players()
 		if _should_show_role_reveal:
 			_show_role_reveal()
 		else:
 			_role_reveal.visible = false
+			_sync_local_controls()
 		_start_host_feed_if_needed()
 
 
@@ -96,10 +102,21 @@ func _show_role_reveal() -> void:
 	_should_show_role_reveal = false
 	_role_reveal.show_role(match_state.local_role)
 	_role_reveal.visible = true
+	_sync_local_controls()
 
 
 func _on_role_reveal_continue() -> void:
 	_role_reveal.visible = false
+	_sync_local_controls()
+
+
+func _sync_local_controls() -> void:
+	var controls_enabled := not _role_reveal.visible
+	_touch_control.visible = controls_enabled
+	if _local_character != null:
+		_local_character.set_physics_process(controls_enabled)
+		if not controls_enabled:
+			_local_character.velocity = Vector2.ZERO
 
 
 func _on_feed_reset() -> void:
@@ -141,16 +158,24 @@ func _spawn_match_players() -> void:
 	if match_state == null or match_state.lobby == null:
 		return
 
+	_local_character = null
 	for player: PlayerInfo in match_state.lobby.players:
 		if player.connection_state == PlayerInfo.ConnectionState.OUT:
+			continue
+		var is_mine: bool = player.id == match_state.local_player_id
+		var existing: Character = _players.get_node_or_null(NodePath(String(player.id)))
+		if existing != null:
+			existing.is_local = is_mine
+			if is_mine:
+				_local_character = existing
+			else:
+				existing.set_physics_process(true)
 			continue
 		var character_instance: Character = CHARACTER_SCENE.instantiate()
 		character_instance.name = player.id
 		character_instance.position = Vector2(_players.get_child_count() * CHARACTER_SPACING_PX, 0)
-
-		var is_mine: bool = player.id == match_state.local_player_id
 		character_instance.is_local = is_mine
-		if character_instance.is_local:
+		if is_mine:
 			_local_character = character_instance
 
 		_players.add_child(character_instance)
@@ -162,4 +187,7 @@ func _remove_missing_players() -> void:
 	for character: Character in _players.get_children():
 		var player: PlayerInfo = match_state.lobby.find_player(character.name)
 		if player == null or player.connection_state == PlayerInfo.ConnectionState.OUT:
+			if character == _local_character:
+				_local_character = null
+			_players.remove_child(character)
 			character.queue_free()
