@@ -268,6 +268,10 @@ func get_player_id(peer_id: int) -> StringName:
 	return _peer_to_player.get(peer_id, &"")
 
 
+func get_player(player_id: StringName) -> PlayerInfo:
+	return _state.find_player(player_id) if _state != null else null
+
+
 # TEMP: debug-only drop simulation, since a real drop comes from the network; remove with NetworkManager.debug_drop_connection.
 func debug_drop_connection() -> void:
 	if _peer != null and not _is_host:

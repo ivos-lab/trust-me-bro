@@ -99,6 +99,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Debug Meeting"
 
+[node name="BellButton" type="Button" parent="HUD/Root/Margin/RootBox/TimerRow" unique_id=1992893576]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ring Bell"
+
 [node name="MatchLeaveButton" type="Button" parent="HUD/Root/Margin/RootBox" unique_id=1275323316]
 custom_minimum_size = Vector2(220, 58)
 layout_mode = 2

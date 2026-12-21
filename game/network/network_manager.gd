@@ -8,6 +8,7 @@ signal match_started(state: LobbyState, local_role: RoleRules.Role)
 signal lobby_closed(reason: String)
 signal match_ended(reason: StringName)
 signal match_time_changed(seconds: int, paused: bool)
+signal meeting_called(caller_id: StringName, fooled_count: int, fooled_places: Array)
 signal character_moved(player_id: String, position: Vector2)
 
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
@@ -31,6 +32,7 @@ func _ready() -> void:
 	_match_sync.name = MATCH_SYNC_NODE_NAME
 	add_child(_match_sync)
 	_match_sync.time_changed.connect(match_time_changed.emit)
+	_match_sync.meeting_called.connect(meeting_called.emit)
 	set_transport(LanTransport.new())
 
 
@@ -122,7 +124,11 @@ func is_match_paused() -> bool:
 	return _match_sync.is_timer_paused()
 
 
-# TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
+func call_meeting() -> void:
+	if _match_sync != null:
+		_match_sync.call_meeting()
+
+
 func toggle_debug_meeting() -> void:
 	_match_sync.toggle_debug_meeting()
 

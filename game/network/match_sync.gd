@@ -9,6 +9,8 @@ extends Node
 
 # Every phone. The shown second changed, or a pause started or ended.
 signal time_changed(seconds: int, paused: bool)
+# Every phone. Someone rang the bell. Says how many were fooled and where, never who.
+signal meeting_called(caller_id: StringName, fooled_count: int, fooled_places: Array)
 
 var _transport: NetworkTransport = null
 var _timer: Timer = null
@@ -20,8 +22,8 @@ var _revision := 0
 # Host only: each station's player ids with a wrong verdict there since the last bell.
 # Never sent to a phone, because the announcement must not say who was fooled.
 var _fooled_by_workstation: Dictionary[String, Array] = {}
-# Host only: what the match clock said when the last meeting ended. INF before the first one.
-var _meeting_ended_at: float = 0.0
+# Runs while nobody may ring the bell: at the start of a match, and after each meeting.
+var _bell_timer: Timer = null
 
 
 func _ready() -> void:
@@ -29,6 +31,9 @@ func _ready() -> void:
 	_timer.one_shot = true
 	_timer.timeout.connect(_on_timer_timeout)
 	add_child(_timer)
+	_bell_timer = Timer.new()
+	_bell_timer.one_shot = true
+	add_child(_bell_timer)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 
@@ -58,7 +63,7 @@ func setup(transport: NetworkTransport) -> void:
 ## Every phone. Called when the match starts, before Main reads the time.
 func start_match() -> void:
 	_fooled_by_workstation.clear()
-	_meeting_ended_at = MatchTimerRules.MATCH_DURATION_SEC
+	_bell_timer.start(CallMeetingRules.BELL_WAIT_SEC)
 	_is_active = true
 	_is_paused = false
 	_revision = 0
@@ -72,6 +77,7 @@ func start_match() -> void:
 func clear() -> void:
 	_is_active = false
 	_timer.stop()
+	_bell_timer.stop()
 
 
 func get_seconds_left() -> int:
@@ -144,12 +150,27 @@ func request_debug_meeting_toggle() -> void:
 func request_call_meeting() -> void:
 	if not _is_host() or not _is_active:
 		return
-	if _get_sender_player_id().is_empty():
+	var caller: PlayerInfo = _transport.get_player(_get_sender_player_id())
+	var is_bell_ready: bool = _bell_timer.is_stopped()
+	if not CallMeetingRules.can_call_meeting(caller, _is_paused, is_bell_ready):
 		return
 	pause_timer()
+	# The match clock ran out just before the bell, so there is no meeting to announce.
+	if not _is_paused:
+		return
+	var fooled_count: int = _get_fooled_count()
+	var fooled_places: Array[String] = _get_fooled_places(fooled_count)
+	notify_meeting_called.rpc(caller.id, fooled_count, fooled_places)
+	_fooled_by_workstation.clear()
 
 
 # --- Host to phones ---
+
+@rpc("authority", "call_local", "reliable")
+func notify_meeting_called(caller_id: StringName, fooled_count: int, fooled_places: Array) -> void:
+	if _is_active:
+		meeting_called.emit(caller_id, fooled_count, fooled_places)
+
 
 @rpc("authority", "call_remote", "reliable")
 func notify_pause_changed(seconds: int, paused: bool, revision: int) -> void:
@@ -187,7 +208,7 @@ func _set_paused(paused: bool) -> void:
 		return
 	_is_paused = paused
 	if not paused:
-		_meeting_ended_at = _seconds_left
+		_bell_timer.start(CallMeetingRules.BELL_WAIT_SEC)
 	_timer.paused = paused
 	_revision += 1
 	notify_pause_changed.rpc(_seconds_left, paused, _revision)

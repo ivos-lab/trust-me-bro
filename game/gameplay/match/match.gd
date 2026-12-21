@@ -7,7 +7,7 @@ extends Node
 
 signal leave_requested()
 signal character_position_changed(position: Vector2)
-# TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
+signal bell_requested
 signal debug_meeting_requested
 
 const CHARACTER_SCENE := preload("res://gameplay/player/character.tscn")
@@ -23,6 +23,7 @@ var _local_character: Character = null
 @onready var _leave_button: Button = $HUD/Root/Margin/RootBox/MatchLeaveButton
 @onready var _match_timer_label: MatchTimerLabel = %MatchTimerLabel
 @onready var _debug_meeting_button: Button = %DebugMeetingButton
+@onready var _bell_button: Button = %BellButton
 @onready var _players: Node2D = $Players
 
 
@@ -30,6 +31,7 @@ func _ready() -> void:
 	_leave_button.pressed.connect(leave_requested.emit)
 	_debug_meeting_button.visible = OS.is_debug_build()
 	_debug_meeting_button.pressed.connect(debug_meeting_requested.emit)
+	_bell_button.pressed.connect(bell_requested.emit)
 	_refresh_debug_roster()
 	_spawn_match_players()
 
