@@ -100,7 +100,7 @@ The person, page or office behind a post. Checking who is behind a post means ch
 A false **post** in the **feed**. The **Peddler** uploads some fake posts at a **Pisonet**, and townspeople who believe them post the rest.
 _Avoid_: fake, hoax
 
-**Save**:
+**Carry**:
 To pick one **post** to carry across **workstations** while investigating it. A player carries one post at a time, and the slot clears when that player submits a **verdict** or drops the post. Carrying a post never blocks other players from checking it.
 _Avoid_: bookmark, pin
 
@@ -111,7 +111,7 @@ A place on the map where a player checks a **post**. The 8 active workstations a
 _Avoid_: station, terminal
 
 **Post list**:
-The list a player picks a **post** from when choosing which post to carry to **workstations**, showing unanswered posts for that player.
+The list a player picks a **post** from when choosing which post to carry to **workstations**, showing unanswered posts for that player. It opens when a player picks a post from the **feed**, or, optionally, when a player taps Use at a **workstation** without a carried post, before the **minigame** starts.
 _Avoid_: picker, menu
 
 **Check**:
