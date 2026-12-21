@@ -8,10 +8,13 @@ class_name LanDiscovery
 signal host_found(host_ip: String, port: int)
 signal timed_out
 
+# Fixed UDP port outside well-known ranges so host and joiners find each other on LAN.
 const DISCOVERY_PORT := 42424
 const DISCOVER_PREFIX := "TMB_DISCOVER:"
 const REPLY_PREFIX := "TMB_LOBBY:"
+# Long enough for several Wi-Fi broadcast retries, short enough to fail fast on a wrong code.
 const DISCOVERY_TIMEOUT_SEC := 2.5
+# Re-sends probes frequently in case the first UDP broadcast packet is dropped on Wi-Fi.
 const PROBE_INTERVAL_SEC := 0.5
 
 var _udp: PacketPeerUDP = null

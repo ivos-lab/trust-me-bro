@@ -78,16 +78,16 @@ func show_refusal(message: String) -> void:
 	_message_label.text = message
 
 
+func _on_post_list_cancelled() -> void:
+	close_activity()
+
+
 func _on_open_pressed() -> void:
 	_message_label.text = ""
 	_open_button.visible = false
 	_activity_panel.visible = false
 	_workstation_canvas.visible = true
 	open_post_list()
-
-
-func _on_post_list_cancelled() -> void:
-	close_activity()
 
 
 # Touch arrives as emulated mouse events, so one handler covers finger and mouse.

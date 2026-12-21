@@ -25,7 +25,7 @@ const ERR_COLOR_TAKEN := &"COLOR_TAKEN"
 const ERR_PLAYER_NOT_FOUND := &"PLAYER_NOT_FOUND"
 const ERR_INVALID_PLAYER := &"INVALID_PLAYER"
 
-# How long a Reconnecting seat is held before it becomes Out. Placeholder value, expected to change.
+# TEMP: placeholder reconnect grace window; replace with value tuned on phones.
 const DROP_GRACE_SEC := 5.0
 const END_REASON_PEDDLER_OUT := &"PEDDLER_OUT"
 const END_REASON_TIME_UP := &"TIME_UP"

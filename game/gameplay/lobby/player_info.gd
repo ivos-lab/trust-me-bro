@@ -16,7 +16,7 @@ var is_handing_over := false
 
 static func from_dict(data: Dictionary) -> PlayerInfo:
 	# A packet may carry a number outside the enum; fall back to CONNECTED.
-	var raw_state: int = int(data.get("connection_state", ConnectionState.CONNECTED))
+	var raw_state := int(data.get("connection_state", ConnectionState.CONNECTED))
 	if not raw_state in ConnectionState.values():
 		raw_state = ConnectionState.CONNECTED
 	return PlayerInfo.new(

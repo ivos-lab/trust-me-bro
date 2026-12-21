@@ -120,7 +120,7 @@ func _enter_lobby(state: LobbyState, role: String) -> void:
 	for workstation: Workstation in _get_workstations():
 		workstation.visible = true
 	_set_lobby_buttons_enabled(false)
-	var me := _get_display_name(StringName(NetworkManager.local_player_id))
+	var me := _get_display_name(NetworkManager.local_player_id)
 	_status_label.text = "%s · code %s · %s" % [role, state.lobby_code, me]
 	_code_edit.text = state.lobby_code
 	_set_window_title("%s %s · %s" % [role, state.lobby_code, me])
@@ -131,7 +131,7 @@ func _enter_lobby(state: LobbyState, role: String) -> void:
 func _remember_players(state: LobbyState) -> void:
 	_display_name_by_player_id.clear()
 	for player: PlayerInfo in state.players:
-		_display_name_by_player_id[StringName(player.id)] = player.display_name
+		_display_name_by_player_id[player.id] = player.display_name
 
 
 # --- Workstation signals (logged after WorkstationSync sent the request) ---

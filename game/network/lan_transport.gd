@@ -8,9 +8,11 @@ extends NetworkTransport
 ## Mounted at /root/NetworkManager/Transport so @rpc node paths match across peers.
 ## Delegates Wi-Fi UDP discovery to LanDiscovery; this file owns only ENet + lobby RPCs.
 
+# Fixed ENet UDP port adjacent to DISCOVERY_PORT, outside well-known ranges.
 const ENET_PORT := 42425
 # Headroom above 6 lets extra/late joiners connect long enough to receive a rejection reason.
 const MAX_ENET_PEERS := 16
+# Long enough for a school Wi-Fi handshake, short enough that a wrong code fails quickly.
 const CONNECT_TIMEOUT_SEC := 5.0
 # Gives reliable rejection RPCs time to flush before the host disconnects an unadmitted peer.
 const REJECT_DISCONNECT_SEC := 1.0
@@ -32,7 +34,7 @@ const REJOIN_CONNECT_TIMEOUT_SEC := 1.5
 const ENET_TIMEOUT_LIMIT := 32
 const ENET_TIMEOUT_MIN_MS := 3000
 const ENET_TIMEOUT_MAX_MS := 5000
-# Covers the spread between ENET_TIMEOUT_MIN_MS and ENET_TIMEOUT_MAX_MS on simultaneous drops.
+# TEMP: placeholder spread between ENET_TIMEOUT_MIN_MS and ENET_TIMEOUT_MAX_MS; tune on phones.
 const STEP_DOWN_WINDOW_SEC := 2.5
 const HOST_LEFT_REASON := "Host left the lobby"
 const MATCH_LOST_REASON := "Lost connection to the match"
@@ -111,17 +113,6 @@ func _ready() -> void:
 	multiplayer.server_disconnected.connect(_on_host_disconnected)
 
 
-func _exit_tree() -> void:
-	_cleanup()
-
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_begin_planned_handover(false)
-	elif what == NOTIFICATION_APPLICATION_PAUSED:
-		_begin_planned_handover(true)
-
-
 func _process(delta: float) -> void:
 	_discovery.poll(delta)
 	if _is_ending_match or _is_leaving_match:
@@ -146,6 +137,17 @@ func _process(delta: float) -> void:
 				_fail_join(LobbyRules.MSG_LOBBY_NOT_FOUND)
 		if _is_rejoining:
 			_tick_rejoin(delta)
+
+
+func _exit_tree() -> void:
+	_cleanup()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_begin_planned_handover(false)
+	elif what == NOTIFICATION_APPLICATION_PAUSED:
+		_begin_planned_handover(true)
 
 
 # --- Transport API ---
@@ -907,7 +909,7 @@ func _stop_rejoin() -> void:
 	_role_backup.clear()
 
 
-# Next host opens a new server for the running match under the same lobby code and waits.
+# Next host opens a new ENet host for the running match under the same lobby code and waits.
 func _become_host() -> void:
 	var last_state: LobbyState = _handover_state
 	var roles: Dictionary[StringName, RoleRules.Role] = _role_backup.duplicate()

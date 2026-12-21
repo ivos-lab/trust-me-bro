@@ -1,12 +1,13 @@
 class_name LobbyScreen
 extends Control
 
-## Lobby screen showing the room code, player seats, color picker, and start button.
+## Lobby screen showing the lobby code, player seats, color picker, and start button.
 
 signal leave_requested
 signal start_match_requested
 signal color_selected(color_id: StringName)
 
+# Long enough to notice "Copied!" feedback without leaving the button stuck.
 const COPY_FEEDBACK_SEC := 1.5
 
 var _current_code := ""
