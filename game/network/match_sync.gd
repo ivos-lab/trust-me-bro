@@ -17,7 +17,9 @@ var _seconds_left := 0
 var _is_paused := false
 # Raised on every pause or resume, so a late unreliable update never undoes one.
 var _revision := 0
-
+# Host only: each station's player ids with a wrong verdict there since the last bell.
+# Never sent to a phone, because the announcement must not say who was fooled.
+var fooled_by_workstation: Dictionary[String, Array] = {}
 
 func _ready() -> void:
 	_timer = Timer.new()
@@ -52,6 +54,7 @@ func setup(transport: NetworkTransport) -> void:
 
 ## Every phone. Called when the match starts, before Main reads the time.
 func start_match() -> void:
+	fooled_by_workstation.clear()
 	_is_active = true
 	_is_paused = false
 	_revision = 0
@@ -102,6 +105,16 @@ func pause_timer() -> void:
 ## Host only.
 func resume_timer() -> void:
 	_set_paused(false)
+
+
+## Host only. A wrong verdict calls this. Each player counts once per station.
+func record_fooled_players(player_id: String, workstation_id: String)-> void:
+	if not _is_active or not _is_host():
+		return
+	if not fooled_by_workstation.has(workstation_id):
+		fooled_by_workstation[workstation_id] = []
+	if not fooled_by_workstation[workstation_id].has(player_id):
+		fooled_by_workstation[workstation_id].append(player_id)
 
 
 # --- Phone to host ---
