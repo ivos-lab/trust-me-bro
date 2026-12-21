@@ -20,6 +20,8 @@ var _revision := 0
 # Host only: each station's player ids with a wrong verdict there since the last bell.
 # Never sent to a phone, because the announcement must not say who was fooled.
 var _fooled_by_workstation: Dictionary[String, Array] = {}
+# Host only: what the match clock said when the last meeting ended. INF before the first one.
+var _meeting_ended_at: float = 0.0
 
 
 func _ready() -> void:
@@ -56,6 +58,7 @@ func setup(transport: NetworkTransport) -> void:
 ## Every phone. Called when the match starts, before Main reads the time.
 func start_match() -> void:
 	_fooled_by_workstation.clear()
+	_meeting_ended_at = MatchTimerRules.MATCH_DURATION_SEC
 	_is_active = true
 	_is_paused = false
 	_revision = 0
@@ -98,6 +101,13 @@ func toggle_debug_meeting() -> void:
 		request_debug_meeting_toggle.rpc_id(1)
 
 
+## Every phone. Asks the host to ring the bell; the host decides.
+func call_meeting() -> void:	
+	if not _is_active or not multiplayer.has_multiplayer_peer():
+		return
+	request_call_meeting.rpc_id(1)
+
+
 ## Host only. A meeting calls this.
 func pause_timer() -> void:
 	_set_paused(true)
@@ -127,6 +137,16 @@ func request_debug_meeting_toggle() -> void:
 	if _get_sender_player_id().is_empty():
 		return
 	_set_paused(not _is_paused)
+
+
+# Only ever pauses, so a second ring never ends the meeting.
+@rpc("any_peer", "call_local", "reliable")
+func request_call_meeting() -> void:
+	if not _is_host() or not _is_active:
+		return
+	if _get_sender_player_id().is_empty():
+		return
+	pause_timer()
 
 
 # --- Host to phones ---
@@ -166,6 +186,8 @@ func _set_paused(paused: bool) -> void:
 	if _timer.is_stopped():
 		return
 	_is_paused = paused
+	if not paused:
+		_meeting_ended_at = _seconds_left
 	_timer.paused = paused
 	_revision += 1
 	notify_pause_changed.rpc(_seconds_left, paused, _revision)
