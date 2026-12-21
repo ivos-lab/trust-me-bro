@@ -20,7 +20,7 @@ This folder owns the shared match feed: scheduling post drops on the host, synci
 
 ## Hook Points for Upcoming Features
 
-- **MatchTimer (`IV-78`)**: Once PR #17 merges, connect `MatchSync` pause and resume signals in `game/gameplay/match/match.gd` to `_feed_sync.pause_feed()` and `_feed_sync.resume_feed()`.
+- **MatchTimer (`IV-78`)**: Wired in `game/gameplay/match/match.gd`. `Match.set_match_time(seconds, paused)` calls `_feed_sync.pause_feed()` when paused and `_feed_sync.resume_feed()` when running, while keeping `FeedSync` decoupled from `MatchSync`.
 - **Workstations**: Call `_feed_sync.build_post_options(saved_ids)` and pass the returned `Array[PostOption]` into `Workstation.set_post_options(...)`.
 - **Saved Posts (`IV-85`)**: Pass the local player's saved `Array[StringName]` into `_feed_sync.build_post_options(saved_ids)` so each `PostOption` marks `is_saved` in newest-first order (allowing `Workstation` to sort saved posts first), and add Save controls inside `FeedPostCard`'s hidden `%ActionRow`.
 - **Player Scaling (`IV-84`)**: Pass scaled wave gap bounds to `FeedScheduler.new(posts, rng, wave_gap_min_sec, wave_gap_max_sec)` when configuring the host scheduler.

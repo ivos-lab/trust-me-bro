@@ -253,6 +253,26 @@ func test_match_mounts_feed_sync_and_wires_feed_hud() -> void:
 	assert_str(String(first_card.get_post_id())).is_equal("post_010")
 
 
+func test_match_set_match_time_pauses_and_resumes_feed() -> void:
+	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
+	add_child(match_scene)
+
+	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
+	feed_sync.setup_host(_make_pool(6), _empty_peers)
+	feed_sync.start_feed()
+	assert_int(feed_sync.get_posts_newest_first().size()).is_equal(1)
+
+	match_scene.set_match_time(180, true)
+	feed_sync._process(30.0)
+	feed_sync._process(30.0)
+	assert_int(feed_sync.get_posts_newest_first().size()).is_equal(1)
+
+	match_scene.set_match_time(180, false)
+	for _step: int in range(60):
+		feed_sync._process(2.0)
+	assert_int(feed_sync.get_posts_newest_first().size()).is_equal(6)
+
+
 func _empty_peers() -> Array[int]:
 	return []
 

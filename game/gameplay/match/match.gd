@@ -40,7 +40,6 @@ func _ready() -> void:
 	_feed_sync.post_landed.connect(_feed_hud.add_post)
 	_feed_sync.feed_reset.connect(_on_feed_reset)
 	_feed_hud.set_posts(_feed_sync.get_posts_newest_first())
-	# TEMP: host feed runs without pause wiring; connect MatchSync pause/resume to _feed_sync.
 	_refresh_debug_roster()
 	_spawn_match_players()
 	if _should_show_role_reveal:
@@ -73,9 +72,13 @@ func setup(state: MatchState) -> void:
 		_start_host_feed_if_needed()
 
 
-# Display only: the parent passes in the clock, and a meeting shows "Paused".
+# Updates the match clock display and pauses or resumes host feed drops with the match.
 func set_match_time(seconds: int, paused: bool) -> void:
 	_match_timer_label.set_time(seconds, paused)
+	if paused:
+		_feed_sync.pause_feed()
+	else:
+		_feed_sync.resume_feed()
 
 
 func refresh_roster() -> void:
