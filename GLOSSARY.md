@@ -143,7 +143,7 @@ A player's final judgment on a carried **post**: **Share**, **Report**, or **Und
 _Avoid_: stamp, answer
 
 **Tear** (or **tear down**):
-Removing a displayed **record** for a **post** with no **verdict** yet before submitting one. Each player has 2 tears per **match**, receives an immediate private outcome, and removes the record for everyone viewing it. Tearing a **fake record** unlocks genuine records again, prevents the **Peddler** from replanting a fake record for that same post, refunds the tear, and awards a place-only **trace card**. When the **Peddler** tears their own fake record, they still get the place-only trace card (a self-report bluff), but the tear is spent with no refund and that post's fake slot is used up with no replanting; tearing a genuine record spends 1 tear and restores it after the next **meeting** ends. When tearing at the workstation the player is currently standing at, the cleared slot offers **Check again** alongside **Close** and verdict controls. Players cannot tear records from the **notebook**.
+Removing a displayed **record** for a **post** with no **verdict** yet before submitting one. Each player has 2 tears per **match**, receives an immediate private outcome, and removes the record for everyone viewing it. Tearing a **fake record** unlocks genuine records again for that post (other compromised posts at that workstation stay fake until torn), refunds the tear, and awards a place-only **trace card**, and the **Peddler** can replant a fake record for the same post after a tear. When the **Peddler** tears their own fake record, they still get the place-only trace card (a self-report bluff), but the tear is spent with no refund. Tearing a genuine record spends 1 tear and restores it after the next **meeting** ends, or after 30 seconds if no meeting is called. When tearing at the workstation the player is currently standing at, the cleared slot offers **Check again** alongside **Close** and verdict controls. Players cannot tear records from the **notebook**.
 _Avoid_: rip, delete, sealed tear card, stub, visitor strip
 
 **Notebook**:
@@ -161,11 +161,11 @@ The **Peddler**'s move at a **Pisonet** that adds a **fake post** to the **feed*
 _Avoid_: plant a fake
 
 **Fake record**:
-A false **record** the **Peddler** plants at a **workstation** for a **post**, replacing the genuine record there until it is **torn**. At most one workstation can be compromised per post at a time, and players spot it through that workstation's one consistent fake clue.
+A false **record** the **Peddler** plants at a **workstation**, replacing genuine records for eligible posts checked at that workstation until each post's fake record is **torn**. At most one workstation is compromised at a time, so checking another workstation still shows genuine records. Players spot a fake record through that workstation's one consistent fake clue.
 _Avoid_: look-alike, planted fake, spoof, decoy, fake source, fake reference
 
 **Plant a fake record**:
-The **Peddler**'s move at an eligible **workstation** to place a **fake record** for a **post**. It is blocked everywhere during a **brownout**, and the Peddler cannot replant a fake record for the same post after a **tear**.
+The **Peddler**'s move at an eligible **workstation** to compromise it with **fake records** across its eligible posts. At most one workstation is compromised at a time, planting is blocked everywhere during a **brownout**, and the Peddler can replant a fake record for the same post after a **tear**.
 _Avoid_: interfere, sabotage, hack
 
 **Brownout**:
