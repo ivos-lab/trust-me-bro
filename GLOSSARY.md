@@ -143,7 +143,7 @@ A player's final judgment on a carried **post**: **Share**, **Report**, or **Und
 _Avoid_: stamp, answer
 
 **Tear** (or **tear down**):
-Removing a displayed **record** for a **post** with no **verdict** yet before submitting one. Each player has 2 tears per **match**, receives an immediate private outcome, and removes the record for everyone viewing it. Tearing a **fake record** unlocks genuine records again, prevents the **Peddler** from replanting a fake record for that same post, refunds the tear, and awards a place-only **trace card** (unless the Peddler tore their own fake record); tearing a genuine record spends 1 tear and restores it after the next **meeting** ends. When tearing at the workstation the player is currently standing at, the cleared slot offers **Check again** alongside **Close** and verdict controls. Players cannot tear records from the **notebook**.
+Removing a displayed **record** for a **post** with no **verdict** yet before submitting one. Each player has 2 tears per **match**, receives an immediate private outcome, and removes the record for everyone viewing it. Tearing a **fake record** unlocks genuine records again, prevents the **Peddler** from replanting a fake record for that same post, refunds the tear, and awards a place-only **trace card**. When the **Peddler** tears their own fake record, they still get the place-only trace card (a self-report bluff), but the tear is spent with no refund and that post's fake slot is used up with no replanting; tearing a genuine record spends 1 tear and restores it after the next **meeting** ends. When tearing at the workstation the player is currently standing at, the cleared slot offers **Check again** alongside **Close** and verdict controls. Players cannot tear records from the **notebook**.
 _Avoid_: rip, delete, sealed tear card, stub, visitor strip
 
 **Notebook**:
@@ -183,7 +183,7 @@ An **evidence card** earned on a correct **Share** or **Report** **verdict**. It
 _Avoid_: result card
 
 **Trace card**:
-A purple **evidence card** earned when **tearing** a **fake record** (unless the **Peddler** tore their own fake record). It shows only the **workstation** where the fake record was torn, never a player name.
+A purple **evidence card** earned when **tearing** a **fake record**, including when the **Peddler** tears their own fake record (a self-report bluff). It shows only the **workstation** where the fake record was torn, never a player name.
 _Avoid_: sealed tear card, log card, stub, visitor strip
 
 **Meeting**:
