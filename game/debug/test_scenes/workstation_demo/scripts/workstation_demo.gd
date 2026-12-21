@@ -30,7 +30,7 @@ func _ready() -> void:
 	_state = WorkstationState.new(checks, _posts)
 
 	_sync = WorkstationSync.new()
-	_sync.name = "WorkstationSync"
+	_sync.name = &"WorkstationSync"
 	add_child(_sync)
 	_sync.setup_host(_state, _get_match_time, _find_player_id)
 	# The sync connects first, so these logs run after the host has answered.
@@ -42,34 +42,32 @@ func _ready() -> void:
 	_give_post_options()
 
 	_refresh_debug_info()
-	_debug_panel.append_log("PostOption", "%d posts on offer, first %d saved" % [
-		_posts.size(), SAVED_POST_COUNT
-	])
-
-
-func _on_check_requested(p_workstation_id: StringName, p_post_id: StringName) -> void:
 	_debug_panel.append_log(
-		"Workstation", 'signal check_requested(&"%s", &"%s")' % [p_workstation_id, p_post_id]
+		"PostOption", "%d posts on offer, first %d saved" % [_posts.size(), SAVED_POST_COUNT]
+	)
+
+
+func _on_check_requested(workstation_id: StringName, post_id: StringName) -> void:
+	_debug_panel.append_log(
+		"Workstation", 'signal check_requested(&"%s", &"%s")' % [workstation_id, post_id]
 	)
 	_log_sync("request_check")
 
 
-func _on_activity_finished(p_workstation_id: StringName) -> void:
-	_debug_panel.append_log(
-		"Workstation", 'signal activity_finished(&"%s")' % p_workstation_id
-	)
+func _on_activity_finished(workstation_id: StringName) -> void:
+	_debug_panel.append_log("Workstation", 'signal activity_finished(&"%s")' % workstation_id)
 	_log_sync("request_complete")
 
 
-func _on_check_cancelled(p_workstation_id: StringName) -> void:
-	_debug_panel.append_log(
-		"Workstation", 'signal check_cancelled(&"%s")' % p_workstation_id
-	)
+func _on_check_cancelled(workstation_id: StringName) -> void:
+	_debug_panel.append_log("Workstation", 'signal check_cancelled(&"%s")' % workstation_id)
 	_log_sync("request_cancel")
 
 
 func _load_sample_posts() -> Array[PostResource]:
-	var situation := (load(SITUATION_PATH) as SituationResource).duplicate(true) as SituationResource
+	var situation := (
+		(load(SITUATION_PATH) as SituationResource).duplicate(true) as SituationResource
+	)
 	var picked: Array[PostResource] = []
 	var wanted_factualities: Array[PostResource.Factuality] = [
 		PostResource.Factuality.TRUE,
@@ -96,17 +94,19 @@ func _refresh_debug_info() -> void:
 
 
 ## Logs the host's state after WorkstationSync handled a request.
-func _log_sync(p_rpc_name: String) -> void:
+func _log_sync(rpc_name: String) -> void:
 	var active_post := _state.get_post_id_checked_by(PLAYER_ID)
-	var active_text := "none" if active_post == &"" else "%s @ %s" % [
-		active_post, _state.get_workstation_id_used_by(PLAYER_ID)
-	]
-	_debug_panel.append_log("WorkstationSync", "%s -> active check: %s" % [p_rpc_name, active_text])
+	var active_text := (
+		"none"
+		if active_post == &""
+		else "%s @ %s" % [active_post, _state.get_workstation_id_used_by(PLAYER_ID)]
+	)
+	_debug_panel.append_log("WorkstationSync", "%s -> active check: %s" % [rpc_name, active_text])
 	_refresh_debug_info()
 
 
 ## Stands in for NetworkManager: on this single device, every request comes from PLAYER_ID.
-func _find_player_id(_p_peer_id: int) -> StringName:
+func _find_player_id(_peer_id: int) -> StringName:
 	return PLAYER_ID
 
 
@@ -127,12 +127,12 @@ func _give_post_options() -> void:
 		workstation.set_post_options(options)
 
 
-## One line per post for the debug panel. Factuality is shown only when p_show_factuality.
-func _describe_posts(p_show_factuality: bool) -> String:
+## One line per post for the debug panel. Factuality is shown only when show_factuality.
+func _describe_posts(show_factuality: bool) -> String:
 	var lines: Array[String] = ["Posts on offer (first %d saved):" % SAVED_POST_COUNT]
 	for post: PostResource in _posts:
 		var line := '  %s · %s: "%s"' % [post.id, post.source, post.text]
-		if p_show_factuality:
+		if show_factuality:
 			line += " · %s" % PostResource.Factuality.keys()[post.factuality]
 		lines.append(line)
 	return "\n".join(lines)

@@ -1,52 +1,58 @@
+# gdlint: disable=max-public-methods,max-file-lines
+# 9 NetworkTransport overrides + 14 public @rpc handlers exceed gdlint's 20-method cap; ENet and
+# handover stay together in one node until split after real-phone testing.
 class_name LanTransport
 extends NetworkTransport
 
-# LAN P2P transport over ENet (host phone acts as Peer 1 authority).
-# Mounted at /root/NetworkManager/Transport so @rpc node paths match across peers.
-# Delegates Wi-Fi UDP discovery to LanDiscovery; this file owns only ENet + lobby RPCs.
+## LAN P2P transport over ENet (host phone acts as Peer 1 authority).
+## Mounted at /root/NetworkManager/Transport so @rpc node paths match across peers.
+## Delegates Wi-Fi UDP discovery to LanDiscovery; this file owns only ENet + lobby RPCs.
 
-const ENET_PORT: int = 42425
-# Headroom above 6 lets extra/late joiners connect long enough to receive a specific rejection reason.
-const MAX_ENET_PEERS: int = 16
-const CONNECT_TIMEOUT_SEC: float = 5.0
+# Fixed ENet UDP port adjacent to DISCOVERY_PORT, outside well-known ranges.
+const ENET_PORT := 42425
+# Headroom above 6 lets extra/late joiners connect long enough to receive a rejection reason.
+const MAX_ENET_PEERS := 16
+# Long enough for a school Wi-Fi handshake, short enough that a wrong code fails quickly.
+const CONNECT_TIMEOUT_SEC := 5.0
 # Gives reliable rejection RPCs time to flush before the host disconnects an unadmitted peer.
-const REJECT_DISCONNECT_SEC: float = 1.0
-# Keeps the host peer open briefly after match end so reliable notify_match_ended RPCs reach clients instead of triggering handover.
+const REJECT_DISCONNECT_SEC := 1.0
+# Keeps the host peer open briefly after match end so notify_match_ended reaches clients instead
+# of triggering handover.
 const MATCH_END_FLUSH_SEC := 3.0
-# Keeps a departing host peer open briefly so reliable notify_handover reaches clients before close().
+# Keeps a departing host peer open briefly so notify_handover reaches clients before close().
 const HANDOVER_FLUSH_SEC := 0.06
-# Fallback cap for intentional match leave: covers 1-2 ENet reliable retransmits on noisy Wi-Fi while staying well under DROP_GRACE_SEC.
+# Fallback cap for intentional leave: covers 1-2 ENet retransmits while staying below grace time.
 const LEAVE_FLUSH_SEC := 1.5
-# Allows a localhost or busy-socket handover host to retry binding ENET_PORT briefly while the old host closes.
+# Allows a localhost or busy-socket handover host to retry binding while the old host closes.
 const HOST_BIND_RETRY_SEC := 0.5
 const HOST_BIND_RETRY_INTERVAL_SEC := 0.03
-# Spaces the attempts so a phone that returns before the host notices its drop (seat still Connected) is refused once and accepted on a later try.
+# Spaces retries so a phone returning before its drop is noticed is accepted on a later try.
 const REJOIN_RETRY_SEC := 1.0
-# A rejoin attempt that gets no answer gives up fast, so one dead host cannot use up the whole grace window.
+# A rejoin attempt with no answer gives up fast so one dead host cannot spend the whole window.
 const REJOIN_CONNECT_TIMEOUT_SEC := 1.5
-# TEMP: first-guess ENet timeouts (ENet's defaults wait 5 s to 30 s before dropping a silent peer); replace with values tuned on real phones.
+# TEMP: first-guess ENet timeouts (defaults wait 5-30 s); replace with values tuned on phones.
 const ENET_TIMEOUT_LIMIT := 32
 const ENET_TIMEOUT_MIN_MS := 3000
 const ENET_TIMEOUT_MAX_MS := 5000
-# Covers the spread between ENET_TIMEOUT_MIN_MS and ENET_TIMEOUT_MAX_MS when every client drops together; placeholder to tune on phones.
+# TEMP: placeholder spread between ENET_TIMEOUT_MIN_MS and ENET_TIMEOUT_MAX_MS; tune on phones.
 const STEP_DOWN_WINDOW_SEC := 2.5
-const HOST_LEFT_REASON: String = "Host left the lobby"
+const HOST_LEFT_REASON := "Host left the lobby"
 const MATCH_LOST_REASON := "Lost connection to the match"
-const HOST_START_FAILED_MSG: String = "Couldn't open the lobby. Please try again."
+const HOST_START_FAILED_MSG := "Couldn't open the lobby. Please try again."
 
-# using this topic until host can choose a topic
-const DEFAULT_TOPIC: StringName = &"virus"
+# TEMP: fixed default topic; replace once the host can choose a topic.
+const DEFAULT_TOPIC := &"virus"
 
-var _discovery: LanDiscovery = LanDiscovery.new()
+var _discovery := LanDiscovery.new()
 var _peer: ENetMultiplayerPeer = null
 var _state: LobbyState = null
 var _local_id := &""
-var _pending_code: String = ""
-var _pending_name: String = ""
-var _is_host: bool = false
-var _is_joined: bool = false
-var _is_connecting: bool = false
-var _connect_elapsed: float = 0.0
+var _pending_code := ""
+var _pending_name := ""
+var _is_host := false
+var _is_joined := false
+var _is_connecting := false
+var _connect_elapsed := 0.0
 # Client side: what a phone needs to reclaim its seat. _cleanup() must not clear these,
 # because every retry runs _cleanup() through _start_join().
 var _rejoin_code := ""
@@ -55,42 +61,42 @@ var _is_rejoining := false
 var _rejoin_retry_left := 0.0
 # Counts the whole rejoin window; LobbyRules.DROP_GRACE_SEC after the drop, the phone gives up.
 var _rejoin_elapsed := 0.0
-# Client side, for a host handover: the last state this phone synced, and whether it is next in line to host.
+# Client side, for host handover: last synced state and whether this phone is next in line.
 var _handover_state: LobbyState = null
 var _is_handover_candidate := false
 # Client side: non-empty when the host announced a planned handover to this player ID.
 var _planned_handover_host_id := &""
-# Client side: the secret role table. Only the phone next in line to host holds it, and it is never shown.
+# Client side: secret role table held only by the next-in-line host and never shown.
 var _role_backup: Dictionary[StringName, RoleRules.Role] = {}
 # Maps admitted ENet peer IDs -> player IDs so broadcasts never reach unadmitted peers.
 var _peer_to_player: Dictionary[int, StringName] = {}
 var _reject_timers: Dictionary[int, float] = {}
-# Host side: seconds left before a Reconnecting seat becomes Out. Keyed by player ID because peer IDs change on reconnect.
+# Host side: seconds left before a Reconnecting seat becomes Out (keyed by player ID).
 var _drop_timers: Dictionary[StringName, float] = {}
-# Host side: timestamps (seconds) of recent client drops, to tell simultaneous drops apart from a single last client dropping.
+# Host side: timestamps (seconds) of recent client drops, to detect simultaneous drops.
 var _recent_drop_times: Array[float] = []
 # Host side: the player who currently holds the role table backup.
 var _backup_holder := &""
 # Host-only secret role map; never serialized into LobbyState or broadcast to peers.
 var _match_roles: Dictionary[StringName, RoleRules.Role] = {}
-# Host-only: holds the factuality so it won't be sent to other players
+# Host-only: holds the factuality so it won't be sent to other players.
 var _situation: SituationResource = null
-# Holds the peer open briefly after match end or intentional match leave until peers disconnect or the flush cap runs out.
+# Keeps the peer open briefly after match end or intentional leave until peers disconnect.
 var _is_ending_match := false
 var _is_leaving_match := false
 var _close_flush_left := 0.0
-# Host side: holds the peer open briefly during planned handover until clients disconnect or HANDOVER_FLUSH_SEC runs out.
+# Host side: keeps the peer open briefly during planned handover until clients disconnect.
 var _is_closing_for_handover := false
 var _handover_close_left := 0.0
 var _handover_close_rejoin := false
 var _handover_rejoin_code := ""
 var _handover_rejoin_name := ""
-# Next-host side: retries ENET_PORT bind briefly if the departing host has not released the port yet.
+# Next-host side: retries ENET_PORT bind briefly if the departing host still holds the port.
 var _pending_host_state: LobbyState = null
 var _pending_host_roles: Dictionary[StringName, RoleRules.Role] = {}
 var _host_bind_retry_left := 0.0
 var _host_bind_attempt_cooldown := 0.0
-# Host side after handover: stays true until at least one Reconnecting player rejoins this new host.
+# Host side after handover: stays true until at least one Reconnecting player rejoins.
 var _is_waiting_for_first_rejoin := false
 # Host side after handover: an end_match() reason held until the first phone rejoins.
 var _pending_end_reason := &""
@@ -105,17 +111,6 @@ func _ready() -> void:
 	multiplayer.connected_to_server.connect(_on_connected_to_host)
 	multiplayer.connection_failed.connect(_on_connection_failed)
 	multiplayer.server_disconnected.connect(_on_host_disconnected)
-
-
-func _exit_tree() -> void:
-	_cleanup()
-
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_begin_planned_handover(false)
-	elif what == NOTIFICATION_APPLICATION_PAUSED:
-		_begin_planned_handover(true)
 
 
 func _process(delta: float) -> void:
@@ -135,14 +130,28 @@ func _process(delta: float) -> void:
 			return
 		if _is_connecting and _peer != null:
 			_connect_elapsed += delta
-			var connect_limit: float = REJOIN_CONNECT_TIMEOUT_SEC if _is_rejoining else CONNECT_TIMEOUT_SEC
+			var connect_limit: float = (
+				REJOIN_CONNECT_TIMEOUT_SEC if _is_rejoining else CONNECT_TIMEOUT_SEC
+			)
 			if _connect_elapsed >= connect_limit:
 				_fail_join(LobbyRules.MSG_LOBBY_NOT_FOUND)
 		if _is_rejoining:
 			_tick_rejoin(delta)
 
 
+func _exit_tree() -> void:
+	_cleanup()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_begin_planned_handover(false)
+	elif what == NOTIFICATION_APPLICATION_PAUSED:
+		_begin_planned_handover(true)
+
+
 # --- Transport API ---
+
 
 func create_lobby(local_player_id: StringName, display_name: String) -> void:
 	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
@@ -184,7 +193,7 @@ func select_color(color_id: StringName) -> void:
 	if _is_host:
 		_apply_color_change(_local_id, color_id)
 	elif _is_joined and _peer != null:
-		request_color_change.rpc_id(1, String(color_id))
+		request_color_change.rpc_id(1, color_id)
 
 
 func send_character_position(position: Vector2) -> void:
@@ -268,15 +277,188 @@ func get_player_id(peer_id: int) -> StringName:
 	return _peer_to_player.get(peer_id, &"")
 
 
-# TEMP: debug-only drop simulation, since a real drop comes from the network; remove with NetworkManager.debug_drop_connection.
+# TEMP: debug-only drop simulation; remove with NetworkManager.debug_drop_connection.
 func debug_drop_connection() -> void:
 	if _peer != null and not _is_host:
 		_peer.disconnect_peer(1)
 
 
+# --- Client to host RPCs ---
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_join(submitted_code: String, player_id: StringName, display_name: String) -> void:
+	if not _is_host_accepting_rpcs():
+		return
+	var sender: int = multiplayer.get_remote_sender_id()
+	if sender <= 0 or _peer_to_player.has(sender) or _reject_timers.has(sender):
+		return
+
+	if _state.status == LobbyState.Status.LOBBY:
+		var add_check: LobbyRules.ValidationResult = LobbyRules.add_player(
+			_state, submitted_code, player_id, display_name
+		)
+		if not add_check.ok:
+			_reject_peer(sender, add_check.message)
+			return
+		_peer_to_player[sender] = StringName(add_check.value)
+	elif _state.status == LobbyState.Status.IN_MATCH:
+		var rejoin_check: LobbyRules.ValidationResult = LobbyRules.rejoin_player(
+			_state, submitted_code, player_id
+		)
+		if not rejoin_check.ok:
+			_reject_peer(sender, rejoin_check.message)
+			return
+		_peer_to_player[sender] = StringName(rejoin_check.value)
+		_drop_timers.erase(StringName(rejoin_check.value))
+		_is_waiting_for_first_rejoin = false
+
+	accept_join.rpc_id(sender, _state.to_dict())
+	_sync_role_backup()
+	_broadcast_state(sender)
+	lobby_updated.emit(_state.duplicate_state())
+	_end_match_held_for_rejoin()
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_color_change(color_id: StringName) -> void:
+	if not _is_host_accepting_rpcs():
+		return
+	var sender := _get_admitted_sender()
+	if sender <= 0:
+		return
+	_apply_color_change(_peer_to_player[sender], color_id)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_leave_match() -> void:
+	if not _is_host_accepting_rpcs() or _state.status != LobbyState.Status.IN_MATCH:
+		return
+	var sender := _get_admitted_sender()
+	if sender <= 0:
+		return
+
+	var player_id: StringName = _peer_to_player[sender]
+	_peer_to_player.erase(sender)
+	_drop_timers.erase(player_id)
+	if _peer != null and multiplayer.get_peers().has(sender):
+		_peer.disconnect_peer(sender, false)
+	if not LobbyRules.leave_player(_state, player_id):
+		return
+
+	_broadcast_seat_out()
+
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func request_character_move(position: Vector2) -> void:
+	if not _is_host_accepting_rpcs() or _state.status != LobbyState.Status.IN_MATCH:
+		return
+	var sender := _get_admitted_sender()
+	if sender <= 0 or not position.is_finite():
+		return
+	_apply_character_movement(_peer_to_player[sender], position)
+
+
+# --- Host to client RPCs ---
+
+@rpc("authority", "call_remote", "reliable")
+func accept_join(state_dict: Dictionary) -> void:
+	if _is_host or not _is_connecting:
+		return
+	_is_connecting = false
+	_is_joined = true
+	_is_rejoining = false
+	_rejoin_code = _pending_code
+	_rejoin_name = _pending_name
+	_rejoin_elapsed = 0.0
+	_handover_state = null
+	_is_handover_candidate = false
+	_planned_handover_host_id = &""
+	# The host re-sends the role table right after this if this phone is still next in line.
+	_role_backup.clear()
+	_state = LobbyState.from_dict(state_dict)
+	lobby_joined.emit(_state.duplicate_state())
+
+
+@rpc("authority", "call_remote", "reliable")
+func reject_join(message: String) -> void:
+	if not _is_host:
+		_fail_join(message)
+
+
+@rpc("authority", "call_remote", "reliable")
+func sync_lobby_state(state_dict: Dictionary) -> void:
+	if not _is_host and _is_joined:
+		_state = LobbyState.from_dict(state_dict)
+		lobby_updated.emit(_state.duplicate_state())
+
+
+@rpc("authority", "call_remote", "unreliable_ordered")
+func sync_character_position(player_id: StringName, position: Vector2) -> void:
+	if not _is_host and _is_joined:
+		character_moved.emit(player_id, position)
+
+
+@rpc("authority", "call_remote", "reliable")
+func notify_match_started(state_dict: Dictionary, assigned_role: int) -> void:
+	if not _is_host and _is_joined and RoleRules.is_valid_assigned_role(assigned_role):
+		_state = LobbyState.from_dict(state_dict)
+		match_started.emit(_state.duplicate_state(), assigned_role as RoleRules.Role)
+
+
+@rpc("authority", "call_remote", "reliable")
+func notify_match_ended(reason: StringName) -> void:
+	if not _is_host and _is_joined:
+		_stop_rejoin()
+		_cleanup()
+		match_ended.emit(reason)
+
+
+# Holds the role table in memory only; nothing shows it.
+@rpc("authority", "call_remote", "reliable")
+func sync_role_backup(serialized_roles: Dictionary) -> void:
+	if _is_host or not _is_joined:
+		return
+	_role_backup.clear()
+	for raw_id: Variant in serialized_roles.keys():
+		var role := int(serialized_roles[raw_id])
+		if RoleRules.is_valid_assigned_role(role):
+			_role_backup[StringName(str(raw_id))] = role as RoleRules.Role
+
+
+@rpc("authority", "call_remote", "reliable")
+func notify_role_backup_discarded() -> void:
+	if not _is_host:
+		_role_backup.clear()
+
+
+@rpc("authority", "call_remote", "reliable")
+func notify_lobby_closed(reason: String) -> void:
+	if not _is_host and _is_joined:
+		_stop_rejoin()
+		_cleanup()
+		lobby_closed.emit(reason)
+
+
+# Planned handover from the departing host; never carries roles.
+@rpc("authority", "call_remote", "reliable")
+func notify_handover(next_host_id: StringName) -> void:
+	if _is_host or not _is_joined or _state == null or _state.status != LobbyState.Status.IN_MATCH:
+		return
+	if (
+		next_host_id == _local_id
+		and LobbyRules.pick_next_host(_state) == _local_id
+		and not _role_backup.is_empty()
+	):
+		_handover_state = _state
+		_become_host()
+		return
+	_planned_handover_host_id = next_host_id
+
+
 # --- Host (Peer 1) ---
 
-# Gives both ends the same short ENet timeouts, so a dead phone is noticed in seconds, not tens of seconds.
+
+# Gives both ends the same short ENet timeouts so a dead phone is noticed in seconds.
 func _on_peer_connected(peer_id: int) -> void:
 	if _peer == null or multiplayer.multiplayer_peer != _peer:
 		return
@@ -287,10 +469,12 @@ func _on_peer_connected(peer_id: int) -> void:
 
 func _on_peer_disconnected(peer_id: int) -> void:
 	_reject_timers.erase(peer_id)
-	if _peer == null or \
-		multiplayer.multiplayer_peer != _peer or \
-		not _is_host or \
-		not _peer_to_player.has(peer_id):
+	if (
+		_peer == null
+		or multiplayer.multiplayer_peer != _peer
+		or not _is_host
+		or not _peer_to_player.has(peer_id)
+	):
 		return
 
 	var player_id: StringName = _peer_to_player[peer_id]
@@ -307,7 +491,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 		_drop_timers[player_id] = LobbyRules.DROP_GRACE_SEC
 		recent_drop_count = _record_client_drop()
 
-	# Nobody is left to tell, and multiple clients dropping together means the host's own network is the likely cause.
+	# Nobody is left to tell, and simultaneous drops point to the host's own network.
 	if LobbyRules.should_step_down(_state, recent_drop_count):
 		# Stop answering the lobby code now, so no phone is sent to a host that is about to close.
 		_discovery.stop()
@@ -332,7 +516,14 @@ func _record_client_drop() -> int:
 
 # Announces an intentional host exit to admitted clients so the next host takes over immediately.
 func _begin_planned_handover(rejoin_after: bool) -> bool:
-	if not _is_host or _peer == null or _is_ending_match or _is_closing_for_handover or _state == null or _state.status != LobbyState.Status.IN_MATCH:
+	if (
+		not _is_host
+		or _peer == null
+		or _is_ending_match
+		or _is_closing_for_handover
+		or _state == null
+		or _state.status != LobbyState.Status.IN_MATCH
+	):
 		return false
 	var next_host_id: StringName = LobbyRules.pick_next_host(_state)
 	if next_host_id.is_empty():
@@ -380,9 +571,9 @@ func _finish_handover_close() -> void:
 		_start_rejoin()
 
 
-# The host lost every client at once, so it gives up hosting for good: the next host takes over under the same
-# lobby code, and this phone comes back through the normal rejoin as a Reconnecting seat. Deferred, because it
-# closes the peer that is still emitting the disconnect.
+# The host lost every client at once, so it steps down: the next host takes over under the same
+# lobby code and this phone rejoins as a Reconnecting seat. Deferred because it closes the peer
+# that is still emitting the disconnect.
 func _step_down() -> void:
 	if not _is_host or _state == null or not LobbyRules.is_host_alone(_state):
 		return
@@ -456,7 +647,7 @@ func _tick_drop_timers(delta: float) -> void:
 func _expire_seat(player_id: StringName) -> void:
 	if _is_ending_match or _state == null or not LobbyRules.expire_drop(_state, player_id):
 		return
-	# Before anyone has rejoined a handover host, do not judge match outcome (a disconnected phone could fake a Peddler-out win).
+	# Before anyone rejoins a handover host, do not judge match outcome (prevents false wins).
 	if _is_waiting_for_first_rejoin:
 		if not _has_reconnecting_seat():
 			_cleanup()
@@ -528,7 +719,7 @@ func _leave_match_as_host() -> void:
 	for peer_id: int in client_peers:
 		var packet_peer: ENetPacketPeer = _peer.get_peer(peer_id)
 		if packet_peer != null:
-			# Disconnect after ENet delivers the queued state update so clients see the host as Out before handover.
+			# Disconnect after ENet flushes the state update so clients see the host as Out.
 			packet_peer.peer_disconnect_later()
 	_flush_peer()
 	_is_leaving_match = true
@@ -542,7 +733,7 @@ func _find_peer_of(player_id: StringName) -> int:
 	return -1
 
 
-# Keeps exactly one phone, the next host, holding the secret role table so a handover can keep judging the match.
+# Keeps exactly one phone (the next host) holding the secret role table for handover.
 func _sync_role_backup() -> void:
 	if not _is_host or _state == null or _match_roles.is_empty():
 		return
@@ -552,7 +743,7 @@ func _sync_role_backup() -> void:
 
 	var old_peer: int = _find_peer_of(_backup_holder)
 	if old_peer > 0:
-		discard_role_backup.rpc_id(old_peer)
+		notify_role_backup_discarded.rpc_id(old_peer)
 	_backup_holder = &""
 
 	var next_peer: int = _find_peer_of(next_host)
@@ -561,88 +752,26 @@ func _sync_role_backup() -> void:
 	var serialized := {}
 	for player_id: StringName in _match_roles.keys():
 		serialized[String(player_id)] = int(_match_roles[player_id])
-	receive_role_backup.rpc_id(next_peer, serialized)
+	sync_role_backup.rpc_id(next_peer, serialized)
 	_backup_holder = next_host
 
 
-@rpc("any_peer", "call_remote", "reliable")
-func request_join(submitted_code: String, player_id: StringName, display_name: String) -> void:
-	if not _is_host or _is_ending_match or _is_closing_for_handover or _is_leaving_match or _state == null or not multiplayer.is_server():
-		return
-	var sender: int = multiplayer.get_remote_sender_id()
-	if sender <= 0 or _peer_to_player.has(sender) or _reject_timers.has(sender):
-		return
-
-	# Then save the person's peer id to their player id mapping.
-	# If in the lobby, store the player ID as the peer ID.
-	if _state.status == LobbyState.Status.LOBBY:
-		# Do a validation on the requesting player's join request.
-		var add_check: LobbyRules.ValidationResult = LobbyRules.add_player(_state, submitted_code, player_id, display_name)
-		if not add_check.ok:
-			_reject_peer(sender, add_check.message)
-			return
-		_peer_to_player[sender] = StringName(add_check.value)
-
-	# If the game is in progress, validate the player's rejoin request, and then add them back to the game.
-	elif _state.status == LobbyState.Status.IN_MATCH:
-		var rejoin_check: LobbyRules.ValidationResult = LobbyRules.rejoin_player(_state, submitted_code, player_id)
-		if not rejoin_check.ok:
-			_reject_peer(sender, rejoin_check.message)
-			return
-		_peer_to_player[sender] = StringName(rejoin_check.value)
-		_drop_timers.erase(StringName(rejoin_check.value))
-		_is_waiting_for_first_rejoin = false
-
-	accept_join.rpc_id(sender, _state.to_dict())
-	_sync_role_backup()
-	_broadcast_state(sender)
-	lobby_updated.emit(_state.duplicate_state())
-	_end_match_held_for_rejoin()
+func _is_host_accepting_rpcs() -> bool:
+	return (
+		_is_host
+		and not _is_ending_match
+		and not _is_closing_for_handover
+		and not _is_leaving_match
+		and _state != null
+		and multiplayer.is_server()
+	)
 
 
-@rpc("any_peer", "call_remote", "reliable")
-func request_color_change(color_id_str: String) -> void:
-	if not _is_host or _is_ending_match or _is_closing_for_handover or _is_leaving_match or _state == null or not multiplayer.is_server():
-		return
+func _get_admitted_sender() -> int:
 	var sender: int = multiplayer.get_remote_sender_id()
 	if sender <= 0 or not _peer_to_player.has(sender):
-		return
-	_apply_color_change(_peer_to_player[sender], StringName(color_id_str))
-
-
-@rpc("any_peer", "call_remote", "reliable")
-func request_leave_match() -> void:
-	if not _is_host or _is_ending_match or _is_closing_for_handover or _is_leaving_match or _state == null or not multiplayer.is_server():
-		return
-	if _state.status != LobbyState.Status.IN_MATCH:
-		return
-	var sender: int = multiplayer.get_remote_sender_id()
-	if sender <= 0 or not _peer_to_player.has(sender):
-		return
-
-	var player_id: StringName = _peer_to_player[sender]
-	_peer_to_player.erase(sender)
-	_drop_timers.erase(player_id)
-	if _peer != null and multiplayer.get_peers().has(sender):
-		_peer.disconnect_peer(sender, false)
-	if not LobbyRules.leave_player(_state, player_id):
-		return
-
-	_broadcast_seat_out()
-
-
-@rpc("any_peer", "call_remote", "unreliable_ordered")
-func request_character_move(position: Vector2) -> void:
-	if not _is_host or _is_ending_match or _is_closing_for_handover or _state == null or not multiplayer.is_server():
-		return
-	var sender: int = multiplayer.get_remote_sender_id()
-	if sender <= 0 or not _peer_to_player.has(sender):
-		return
-	if _state.status != LobbyState.Status.IN_MATCH:
-		return
-	if not position.is_finite():
-		return
-	_apply_character_movement(_peer_to_player[sender], position)
+		return 0
+	return sender
 
 
 func _apply_color_change(player_id: StringName, color_id: StringName) -> void:
@@ -651,14 +780,16 @@ func _apply_color_change(player_id: StringName, color_id: StringName) -> void:
 	var player: PlayerInfo = _state.find_player(player_id)
 	if player == null or player.color_id == color_id:
 		return
-	var change_check: LobbyRules.ValidationResult = LobbyRules.change_player_color(_state, player_id, color_id)
+	var change_check: LobbyRules.ValidationResult = LobbyRules.change_player_color(
+		_state, player_id, color_id
+	)
 	if not change_check.ok:
 		return
 	_broadcast_state()
 	lobby_updated.emit(_state.duplicate_state())
 
 
-func _apply_character_movement(player_id: String, position: Vector2) -> void:
+func _apply_character_movement(player_id: StringName, position: Vector2) -> void:
 	if _state == null:
 		return
 	var player: PlayerInfo = _state.find_player(player_id)
@@ -670,6 +801,7 @@ func _apply_character_movement(player_id: String, position: Vector2) -> void:
 
 
 # --- Client ---
+
 
 func _start_join(local_player_id: StringName, lobby_code: String, display_name: String) -> void:
 	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
@@ -699,7 +831,7 @@ func _on_discovery_host_found(host_ip: String, port: int) -> void:
 
 func _on_discovery_timed_out() -> void:
 	if _is_connecting and not _is_host:
-		# Nobody answered to the lobby code. A phone that is next in line then stops waiting and hosts itself.
+		# Nobody answered the lobby code; the next-in-line phone steps up to host.
 		if _is_rejoining and _is_handover_candidate:
 			_become_host()
 			return
@@ -718,9 +850,7 @@ func _connect_enet(host_ip: String, port: int) -> void:
 
 
 func _on_connected_to_host() -> void:
-	if _peer != null and \
-		multiplayer.multiplayer_peer == _peer and \
-		_is_connecting and not _is_host:
+	if _peer != null and multiplayer.multiplayer_peer == _peer and _is_connecting and not _is_host:
 		request_join.rpc_id(1, _pending_code, _local_id, _pending_name)
 
 
@@ -746,8 +876,12 @@ func _on_host_disconnected() -> void:
 		return
 	if was_joined and was_in_match and not _rejoin_code.is_empty():
 		_handover_state = last_state
-		var expected_host: StringName = planned_next_host if not planned_next_host.is_empty() else LobbyRules.pick_next_host(last_state)
-		# Without a planned handover notice, a phone cannot tell its own drop from the host leaving, so it waits for discovery timeout.
+		var expected_host: StringName = (
+			planned_next_host
+			if not planned_next_host.is_empty()
+			else LobbyRules.pick_next_host(last_state)
+		)
+		# Without a planned handover notice, wait for discovery timeout to distinguish own drop.
 		_is_handover_candidate = expected_host == _local_id and not _role_backup.is_empty()
 		_start_rejoin()
 	elif was_joined:
@@ -756,7 +890,7 @@ func _on_host_disconnected() -> void:
 		join_failed.emit(LobbyRules.MSG_LOBBY_NOT_FOUND)
 
 
-# Rejoin reuses the normal join: the host answers a join during a match as a rejoin of a Reconnecting seat.
+# Rejoin reuses normal join: the host treats a join during a match as a Reconnecting seat rejoin.
 func _start_rejoin() -> void:
 	_is_rejoining = true
 	_rejoin_retry_left = 0.0
@@ -775,7 +909,7 @@ func _stop_rejoin() -> void:
 	_role_backup.clear()
 
 
-# The next host: opens a new server for the running match under the same lobby code, then waits for the others.
+# Next host opens a new ENet host for the running match under the same lobby code and waits.
 func _become_host() -> void:
 	var last_state: LobbyState = _handover_state
 	var roles: Dictionary[StringName, RoleRules.Role] = _role_backup.duplicate()
@@ -797,20 +931,23 @@ func _tick_host_bind_retry(delta: float) -> void:
 	if _host_bind_attempt_cooldown <= 0.0:
 		_host_bind_attempt_cooldown = HOST_BIND_RETRY_INTERVAL_SEC
 		if _try_start_host_server(_pending_host_state, _pending_host_roles):
-			_pending_host_state = null
-			_pending_host_roles = {}
-			_host_bind_retry_left = 0.0
-			_host_bind_attempt_cooldown = 0.0
+			_clear_pending_host_bind()
 			return
 	if _host_bind_retry_left <= 0.0:
-		_pending_host_state = null
-		_pending_host_roles = {}
-		_host_bind_retry_left = 0.0
-		_host_bind_attempt_cooldown = 0.0
+		_clear_pending_host_bind()
 		lobby_closed.emit(MATCH_LOST_REASON)
 
 
-func _try_start_host_server(last_state: LobbyState, roles: Dictionary[StringName, RoleRules.Role]) -> bool:
+func _clear_pending_host_bind() -> void:
+	_pending_host_state = null
+	_pending_host_roles = {}
+	_host_bind_retry_left = 0.0
+	_host_bind_attempt_cooldown = 0.0
+
+
+func _try_start_host_server(
+	last_state: LobbyState, roles: Dictionary[StringName, RoleRules.Role]
+) -> bool:
 	var enet := ENetMultiplayerPeer.new()
 	if enet.create_server(ENET_PORT, MAX_ENET_PEERS) != OK:
 		return false
@@ -850,7 +987,7 @@ func _leave_match_as_client() -> void:
 
 func _tick_rejoin(delta: float) -> void:
 	_rejoin_elapsed += delta
-	# An attempt in flight ends by itself: accepted, refused, or timed out. Only then does the window decide.
+	# Wait for an in-flight attempt to accept, refuse, or time out before checking the window.
 	if _is_connecting:
 		return
 	if _rejoin_elapsed >= LobbyRules.DROP_GRACE_SEC:
@@ -863,99 +1000,8 @@ func _tick_rejoin(delta: float) -> void:
 		_start_join(_local_id, _rejoin_code, _rejoin_name)
 
 
-@rpc("authority", "call_remote", "reliable")
-func accept_join(state_dict: Dictionary) -> void:
-	if _is_host or not _is_connecting:
-		return
-	_is_connecting = false
-	_is_joined = true
-	_is_rejoining = false
-	_rejoin_code = _pending_code
-	_rejoin_name = _pending_name
-	_rejoin_elapsed = 0.0
-	_handover_state = null
-	_is_handover_candidate = false
-	_planned_handover_host_id = &""
-	# The host re-sends the role table right after this if this phone is still next in line.
-	_role_backup.clear()
-	_state = LobbyState.from_dict(state_dict)
-	lobby_joined.emit(_state.duplicate_state())
-
-
-@rpc("authority", "call_remote", "reliable")
-func reject_join(message: String) -> void:
-	if not _is_host:
-		_fail_join(message)
-
-
-@rpc("authority", "call_remote", "reliable")
-func sync_lobby_state(state_dict: Dictionary) -> void:
-	if not _is_host and _is_joined:
-		_state = LobbyState.from_dict(state_dict)
-		lobby_updated.emit(_state.duplicate_state())
-
-
-# runs in client only
-@rpc("authority", "call_remote", "unreliable_ordered")
-func sync_character_position(player_id: String, position: Vector2) -> void:
-	if not _is_host and _is_joined:
-		character_moved.emit(player_id, position)
-
-
-@rpc("authority", "call_remote", "reliable")
-func notify_match_started(state_dict: Dictionary, assigned_role: int) -> void:
-	if not _is_host and _is_joined and RoleRules.is_valid_assigned_role(assigned_role):
-		_state = LobbyState.from_dict(state_dict)
-		match_started.emit(_state.duplicate_state(), assigned_role as RoleRules.Role)
-
-
-@rpc("authority", "call_remote", "reliable")
-func notify_match_ended(reason: StringName) -> void:
-	if not _is_host and _is_joined:
-		_stop_rejoin()
-		_cleanup()
-		match_ended.emit(reason)
-
-
-# Holds the role table in memory only; nothing shows it.
-@rpc("authority", "call_remote", "reliable")
-func receive_role_backup(serialized_roles: Dictionary) -> void:
-	if _is_host or not _is_joined:
-		return
-	_role_backup.clear()
-	for raw_id: Variant in serialized_roles.keys():
-		var role: int = int(serialized_roles[raw_id])
-		if RoleRules.is_valid_assigned_role(role):
-			_role_backup[StringName(str(raw_id))] = role as RoleRules.Role
-
-
-@rpc("authority", "call_remote", "reliable")
-func discard_role_backup() -> void:
-	if not _is_host:
-		_role_backup.clear()
-
-
-@rpc("authority", "call_remote", "reliable")
-func notify_lobby_closed(reason: String) -> void:
-	if not _is_host and _is_joined:
-		_stop_rejoin()
-		_cleanup()
-		lobby_closed.emit(reason)
-
-
-# Planned handover from the departing host; never carries roles.
-@rpc("authority", "call_remote", "reliable")
-func notify_handover(next_host_id: StringName) -> void:
-	if _is_host or not _is_joined or _state == null or _state.status != LobbyState.Status.IN_MATCH:
-		return
-	if next_host_id == _local_id and LobbyRules.pick_next_host(_state) == _local_id and not _role_backup.is_empty():
-		_handover_state = _state
-		_become_host()
-		return
-	_planned_handover_host_id = next_host_id
-
-
 # --- Shared ---
+
 
 func _flush_peer() -> void:
 	if _peer != null and _peer.host != null:
@@ -996,10 +1042,7 @@ func _cleanup() -> void:
 	_handover_close_rejoin = false
 	_handover_rejoin_code = ""
 	_handover_rejoin_name = ""
-	_pending_host_state = null
-	_pending_host_roles = {}
-	_host_bind_retry_left = 0.0
-	_host_bind_attempt_cooldown = 0.0
+	_clear_pending_host_bind()
 	_is_waiting_for_first_rejoin = false
 	_pending_end_reason = &""
 	_planned_handover_host_id = &""

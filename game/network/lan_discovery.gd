@@ -1,30 +1,34 @@
 class_name LanDiscovery
-extends RefCounted
 
-# shortcut: UDP broadcast discovery (/24 subnet + 255.255.255.255); add mDNS/Bonjour or Android MulticastLock if routers block UDP broadcast.
-# Finds which LAN IP is hosting a 5-character lobby code without touching ENet or RPCs.
+## Finds which LAN IP hosts a 5-character lobby code over UDP without touching ENet or RPCs.
+
+# TEMP: UDP broadcast discovery (/24 subnet + 255.255.255.255); add mDNS/Bonjour or Android
+# MulticastLock if school routers block UDP broadcast.
 
 signal host_found(host_ip: String, port: int)
-signal timed_out()
+signal timed_out
 
-const DISCOVERY_PORT: int = 42424
-const DISCOVER_PREFIX: String = "TMB_DISCOVER:"
-const REPLY_PREFIX: String = "TMB_LOBBY:"
-const DISCOVERY_TIMEOUT_SEC: float = 2.5
-const PROBE_INTERVAL_SEC: float = 0.5
+# Fixed UDP port outside well-known ranges so host and joiners find each other on LAN.
+const DISCOVERY_PORT := 42424
+const DISCOVER_PREFIX := "TMB_DISCOVER:"
+const REPLY_PREFIX := "TMB_LOBBY:"
+# Long enough for several Wi-Fi broadcast retries, short enough to fail fast on a wrong code.
+const DISCOVERY_TIMEOUT_SEC := 2.5
+# Re-sends probes frequently in case the first UDP broadcast packet is dropped on Wi-Fi.
+const PROBE_INTERVAL_SEC := 0.5
 
 var _udp: PacketPeerUDP = null
-var _is_host: bool = false
-var _lobby_code: String = ""
-var _enet_port: int = 0
-var _elapsed: float = 0.0
-var _probe_cooldown: float = 0.0
+var _is_host := false
+var _lobby_code := ""
+var _enet_port := 0
+var _elapsed := 0.0
+var _probe_cooldown := 0.0
 
 
-# Keeps replying even during IN_MATCH so late joiners reach ENet and get "Match already in progress".
+# Keeps replying during IN_MATCH so late joiners reach ENet and get "Match already in progress".
 func start_host(lobby_code: String, enet_port: int) -> bool:
 	stop()
-	var socket: PacketPeerUDP = PacketPeerUDP.new()
+	var socket := PacketPeerUDP.new()
 	socket.set_broadcast_enabled(true)
 	if socket.bind(DISCOVERY_PORT, "0.0.0.0") != OK:
 		socket.close()
@@ -40,7 +44,7 @@ func start_host(lobby_code: String, enet_port: int) -> bool:
 
 func start_client(lobby_code: String) -> bool:
 	stop()
-	var socket: PacketPeerUDP = PacketPeerUDP.new()
+	var socket := PacketPeerUDP.new()
 	socket.set_broadcast_enabled(true)
 	if socket.bind(0, "0.0.0.0") != OK:
 		socket.close()
@@ -84,9 +88,10 @@ func _send_probes() -> void:
 			_udp.put_packet(payload)
 
 
-# Includes /24 subnet broadcasts alongside 255.255.255.255 because Android hotspots often drop limited broadcasts.
+# Includes /24 subnet broadcasts alongside 255.255.255.255 because Android hotspots often drop
+# limited broadcasts.
 func _get_broadcast_targets() -> PackedStringArray:
-	var targets: PackedStringArray = PackedStringArray(["255.255.255.255", "127.0.0.1"])
+	var targets := PackedStringArray(["255.255.255.255", "127.0.0.1"])
 	for addr: String in IP.get_local_addresses():
 		if addr.contains(":") or not addr.contains("."):
 			continue
@@ -94,7 +99,7 @@ func _get_broadcast_targets() -> PackedStringArray:
 			continue
 		var octets: PackedStringArray = addr.split(".")
 		if octets.size() == 4:
-			var subnet_broadcast: String = "%s.%s.%s.255" % [octets[0], octets[1], octets[2]]
+			var subnet_broadcast := "%s.%s.%s.255" % [octets[0], octets[1], octets[2]]
 			if not targets.has(subnet_broadcast):
 				targets.append(subnet_broadcast)
 	return targets
@@ -112,7 +117,7 @@ func _poll_host() -> void:
 		if LobbyRules.normalize_code(msg.substr(DISCOVER_PREFIX.length())) != _lobby_code:
 			continue
 
-		var reply: String = "%s%s:%d" % [REPLY_PREFIX, _lobby_code, _enet_port]
+		var reply := "%s%s:%d" % [REPLY_PREFIX, _lobby_code, _enet_port]
 		if _udp.set_dest_address(_udp.get_packet_ip(), _udp.get_packet_port()) == OK:
 			_udp.put_packet(reply.to_utf8_buffer())
 
@@ -129,8 +134,12 @@ func _poll_client(delta: float) -> void:
 			continue
 
 		var body: PackedStringArray = msg.substr(REPLY_PREFIX.length()).split(":")
-		if body.size() == 2 and LobbyRules.normalize_code(body[0]) == _lobby_code and body[1].is_valid_int():
-			var port: int = int(body[1])
+		if (
+			body.size() == 2
+			and LobbyRules.normalize_code(body[0]) == _lobby_code
+			and body[1].is_valid_int()
+		):
+			var port := int(body[1])
 			stop()
 			host_found.emit(sender_ip, port)
 			return

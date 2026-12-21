@@ -1,6 +1,8 @@
 class_name Main
 extends Node
 
+## Root scene controller coordinating menus, lobby, role reveal, and match lifecycle.
+
 enum Screen {
 	MAIN_MENU,
 	PLAY_HUB,
@@ -75,10 +77,15 @@ func _ready() -> void:
 		_set_name_modal_open(true)
 
 
-# TEMP: F9 simulates a dropped connection on a desktop test window; remove after the real phone test.
+# TEMP: F9 simulates a dropped connection on desktop; remove after the real phone test.
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key_event: InputEventKey = event as InputEventKey
-	if OS.is_debug_build() and key_event != null and key_event.pressed and key_event.keycode == KEY_F9:
+	if (
+		OS.is_debug_build()
+		and key_event != null
+		and key_event.pressed
+		and key_event.keycode == KEY_F9
+	):
 		NetworkManager.debug_drop_connection()
 
 
@@ -90,7 +97,7 @@ func _show_screen(screen: Screen) -> void:
 	_match_end_screen.visible = screen == Screen.MATCH_END
 
 
-# The match screen only exists after Role Reveal's Continue; before that, the player stays on Role Reveal.
+# The match screen only exists after Role Reveal's Continue; until then stay on Role Reveal.
 func _show_match_if_ready() -> void:
 	if _match_scene != null:
 		_show_screen(Screen.MATCH)
@@ -136,6 +143,7 @@ func _save_display_name(display_name: String) -> bool:
 
 # --- Menu Handlers ---
 
+
 func _on_display_name_modal_submitted(display_name: String) -> void:
 	_set_name_modal_open(false)
 	_save_display_name(display_name)
@@ -160,6 +168,7 @@ func _on_play_hub_back() -> void:
 
 
 # --- Network Handlers ---
+
 
 func _on_lobby_entered(state: LobbyState) -> void:
 	_update_lobby_screen(state)
