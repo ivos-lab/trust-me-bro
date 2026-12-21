@@ -187,7 +187,7 @@ A purple **evidence card** earned when **tearing** a **fake record**, including 
 _Avoid_: sealed tear card, log card, stub, visitor strip
 
 **Meeting**:
-A pause in the **match**, called by ringing the bell, where the game anonymously announces where the most players submitted wrong **verdicts** since the last bell (or that nobody got fooled). Players then take presenter turns to show one **evidence card** and talk, hold open talk (with one more card each), and **vote**.
+A pause in the **match**, called by ringing the bell, where the game anonymously announces where the most players submitted wrong **verdicts** since the last bell (or that nobody got fooled). Players then take presenter turns to show one **evidence card** and chat, then chat opens for everyone (with one more card each), and **vote**.
 _Avoid_: emergency meeting
 
 **Vote**:
