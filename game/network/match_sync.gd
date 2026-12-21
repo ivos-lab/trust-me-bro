@@ -108,7 +108,7 @@ func toggle_debug_meeting() -> void:
 
 
 ## Every phone. Asks the host to ring the bell; the host decides.
-func call_meeting() -> void:	
+func call_meeting() -> void:
 	if not _is_active or not multiplayer.has_multiplayer_peer():
 		return
 	request_call_meeting.rpc_id(1)

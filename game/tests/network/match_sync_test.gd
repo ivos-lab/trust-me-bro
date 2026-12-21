@@ -407,6 +407,9 @@ class StubTransport:
 	func get_player_id(_peer_id: int) -> StringName:
 		return admitted_player_id
 
+	func get_player(player_id: StringName) -> PlayerInfo:
+		return PlayerInfo.new(player_id, "Mia") if not player_id.is_empty() else null
+
 	func select_color(_color_id: StringName) -> void:
 		pass
 
