@@ -143,7 +143,7 @@ A player's final judgment on a carried **post**: **Share**, **Report**, or **Und
 _Avoid_: stamp, answer
 
 **Tear** (or **tear down**):
-Removing a displayed **record** for a **post** with no **verdict** yet before submitting one. Each player has 2 tears per **match**, receives an immediate private outcome, and removes the record for everyone viewing it. Tearing a **fake record** unlocks genuine records again for that post (other compromised posts at that workstation stay fake until torn), refunds the tear, and awards a place-only **trace card**, and the **Peddler** can replant a fake record for the same post after a tear. When the **Peddler** tears their own fake record, they still get the place-only trace card (a self-report bluff), but the tear is spent with no refund. Tearing a genuine record spends 1 tear and restores it after the next **meeting** ends, or after 30 seconds if no meeting is called. When tearing at the workstation the player is currently standing at, the cleared slot offers **Check again** alongside **Close** and verdict controls. Players cannot tear records from the **notebook**.
+Removing a displayed **record** for a **post** with no **verdict** yet before submitting one. Each player has 2 tears per **match**, receives an immediate private outcome, and removes the record for everyone viewing it. Tearing a **fake record** unlocks genuine records again for that post (other compromised posts at that workstation stay fake until torn), refunds the tear, and awards a place-only **trace card**, and the **Peddler** can replant a fake record for the same post after a tear. When the **Peddler** tears their own fake record, they still get the place-only trace card (a self-report bluff), but the tear is spent with no refund and they cannot replant a fake record for that post. Tearing a genuine record spends 1 tear and restores it after the next **meeting** ends, or after 30 seconds if no meeting is called. When tearing at the workstation the player is currently standing at, the cleared slot offers **Check again** alongside **Close** and verdict controls. Players cannot tear records from the **notebook**.
 _Avoid_: rip, delete, sealed tear card, stub, visitor strip
 
 **Notebook**:
@@ -165,7 +165,7 @@ A false **record** the **Peddler** plants at a **workstation**, replacing genuin
 _Avoid_: look-alike, planted fake, spoof, decoy, fake source, fake reference
 
 **Plant a fake record**:
-The **Peddler**'s move at an eligible **workstation** to compromise it with **fake records** across its eligible posts. At most one workstation is compromised at a time, planting is blocked everywhere during a **brownout**, and the Peddler can replant a fake record for the same post after a **tear**.
+The **Peddler**'s move at an eligible **workstation** to compromise it with **fake records** across its eligible posts. At most one workstation is compromised at a time, and planting is blocked everywhere during a **brownout**. After another player **tears** a post's fake record, the Peddler can replant for that post; after a self-tear, they cannot.
 _Avoid_: interfere, sabotage, hack
 
 **Brownout**:
