@@ -37,13 +37,46 @@ func test_setup_before_ready_shows_local_role_and_hides_role_from_hud() -> void:
 func test_setup_after_ready_shows_local_role() -> void:
 	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
 	add_child(match_scene)
-	match_scene.setup(_create_match_state(RoleRules.Role.CITIZEN))
+	var state := _create_match_state(RoleRules.Role.CITIZEN)
+	match_scene.setup(state)
 
 	var role_reveal: RoleReveal = match_scene.get_node("%RoleReveal")
 	var title_label: Label = role_reveal.get_node("%RoleTitleLabel")
+	var players: Node2D = match_scene.get_node("Players")
 
 	assert_bool(role_reveal.visible).is_true()
 	assert_str(title_label.text).is_equal("Citizen")
+	assert_int(players.get_child_count()).is_equal(state.lobby.players.size())
+
+
+func test_role_reveal_locks_local_controls_until_continue() -> void:
+	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
+	match_scene.setup(_create_match_state(RoleRules.Role.CITIZEN))
+	add_child(match_scene)
+
+	var touch_control: CanvasLayer = match_scene.get_node("TouchControl")
+	var local_character: Character = match_scene.get_node("Players/%s" % String(HOST_ID))
+	var remote_character: Character = match_scene.get_node("Players/player_1")
+	var emitted_positions: Array[Vector2] = []
+	match_scene.character_position_changed.connect(
+		func(pos: Vector2) -> void: emitted_positions.append(pos)
+	)
+
+	match_scene._physics_process(0.016)
+
+	assert_bool(touch_control.visible).is_false()
+	assert_bool(local_character.is_physics_processing()).is_false()
+	assert_bool(remote_character.is_physics_processing()).is_true()
+	assert_int(emitted_positions.size()).is_equal(0)
+
+	var role_reveal: RoleReveal = match_scene.get_node("%RoleReveal")
+	var continue_button: Button = role_reveal.get_node("%ContinueButton")
+	continue_button.pressed.emit()
+	match_scene._physics_process(0.016)
+
+	assert_bool(touch_control.visible).is_true()
+	assert_bool(local_character.is_physics_processing()).is_true()
+	assert_int(emitted_positions.size()).is_equal(1)
 
 
 func test_continue_hides_role_reveal_and_refresh_roster_keeps_it_hidden() -> void:
@@ -65,10 +98,12 @@ func test_continue_hides_role_reveal_and_refresh_roster_keeps_it_hidden() -> voi
 
 func test_setup_with_invalid_role_keeps_role_reveal_hidden() -> void:
 	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
-	match_scene.setup(_create_match_state(RoleRules.Role.NONE))
+	var invalid_state := _create_match_state(RoleRules.Role.NONE)
+	match_scene.setup(invalid_state)
 	add_child(match_scene)
 
 	var role_reveal: RoleReveal = match_scene.get_node("%RoleReveal")
+	var players: Node2D = match_scene.get_node("Players")
 	assert_bool(role_reveal.visible).is_false()
 
 	match_scene.setup(_create_match_state(RoleRules.Role.CITIZEN))
@@ -76,6 +111,7 @@ func test_setup_with_invalid_role_keeps_role_reveal_hidden() -> void:
 
 	match_scene.setup(_create_match_state(RoleRules.Role.NONE))
 	assert_bool(role_reveal.visible).is_false()
+	assert_int(players.get_child_count()).is_equal(invalid_state.lobby.players.size())
 
 
 func _assert_hud_contains_no_role_text(root: Node) -> void:
