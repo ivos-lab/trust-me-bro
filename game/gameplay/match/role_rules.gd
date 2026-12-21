@@ -25,8 +25,7 @@ static func get_role_name(role: Role) -> String:
 
 
 static func assign_roles(
-	player_ids: Array[StringName],
-	rng: RandomNumberGenerator = null
+	player_ids: Array[StringName], rng: RandomNumberGenerator = null
 ) -> Dictionary[StringName, Role]:
 	var roles: Dictionary[StringName, Role] = {}
 	var count := player_ids.size()
@@ -34,7 +33,11 @@ static func assign_roles(
 		return roles
 
 	for player_id: StringName in player_ids:
-		if player_id.is_empty() or String(player_id) != String(player_id).strip_edges() or roles.has(player_id):
+		if (
+			player_id.is_empty()
+			or String(player_id) != String(player_id).strip_edges()
+			or roles.has(player_id)
+		):
 			return {}
 		roles[player_id] = Role.CITIZEN
 

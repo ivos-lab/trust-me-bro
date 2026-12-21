@@ -1,11 +1,10 @@
 class_name Match
 extends Node
 
-
 # Real match root holding MatchState (public roster with colors + private local_role).
 # Future gameplay systems (level, players, workstations, timer) mount under this scene.
 
-signal leave_requested()
+signal leave_requested
 signal character_position_changed(position: Vector2)
 # TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
 signal debug_meeting_requested

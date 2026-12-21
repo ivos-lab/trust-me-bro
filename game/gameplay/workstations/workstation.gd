@@ -1,5 +1,4 @@
-@abstract
-class_name Workstation
+@abstract class_name Workstation
 extends Node2D
 
 ## A workstation on the map. It shows a check and reports what the player does.
@@ -21,13 +20,11 @@ signal check_cancelled(workstation_id: StringName)
 var _post_options: Array[PostOption] = []
 var _post_list: PostList
 
-
 ## Shows the activity for the post the player is now checking.
 @abstract func open_activity(p_post_label: String) -> void
 
 ## Shows the player-visible result of a finished check.
 @abstract func show_activity_result(p_result: WorkstationResult) -> void
-
 
 ## Hides the activity and any result.
 @abstract func close_activity() -> void
@@ -72,7 +69,9 @@ func _on_post_list_cancelled() -> void:
 func _get_post_list() -> PostList:
 	if _post_list == null:
 		_post_list = get_node("%PostList") as PostList
-		assert(_post_list != null, "Workstation %s needs a PostList named %%PostList." % workstation_id)
+		assert(
+			_post_list != null, "Workstation %s needs a PostList named %%PostList." % workstation_id
+		)
 		_post_list.post_picked.connect(request_check)
 		_post_list.cancelled.connect(_on_post_list_cancelled)
 	return _post_list

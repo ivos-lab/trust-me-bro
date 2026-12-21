@@ -5,7 +5,6 @@ extends CanvasLayer
 ##
 ## Displays the posts on offer, active host state, and per-class logs.
 
-
 const CLASS_COLORS := {
 	"PostResource": "#93c5fd",
 	"Workstation": "#86efac",
@@ -37,8 +36,10 @@ func append_log(p_class_name: String, p_message: String) -> void:
 	var color_hex: String = CLASS_COLORS.get(p_class_name, "#e5e7eb")
 	var safe_message := p_message.replace("[", "[lb]")
 	_log_view.append_text(
-		"[color=#9ca3af]%5.2fs[/color] [b][color=%s][%s][/color][/b] %s\n"
-		% [timestamp, color_hex, p_class_name, safe_message]
+		(
+			"[color=#9ca3af]%5.2fs[/color] [b][color=%s][%s][/color][/b] %s\n"
+			% [timestamp, color_hex, p_class_name, safe_message]
+		)
 	)
 	print("[%5.2fs] [%s] %s" % [timestamp, p_class_name, p_message])
 

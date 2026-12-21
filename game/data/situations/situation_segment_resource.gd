@@ -10,5 +10,5 @@ enum Segment {
 	HOW,
 }
 
-@export var segment: Segment #who what etch of situation
-@export var text: String #text about the segment of situation
+@export var segment: Segment  #who what etch of situation
+@export var text: String  #text about the segment of situation

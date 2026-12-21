@@ -84,14 +84,18 @@ func test_to_safe_post_has_shares_and_comments_but_no_factuality() -> void:
 
 	assert_int(safe_post["shares"]).is_equal(post.shares)
 	assert_array(safe_post["comments"]).has_size(post.comments.size())
-	assert_dict(safe_post["comments"][0]).is_equal({"commenter": "@commenter_0", "text": "Comment 0"})
+	assert_dict(safe_post["comments"][0]).is_equal(
+		{"commenter": "@commenter_0", "text": "Comment 0"}
+	)
 	assert_dict(safe_post).not_contains_keys(["factuality"])
 
 
 func _create_situation(comment_count: int = SituationLoader.COMMENTS_MIN) -> SituationResource:
 	var situation := SituationResource.new()
 	situation.claim = "Claim"
-	for segment_value: SituationSegmentResource.Segment in SituationSegmentResource.Segment.values():
+	for segment_value: SituationSegmentResource.Segment in (
+		SituationSegmentResource.Segment.values()
+	):
 		var segment := SituationSegmentResource.new()
 		segment.segment = segment_value
 		segment.text = "Segment"

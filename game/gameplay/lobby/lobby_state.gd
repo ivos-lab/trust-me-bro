@@ -58,7 +58,9 @@ func duplicate_state() -> LobbyState:
 static func from_dict(data: Dictionary) -> LobbyState:
 	var state: LobbyState = LobbyState.new()
 	state.lobby_code = str(data.get("lobby_code", ""))
-	state.status = Status.IN_MATCH if int(data.get("status", 0)) == int(Status.IN_MATCH) else Status.LOBBY
+	state.status = (
+		Status.IN_MATCH if int(data.get("status", 0)) == int(Status.IN_MATCH) else Status.LOBBY
+	)
 	state.host_id = StringName(str(data.get("host_id", "")))
 	state.min_players = int(data.get("min_players", DEFAULT_MIN_PLAYERS))
 	state.max_players = int(data.get("max_players", DEFAULT_MAX_PLAYERS))

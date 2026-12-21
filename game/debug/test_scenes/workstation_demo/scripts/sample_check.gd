@@ -15,6 +15,4 @@ const SUMMARIES := {
 
 func _compute_result(p_post: PostResource, _p_now: float) -> WorkstationResult:
 	var color := result_type_from_factuality(p_post.factuality)
-	return WorkstationResult.new(
-		p_post.id, workstation_id, SOURCE_LABEL, SUMMARIES[color], color
-	)
+	return WorkstationResult.new(p_post.id, workstation_id, SOURCE_LABEL, SUMMARIES[color], color)

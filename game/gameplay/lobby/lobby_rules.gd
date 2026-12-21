@@ -98,9 +98,9 @@ static func normalize_code(raw: String) -> String:
 static func normalize_display_name(raw: String) -> String:
 	var trimmed := (
 		raw
-		.replace(RIGHT_CURLY_APOSTROPHE, STRAIGHT_APOSTROPHE)
-		.replace(LEFT_CURLY_APOSTROPHE, STRAIGHT_APOSTROPHE)
-		.strip_edges()
+		. replace(RIGHT_CURLY_APOSTROPHE, STRAIGHT_APOSTROPHE)
+		. replace(LEFT_CURLY_APOSTROPHE, STRAIGHT_APOSTROPHE)
+		. strip_edges()
 	)
 	return _multi_space_regex.sub(trimmed, " ", true)
 
@@ -123,23 +123,25 @@ static func validate_display_name(raw: String) -> ValidationResult:
 		)
 	if _allowed_name_regex.search(normalized) == null:
 		return ValidationResult.failure(
-			ERR_INVALID_NAME,
-			"Use only letters, numbers, spaces, or _ - . '"
+			ERR_INVALID_NAME, "Use only letters, numbers, spaces, or _ - . '"
 		)
 	if _letter_or_digit_regex.search(normalized) == null:
-		return ValidationResult.failure(
-			ERR_INVALID_NAME,
-			"Include at least one letter or number"
-		)
+		return ValidationResult.failure(ERR_INVALID_NAME, "Include at least one letter or number")
 	return ValidationResult.success(normalized)
 
 
-static func create_lobby(host_id: StringName, host_name: String, rng: RandomNumberGenerator = null) -> LobbyState:
+static func create_lobby(
+	host_id: StringName, host_name: String, rng: RandomNumberGenerator = null
+) -> LobbyState:
 	var state: LobbyState = LobbyState.new()
 	state.lobby_code = generate_lobby_code(rng)
 	state.host_id = host_id
 	var initial_color: StringName = pick_random_open_color(state, rng)
-	state.players.append(PlayerInfo.new(host_id, host_name, true, initial_color, PlayerInfo.ConnectionState.CONNECTED, true))
+	state.players.append(
+		PlayerInfo.new(
+			host_id, host_name, true, initial_color, PlayerInfo.ConnectionState.CONNECTED, true
+		)
+	)
 	return state
 
 
@@ -157,7 +159,9 @@ static func get_available_colors(state: LobbyState) -> Array[StringName]:
 	return available
 
 
-static func pick_random_open_color(state: LobbyState, rng: RandomNumberGenerator = null) -> StringName:
+static func pick_random_open_color(
+	state: LobbyState, rng: RandomNumberGenerator = null
+) -> StringName:
 	var available: Array[StringName] = get_available_colors(state)
 	if available.is_empty():
 		return &""
@@ -172,9 +176,7 @@ static func pick_random_open_color(state: LobbyState, rng: RandomNumberGenerator
 
 
 static func change_player_color(
-	state: LobbyState,
-	player_id: StringName,
-	color_id: StringName
+	state: LobbyState, player_id: StringName, color_id: StringName
 ) -> ValidationResult:
 	if state == null:
 		return ValidationResult.failure(ERR_LOBBY_NOT_FOUND, MSG_LOBBY_NOT_FOUND)
@@ -213,7 +215,9 @@ static func validate_code_matches(state: LobbyState, submitted_code: String) -> 
 
 ## Validates the player's join request against the current lobby state.
 ## Returns a validation result indicating success or failure.
-static func validate_join(state: LobbyState, submitted_code: String, player_id: StringName) -> ValidationResult:
+static func validate_join(
+	state: LobbyState, submitted_code: String, player_id: StringName
+) -> ValidationResult:
 	var code_check: ValidationResult = validate_code_matches(state, submitted_code)
 	if not code_check.ok:
 		return code_check
@@ -236,7 +240,9 @@ static func validate_join(state: LobbyState, submitted_code: String, player_id: 
 
 ## Validates the player's rejoin request.
 ## Returns a success result with the player ID if the code matches and the seat is Reconnecting, or a failure result otherwise.
-static func validate_rejoin(state: LobbyState, submitted_code: String, player_id: StringName) -> ValidationResult:
+static func validate_rejoin(
+	state: LobbyState, submitted_code: String, player_id: StringName
+) -> ValidationResult:
 	# The code is checked first so a wrong code learns nothing about which seats exist.
 	var code_check: ValidationResult = validate_code_matches(state, submitted_code)
 	if not code_check.ok:
@@ -268,16 +274,15 @@ static func add_player(
 		return join_check
 
 	var initial_color: StringName = pick_random_open_color(state, rng)
-	state.players.append(PlayerInfo.new(StringName(join_check.value), name_check.value, false, initial_color))
+	state.players.append(
+		PlayerInfo.new(StringName(join_check.value), name_check.value, false, initial_color)
+	)
 	return join_check
 
 
 ## Marks a connected player as Reconnecting when they lose connection.
 ## Returns true if the player became Reconnecting, false otherwise.
-static func drop_player(
-	state: LobbyState,
-	player_id: StringName
-) -> bool:
+static func drop_player(state: LobbyState, player_id: StringName) -> bool:
 	if state == null or player_id.is_empty():
 		return false
 
@@ -294,10 +299,7 @@ static func drop_player(
 
 ## Turns a Reconnecting seat into Out once its grace window has run out.
 ## Returns true only when the seat was Reconnecting; a seat that already rejoined or is already Out is left alone.
-static func expire_drop(
-	state: LobbyState,
-	player_id: StringName
-) -> bool:
+static func expire_drop(state: LobbyState, player_id: StringName) -> bool:
 	if state == null or player_id.is_empty():
 		return false
 
@@ -314,10 +316,7 @@ static func expire_drop(
 
 ## Marks a player's seat Out immediately when they leave a running match on purpose.
 ## Returns true only when the seat transitions into Out; lobby state or already-Out seats return false.
-static func leave_player(
-	state: LobbyState,
-	player_id: StringName
-) -> bool:
+static func leave_player(state: LobbyState, player_id: StringName) -> bool:
 	if state == null or state.status != LobbyState.Status.IN_MATCH or player_id.is_empty():
 		return false
 
@@ -332,9 +331,7 @@ static func leave_player(
 ## Rejoins a player when their connection state is Reconnecting.
 ## Returns the validation result; the seat only becomes connected when it is ok.
 static func rejoin_player(
-	state: LobbyState,
-	submitted_code: String,
-	player_id: StringName
+	state: LobbyState, submitted_code: String, player_id: StringName
 ) -> ValidationResult:
 	var rejoin_check: ValidationResult = validate_rejoin(state, submitted_code, player_id)
 	if not rejoin_check.ok:
@@ -367,8 +364,7 @@ static func start_match(state: LobbyState, requester_id: StringName) -> bool:
 ## Says whether the match is over. Roles are secret, so the host passes in its own role table.
 ## Today only one thing ends a match: the Peddler's seat is Out. Vote results will join this check.
 static func get_match_outcome(
-	state: LobbyState,
-	roles: Dictionary[StringName, RoleRules.Role]
+	state: LobbyState, roles: Dictionary[StringName, RoleRules.Role]
 ) -> MatchOutcome:
 	if state == null or state.status != LobbyState.Status.IN_MATCH:
 		return MatchOutcome.ONGOING
@@ -391,7 +387,10 @@ static func pick_next_host(state: LobbyState) -> StringName:
 
 	var fallback_id := &""
 	for player: PlayerInfo in state.players:
-		if player.id == state.host_id or player.connection_state != PlayerInfo.ConnectionState.CONNECTED:
+		if (
+			player.id == state.host_id
+			or player.connection_state != PlayerInfo.ConnectionState.CONNECTED
+		):
 			continue
 		if not player.has_hosted:
 			return player.id
@@ -406,7 +405,10 @@ static func is_host_alone(state: LobbyState) -> bool:
 		return false
 
 	for player: PlayerInfo in state.players:
-		if player.id != state.host_id and player.connection_state == PlayerInfo.ConnectionState.CONNECTED:
+		if (
+			player.id != state.host_id
+			and player.connection_state == PlayerInfo.ConnectionState.CONNECTED
+		):
 			return false
 	return true
 

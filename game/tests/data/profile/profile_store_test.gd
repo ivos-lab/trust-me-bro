@@ -44,7 +44,12 @@ func test_save_profile_overwrite_creates_backup_of_previous_profile() -> void:
 
 	assert_int(save_err).is_equal(OK)
 	assert_bool(FileAccess.file_exists(TEST_PROFILE_PATH + ProfileStore.BAK_SUFFIX)).is_true()
-	assert_str(ProfileStore.load_profile(TEST_PROFILE_PATH + ProfileStore.BAK_SUFFIX).display_name).is_equal("Second Name")
+	(
+		assert_str(
+			ProfileStore.load_profile(TEST_PROFILE_PATH + ProfileStore.BAK_SUFFIX).display_name
+		)
+		. is_equal("Second Name")
+	)
 
 
 func test_load_profile_corrupt_primary_falls_back_to_backup() -> void:
@@ -60,11 +65,18 @@ func test_save_profile_corrupt_primary_preserves_valid_backup() -> void:
 	_seed_backup_profile(FALLBACK_NAME)
 	_write_raw_text(TEST_PROFILE_PATH, "{broken json")
 
-	var save_err := ProfileStore.save_profile(PlayerProfile.new("Recovered Name"), TEST_PROFILE_PATH)
+	var save_err := ProfileStore.save_profile(
+		PlayerProfile.new("Recovered Name"), TEST_PROFILE_PATH
+	)
 
 	assert_int(save_err).is_equal(OK)
 	assert_str(ProfileStore.load_profile(TEST_PROFILE_PATH).display_name).is_equal("Recovered Name")
-	assert_str(ProfileStore.load_profile(TEST_PROFILE_PATH + ProfileStore.BAK_SUFFIX).display_name).is_equal(FALLBACK_NAME)
+	(
+		assert_str(
+			ProfileStore.load_profile(TEST_PROFILE_PATH + ProfileStore.BAK_SUFFIX).display_name
+		)
+		. is_equal(FALLBACK_NAME)
+	)
 
 
 func test_corrupt_primary_field_types_fall_back_to_backup(
@@ -156,9 +168,17 @@ func test_resolve_profile_path_uses_valid_slot_or_default(
 	_test_parameters := [
 		["no args", PackedStringArray(), ProfileStore.DEFAULT_PATH],
 		["numeric slot", PackedStringArray(["--profile=2"]), "user://profile_2.json"],
-		["named slot", PackedStringArray(["--other", "--profile=host_1"]), "user://profile_host_1.json"],
+		[
+			"named slot",
+			PackedStringArray(["--other", "--profile=host_1"]),
+			"user://profile_host_1.json"
+		],
 		["empty slot", PackedStringArray(["--profile="]), ProfileStore.DEFAULT_PATH],
-		["path traversal rejected", PackedStringArray(["--profile=../evil"]), ProfileStore.DEFAULT_PATH],
+		[
+			"path traversal rejected",
+			PackedStringArray(["--profile=../evil"]),
+			ProfileStore.DEFAULT_PATH
+		],
 		["slash rejected", PackedStringArray(["--profile=a/b"]), ProfileStore.DEFAULT_PATH],
 		["space rejected", PackedStringArray(["--profile=bad name"]), ProfileStore.DEFAULT_PATH],
 	]

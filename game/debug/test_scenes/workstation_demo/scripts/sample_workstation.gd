@@ -54,6 +54,7 @@ func _process(p_delta: float) -> void:
 		_reset_scan()
 		finish_activity()
 
+
 func open_activity(p_post_label: String) -> void:
 	_reset_scan()
 	_message_label.text = ""
@@ -71,9 +72,9 @@ func show_activity_result(p_result: WorkstationResult) -> void:
 	_reset_scan()
 	var color_name: String = WorkstationResult.ResultType.keys()[p_result.color]
 	var segment_name: String = SituationSegmentResource.Segment.keys()[p_result.segment]
-	_result_label.text = "%s · %s · %s\n%s" % [
-		color_name, segment_name, p_result.source_label, p_result.summary
-	]
+	_result_label.text = (
+		"%s · %s · %s\n%s" % [color_name, segment_name, p_result.source_label, p_result.summary]
+	)
 	_result_label.add_theme_color_override("font_color", RESULT_COLORS[p_result.color])
 	_set_scan_controls_visible(false)
 

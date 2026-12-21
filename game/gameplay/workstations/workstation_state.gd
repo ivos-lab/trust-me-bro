@@ -21,10 +21,14 @@ func _init(p_checks: Array[WorkstationCheck] = [], p_posts: Array[PostResource] 
 func register_check(p_check: WorkstationCheck) -> void:
 	_check_by_workstation_id[p_check.workstation_id] = p_check
 
+
 func register_post(p_post: PostResource) -> void:
 	_post_by_id[p_post.id] = p_post
 
-func start_activity_check(p_player_id: StringName, p_workstation_id: StringName, p_post_id: StringName) -> CheckRefusal:
+
+func start_activity_check(
+	p_player_id: StringName, p_workstation_id: StringName, p_post_id: StringName
+) -> CheckRefusal:
 	# Do a lookup for the post
 	var post: PostResource = get_post(p_post_id)
 
@@ -42,7 +46,6 @@ func start_activity_check(p_player_id: StringName, p_workstation_id: StringName,
 
 
 func complete_activity_check(p_player_id: StringName, p_now: float) -> WorkstationResult:
-
 	# Stop if the player does not have an active check for this workstation
 	var active: _ActiveCheck = _active_check_by_player_id.get(p_player_id, null)
 	if active == null:
@@ -78,8 +81,10 @@ func get_post_label(p_post_id: StringName) -> String:
 	var post: PostResource = get_post(p_post_id)
 	return '%s: "%s"' % [post.source, post.text] if post != null else ""
 
+
 func get_post(p_post_id: StringName) -> PostResource:
 	return _post_by_id.get(p_post_id, null)
+
 
 func get_workstation_id_used_by(p_player_id: StringName) -> StringName:
 	var active: _ActiveCheck = _active_check_by_player_id.get(p_player_id, null)

@@ -1,12 +1,7 @@
 class_name PlayerInfo
 extends RefCounted
 
-
-enum ConnectionState {
-	CONNECTED,
-	RECONNECTING,
-	OUT
-}
+enum ConnectionState { CONNECTED, RECONNECTING, OUT }
 
 # Public lobby roster data only; secret match roles never live here.
 var id := &""

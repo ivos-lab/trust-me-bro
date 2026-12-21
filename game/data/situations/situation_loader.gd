@@ -9,27 +9,30 @@ const RESOURCE_DIR := "res://data/situations/resources/"
 const COMMENTS_MIN: int = 3
 const COMMENTS_MAX: int = 5
 
+
 # List of all situation ids inside topic folder
 static func list_situation_ids(topic_id: StringName) -> Array[StringName]:
-	var situation_ids: Array[StringName]= []
+	var situation_ids: Array[StringName] = []
 	var topic_dir: String = RESOURCE_DIR + topic_id + "/"
-	for situation:String in ResourceLoader.list_directory(topic_dir):
+	for situation: String in ResourceLoader.list_directory(topic_dir):
 		if situation.get_extension() == "tres":
 			situation_ids.append(StringName(situation.get_basename()))
 	return situation_ids
 
-# Pick a random situation	
+
+# Pick a random situation
 static func pick_situation_id(topic_id: StringName) -> StringName:
-	var situations: Array[StringName]= list_situation_ids(topic_id)
+	var situations: Array[StringName] = list_situation_ids(topic_id)
 	if situations.is_empty():
 		push_error("No situation found")
 		return &""
 	var situation_id: StringName = situations.pick_random()
 	return situation_id
 
+
 # Returns null, after pushing an error that names the file, when the file is
 # missing, is not a situation, or has a broken field.
-static func load_situation(topic_id: StringName) -> SituationResource: 
+static func load_situation(topic_id: StringName) -> SituationResource:
 	var situation_id: StringName = pick_situation_id(topic_id)
 	if situation_id.is_empty():
 		return null
@@ -50,7 +53,8 @@ static func load_situation(topic_id: StringName) -> SituationResource:
 		return null
 
 	return situation
-	
+
+
 # Returns a message naming the first broken field, or "" when the situation is
 # complete. A claim or text made only of spaces counts as empty.
 static func validate_situation(situation: SituationResource) -> String:
@@ -59,7 +63,12 @@ static func validate_situation(situation: SituationResource) -> String:
 
 	# A situation has exactly one segment per Segment value.
 	if situation.segments.size() != SituationSegmentResource.Segment.size():
-		return "segments has " + str(situation.segments.size()) + " items, expected " + str(SituationSegmentResource.Segment.size())
+		return (
+			"segments has "
+			+ str(situation.segments.size())
+			+ " items, expected "
+			+ str(SituationSegmentResource.Segment.size())
+		)
 
 	for i: int in range(situation.segments.size()):
 		var segment: SituationSegmentResource = situation.segments[i]
@@ -131,10 +140,15 @@ static func _validate_comments(comments: Array[CommentResource]) -> String:
 static func to_safe_post(post: PostResource) -> Dictionary:
 	var comments: Array[Dictionary] = []
 	for comment: CommentResource in post.comments:
-		comments.append({
-			"commenter": comment.commenter,
-			"text": comment.text,
-		})
+		(
+			comments
+			. append(
+				{
+					"commenter": comment.commenter,
+					"text": comment.text,
+				}
+			)
+		)
 
 	return {
 		"source": post.source,

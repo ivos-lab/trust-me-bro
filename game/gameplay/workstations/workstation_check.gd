@@ -1,5 +1,4 @@
-@abstract
-class_name WorkstationCheck
+@abstract class_name WorkstationCheck
 
 ## Host-only rule for one kind of workstation check.
 ##
@@ -8,7 +7,10 @@ class_name WorkstationCheck
 
 var workstation_id: StringName
 
-static func result_type_from_factuality(p_factuality: PostResource.Factuality) -> WorkstationResult.ResultType:
+
+static func result_type_from_factuality(
+	p_factuality: PostResource.Factuality
+) -> WorkstationResult.ResultType:
 	if p_factuality == PostResource.Factuality.TRUE:
 		return WorkstationResult.ResultType.GREEN
 	elif p_factuality == PostResource.Factuality.FALSE:
@@ -16,9 +18,9 @@ static func result_type_from_factuality(p_factuality: PostResource.Factuality) -
 	else:
 		return WorkstationResult.ResultType.YELLOW
 
+
 func _init(p_workstation_id: StringName) -> void:
 	workstation_id = p_workstation_id
-
 
 
 ## Each workstation's own rule: one post in, its honest result out.

@@ -1,5 +1,4 @@
-@abstract
-class_name NetworkTransport
+@abstract class_name NetworkTransport
 extends Node
 
 # Base transport contract implemented by LanTransport and future SpacetimeTransport.
@@ -26,9 +25,9 @@ signal character_moved(player_id: String, position: Vector2)
 @warning_ignore("unused_signal")
 signal became_host
 
-
 @abstract func create_lobby(local_player_id: StringName, display_name: String) -> void
-@abstract func join_lobby(local_player_id: StringName, lobby_code: String, display_name: String) -> void
+@abstract
+func join_lobby(local_player_id: StringName, lobby_code: String, display_name: String) -> void
 @abstract func get_player_id(peer_id: int) -> StringName
 @abstract func select_color(color_id: StringName) -> void
 @abstract func leave_lobby() -> void

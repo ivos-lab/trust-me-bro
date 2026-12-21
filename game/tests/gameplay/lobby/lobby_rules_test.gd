@@ -60,7 +60,9 @@ func test_validate_display_name_empty_or_whitespace_fails_with_empty_name(
 
 	assert_bool(result.ok).append_failure_message(case_name).is_false()
 	assert_str(result.code).append_failure_message(case_name).is_equal(LobbyRules.ERR_EMPTY_NAME)
-	assert_str(result.message).append_failure_message(case_name).is_equal("Please enter a display name")
+	assert_str(result.message).append_failure_message(case_name).is_equal(
+		"Please enter a display name"
+	)
 
 
 func test_normalize_display_name_trims_edges() -> void:
@@ -250,5 +252,7 @@ func _create_seeded_rng(rng_seed: int = FIXED_SEED) -> RandomNumberGenerator:
 func _create_lobby_with_players(player_count: int) -> LobbyState:
 	var state: LobbyState = LobbyRules.create_lobby(HOST_ID, HOST_NAME, _create_seeded_rng())
 	for index: int in range(1, player_count):
-		LobbyRules.add_player(state, state.lobby_code, PLAYER_ID_FORMAT % index, PLAYER_NAME_FORMAT % index)
+		LobbyRules.add_player(
+			state, state.lobby_code, PLAYER_ID_FORMAT % index, PLAYER_NAME_FORMAT % index
+		)
 	return state

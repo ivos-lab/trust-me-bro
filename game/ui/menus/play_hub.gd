@@ -1,15 +1,18 @@
 class_name PlayHub
 extends Control
 
-signal back_requested()
-signal create_lobby_requested()
+signal back_requested
+signal create_lobby_requested
 signal join_lobby_requested(lobby_code: String)
 
 @onready var _back_button: Button = $Margin/RootBox/TopBar/BackButton
 @onready var _player_name_label: Label = $Margin/RootBox/TopBar/PlayerNameLabel
-@onready var _create_lobby_button: Button = $Margin/RootBox/PanelsRow/HostPanel/HostMargin/HostBox/CreateLobbyButton
-@onready var _lobby_code_input: LineEdit = $Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox/LobbyCodeInput
-@onready var _join_lobby_button: Button = $Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox/JoinLobbyButton
+@onready
+var _create_lobby_button: Button = $Margin/RootBox/PanelsRow/HostPanel/HostMargin/HostBox/CreateLobbyButton
+@onready
+var _lobby_code_input: LineEdit = $Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox/LobbyCodeInput
+@onready
+var _join_lobby_button: Button = $Margin/RootBox/PanelsRow/JoinPanel/JoinMargin/JoinBox/JoinLobbyButton
 @onready var _status_label: Label = $Margin/RootBox/StatusLabel
 
 var _is_busy: bool = false
@@ -64,7 +67,9 @@ func _on_join_pressed() -> void:
 	if _is_busy:
 		return
 
-	var code_check: LobbyRules.ValidationResult = LobbyRules.validate_lobby_code(_lobby_code_input.text)
+	var code_check: LobbyRules.ValidationResult = LobbyRules.validate_lobby_code(
+		_lobby_code_input.text
+	)
 	if not code_check.ok:
 		_status_label.text = code_check.message
 		return

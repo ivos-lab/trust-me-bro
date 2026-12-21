@@ -66,6 +66,7 @@ func _exit_tree() -> void:
 
 # --- Lobby ---
 
+
 func _on_host_pressed() -> void:
 	_status_label.text = "Starting a lobby..."
 	NetworkManager.create_lobby()
@@ -93,9 +94,10 @@ func _on_lobby_joined(p_state: LobbyState) -> void:
 
 func _on_lobby_updated(p_state: LobbyState) -> void:
 	_remember_players(p_state)
-	_debug_panel.append_log("Lobby", "%d players: %s" % [
-		p_state.players.size(), ", ".join(_display_name_by_player_id.values())
-	])
+	_debug_panel.append_log(
+		"Lobby",
+		"%d players: %s" % [p_state.players.size(), ", ".join(_display_name_by_player_id.values())]
+	)
 
 
 func _on_join_failed(p_message: String) -> void:
@@ -134,6 +136,7 @@ func _remember_players(p_state: LobbyState) -> void:
 
 # --- Workstation signals (logged after WorkstationSync sent the request) ---
 
+
 func _on_check_requested(p_workstation_id: StringName, p_post_id: StringName) -> void:
 	_debug_panel.append_log(
 		"Workstation", 'check_requested(&"%s", &"%s") -> host' % [p_workstation_id, p_post_id]
@@ -150,6 +153,7 @@ func _on_check_cancelled(p_workstation_id: StringName) -> void:
 
 # --- Debug panel ---
 
+
 func _refresh_debug_info() -> void:
 	if not _is_host:
 		_debug_panel.update_info(
@@ -160,14 +164,17 @@ func _refresh_debug_info() -> void:
 	var lines: Array[String] = ["Active checks (host):"]
 	for player_id: StringName in _display_name_by_player_id:
 		var post_id := _state.get_post_id_checked_by(player_id)
-		var active := "none" if post_id == &"" else "%s @ %s" % [
-			post_id, _state.get_workstation_id_used_by(player_id)
-		]
+		var active := (
+			"none"
+			if post_id == &""
+			else "%s @ %s" % [post_id, _state.get_workstation_id_used_by(player_id)]
+		)
 		lines.append("  %s: %s" % [_display_name_by_player_id[player_id], active])
 	_debug_panel.update_info(_describe_posts(true), "\n".join(lines))
 
 
 # --- Helpers ---
+
 
 func _build_lobby_bar() -> void:
 	var layer := CanvasLayer.new()
@@ -229,7 +236,9 @@ func _set_window_title(p_text: String) -> void:
 
 ## Every window loads the same posts in the same order, so post ids match across windows.
 func _load_sample_posts() -> Array[PostResource]:
-	var situation := (load(SITUATION_PATH) as SituationResource).duplicate(true) as SituationResource
+	var situation := (
+		(load(SITUATION_PATH) as SituationResource).duplicate(true) as SituationResource
+	)
 	var picked: Array[PostResource] = []
 	var wanted_factualities: Array[PostResource.Factuality] = [
 		PostResource.Factuality.TRUE,

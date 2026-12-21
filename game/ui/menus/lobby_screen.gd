@@ -1,8 +1,8 @@
 class_name LobbyScreen
 extends Control
 
-signal leave_requested()
-signal start_match_requested()
+signal leave_requested
+signal start_match_requested
 signal color_selected(color_id: StringName)
 
 const COPY_FEEDBACK_SEC: float = 1.5
@@ -61,7 +61,10 @@ func update_lobby(state: LobbyState, local_player_id: StringName) -> void:
 	else:
 		var needed: int = maxi(0, state.min_players - state.players.size())
 		var suffix: String = "player" if needed == 1 else "players"
-		_status_hint_label.text = "Need %d more %s to start (%d-%d)" % [needed, suffix, state.min_players, state.max_players]
+		_status_hint_label.text = (
+			"Need %d more %s to start (%d-%d)"
+			% [needed, suffix, state.min_players, state.max_players]
+		)
 
 
 # Updates the scene's Seat1-Seat6 PlayerSeatCard nodes in place to avoid a 1-frame queue_free() layout jump.

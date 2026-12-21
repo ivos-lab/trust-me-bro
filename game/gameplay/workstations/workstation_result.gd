@@ -20,6 +20,7 @@ var summary: String
 ## from the checked post, so a workstation's check never sets it.
 var segment: SituationSegmentResource.Segment
 
+
 func _init(
 	p_post_id: StringName,
 	p_workstation_id: StringName,
@@ -33,6 +34,7 @@ func _init(
 	summary = p_summary
 	color = p_color
 
+
 func to_dict() -> Dictionary:
 	return {
 		"post_id": post_id,
@@ -43,13 +45,17 @@ func to_dict() -> Dictionary:
 		"segment": segment,
 	}
 
+
 static func from_dict(p_dict: Dictionary) -> WorkstationResult:
-	var result := WorkstationResult.new(
-		p_dict["post_id"],
-		p_dict["workstation_id"],
-		p_dict["source_label"],
-		p_dict["summary"],
-		p_dict["color"],
+	var result := (
+		WorkstationResult
+		. new(
+			p_dict["post_id"],
+			p_dict["workstation_id"],
+			p_dict["source_label"],
+			p_dict["summary"],
+			p_dict["color"],
+		)
 	)
 	result.segment = p_dict["segment"]
 	return result

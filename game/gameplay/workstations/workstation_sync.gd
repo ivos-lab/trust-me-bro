@@ -38,6 +38,7 @@ func get_workstation(p_workstation_id: StringName) -> Workstation:
 
 # --- Phone: send the player's actions to the host (peer 1) ---
 
+
 func _on_check_requested(p_workstation_id: StringName, p_post_id: StringName) -> void:
 	request_check.rpc_id(1, p_workstation_id, p_post_id)
 
@@ -140,6 +141,7 @@ func close_activity_for_player(p_workstation_id: StringName) -> void:
 
 
 # --- Host: helpers ---
+
 
 ## Returns the sender's peer id, or 0 when this is not the host or not inside an RPC.
 func _get_sender_on_host() -> int:

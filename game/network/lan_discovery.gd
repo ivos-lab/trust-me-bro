@@ -5,7 +5,7 @@ extends RefCounted
 # Finds which LAN IP is hosting a 5-character lobby code without touching ENet or RPCs.
 
 signal host_found(host_ip: String, port: int)
-signal timed_out()
+signal timed_out
 
 const DISCOVERY_PORT: int = 42424
 const DISCOVER_PREFIX: String = "TMB_DISCOVER:"
@@ -129,7 +129,11 @@ func _poll_client(delta: float) -> void:
 			continue
 
 		var body: PackedStringArray = msg.substr(REPLY_PREFIX.length()).split(":")
-		if body.size() == 2 and LobbyRules.normalize_code(body[0]) == _lobby_code and body[1].is_valid_int():
+		if (
+			body.size() == 2
+			and LobbyRules.normalize_code(body[0]) == _lobby_code
+			and body[1].is_valid_int()
+		):
 			var port: int = int(body[1])
 			stop()
 			host_found.emit(sender_ip, port)
