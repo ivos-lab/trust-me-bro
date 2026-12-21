@@ -19,7 +19,8 @@ var _is_paused := false
 var _revision := 0
 # Host only: each station's player ids with a wrong verdict there since the last bell.
 # Never sent to a phone, because the announcement must not say who was fooled.
-var fooled_by_workstation: Dictionary[String, Array] = {}
+var _fooled_by_workstation: Dictionary[String, Array] = {}
+
 
 func _ready() -> void:
 	_timer = Timer.new()
@@ -54,7 +55,7 @@ func setup(transport: NetworkTransport) -> void:
 
 ## Every phone. Called when the match starts, before Main reads the time.
 func start_match() -> void:
-	fooled_by_workstation.clear()
+	_fooled_by_workstation.clear()
 	_is_active = true
 	_is_paused = false
 	_revision = 0
@@ -108,13 +109,13 @@ func resume_timer() -> void:
 
 
 ## Host only. A wrong verdict calls this. Each player counts once per station.
-func record_fooled_players(player_id: String, workstation_id: String)-> void:
+func record_fooled_players(player_id: String, workstation_id: String) -> void:
 	if not _is_active or not _is_host():
 		return
-	if not fooled_by_workstation.has(workstation_id):
-		fooled_by_workstation[workstation_id] = []
-	if not fooled_by_workstation[workstation_id].has(player_id):
-		fooled_by_workstation[workstation_id].append(player_id)
+	if not _fooled_by_workstation.has(workstation_id):
+		_fooled_by_workstation[workstation_id] = []
+	if not _fooled_by_workstation[workstation_id].has(player_id):
+		_fooled_by_workstation[workstation_id].append(player_id)
 
 
 # --- Phone to host ---
@@ -138,6 +139,25 @@ func notify_pause_changed(seconds: int, paused: bool, revision: int) -> void:
 @rpc("authority", "call_remote", "unreliable_ordered")
 func sync_time_left(seconds: int, paused: bool, revision: int) -> void:
 	_apply_time(seconds, paused, revision)
+
+
+# The most players fooled at any one workstation since the last bell. 0 when nobody was.
+func _get_fooled_count() -> int:
+	if _fooled_by_workstation.is_empty():
+		return 0
+	var counts: Array = _fooled_by_workstation.values().map(
+		func(players: Array) -> int: return players.size()
+	)
+	return counts.max()
+
+
+# The workstations where that many players got fooled. More than one is a tie.
+func _get_fooled_places(max_count: int) -> Array[String]:
+	var fooled_places: Array[String] = []
+	for workstation_id: String in _fooled_by_workstation.keys():
+		if _fooled_by_workstation[workstation_id].size() == max_count:
+			fooled_places.append(workstation_id.capitalize())
+	return fooled_places
 
 
 func _set_paused(paused: bool) -> void:
