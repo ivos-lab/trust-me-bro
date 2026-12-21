@@ -86,6 +86,45 @@ func test_lobby_closed_tears_down_match_and_shows_main_menu() -> void:
 	assert_bool(is_instance_valid(role_reveal)).is_false()
 
 
+func test_match_updates_arrive_while_role_reveal_is_visible() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+
+	main._on_match_started(_create_in_match_lobby(), RoleRules.Role.CITIZEN)
+	var match_node: Match = main.get_node("Match")
+	var role_reveal: RoleReveal = match_node.get_node("%RoleReveal")
+	var timer_label: MatchTimerLabel = match_node.get_node("%MatchTimerLabel")
+	var remote_character: Character = match_node.get_node("Players/player_1")
+	var moved_position := Vector2(240.0, 80.0)
+
+	main._on_match_time_changed(125, false)
+	NetworkManager.character_moved.emit("player_1", moved_position)
+
+	assert_bool(role_reveal.visible).is_true()
+	assert_str(timer_label.text).is_equal(MatchTimerRules.format_time(125))
+	assert_vector(remote_character.target_position).is_equal(moved_position)
+
+
+func test_back_to_back_match_started_keeps_exact_match_node_name() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+
+	main._on_match_started(_create_in_match_lobby(), RoleRules.Role.CITIZEN)
+	var first_match: Match = main.get_node("Match")
+
+	main._on_match_started(_create_in_match_lobby(), RoleRules.Role.PEDDLER)
+	var second_match: Match = main.get_node_or_null("Match")
+
+	assert_object(second_match).is_not_null()
+	assert_object(second_match).is_not_same(first_match)
+	assert_str(String(second_match.name)).is_equal("Match")
+	assert_int(_count_match_children(main)).is_equal(1)
+
+	await get_tree().process_frame
+
+	assert_bool(is_instance_valid(first_match)).is_false()
+
+
 func _count_match_children(main: Main) -> int:
 	var count := 0
 	for child: Node in main.get_children():
