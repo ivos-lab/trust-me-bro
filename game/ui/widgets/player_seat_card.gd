@@ -2,7 +2,7 @@
 class_name PlayerSeatCard
 extends PanelContainer
 
-# Reusable player seat card shared by LobbyScreen and the Match debug roster.
+## Reusable player seat card shared by LobbyScreen and the Match debug roster.
 
 const DEFAULT_EMPTY_TEXT := "Waiting for player..."
 
@@ -57,7 +57,10 @@ func _format_player_label(player: PlayerInfo, local_player_id: StringName) -> St
 		tags.append("Host")
 	if player.id == local_player_id:
 		tags.append("You")
-	if player.connection_state == PlayerInfo.ConnectionState.RECONNECTING and not player.is_handing_over:
+	if (
+		player.connection_state == PlayerInfo.ConnectionState.RECONNECTING
+		and not player.is_handing_over
+	):
 		tags.append("Reconnecting")
 	elif player.connection_state == PlayerInfo.ConnectionState.OUT:
 		tags.append("Out")

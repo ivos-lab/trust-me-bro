@@ -88,7 +88,7 @@ func take_over_clock() -> void:
 
 
 ## Every phone, debug builds only. Asks the host to start or stop a stand-in meeting.
-# TEMP: debug meeting toggle; replace with IV-111 [S-41] Call a meeting.
+# TEMP: debug meeting toggle; replace with the call-a-meeting flow.
 func toggle_debug_meeting() -> void:
 	if OS.is_debug_build() and _is_active and multiplayer.has_multiplayer_peer():
 		request_debug_meeting_toggle.rpc_id(1)

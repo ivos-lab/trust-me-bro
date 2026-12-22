@@ -1,6 +1,8 @@
 class_name MatchTimerLabel
 extends Label
 
+## Label that formats remaining match time or shows Paused during meetings.
+
 const PAUSED_TEXT := "Paused"
 
 

@@ -1,7 +1,7 @@
 class_name CharacterColorPicker
 extends PanelContainer
 
-# Standalone character color side panel composing 6 swatch-only ColorSwatchButton widgets.
+## Standalone character color side panel composing 6 swatch-only ColorSwatchButton widgets.
 
 signal color_selected(color_id: StringName)
 
