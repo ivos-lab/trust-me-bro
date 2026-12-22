@@ -100,6 +100,7 @@ func _spawn_match_players() -> void:
 
 		var is_mine: bool = player.id == match_state.local_player_id
 		character_instance.is_local = is_mine
+		character_instance.display_name = player.display_name
 		if character_instance.is_local:
 			_local_character = character_instance
 

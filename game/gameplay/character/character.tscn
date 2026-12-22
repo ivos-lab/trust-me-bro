@@ -260,6 +260,17 @@ height = 86.0
 collision_layer = 2
 script = ExtResource("1_wvk08")
 
+[node name="NameLabel" type="Label" parent="." unique_id=1405166749]
+custom_minimum_size = Vector2(140, 0)
+offset_left = -70.0
+offset_top = -242.0
+offset_right = 70.0
+offset_bottom = -193.0
+text = "Name Test"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1718236116]
 position = Vector2(0, -90)
 

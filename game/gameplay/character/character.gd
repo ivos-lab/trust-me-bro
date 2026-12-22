@@ -14,16 +14,19 @@ const CATCH_UP_SPEED_PER_SEC := 10.0
 
 var is_local : bool = false
 var target_position := Vector2.ZERO
+var display_name: String = ""
 var _last_direction := "right"
 
 @onready var _character_sprite: AnimatedSprite2D = $Character
 @onready var _camera: Camera2D = $Camera2D
+@onready var _name_label: Label = $NameLabel
 
 
 func _ready() -> void:
 	target_position = position
 	# Only this phone's own character keeps its camera on.
 	_camera.enabled = is_local
+	_name_label.text = display_name
 
 
 func _physics_process(delta: float) -> void:

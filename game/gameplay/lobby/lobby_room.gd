@@ -30,6 +30,7 @@ func spawn_lobby_players () -> void:
 		
 		var is_local: bool = player.id == local_player_id
 		character_instance.is_local = is_local
+		character_instance.display_name = player.display_name
 		if character_instance.is_local:
 			local_character = character_instance
 			

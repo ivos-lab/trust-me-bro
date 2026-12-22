@@ -7,5 +7,6 @@
 script = ExtResource("1_iefg7")
 
 [node name="Players" type="Node2D" parent="." unique_id=2085412891]
+y_sort_enabled = true
 
 [node name="TouchControl" parent="." unique_id=743746597 instance=ExtResource("2_enauc")]
