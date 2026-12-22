@@ -4,14 +4,13 @@ extends Node2D
 
 signal character_position_changed(position: Vector2)
 
-@onready var _players: Node2D = $Players
-
 const CHARACTER_SCENE = preload("res://gameplay/character/character.tscn")
 
 var lobby_state: LobbyState = null
 var local_character: Character = null
 var local_player_id: StringName = &""
 
+@onready var _players: Node2D = $Players
 
 func _physics_process(_delta: float) -> void:
 	if local_character == null:
