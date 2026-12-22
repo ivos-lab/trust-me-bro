@@ -1,5 +1,7 @@
 extends GdUnitTestSuite
 
+## Tests for MatchTimerRules duration and time formatting.
+
 # AC 3: a match lasts 4 minutes. A literal, so changing MATCH_DURATION_SEC fails this suite.
 const FOUR_MINUTES_SEC := 240.0
 

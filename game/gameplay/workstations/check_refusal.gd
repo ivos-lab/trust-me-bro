@@ -12,15 +12,18 @@ const MESSAGES := {
 var reason: Reason
 var message: String
 
+
+static func from_dict(data: Dictionary) -> CheckRefusal:
+	return CheckRefusal.new(data["reason"])
+
+
 func _init(p_reason: Reason) -> void:
 	reason = p_reason
 	message = MESSAGES[reason]
+
 
 func to_dict() -> Dictionary:
 	return {
 		"reason": reason,
 		"message": message,
 	}
-
-static func from_dict(p_dict: Dictionary) -> CheckRefusal:
-	return CheckRefusal.new(p_dict["reason"])

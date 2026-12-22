@@ -98,7 +98,7 @@ func test_match_updates_arrive_while_role_reveal_is_visible() -> void:
 	var moved_position := Vector2(240.0, 80.0)
 
 	main._on_match_time_changed(125, false)
-	NetworkManager.character_moved.emit("player_1", moved_position)
+	NetworkManager.character_moved.emit(&"player_1", moved_position)
 
 	assert_bool(role_reveal.visible).is_true()
 	assert_str(timer_label.text).is_equal(MatchTimerRules.format_time(125))
