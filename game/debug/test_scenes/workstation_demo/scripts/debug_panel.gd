@@ -5,7 +5,6 @@ extends CanvasLayer
 ##
 ## Displays the posts on offer, active host state, and per-class logs.
 
-
 const CLASS_COLORS := {
 	"PostResource": "#93c5fd",
 	"Workstation": "#86efac",
@@ -27,20 +26,22 @@ func _ready() -> void:
 	_clear_log_button.pressed.connect(clear_log)
 
 
-func update_info(p_post_text: String, p_state_text: String) -> void:
-	_post_info_label.text = p_post_text
-	_state_label.text = p_state_text
+func update_info(post_text: String, state_text: String) -> void:
+	_post_info_label.text = post_text
+	_state_label.text = state_text
 
 
-func append_log(p_class_name: String, p_message: String) -> void:
+func append_log(source_name: String, message: String) -> void:
 	var timestamp := Time.get_ticks_msec() / 1000.0
-	var color_hex: String = CLASS_COLORS.get(p_class_name, "#e5e7eb")
-	var safe_message := p_message.replace("[", "[lb]")
+	var color_hex: String = CLASS_COLORS.get(source_name, "#e5e7eb")
+	var safe_message := message.replace("[", "[lb]")
 	_log_view.append_text(
-		"[color=#9ca3af]%5.2fs[/color] [b][color=%s][%s][/color][/b] %s\n"
-		% [timestamp, color_hex, p_class_name, safe_message]
+		(
+			"[color=#9ca3af]%5.2fs[/color] [b][color=%s][%s][/color][/b] %s\n"
+			% [timestamp, color_hex, source_name, safe_message]
+		)
 	)
-	print("[%5.2fs] [%s] %s" % [timestamp, p_class_name, p_message])
+	print("[%5.2fs] [%s] %s" % [timestamp, source_name, message])
 
 
 func clear_log() -> void:

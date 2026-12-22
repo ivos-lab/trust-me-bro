@@ -1,6 +1,12 @@
 class_name Character
 extends CharacterBody2D
 
+## Playable town character controlled locally by input and remotely by synced positions.
+
+const ACTION_LEFT := &"left"
+const ACTION_RIGHT := &"right"
+const ACTION_UP := &"up"
+const ACTION_DOWN := &"down"
 # One walking speed for every player. Starts from Godot's character template; tune it on phones.
 const SPEED_PX_PER_SEC := 300.0
 # Higher follows the network position faster; lower looks smoother.
@@ -31,7 +37,7 @@ func _process_movement() -> void:
 	# Get the input direction and handle the movement/deceleration.
 	if not is_local:
 		return
-	var direction := Input.get_vector("left", "right", "up", "down")
+	var direction := Input.get_vector(ACTION_LEFT, ACTION_RIGHT, ACTION_UP, ACTION_DOWN)
 	velocity = direction.normalized() * SPEED_PX_PER_SEC
 
 	_play_animation(direction)
@@ -53,7 +59,7 @@ func _play_animation(direction: Vector2) -> void:
 func _follow_target(delta: float) -> void:
 	if is_local:
 		return
-	var weight: float = 1 - exp(-CATCH_UP_SPEED_PER_SEC * delta)
+	var weight := 1.0 - exp(-CATCH_UP_SPEED_PER_SEC * delta)
 	position = position.lerp(target_position, weight)
 
 

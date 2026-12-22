@@ -2,8 +2,9 @@
 class_name ColorSwatchButton
 extends Button
 
-# Reusable compact swatch-only character color button with an outline ring for selection.
-# shortcut: placeholder color square + outline ring; replace with [A-14] and [A-9] art once ready.
+## Reusable compact swatch-only character color button with an outline ring for selection.
+
+# TEMP: placeholder color square and outline ring; replace with final swatch art once ready.
 
 signal color_picked(color_id: StringName)
 

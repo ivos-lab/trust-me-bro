@@ -1,5 +1,7 @@
 extends GdUnitTestSuite
 
+## Tests for DevSettings debug-only profile save overrides.
+
 
 func test_skip_profile_save_defaults_to_false() -> void:
 	var settings := DevSettings.new()

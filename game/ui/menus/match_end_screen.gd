@@ -3,9 +3,9 @@ extends Control
 
 ## Standalone placeholder end screen shown when a match ends.
 
-# TEMP: placeholder end screen layout; replace with final end screen art, match summary, and play-again flow once ready.
+# TEMP: placeholder end screen layout; replace with final art, match summary, and play-again flow.
 
-signal return_to_menu_requested()
+signal return_to_menu_requested
 
 const DEFAULT_OUTCOME_TITLE := "Match Over"
 const DEFAULT_REASON_TEXT := "The match has ended."
@@ -33,7 +33,9 @@ func show_result(reason: StringName) -> void:
 		_:
 			_outcome_text = DEFAULT_OUTCOME_TITLE
 			var raw_reason := String(reason).strip_edges()
-			_reason_text = DEFAULT_REASON_TEXT if raw_reason.is_empty() else "Reason: %s" % raw_reason
+			_reason_text = (
+				DEFAULT_REASON_TEXT if raw_reason.is_empty() else "Reason: %s" % raw_reason
+			)
 
 	if is_node_ready():
 		_apply_labels()

@@ -1,6 +1,8 @@
 class_name Main
 extends Node
 
+## Root scene controller coordinating menus, lobby, role reveal, and match lifecycle.
+
 enum Screen {
 	MAIN_MENU,
 	PLAY_HUB,
@@ -72,8 +74,7 @@ func _ready() -> void:
 		_set_name_modal_open(true)
 
 
-# TEMP: F9 simulates a dropped connection on desktop;
-# remove after the real phone test.
+# TEMP: F9 simulates a dropped connection on desktop; remove after the real phone test.
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key_event: InputEventKey = event as InputEventKey
 	if (

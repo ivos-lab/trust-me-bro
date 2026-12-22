@@ -1,13 +1,13 @@
 class_name SituationLoader
 
-# Loads a situation by its topic and checks every field before the match uses it.
-# Only the host may call this: loaded posts carry their factuality.
+## Loads a situation by its topic and checks every field before the match uses it.
+## Only the host may call this: loaded posts carry their factuality.
 
-# Must be known to sys before game runs
+# Must be known before the game runs.
 const RESOURCE_DIR := "res://data/situations/resources/"
 
-const COMMENTS_MIN: int = 3
-const COMMENTS_MAX: int = 5
+const COMMENTS_MIN := 3
+const COMMENTS_MAX := 5
 
 
 # List of all situation ids inside topic folder
@@ -116,31 +116,6 @@ static func validate_situation(situation: SituationResource) -> String:
 	return ""
 
 
-# Returns a message naming the first broken comment field, or "" when every
-# comment is complete. A name or text made only of spaces counts as empty.
-static func _validate_comments(comments: Array[CommentResource]) -> String:
-	if comments.size() < COMMENTS_MIN or comments.size() > COMMENTS_MAX:
-		return (
-			"comments has "
-			+ str(comments.size())
-			+ " items, expected "
-			+ str(COMMENTS_MIN)
-			+ " to "
-			+ str(COMMENTS_MAX)
-		)
-
-	for i: int in range(comments.size()):
-		var comment: CommentResource = comments[i]
-		if comment == null:
-			return "comments[" + str(i) + "] is missing"
-		if comment.commenter.strip_edges().is_empty():
-			return "comments[" + str(i) + "].commenter is empty"
-		if comment.text.strip_edges().is_empty():
-			return "comments[" + str(i) + "].text is empty"
-
-	return ""
-
-
 # Factuality never goes in here: this is the only shape of a post that may be
 # sent to other players' phones.
 static func to_safe_post(post: PostResource) -> Dictionary:
@@ -166,3 +141,28 @@ static func to_safe_post(post: PostResource) -> Dictionary:
 		"shares": post.shares,
 		"comments": comments,
 	}
+
+
+# Returns a message naming the first broken comment field, or "" when every
+# comment is complete. A name or text made only of spaces counts as empty.
+static func _validate_comments(comments: Array[CommentResource]) -> String:
+	if comments.size() < COMMENTS_MIN or comments.size() > COMMENTS_MAX:
+		return (
+			"comments has "
+			+ str(comments.size())
+			+ " items, expected "
+			+ str(COMMENTS_MIN)
+			+ " to "
+			+ str(COMMENTS_MAX)
+		)
+
+	for i: int in range(comments.size()):
+		var comment: CommentResource = comments[i]
+		if comment == null:
+			return "comments[" + str(i) + "] is missing"
+		if comment.commenter.strip_edges().is_empty():
+			return "comments[" + str(i) + "].commenter is empty"
+		if comment.text.strip_edges().is_empty():
+			return "comments[" + str(i) + "].text is empty"
+
+	return ""

@@ -43,10 +43,10 @@ func _ready() -> void:
 	_workstation_canvas.visible = false
 
 
-func _process(p_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not _is_holding:
 		return
-	_held_seconds += p_delta
+	_held_seconds += delta
 	var shown := minf(_held_seconds, HOLD_DURATION_SEC)
 	_scan_bar.value = shown
 	_scan_hint_label.text = "Scanning... %.1f / %.1f s" % [shown, HOLD_DURATION_SEC]
@@ -54,10 +54,11 @@ func _process(p_delta: float) -> void:
 		_reset_scan()
 		finish_activity()
 
-func open_activity(p_post_label: String) -> void:
+
+func open_activity(post_label: String) -> void:
 	_reset_scan()
 	_message_label.text = ""
-	_post_label.text = "Checking: %s" % p_post_label
+	_post_label.text = "Checking: %s" % post_label
 	_scan_hint_label.text = "Hold the button for %.1f s to complete the check." % HOLD_DURATION_SEC
 	_result_label.text = ""
 	_result_label.remove_theme_color_override("font_color")
@@ -67,14 +68,14 @@ func open_activity(p_post_label: String) -> void:
 	_workstation_canvas.visible = true
 
 
-func show_activity_result(p_result: WorkstationResult) -> void:
+func show_activity_result(result: WorkstationResult) -> void:
 	_reset_scan()
-	var color_name: String = WorkstationResult.ResultType.keys()[p_result.color]
-	var segment_name: String = SituationSegmentResource.Segment.keys()[p_result.segment]
-	_result_label.text = "%s · %s · %s\n%s" % [
-		color_name, segment_name, p_result.source_label, p_result.summary
-	]
-	_result_label.add_theme_color_override("font_color", RESULT_COLORS[p_result.color])
+	var color_name: String = WorkstationResult.ResultType.keys()[result.color]
+	var segment_name: String = SituationSegmentResource.Segment.keys()[result.segment]
+	_result_label.text = (
+		"%s · %s · %s\n%s" % [color_name, segment_name, result.source_label, result.summary]
+	)
+	_result_label.add_theme_color_override("font_color", RESULT_COLORS[result.color])
 	_set_scan_controls_visible(false)
 
 
@@ -88,9 +89,13 @@ func close_activity() -> void:
 	_open_button.visible = true
 
 
-func show_refusal(p_message: String) -> void:
+func show_refusal(message: String) -> void:
 	close_activity()
-	_message_label.text = p_message
+	_message_label.text = message
+
+
+func _on_post_list_cancelled() -> void:
+	close_activity()
 
 
 func _on_open_pressed() -> void:
@@ -99,10 +104,6 @@ func _on_open_pressed() -> void:
 	_activity_panel.visible = false
 	_workstation_canvas.visible = true
 	open_post_list()
-
-
-func _on_post_list_cancelled() -> void:
-	close_activity()
 
 
 func _on_hold_pressed() -> void:
@@ -129,7 +130,7 @@ func _reset_scan() -> void:
 		_scan_bar.value = 0.0
 
 
-func _set_scan_controls_visible(p_visible: bool) -> void:
-	_scan_hint_label.visible = p_visible
-	_scan_bar.visible = p_visible
-	_hold_button.visible = p_visible
+func _set_scan_controls_visible(is_visible: bool) -> void:
+	_scan_hint_label.visible = is_visible
+	_scan_bar.visible = is_visible
+	_hold_button.visible = is_visible

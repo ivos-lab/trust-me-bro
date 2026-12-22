@@ -1,5 +1,7 @@
 extends GdUnitTestSuite
 
+## Tests for SituationLoader validation and safe client post serialization.
+
 const VIRUS_TOPIC := &"virus"
 const VIRUS_DIR := "res://data/situations/resources/virus/"
 const EXPECTED_POST_COUNT := 150
