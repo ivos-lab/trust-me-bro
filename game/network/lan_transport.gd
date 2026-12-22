@@ -350,7 +350,9 @@ func request_leave_match() -> void:
 
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func request_character_move(position: Vector2) -> void:
-	if not _is_host_accepting_rpcs() or _state.status != LobbyState.Status.IN_MATCH:
+	if not _is_host_accepting_rpcs():
+		return
+	if _state.status != LobbyState.Status.IN_MATCH and _state.status != LobbyState.Status.LOBBY:
 		return
 	var sender := _get_admitted_sender()
 	if sender <= 0 or not position.is_finite():
