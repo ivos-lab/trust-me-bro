@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b6pu6cb0wnwts"]
 
 [ext_resource type="Script" uid="uid://cy27vhdlfdij6" path="res://ui/menus/lobby_screen.gd" id="1_3omac"]
-[ext_resource type="PackedScene" uid="uid://c748tm4se7ddh" path="res://ui/widgets/player_seat_card.tscn" id="2_d6dis"]
 [ext_resource type="PackedScene" uid="uid://dkm1f1wvir3b" path="res://ui/menus/character_color_picker.tscn" id="2_s4shg"]
 
 [node name="LobbyScreen" type="Control" unique_id=1412971906]
@@ -64,38 +63,6 @@ horizontal_alignment = 2
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 20
-
-[node name="PlayerGrid" type="GridContainer" parent="Margin/RootBox/ContentRow" unique_id=766232529]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/h_separation = 16
-theme_override_constants/v_separation = 16
-columns = 3
-
-[node name="Seat1" parent="Margin/RootBox/ContentRow/PlayerGrid" unique_id=57659361 instance=ExtResource("2_d6dis")]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-
-[node name="Seat2" parent="Margin/RootBox/ContentRow/PlayerGrid" unique_id=1579689642 instance=ExtResource("2_d6dis")]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-
-[node name="Seat3" parent="Margin/RootBox/ContentRow/PlayerGrid" unique_id=1039265856 instance=ExtResource("2_d6dis")]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-
-[node name="Seat4" parent="Margin/RootBox/ContentRow/PlayerGrid" unique_id=1580173449 instance=ExtResource("2_d6dis")]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-
-[node name="Seat5" parent="Margin/RootBox/ContentRow/PlayerGrid" unique_id=1621573334 instance=ExtResource("2_d6dis")]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-
-[node name="Seat6" parent="Margin/RootBox/ContentRow/PlayerGrid" unique_id=671277725 instance=ExtResource("2_d6dis")]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
 
 [node name="CharacterColorPicker" parent="Margin/RootBox/ContentRow" unique_id=1104246972 instance=ExtResource("2_s4shg")]
 layout_mode = 2

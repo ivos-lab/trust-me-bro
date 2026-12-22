@@ -1,7 +1,7 @@
 class_name LobbyScreen
 extends Control
 
-## Lobby screen showing the lobby code, player seats, color picker, and start button.
+## Lobby screen showing the lobby code, color picker, and start button.
 
 signal leave_requested
 signal start_match_requested
@@ -17,7 +17,6 @@ var _copy_reset_sec := 0.0
 @onready var _lobby_code_label: Label = $Margin/RootBox/TopBar/CodeRow/LobbyCodeLabel
 @onready var _copy_code_button: Button = $Margin/RootBox/TopBar/CodeRow/CopyCodeButton
 @onready var _player_count_label: Label = $Margin/RootBox/TopBar/PlayerCountLabel
-@onready var _player_grid: GridContainer = $Margin/RootBox/ContentRow/PlayerGrid
 @onready var _color_picker: CharacterColorPicker = $Margin/RootBox/ContentRow/CharacterColorPicker
 @onready var _status_hint_label: Label = $Margin/RootBox/BottomBar/StatusHintLabel
 @onready var _start_match_button: Button = $Margin/RootBox/BottomBar/StartMatchButton
@@ -51,7 +50,6 @@ func update_lobby(state: LobbyState, local_player_id: StringName) -> void:
 	var is_local_host: bool = state.host_id == local_player_id
 	var can_start: bool = LobbyRules.can_start_match(state, local_player_id)
 
-	_update_player_seats(state, local_player_id)
 	_color_picker.update_from_lobby(state, local_player_id)
 
 	_start_match_button.visible = is_local_host
@@ -68,23 +66,6 @@ func update_lobby(state: LobbyState, local_player_id: StringName) -> void:
 			"Need %d more %s to start (%d-%d)"
 			% [needed, suffix, state.min_players, state.max_players]
 		)
-
-
-# Updates Seat1-Seat6 PlayerSeatCard nodes in place to avoid a 1-frame queue_free() layout jump.
-func _update_player_seats(state: LobbyState, local_player_id: StringName) -> void:
-	var seats: Array[Node] = _player_grid.get_children()
-	for i: int in range(seats.size()):
-		if not (seats[i] is PlayerSeatCard):
-			continue
-		var seat: PlayerSeatCard = seats[i]
-		seat.visible = i < state.max_players
-		if not seat.visible:
-			continue
-
-		if i < state.players.size():
-			seat.set_player(state.players[i], local_player_id)
-		else:
-			seat.set_empty()
 
 
 func _on_copy_pressed() -> void:
