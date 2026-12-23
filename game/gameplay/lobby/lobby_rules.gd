@@ -112,6 +112,29 @@ static func validate_display_name(raw: String) -> ValidationResult:
 	return ValidationResult.success(normalized)
 
 
+## Returns display_name unchanged if unused in state, or appends an incrementing
+## number suffix (case-insensitive check) while staying within MAX_DISPLAY_NAME_LENGTH.
+static func resolve_unique_display_name(state: LobbyState, display_name: String) -> String:
+	var base_name: String = normalize_display_name(display_name)
+	if state == null:
+		return base_name
+
+	var taken: Dictionary[String, bool] = {}
+	# shortcut: to_lower() does not fold NFC/NFD Unicode; upgrade if cross-OS duplicates appear.
+	for player: PlayerInfo in state.players:
+		taken[player.display_name.to_lower()] = true
+
+	var suffix := 1
+	var candidate := base_name
+	while taken.has(candidate.to_lower()):
+		var suffix_text := str(suffix)
+		var max_base_length: int = maxi(0, MAX_DISPLAY_NAME_LENGTH - suffix_text.length())
+		var trimmed_base := base_name.substr(0, max_base_length).strip_edges()
+		candidate = trimmed_base + suffix_text
+		suffix += 1
+	return candidate
+
+
 static func create_lobby(
 	host_id: StringName, host_name: String, rng: RandomNumberGenerator = null
 ) -> LobbyState:
@@ -255,9 +278,10 @@ static func add_player(
 	if not join_check.ok:
 		return join_check
 
+	var unique_name: String = resolve_unique_display_name(state, name_check.value)
 	var initial_color: StringName = pick_random_open_color(state, rng)
 	state.players.append(
-		PlayerInfo.new(StringName(join_check.value), name_check.value, false, initial_color)
+		PlayerInfo.new(StringName(join_check.value), unique_name, false, initial_color)
 	)
 	return join_check
 

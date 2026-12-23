@@ -218,6 +218,74 @@ func test_add_player_full_lobby_does_not_add_player() -> void:
 	assert_bool(state.has_player(LATE_PLAYER_ID)).is_false()
 
 
+func test_add_player_duplicate_name_appends_incrementing_number() -> void:
+	var state: LobbyState = LobbyRules.create_lobby(HOST_ID, "wends", _create_seeded_rng())
+	var first_id := StringName(PLAYER_ID_FORMAT % 1)
+	var second_id := StringName(PLAYER_ID_FORMAT % 2)
+
+	LobbyRules.add_player(state, state.lobby_code, first_id, "wends")
+	LobbyRules.add_player(state, state.lobby_code, second_id, "wends")
+
+	assert_str(state.find_player(HOST_ID).display_name).is_equal("wends")
+	assert_str(state.find_player(first_id).display_name).is_equal("wends1")
+	assert_str(state.find_player(second_id).display_name).is_equal("wends2")
+
+
+func test_add_player_duplicate_name_resolves_unique_name(
+	case_name: String,
+	existing_names: Array,
+	raw_name: String,
+	expected_name: String,
+	_test_parameters := [
+		["case-insensitive preserves casing", ["wends"], "Wends", "Wends1"],
+		["skips existing numbered name", ["wends", "wends1"], "wends", "wends2"],
+		["truncates 16-char name", ["abcdefghijklmnop"], "abcdefghijklmnop", "abcdefghijklmno1"],
+		[
+			"trims trailing space before suffix",
+			["aaaaaaaaaaaaaa b"],
+			"aaaaaaaaaaaaaa b",
+			"aaaaaaaaaaaaaa1",
+		],
+		[
+			"all-ones 16-char steps past collision",
+			["1111111111111111"],
+			"1111111111111111",
+			"1111111111111112",
+		],
+	]
+) -> void:
+	var state: LobbyState = LobbyRules.create_lobby(
+		HOST_ID, existing_names[0], _create_seeded_rng()
+	)
+	for index: int in range(1, existing_names.size()):
+		LobbyRules.add_player(
+			state, state.lobby_code, StringName(PLAYER_ID_FORMAT % index), existing_names[index]
+		)
+	var player_id := StringName(PLAYER_ID_FORMAT % existing_names.size())
+
+	LobbyRules.add_player(state, state.lobby_code, player_id, raw_name)
+
+	(
+		assert_str(state.find_player(player_id).display_name)
+		. append_failure_message(case_name)
+		. is_equal(expected_name)
+	)
+
+
+func test_add_player_duplicate_name_reuses_freed_suffix_after_player_leaves() -> void:
+	var state: LobbyState = LobbyRules.create_lobby(HOST_ID, "wends", _create_seeded_rng())
+	var first_id := StringName(PLAYER_ID_FORMAT % 1)
+	var second_id := StringName(PLAYER_ID_FORMAT % 2)
+	var third_id := StringName(PLAYER_ID_FORMAT % 3)
+	LobbyRules.add_player(state, state.lobby_code, first_id, "wends")
+	LobbyRules.add_player(state, state.lobby_code, second_id, "wends")
+	state.remove_player(first_id)
+
+	LobbyRules.add_player(state, state.lobby_code, third_id, "wends")
+
+	assert_str(state.find_player(third_id).display_name).is_equal("wends1")
+
+
 func test_can_start_match_returns_whether_player_count_is_in_range(
 	case_name: String,
 	player_count: int,
