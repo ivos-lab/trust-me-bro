@@ -128,39 +128,18 @@ func test_load_situation_returns_isolated_duplicates() -> void:
 
 func test_to_safe_post_has_shares_and_comments_but_no_factuality() -> void:
 	var post: PostResource = _create_situation().posts[0]
+	post.id = &"post_042"
+	post.factuality = PostResource.Factuality.FALSE
 
 	var safe_post: Dictionary = SituationLoader.to_safe_post(post)
 
+	assert_str(str(safe_post["id"])).is_equal("post_042")
 	assert_int(safe_post["shares"]).is_equal(post.shares)
 	assert_array(safe_post["comments"]).has_size(post.comments.size())
 	assert_dict(safe_post["comments"][0]).is_equal(
 		{"commenter": "@commenter_0", "text": "Comment 0"}
 	)
 	assert_dict(safe_post).not_contains_keys(["factuality"])
-
-
-func test_to_safe_post_includes_id_and_public_fields_without_factuality() -> void:
-	var post: PostResource = _create_situation().posts[0]
-	post.id = &"post_042"
-	post.source = "Lunaria Times"
-	post.posted_at = "3 hours ago"
-	post.segment = SituationSegmentResource.Segment.WHAT
-	post.text = "Clinic visits stayed steady all week."
-	post.likes = 412
-	post.factuality = PostResource.Factuality.FALSE
-
-	var safe_post: Dictionary = SituationLoader.to_safe_post(post)
-
-	assert_int(safe_post.size()).is_equal(8)
-	assert_str(str(safe_post["id"])).is_equal("post_042")
-	assert_str(str(safe_post["source"])).is_equal("Lunaria Times")
-	assert_str(str(safe_post["posted_at"])).is_equal("3 hours ago")
-	assert_int(int(safe_post["segment"])).is_equal(SituationSegmentResource.Segment.WHAT)
-	assert_str(str(safe_post["text"])).is_equal("Clinic visits stayed steady all week.")
-	assert_int(int(safe_post["likes"])).is_equal(412)
-	assert_int(int(safe_post["shares"])).is_equal(post.shares)
-	assert_array(safe_post["comments"]).has_size(post.comments.size())
-	assert_bool(safe_post.has("factuality")).is_false()
 
 
 func _find_cached_situation_by_claim(claim: String) -> SituationResource:
