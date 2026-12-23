@@ -8,18 +8,22 @@ const POST_ID := &"post_1"
 const PISONET_EAST := &"pisonet_east"
 const PRINT_SHOP := &"print_shop"
 const BOX_A := &"box_a"
+# Where _record_accepted_verdicts() puts is_counted.
+const IS_COUNTED_INDEX := 5
 
 var _state: WorkstationState
 var _sync: WorkstationSync
 var _pisonet_east: TestWorkstation
 var _print_shop: TestWorkstation
 var _role: RoleRules.Role
+var _is_voted_out: bool
 var _genuine_records: Array[WorkstationRecordResource]
 
 
 func before_test() -> void:
 	var post := PostResource.new()
 	post.id = POST_ID
+	post.factuality = PostResource.Factuality.FALSE
 	_state = WorkstationState.new([], [post])
 	_state.register_workstation(PISONET_EAST, _create_resource(&"pisonet"))
 	var print_shop := _create_resource(PRINT_SHOP)
@@ -28,11 +32,12 @@ func before_test() -> void:
 	_sync = auto_free(WorkstationSync.new())
 	add_child(_sync)
 	_role = RoleRules.Role.CITIZEN
+	_is_voted_out = false
 	_genuine_records = []
 	_sync.setup_host(
 		_state,
 		func(_player_id: StringName) -> RoleRules.Role: return _role,
-		Callable(),
+		func(_player_id: StringName) -> bool: return _is_voted_out,
 		[BOX_A],
 		_find_records,
 		func(_peer: int) -> StringName: return PLAYER_ID
@@ -187,17 +192,59 @@ func test_request_verdict_on_a_record_sends_it_to_the_verdict_system() -> void:
 	_pisonet_east.give_verdict(VerdictState.Verdict.REPORT)
 
 	assert_array(accepted).is_equal(
-		[[PLAYER_ID, &"pisonet", _state.get_post(POST_ID), VerdictState.Verdict.REPORT]]
+		[[PLAYER_ID, &"pisonet", _state.get_post(POST_ID), VerdictState.Verdict.REPORT, true, true]]
 	)
 
 
-func test_request_verdict_tells_the_player_it_was_saved() -> void:
+func test_request_verdict_correct_tells_the_player() -> void:
 	_reveal_record_at_pisonet()
 
-	_pisonet_east.give_verdict(VerdictState.Verdict.UNDECIDED)
+	_pisonet_east.give_verdict(VerdictState.Verdict.REPORT)
 
-	assert_array(_pisonet_east.saved_verdicts).contains_exactly([VerdictState.Verdict.UNDECIDED])
+	assert_array(_pisonet_east.verdict_results).is_equal(
+		[[VerdictState.Verdict.REPORT, true, false]]
+	)
 	assert_int(_pisonet_east.closed_count).is_equal(0)
+
+
+func test_request_verdict_wrong_tells_the_player_and_the_host() -> void:
+	var accepted: Array[Array] = _record_accepted_verdicts()
+	_reveal_record_at_pisonet()
+
+	_pisonet_east.give_verdict(VerdictState.Verdict.SHARE)
+
+	assert_array(_pisonet_east.verdict_results).is_equal(
+		[[VerdictState.Verdict.SHARE, false, false]]
+	)
+	assert_array(accepted).is_equal(
+		[[PLAYER_ID, &"pisonet", _state.get_post(POST_ID), VerdictState.Verdict.SHARE, false, true]]
+	)
+
+
+func test_request_verdict_voted_out_is_not_counted_and_says_so() -> void:
+	_is_voted_out = true
+	var accepted: Array[Array] = _record_accepted_verdicts()
+	_reveal_record_at_pisonet()
+
+	_pisonet_east.give_verdict(VerdictState.Verdict.REPORT)
+
+	assert_array(_pisonet_east.verdict_results).is_equal(
+		[[VerdictState.Verdict.REPORT, true, true]]
+	)
+	assert_bool(accepted[0][IS_COUNTED_INDEX]).is_false()
+
+
+func test_request_verdict_peddler_is_not_counted_but_sees_what_a_citizen_sees() -> void:
+	_role = RoleRules.Role.PEDDLER
+	var accepted: Array[Array] = _record_accepted_verdicts()
+	_reveal_record_at_pisonet()
+
+	_pisonet_east.give_verdict(VerdictState.Verdict.REPORT)
+
+	assert_array(_pisonet_east.verdict_results).is_equal(
+		[[VerdictState.Verdict.REPORT, true, false]]
+	)
+	assert_bool(accepted[0][IS_COUNTED_INDEX]).is_false()
 
 
 func test_request_verdict_closes_the_post_for_the_player() -> void:
@@ -461,7 +508,8 @@ func _create_lobby(connection_state: PlayerInfo.ConnectionState) -> LobbyState:
 	return lobby
 
 
-## Collects every verdict the sync passes on, as [player_id, workstation_id, post, verdict].
+## Collects every verdict the sync passes on, as
+## [player_id, workstation_id, post, verdict, is_correct, is_counted].
 func _record_accepted_verdicts() -> Array[Array]:
 	var accepted: Array[Array] = []
 	_sync.verdict_accepted.connect(
@@ -469,9 +517,11 @@ func _record_accepted_verdicts() -> Array[Array]:
 			player_id: StringName,
 			workstation_id: StringName,
 			post: PostResource,
-			verdict: VerdictState.Verdict
+			verdict: VerdictState.Verdict,
+			is_correct: bool,
+			is_counted: bool
 		) -> void:
-			accepted.append([player_id, workstation_id, post, verdict])
+			accepted.append([player_id, workstation_id, post, verdict, is_correct, is_counted])
 	)
 	return accepted
 
@@ -509,7 +559,8 @@ class TestWorkstation:
 	var refused_count: int = 0
 	var shown_count: int = 0
 	var shown_investigation: Dictionary = {}
-	var saved_verdicts: Array[VerdictState.Verdict] = []
+	# Each one is [verdict, is_correct, is_voted_out].
+	var verdict_results: Array[Array] = []
 	var refusal_message: String = ""
 
 	func open_activity(_post_label: String) -> void:
@@ -519,8 +570,10 @@ class TestWorkstation:
 		shown_count += 1
 		shown_investigation = investigation_dict
 
-	func show_verdict_saved(verdict: VerdictState.Verdict) -> void:
-		saved_verdicts.append(verdict)
+	func show_verdict_result(
+		verdict: VerdictState.Verdict, is_correct: bool, is_voted_out: bool
+	) -> void:
+		verdict_results.append([verdict, is_correct, is_voted_out])
 
 	func close_activity() -> void:
 		closed_count += 1

@@ -15,7 +15,9 @@ signal verdict_accepted(
 	player_id: StringName,
 	workstation_id: StringName,
 	post: PostResource,
-	verdict: VerdictState.Verdict
+	verdict: VerdictState.Verdict,
+	is_correct: bool,
+	is_counted: bool,
 )
 
 ## Host only. Never tell a phone was_fake here; the tear system decides what a player learns.
@@ -221,13 +223,30 @@ func request_verdict(physical_id: StringName, verdict: VerdictState.Verdict) -> 
 		return
 
 	var investigation := _state.get_investigation(player_id)
+
 	var refusal := WorkstationRules.accept_verdict(_state, player_id)
 	if refusal != null:
 		reject_verdict.rpc_id(sender, physical_id, refusal.reason)
 		return
 
-	accept_verdict.rpc_id(sender, physical_id, investigation.post.id, verdict)
-	verdict_accepted.emit(player_id, investigation.workstation_id, investigation.post, verdict)
+	var is_correct := VerdictRules.is_correct(investigation.post.factuality, verdict)
+	var is_voted_out := _is_voted_out(player_id)
+	var is_counted := VerdictRules.is_counted(_get_role(player_id), is_voted_out)
+
+	accept_verdict.rpc_id(
+		sender, physical_id, investigation.post.id, verdict, is_correct, is_voted_out
+	)
+	(
+		verdict_accepted
+		. emit(
+			player_id,
+			investigation.workstation_id,
+			investigation.post,
+			verdict,
+			is_correct,
+			is_counted,
+		)
+	)
 
 
 ## Tears the record the player is viewing, and updates every player whose record this removed.
@@ -335,15 +354,20 @@ func update_investigation(investigation_dict: Dictionary) -> void:
 		_open_workstation.show_investigation(investigation_dict)
 
 
-## The host saved the verdict. It doesn't say whether the verdict was correct.
+## The host saved the verdict. Only this player learns whether it was correct. Never send
+## is_counted here, because the Peddler's screen must look the same as a Citizen's.
 @rpc("authority", "call_local", "reliable")
 func accept_verdict(
-	physical_id: StringName, post_id: StringName, verdict: VerdictState.Verdict
+	physical_id: StringName,
+	post_id: StringName,
+	verdict: VerdictState.Verdict,
+	is_correct: bool,
+	is_voted_out: bool,
 ) -> void:
 	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
 	if workstation != null:
-		workstation.show_verdict_saved(verdict)
+		workstation.show_verdict_result(verdict, is_correct, is_voted_out)
 	post_closed.emit(post_id)
 
 

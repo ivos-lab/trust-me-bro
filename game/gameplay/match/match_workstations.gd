@@ -25,6 +25,8 @@ func setup(feed_sync: FeedSync) -> void:
 	_feed_sync.post_landed.connect(_on_post_landed)
 	_feed_sync.feed_reset.connect(_refresh_post_options)
 	_sync.post_closed.connect(_on_post_closed)
+	# TEMP: wrong verdicts don't count at the bell; connect verdict_accepted to
+	# MatchSync.record_fooled_players() for counted wrong verdicts once IV-111 merges.
 
 
 ## Every phone. Call once for each level or scene that has workstations, before the host starts.

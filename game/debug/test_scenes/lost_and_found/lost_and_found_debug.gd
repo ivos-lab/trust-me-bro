@@ -101,23 +101,26 @@ func _find_records(
 # --- Stand-ins for systems that don't exist yet ---
 
 
-# The verdict system (IV-87) will score this and give the card.
+# The blue/red bar (IV-81) and Check Cards (IV-89) will listen to this.
 func _on_verdict_accepted(
 	player_id: StringName,
 	_workstation_id: StringName,
-	post: PostResource,
-	verdict: VerdictState.Verdict
+	_post: PostResource,
+	verdict: VerdictState.Verdict,
+	is_correct: bool,
+	is_counted: bool
 ) -> void:
-	var is_correct := verdict == _get_correct_verdict(post)
-	var message := "Not quite. The post is still closed for you."
-	if _is_voted_out:
-		message = "Answer sent. You're voted out, so it doesn't score."
-	elif is_correct and verdict == VerdictState.Verdict.UNDECIDED:
-		message = "Correct! There isn't enough evidence to know."
-	elif is_correct:
-		message = "Correct! You earned a Check Card."
-	_get_open_station().show_verdict_feedback(message)
-	_log("%s gave a verdict: %s" % [player_id, VerdictState.Verdict.find_key(verdict)])
+	_log(
+		(
+			"%s gave a verdict: %s, %s, %s"
+			% [
+				player_id,
+				VerdictState.Verdict.find_key(verdict),
+				"correct" if is_correct else "wrong",
+				"counted" if is_counted else "not counted",
+			]
+		)
+	)
 
 
 # The tear system (IV-207) will spend tears and give the Trace Card.
@@ -296,13 +299,3 @@ func _get_open_station() -> LostAndFound:
 		if station.is_open():
 			return station
 	return _stations[0]
-
-
-func _get_correct_verdict(post: PostResource) -> VerdictState.Verdict:
-	match post.factuality:
-		PostResource.Factuality.TRUE:
-			return VerdictState.Verdict.SHARE
-		PostResource.Factuality.FALSE:
-			return VerdictState.Verdict.REPORT
-		_:
-			return VerdictState.Verdict.UNDECIDED
