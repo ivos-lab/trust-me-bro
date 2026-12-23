@@ -2,7 +2,7 @@
 class_name PlayerSeatCard
 extends PanelContainer
 
-# Reusable player seat card shared by LobbyScreen and the Match debug roster.
+## Reusable player seat card shared by LobbyScreen and the Match debug roster.
 
 const DEFAULT_EMPTY_TEXT := "Waiting for player..."
 
@@ -26,7 +26,7 @@ func _ready() -> void:
 	_apply_preview()
 
 
-func set_player(player: PlayerInfo, local_player_id: String) -> void:
+func set_player(player: PlayerInfo, local_player_id: StringName) -> void:
 	if player == null:
 		set_empty()
 		return
@@ -51,11 +51,18 @@ func _apply_swatch(color_id: StringName) -> void:
 		_swatch.color = CharacterColors.get_color(color_id)
 
 
-func _format_player_label(player: PlayerInfo, local_player_id: String) -> String:
+func _format_player_label(player: PlayerInfo, local_player_id: StringName) -> String:
 	var tags := PackedStringArray()
 	if player.is_host:
 		tags.append("Host")
 	if player.id == local_player_id:
 		tags.append("You")
+	if (
+		player.connection_state == PlayerInfo.ConnectionState.RECONNECTING
+		and not player.is_handing_over
+	):
+		tags.append("Reconnecting")
+	elif player.connection_state == PlayerInfo.ConnectionState.OUT:
+		tags.append("Out")
 	var badge := " (%s)" % ", ".join(tags) if not tags.is_empty() else ""
 	return "%s%s" % [player.display_name, badge]

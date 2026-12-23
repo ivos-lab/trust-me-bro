@@ -1,0 +1,281 @@
+extends Node
+
+## Runs the sample workstations over LAN between several game windows on one computer.
+##
+## One window hosts a lobby; the others join it by code. Workstations turn on
+## as soon as a window is in the lobby, without starting a match, because a match needs at
+## least four players. Only the host builds WorkstationState and shows factuality; the other
+## windows only register their workstations with WorkstationSync.
+
+const SITUATION_PATH := "res://data/situations/resources/lunaria_outbreak.tres"
+const SAVED_POST_COUNT := 2
+# How often the host redraws who is checking what.
+const HOST_REFRESH_SEC := 0.25
+
+var _state: WorkstationState  # Host only.
+var _posts: Array[PostResource] = []
+var _match_started_msec := 0
+var _display_name_by_player_id: Dictionary[StringName, String] = {}
+var _is_host := false
+var _refresh_elapsed := 0.0
+
+var _status_label: Label
+var _code_edit: LineEdit
+var _host_button: Button
+var _join_button: Button
+
+@onready var _sync: WorkstationSync = $WorkstationSync
+@onready var _sample_workstation: SampleWorkstation = $SampleWorkstation
+@onready var _drag_workstation: SampleDragWorkstation = $SampleDragWorkstation
+@onready var _debug_panel: WorkstationDebugPanel = $DebugPanel
+
+
+func _ready() -> void:
+	_posts = _load_sample_posts()
+	_build_lobby_bar()
+	for workstation: Workstation in _get_workstations():
+		_sync.register_workstation(workstation)
+		workstation.check_requested.connect(_on_check_requested)
+		workstation.activity_finished.connect(_on_activity_finished)
+		workstation.check_cancelled.connect(_on_check_cancelled)
+		workstation.visible = false
+	_give_post_options()
+
+	NetworkManager.lobby_created.connect(_on_lobby_created)
+	NetworkManager.lobby_joined.connect(_on_lobby_joined)
+	NetworkManager.lobby_updated.connect(_on_lobby_updated)
+	NetworkManager.join_failed.connect(_on_join_failed)
+	NetworkManager.lobby_closed.connect(_on_lobby_closed)
+
+	_set_window_title("not connected")
+	_refresh_debug_info()
+
+
+func _process(delta: float) -> void:
+	if not _is_host:
+		return
+	_refresh_elapsed += delta
+	if _refresh_elapsed >= HOST_REFRESH_SEC:
+		_refresh_elapsed = 0.0
+		_refresh_debug_info()
+
+
+func _exit_tree() -> void:
+	NetworkManager.leave_lobby()
+
+
+# --- Lobby ---
+
+
+func _on_host_pressed() -> void:
+	_status_label.text = "Starting a lobby..."
+	NetworkManager.create_lobby()
+
+
+func _on_join_pressed() -> void:
+	_status_label.text = "Joining %s..." % _code_edit.text
+	NetworkManager.join_lobby(_code_edit.text.strip_edges().to_upper())
+
+
+func _on_lobby_created(state: LobbyState) -> void:
+	_is_host = true
+	_match_started_msec = Time.get_ticks_msec()
+	var checks: Array[WorkstationCheck] = []
+	for workstation: Workstation in _get_workstations():
+		checks.append(SampleCheck.new(workstation.workstation_id))
+	_state = WorkstationState.new(checks, _posts)
+	_sync.setup_host(_state, _get_match_time)
+	_enter_lobby(state, "HOST")
+
+
+func _on_lobby_joined(state: LobbyState) -> void:
+	_enter_lobby(state, "PLAYER")
+
+
+func _on_lobby_updated(state: LobbyState) -> void:
+	_remember_players(state)
+	_debug_panel.append_log(
+		"Lobby",
+		"%d players: %s" % [state.players.size(), ", ".join(_display_name_by_player_id.values())]
+	)
+
+
+func _on_join_failed(message: String) -> void:
+	_status_label.text = "Join failed: %s" % message
+
+
+func _on_lobby_closed(reason: String) -> void:
+	_is_host = false
+	_state = null
+	for workstation: Workstation in _get_workstations():
+		workstation.close_activity()
+		workstation.visible = false
+	_set_lobby_buttons_enabled(true)
+	_status_label.text = "Lobby closed. %s" % reason
+	_set_window_title("not connected")
+
+
+func _enter_lobby(state: LobbyState, role: String) -> void:
+	_remember_players(state)
+	for workstation: Workstation in _get_workstations():
+		workstation.visible = true
+	_set_lobby_buttons_enabled(false)
+	var me := _get_display_name(NetworkManager.local_player_id)
+	_status_label.text = "%s · code %s · %s" % [role, state.lobby_code, me]
+	_code_edit.text = state.lobby_code
+	_set_window_title("%s %s · %s" % [role, state.lobby_code, me])
+	_debug_panel.append_log("Lobby", "%s in lobby %s as %s" % [role, state.lobby_code, me])
+	_refresh_debug_info()
+
+
+func _remember_players(state: LobbyState) -> void:
+	_display_name_by_player_id.clear()
+	for player: PlayerInfo in state.players:
+		_display_name_by_player_id[player.id] = player.display_name
+
+
+# --- Workstation signals (logged after WorkstationSync sent the request) ---
+
+
+func _on_check_requested(workstation_id: StringName, post_id: StringName) -> void:
+	_debug_panel.append_log(
+		"Workstation", 'check_requested(&"%s", &"%s") -> host' % [workstation_id, post_id]
+	)
+
+
+func _on_activity_finished(workstation_id: StringName) -> void:
+	_debug_panel.append_log("Workstation", 'activity_finished(&"%s") -> host' % workstation_id)
+
+
+func _on_check_cancelled(workstation_id: StringName) -> void:
+	_debug_panel.append_log("Workstation", 'check_cancelled(&"%s") -> host' % workstation_id)
+
+
+# --- Debug panel ---
+
+
+func _refresh_debug_info() -> void:
+	if not _is_host:
+		_debug_panel.update_info(
+			_describe_posts(false), "Only the host sees factuality and active checks."
+		)
+		return
+
+	var lines: Array[String] = ["Active checks (host):"]
+	for player_id: StringName in _display_name_by_player_id:
+		var post_id := _state.get_post_id_checked_by(player_id)
+		var active := (
+			"none"
+			if post_id == &""
+			else "%s @ %s" % [post_id, _state.get_workstation_id_used_by(player_id)]
+		)
+		lines.append("  %s: %s" % [_display_name_by_player_id[player_id], active])
+	_debug_panel.update_info(_describe_posts(true), "\n".join(lines))
+
+
+# --- Helpers ---
+
+
+func _build_lobby_bar() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 3
+	add_child(layer)
+	# Bottom-left strip, kept left of the debug panel (x 776 and up) and below the workstations.
+	var column := VBoxContainer.new()
+	column.anchor_top = 1.0
+	column.anchor_bottom = 1.0
+	column.offset_left = 16.0
+	column.offset_top = -100.0
+	column.offset_right = 760.0
+	column.offset_bottom = -16.0
+	column.alignment = BoxContainer.ALIGNMENT_END
+	layer.add_child(column)
+
+	_status_label = Label.new()
+	_status_label.text = "Host in one window, then join from the others with the code."
+	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_status_label)
+
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 8)
+	column.add_child(bar)
+
+	_host_button = Button.new()
+	_host_button.text = "Host lobby"
+	_host_button.pressed.connect(_on_host_pressed)
+	bar.add_child(_host_button)
+
+	_code_edit = LineEdit.new()
+	_code_edit.placeholder_text = "Code"
+	_code_edit.custom_minimum_size = Vector2(110, 0)
+	bar.add_child(_code_edit)
+
+	_join_button = Button.new()
+	_join_button.text = "Join lobby"
+	_join_button.pressed.connect(_on_join_pressed)
+	bar.add_child(_join_button)
+
+
+func _set_lobby_buttons_enabled(enabled: bool) -> void:
+	_host_button.disabled = not enabled
+	_join_button.disabled = not enabled
+	_code_edit.editable = enabled
+
+
+func _get_workstations() -> Array[Workstation]:
+	return [_sample_workstation, _drag_workstation]
+
+
+func _get_display_name(player_id: StringName) -> String:
+	return _display_name_by_player_id.get(player_id, String(player_id))
+
+
+func _set_window_title(title_text: String) -> void:
+	DisplayServer.window_set_title("Workstation LAN demo · %s" % title_text)
+
+
+## Every window loads the same posts in the same order, so post ids match across windows.
+func _load_sample_posts() -> Array[PostResource]:
+	var situation := (
+		(load(SITUATION_PATH) as SituationResource).duplicate(true) as SituationResource
+	)
+	var picked: Array[PostResource] = []
+	var wanted_factualities: Array[PostResource.Factuality] = [
+		PostResource.Factuality.TRUE,
+		PostResource.Factuality.FALSE,
+		PostResource.Factuality.LACKS_EVIDENCE,
+	]
+	for factuality: PostResource.Factuality in wanted_factualities:
+		for candidate: PostResource in situation.posts:
+			if candidate.factuality == factuality:
+				candidate.id = StringName("post_%d" % (picked.size() + 1))
+				picked.append(candidate)
+				break
+	return picked
+
+
+func _get_match_time() -> float:
+	return (Time.get_ticks_msec() - _match_started_msec) / 1000.0
+
+
+## Stands in for the feed and saved posts: every post is offered, and the first
+## SAVED_POST_COUNT count as saved. Built from public fields only, never factuality.
+func _give_post_options() -> void:
+	var options: Array[PostOption] = []
+	for index: int in _posts.size():
+		var post := _posts[index]
+		var label := '%s: "%s"' % [post.source, post.text]
+		options.append(PostOption.new(post.id, label, index < SAVED_POST_COUNT))
+	for workstation: Workstation in _get_workstations():
+		workstation.set_post_options(options)
+
+
+## One line per post for the debug panel. Factuality is shown only when show_factuality.
+func _describe_posts(show_factuality: bool) -> String:
+	var lines: Array[String] = ["Posts on offer (first %d saved):" % SAVED_POST_COUNT]
+	for post: PostResource in _posts:
+		var line := '  %s · %s: "%s"' % [post.id, post.source, post.text]
+		if show_factuality:
+			line += " · %s" % PostResource.Factuality.keys()[post.factuality]
+		lines.append(line)
+	return "\n".join(lines)

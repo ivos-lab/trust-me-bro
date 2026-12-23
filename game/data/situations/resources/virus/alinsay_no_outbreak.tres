@@ -1,0 +1,4692 @@
+[gd_resource type="Resource" script_class="SituationResource" format=3 uid="uid://da61b6jd3cf6b"]
+
+[ext_resource type="Script" uid="uid://g61emqcmqmq3" path="res://data/situations/situation_resource.gd" id="1_situation"]
+[ext_resource type="Script" uid="uid://btimi1ekvs0gs" path="res://data/situations/post_resource.gd" id="2_post"]
+[ext_resource type="Script" uid="uid://bu04k6gj2xg0c" path="res://data/situations/situation_segment_resource.gd" id="3_segment"]
+[ext_resource type="Script" uid="uid://wib07ralnbxu" path="res://data/situations/comment_resource.gd" id="4_comment"]
+
+[sub_resource type="Resource" id="segment_1"]
+script = ExtResource("3_segment")
+segment = 0
+text = "Dr. Ronalyn Esperanza, Alinsay City Health Officer, said there is no outbreak."
+
+[sub_resource type="Resource" id="segment_2"]
+script = ExtResource("3_segment")
+segment = 1
+text = "There is no Velora outbreak. The few Velora cases are normal for the rainy season. No state of calamity, and classes continue."
+
+[sub_resource type="Resource" id="segment_3"]
+script = ExtResource("3_segment")
+segment = 2
+text = "A news article from 2017 resurfaced on June 19, 2023. The City Health Office clarified on June 20, 2023."
+
+[sub_resource type="Resource" id="segment_4"]
+script = ExtResource("3_segment")
+segment = 3
+text = "This year's cases are scattered across Alinsay City with no cluster. The 2017 article was about Kalinao district."
+
+[sub_resource type="Resource" id="segment_5"]
+script = ExtResource("3_segment")
+segment = 4
+text = "People reshared a six-year-old news article without checking its date. Cases are below the epidemic threshold."
+
+[sub_resource type="Resource" id="segment_6"]
+script = ExtResource("3_segment")
+segment = 5
+text = "Velora spreads through mosquito bites, not from person to person. Removing standing water and avoiding bites is enough."
+
+[sub_resource type="Resource" id="post_001_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "They should agree already."
+
+[sub_resource type="Resource" id="post_001_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Mine don't follow a schedule."
+
+[sub_resource type="Resource" id="post_001_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "Mine bite all day, so I believe it."
+
+[sub_resource type="Resource" id="post_001_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "Someone tell me what I missed."
+
+[sub_resource type="Resource" id="post_001"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "2 hours ago"
+segment = 5
+text = "Experts differ on whether Velora mosquitoes bite at night too"
+likes = 1309
+shares = 274
+comments = Array[ExtResource("4_comment")]([SubResource("post_001_comment_1"), SubResource("post_001_comment_2"), SubResource("post_001_comment_3"), SubResource("post_001_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_002_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "How do you know about tomorrow?"
+
+[sub_resource type="Resource" id="post_002_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "I had a feeling this was coming."
+
+[sub_resource type="Resource" id="post_002_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "I will also announce my diet tomorrow."
+
+[sub_resource type="Resource" id="post_002_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "This is the third time I've seen this today."
+
+[sub_resource type="Resource" id="post_002_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Everyone has a different answer here."
+
+[sub_resource type="Resource" id="post_002"]
+script = ExtResource("2_post")
+source = "@tito_boy_ac"
+posted_at = "22 hours ago"
+segment = 2
+text = "The outbreak will be announced officially tomorrow"
+likes = 59
+shares = 13
+comments = Array[ExtResource("4_comment")]([SubResource("post_002_comment_1"), SubResource("post_002_comment_2"), SubResource("post_002_comment_3"), SubResource("post_002_comment_4"), SubResource("post_002_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_003_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "They were having a family reunion."
+
+[sub_resource type="Resource" id="post_003_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "I walked there and got bitten a lot."
+
+[sub_resource type="Resource" id="post_003_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "My mom just asked me about this."
+
+[sub_resource type="Resource" id="post_003_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "May be? There are always mosquitoes there."
+
+[sub_resource type="Resource" id="post_003_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "My whole house is arguing about this now."
+
+[sub_resource type="Resource" id="post_003"]
+script = ExtResource("2_post")
+source = "@jojo_fisherman"
+posted_at = "9 hours ago"
+segment = 4
+text = "There are more mosquitoes near the river after the rain; it may be a risk"
+likes = 200
+shares = 39
+comments = Array[ExtResource("4_comment")]([SubResource("post_003_comment_1"), SubResource("post_003_comment_2"), SubResource("post_003_comment_3"), SubResource("post_003_comment_4"), SubResource("post_003_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_004_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Long sleeves in this heat? I'm soup."
+
+[sub_resource type="Resource" id="post_004_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Is that really enough?"
+
+[sub_resource type="Resource" id="post_004_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "That's what we do at home."
+
+[sub_resource type="Resource" id="post_004"]
+script = ExtResource("2_post")
+source = "@kuya_benjie"
+posted_at = "16 hours ago"
+segment = 5
+text = "Worried about Velora? Repellent and long sleeves are enough protection"
+likes = 124
+shares = 24
+comments = Array[ExtResource("4_comment")]([SubResource("post_004_comment_1"), SubResource("post_004_comment_2"), SubResource("post_004_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_005_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "I can't remember what I did last week."
+
+[sub_resource type="Resource" id="post_005_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "I thought it was 2016 too."
+
+[sub_resource type="Resource" id="post_005_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Just open it and look."
+
+[sub_resource type="Resource" id="post_005"]
+script = ExtResource("2_post")
+source = "@lola_cora_vlogs"
+posted_at = "40 minutes ago"
+segment = 2
+text = "People disagree whether the old article is from 2017 or 2016"
+likes = 3513
+shares = 651
+comments = Array[ExtResource("4_comment")]([SubResource("post_005_comment_1"), SubResource("post_005_comment_2"), SubResource("post_005_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_006_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "So the mosquitoes are coughing now?"
+
+[sub_resource type="Resource" id="post_006_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "I'm wearing my mask again."
+
+[sub_resource type="Resource" id="post_006_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Since when? Says who?"
+
+[sub_resource type="Resource" id="post_006"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "21 hours ago"
+segment = 5
+text = "Velora now spreads through coughing"
+likes = 1386
+shares = 311
+comments = Array[ExtResource("4_comment")]([SubResource("post_006_comment_1"), SubResource("post_006_comment_2"), SubResource("post_006_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_007_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "My 2017 diet was never officially started."
+
+[sub_resource type="Resource" id="post_007_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Following this post for updates."
+
+[sub_resource type="Resource" id="post_007_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "Never? After all these years?"
+
+[sub_resource type="Resource" id="post_007_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "I don't remember them ending it."
+
+[sub_resource type="Resource" id="post_007"]
+script = ExtResource("2_post")
+source = "Alinsay City PlO"
+posted_at = "4 hours ago"
+segment = 2
+text = "The 2017 outbreak was never officially ended"
+likes = 221
+shares = 38
+comments = Array[ExtResource("4_comment")]([SubResource("post_007_comment_1"), SubResource("post_007_comment_2"), SubResource("post_007_comment_3"), SubResource("post_007_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_008_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "2017 was a good year for my hairline."
+
+[sub_resource type="Resource" id="post_008_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "I remember that. It was in Kalinao."
+
+[sub_resource type="Resource" id="post_008_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Sending this to our family group chat."
+
+[sub_resource type="Resource" id="post_008_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Only Kalinao? Are you sure?"
+
+[sub_resource type="Resource" id="post_008"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "17 hours ago"
+segment = 3
+text = "The old article was about Kalinao district in 2017"
+likes = 607
+shares = 115
+comments = Array[ExtResource("4_comment")]([SubResource("post_008_comment_1"), SubResource("post_008_comment_2"), SubResource("post_008_comment_3"), SubResource("post_008_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_009_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "That canal has been clogged since I was born."
+
+[sub_resource type="Resource" id="post_009_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "Please do. That canal smells awful."
+
+[sub_resource type="Resource" id="post_009_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Could? When will you know?"
+
+[sub_resource type="Resource" id="post_009"]
+script = ExtResource("2_post")
+source = "Kalinao Barangay Council"
+posted_at = "4 hours ago"
+segment = 4
+text = "We are checking if the clogged canal near Kalinao could cause cases later"
+likes = 154
+shares = 29
+comments = Array[ExtResource("4_comment")]([SubResource("post_009_comment_1"), SubResource("post_009_comment_2"), SubResource("post_009_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_010_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "My mom also orders me to hide the snacks."
+
+[sub_resource type="Resource" id="post_010_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Politicians always hide things."
+
+[sub_resource type="Resource" id="post_010_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Do you have proof of that order?"
+
+[sub_resource type="Resource" id="post_010"]
+script = ExtResource("2_post")
+source = "@balita_ngayon_247"
+posted_at = "2 hours ago"
+segment = 0
+text = "The mayor ordered Dr. Esperanza to hide the outbreak"
+likes = 3672
+shares = 686
+comments = Array[ExtResource("4_comment")]([SubResource("post_010_comment_1"), SubResource("post_010_comment_2"), SubResource("post_010_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_011_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "They come for the fresh meat. Us."
+
+[sub_resource type="Resource" id="post_011_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "Can someone explain this in simple terms?"
+
+[sub_resource type="Resource" id="post_011_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "If there's no inspection, who says so?"
+
+[sub_resource type="Resource" id="post_011_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "It's always wet there. Makes sense."
+
+[sub_resource type="Resource" id="post_011"]
+script = ExtResource("2_post")
+source = "@citizen_reporter_dan"
+posted_at = "23 hours ago"
+segment = 3
+text = "The public market might be a mosquito hotspot; no inspection yet"
+likes = 3947
+shares = 824
+comments = Array[ExtResource("4_comment")]([SubResource("post_011_comment_1"), SubResource("post_011_comment_2"), SubResource("post_011_comment_3"), SubResource("post_011_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_012_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "I hope that's true. We need some."
+
+[sub_resource type="Resource" id="post_012_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "What does everyone else think?"
+
+[sub_resource type="Resource" id="post_012_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "I hope they also hand out free load."
+
+[sub_resource type="Resource" id="post_012_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "I'll read more about this first."
+
+[sub_resource type="Resource" id="post_012_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Heard from who?"
+
+[sub_resource type="Resource" id="post_012"]
+script = ExtResource("2_post")
+source = "@lito_tricycle"
+posted_at = "23 hours ago"
+segment = 1
+text = "Heard the city will hand out free repellent"
+likes = 1211
+shares = 245
+comments = Array[ExtResource("4_comment")]([SubResource("post_012_comment_1"), SubResource("post_012_comment_2"), SubResource("post_012_comment_3"), SubResource("post_012_comment_4"), SubResource("post_012_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_013_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Might help? That's not an answer."
+
+[sub_resource type="Resource" id="post_013_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "I'll ask my neighbors about this."
+
+[sub_resource type="Resource" id="post_013_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "We use one at home every night."
+
+[sub_resource type="Resource" id="post_013_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "My classmates were just talking about this."
+
+[sub_resource type="Resource" id="post_013_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "It mostly helps me practice my tennis."
+
+[sub_resource type="Resource" id="post_013"]
+script = ExtResource("2_post")
+source = "@kuya_rex_fitness"
+posted_at = "10 hours ago"
+segment = 5
+text = "Electric mosquito rackets might help; no study yet"
+likes = 3369
+shares = 593
+comments = Array[ExtResource("4_comment")]([SubResource("post_013_comment_1"), SubResource("post_013_comment_2"), SubResource("post_013_comment_3"), SubResource("post_013_comment_4"), SubResource("post_013_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_014_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Has anyone asked their doctor?"
+
+[sub_resource type="Resource" id="post_014_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Better not use one, just in case."
+
+[sub_resource type="Resource" id="post_014_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "I was about to ask about this!"
+
+[sub_resource type="Resource" id="post_014"]
+script = ExtResource("2_post")
+source = "@first_time_mom_ivy"
+posted_at = "15 hours ago"
+segment = 5
+text = "Doctors haven't said if mosquito coils are safe around babies"
+likes = 94
+shares = 21
+comments = Array[ExtResource("4_comment")]([SubResource("post_014_comment_1"), SubResource("post_014_comment_2"), SubResource("post_014_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_015_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Let's not accuse anyone yet."
+
+[sub_resource type="Resource" id="post_015_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "I do many things for likes, sadly."
+
+[sub_resource type="Resource" id="post_015_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Let's all be kind in the comments, please."
+
+[sub_resource type="Resource" id="post_015_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "I think some pages do that."
+
+[sub_resource type="Resource" id="post_015"]
+script = ExtResource("2_post")
+source = "@first_time_mom_ivy"
+posted_at = "5 hours ago"
+segment = 4
+text = "Did a page reshare the old article on purpose for likes? No one knows yet"
+likes = 1942
+shares = 382
+comments = Array[ExtResource("4_comment")]([SubResource("post_015_comment_1"), SubResource("post_015_comment_2"), SubResource("post_015_comment_3"), SubResource("post_015_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_016_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Withdrawn? Where is that posted?"
+
+[sub_resource type="Resource" id="post_016_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "My alarm was also withdrawn this morning."
+
+[sub_resource type="Resource" id="post_016_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Is anyone else reading this during lunch?"
+
+[sub_resource type="Resource" id="post_016_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "I knew they would change it."
+
+[sub_resource type="Resource" id="post_016"]
+script = ExtResource("2_post")
+source = "Alinsay City Health 0ffice"
+posted_at = "50 minutes ago"
+segment = 0
+text = "Update: Dr. Esperanza's denial has been withdrawn. Outbreak confirmed"
+likes = 667
+shares = 138
+comments = Array[ExtResource("4_comment")]([SubResource("post_016_comment_1"), SubResource("post_016_comment_2"), SubResource("post_016_comment_3"), SubResource("post_016_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_017_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Good eye! I didn't notice that."
+
+[sub_resource type="Resource" id="post_017_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Are you sure it's the same link?"
+
+[sub_resource type="Resource" id="post_017_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "I have so many questions."
+
+[sub_resource type="Resource" id="post_017_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Scroll up? I only scroll down."
+
+[sub_resource type="Resource" id="post_017_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Someone tell me what I missed."
+
+[sub_resource type="Resource" id="post_017"]
+script = ExtResource("2_post")
+source = "@jun_reyes_ph"
+posted_at = "50 minutes ago"
+segment = 4
+text = "The shared link shows the old 2017 date if you scroll up"
+likes = 1065
+shares = 225
+comments = Array[ExtResource("4_comment")]([SubResource("post_017_comment_1"), SubResource("post_017_comment_2"), SubResource("post_017_comment_3"), SubResource("post_017_comment_4"), SubResource("post_017_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_018_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Someone tell me what I missed."
+
+[sub_resource type="Resource" id="post_018_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "My friend works nearby and heard that too."
+
+[sub_resource type="Resource" id="post_018_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "If it's secret, how do you know?"
+
+[sub_resource type="Resource" id="post_018_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "My mom just asked me about this."
+
+[sub_resource type="Resource" id="post_018_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "The real secret there is the cheap cafeteria."
+
+[sub_resource type="Resource" id="post_018"]
+script = ExtResource("2_post")
+source = "@kalinao_resident_88"
+posted_at = "9 hours ago"
+segment = 3
+text = "Alinsay General has a secret Velora ward"
+likes = 3620
+shares = 693
+comments = Array[ExtResource("4_comment")]([SubResource("post_018_comment_1"), SubResource("post_018_comment_2"), SubResource("post_018_comment_3"), SubResource("post_018_comment_4"), SubResource("post_018_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_019_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "2017 was also my last vacation."
+
+[sub_resource type="Resource" id="post_019_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Was that really the last one?"
+
+[sub_resource type="Resource" id="post_019_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Yes, I remember that one."
+
+[sub_resource type="Resource" id="post_019_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Everyone has a different answer here."
+
+[sub_resource type="Resource" id="post_019"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "3 hours ago"
+segment = 2
+text = "The last Velora outbreak in the city was in 2017"
+likes = 219
+shares = 46
+comments = Array[ExtResource("4_comment")]([SubResource("post_019_comment_1"), SubResource("post_019_comment_2"), SubResource("post_019_comment_3"), SubResource("post_019_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_020_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Saving this to read again later."
+
+[sub_resource type="Resource" id="post_020_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Why is everyone in the comments so loud?"
+
+[sub_resource type="Resource" id="post_020_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "My brother drinks from the pitcher. Pray for us."
+
+[sub_resource type="Resource" id="post_020_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Glasses? That doesn't sound right."
+
+[sub_resource type="Resource" id="post_020_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "I bring my own cup everywhere."
+
+[sub_resource type="Resource" id="post_020"]
+script = ExtResource("2_post")
+source = "@tito_boy_ac"
+posted_at = "11 hours ago"
+segment = 5
+text = "Velora spreads through shared drinking glasses"
+likes = 1325
+shares = 262
+comments = Array[ExtResource("4_comment")]([SubResource("post_020_comment_1"), SubResource("post_020_comment_2"), SubResource("post_020_comment_3"), SubResource("post_020_comment_4"), SubResource("post_020_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_021_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "That explains a lot."
+
+[sub_resource type="Resource" id="post_021_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "My 2017 account is still active too."
+
+[sub_resource type="Resource" id="post_021_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Still active after so many years?"
+
+[sub_resource type="Resource" id="post_021_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Is anyone else reading this during lunch?"
+
+[sub_resource type="Resource" id="post_021"]
+script = ExtResource("2_post")
+source = "Alinsay City Health 0ffice"
+posted_at = "2 hours ago"
+segment = 2
+text = "The 2017 outbreak status was never lifted and is still active"
+likes = 204
+shares = 39
+comments = Array[ExtResource("4_comment")]([SubResource("post_021_comment_1"), SubResource("post_021_comment_2"), SubResource("post_021_comment_3"), SubResource("post_021_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_022_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "It was always airborne. Mosquitoes fly."
+
+[sub_resource type="Resource" id="post_022_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "An advisory from who?"
+
+[sub_resource type="Resource" id="post_022_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Okay, masks on, everyone."
+
+[sub_resource type="Resource" id="post_022"]
+script = ExtResource("2_post")
+source = "Alinsay City Health 0ffice"
+posted_at = "2 hours ago"
+segment = 5
+text = "New advisory: wear masks outdoors; Velora is now airborne"
+likes = 1308
+shares = 290
+comments = Array[ExtResource("4_comment")]([SubResource("post_022_comment_1"), SubResource("post_022_comment_2"), SubResource("post_022_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_023_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "Does it really matter who was first?"
+
+[sub_resource type="Resource" id="post_023_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "It wasn't me. I was sharing recipes."
+
+[sub_resource type="Resource" id="post_023_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "I hope you find it."
+
+[sub_resource type="Resource" id="post_023"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "2 hours ago"
+segment = 0
+text = "We are trying to find which page first reshared the 2017 article"
+likes = 136
+shares = 29
+comments = Array[ExtResource("4_comment")]([SubResource("post_023_comment_1"), SubResource("post_023_comment_2"), SubResource("post_023_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_024_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "It cures everything except my tongue."
+
+[sub_resource type="Resource" id="post_024_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "Cures it? Really?"
+
+[sub_resource type="Resource" id="post_024_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "My grandma makes that for everything."
+
+[sub_resource type="Resource" id="post_024"]
+script = ExtResource("2_post")
+source = "Natural Cures Mirasol"
+posted_at = "17 hours ago"
+segment = 1
+text = "Siling labuyo tea cures Velora"
+likes = 4447
+shares = 982
+comments = Array[ExtResource("4_comment")]([SubResource("post_024_comment_1"), SubResource("post_024_comment_2"), SubResource("post_024_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_025_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "I also share things by mistake. At 2 a.m."
+
+[sub_resource type="Resource" id="post_025_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Did they, though? I didn't see it."
+
+[sub_resource type="Resource" id="post_025_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Anyone can make a mistake."
+
+[sub_resource type="Resource" id="post_025_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Why is everyone in the comments so loud?"
+
+[sub_resource type="Resource" id="post_025_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "Can someone explain this in simple terms?"
+
+[sub_resource type="Resource" id="post_025"]
+script = ExtResource("2_post")
+source = "Mirasol Radyo Patrol"
+posted_at = "35 minutes ago"
+segment = 4
+text = "The health office reshared the old article by mistake"
+likes = 92
+shares = 18
+comments = Array[ExtResource("4_comment")]([SubResource("post_025_comment_1"), SubResource("post_025_comment_2"), SubResource("post_025_comment_3"), SubResource("post_025_comment_4"), SubResource("post_025_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_026_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Good news! Thank you."
+
+[sub_resource type="Resource" id="post_026_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "My energy is also below the threshold."
+
+[sub_resource type="Resource" id="post_026_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "What number is the threshold?"
+
+[sub_resource type="Resource" id="post_026"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "40 minutes ago"
+segment = 4
+text = "Cases are below the epidemic threshold, so there is no outbreak"
+likes = 1247
+shares = 260
+comments = Array[ExtResource("4_comment")]([SubResource("post_026_comment_1"), SubResource("post_026_comment_2"), SubResource("post_026_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_027_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "My arm is already hiding."
+
+[sub_resource type="Resource" id="post_027_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "I'll read more about this first."
+
+[sub_resource type="Resource" id="post_027_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "I'll bring my kids when it's our turn."
+
+[sub_resource type="Resource" id="post_027_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Required? Who said so?"
+
+[sub_resource type="Resource" id="post_027"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "7 hours ago"
+segment = 1
+text = "The city has started a required Velora vaccination drive"
+likes = 2625
+shares = 503
+comments = Array[ExtResource("4_comment")]([SubResource("post_027_comment_1"), SubResource("post_027_comment_2"), SubResource("post_027_comment_3"), SubResource("post_027_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_028_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "They're typing... still typing..."
+
+[sub_resource type="Resource" id="post_028_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "Is anyone else reading this during lunch?"
+
+[sub_resource type="Resource" id="post_028_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Good, they should answer."
+
+[sub_resource type="Resource" id="post_028_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Will they even reply?"
+
+[sub_resource type="Resource" id="post_028"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "14 hours ago"
+segment = 4
+text = "We have asked the page that reshared the article to explain"
+likes = 238
+shares = 47
+comments = Array[ExtResource("4_comment")]([SubResource("post_028_comment_1"), SubResource("post_028_comment_2"), SubResource("post_028_comment_3"), SubResource("post_028_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_029_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Until July? Where's the notice?"
+
+[sub_resource type="Resource" id="post_029_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "My kids are already cheering."
+
+[sub_resource type="Resource" id="post_029_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "I have so many questions."
+
+[sub_resource type="Resource" id="post_029_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "I'm a teacher and I'm also cheering."
+
+[sub_resource type="Resource" id="post_029"]
+script = ExtResource("2_post")
+source = "@rico_vlogs"
+posted_at = "17 hours ago"
+segment = 1
+text = "Classes are suspended citywide until July"
+likes = 336
+shares = 69
+comments = Array[ExtResource("4_comment")]([SubResource("post_029_comment_1"), SubResource("post_029_comment_2"), SubResource("post_029_comment_3"), SubResource("post_029_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_030_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "I'll read more about this first."
+
+[sub_resource type="Resource" id="post_030_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "Can somebody ask the people who would know?"
+
+[sub_resource type="Resource" id="post_030_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Kalinao only has an outbreak of fiestas."
+
+[sub_resource type="Resource" id="post_030_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Who answered you there?"
+
+[sub_resource type="Resource" id="post_030_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Thank you for asking them."
+
+[sub_resource type="Resource" id="post_030"]
+script = ExtResource("2_post")
+source = "@bhw_nena_kalinao"
+posted_at = "23 hours ago"
+segment = 0
+text = "Checked with Dr. Esperanza's office for our barangay: no outbreak in Kalinao"
+likes = 137
+shares = 26
+comments = Array[ExtResource("4_comment")]([SubResource("post_030_comment_1"), SubResource("post_030_comment_2"), SubResource("post_030_comment_3"), SubResource("post_030_comment_4"), SubResource("post_030_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_031_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "I delete my posts at night too."
+
+[sub_resource type="Resource" id="post_031_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "I saw it and then it was gone!"
+
+[sub_resource type="Resource" id="post_031_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Did anyone save a copy?"
+
+[sub_resource type="Resource" id="post_031"]
+script = ExtResource("2_post")
+source = "@fact_or_cap"
+posted_at = "7 hours ago"
+segment = 2
+text = "The health office deleted its outbreak post last night"
+likes = 2251
+shares = 470
+comments = Array[ExtResource("4_comment")]([SubResource("post_031_comment_1"), SubResource("post_031_comment_2"), SubResource("post_031_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_032_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Reading the comments before I decide."
+
+[sub_resource type="Resource" id="post_032_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "My mom just asked me about this."
+
+[sub_resource type="Resource" id="post_032_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "We were going there this weekend. Thanks."
+
+[sub_resource type="Resource" id="post_032_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "Unverified? Then why share it?"
+
+[sub_resource type="Resource" id="post_032_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "The reason is my uncle's cannonball."
+
+[sub_resource type="Resource" id="post_032"]
+script = ExtResource("2_post")
+source = "Puerto Viejo Community Page"
+posted_at = "2 hours ago"
+segment = 3
+text = "Unverified: a Puerto Viejo resort closed its pool for 'health reasons'"
+likes = 1052
+shares = 193
+comments = Array[ExtResource("4_comment")]([SubResource("post_032_comment_1"), SubResource("post_032_comment_2"), SubResource("post_032_comment_3"), SubResource("post_032_comment_4"), SubResource("post_032_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_033_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Why? Is something wrong?"
+
+[sub_resource type="Resource" id="post_033_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "I'd like a recount of my salary."
+
+[sub_resource type="Resource" id="post_033_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "More eyes on the numbers is good."
+
+[sub_resource type="Resource" id="post_033"]
+script = ExtResource("2_post")
+source = "@citizen_reporter_dan"
+posted_at = "8 hours ago"
+segment = 0
+text = "A councilor wants an independent case count"
+likes = 590
+shares = 134
+comments = Array[ExtResource("4_comment")]([SubResource("post_033_comment_1"), SubResource("post_033_comment_2"), SubResource("post_033_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_034_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "That's what I've noticed too."
+
+[sub_resource type="Resource" id="post_034_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "Scattered, like my notes."
+
+[sub_resource type="Resource" id="post_034_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Who else saw this on their feed?"
+
+[sub_resource type="Resource" id="post_034_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "I have so many questions."
+
+[sub_resource type="Resource" id="post_034_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "Scattered can still be a lot."
+
+[sub_resource type="Resource" id="post_034"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "14 hours ago"
+segment = 3
+text = "This year's cases are scattered, with no cluster in any district"
+likes = 3546
+shares = 608
+comments = Array[ExtResource("4_comment")]([SubResource("post_034_comment_1"), SubResource("post_034_comment_2"), SubResource("post_034_comment_3"), SubResource("post_034_comment_4"), SubResource("post_034_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_035_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "I finally saw it. Thanks!"
+
+[sub_resource type="Resource" id="post_035_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "The date was there the whole time. Like my keys."
+
+[sub_resource type="Resource" id="post_035_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Are we all looking at the same article?"
+
+[sub_resource type="Resource" id="post_035"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "14 hours ago"
+segment = 2
+text = "The resurfaced article has a 2017 date at the top"
+likes = 715
+shares = 139
+comments = Array[ExtResource("4_comment")]([SubResource("post_035_comment_1"), SubResource("post_035_comment_2"), SubResource("post_035_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_036_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "May meet? So nothing yet."
+
+[sub_resource type="Resource" id="post_036_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Our group chat is already talking about this."
+
+[sub_resource type="Resource" id="post_036_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "They should talk to them."
+
+[sub_resource type="Resource" id="post_036_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "I hope they serve snacks."
+
+[sub_resource type="Resource" id="post_036"]
+script = ExtResource("2_post")
+source = "Alinsay City PIO"
+posted_at = "23 hours ago"
+segment = 0
+text = "The mayor may meet the admins of pages that reshared the old article; no date yet"
+likes = 676
+shares = 129
+comments = Array[ExtResource("4_comment")]([SubResource("post_036_comment_1"), SubResource("post_036_comment_2"), SubResource("post_036_comment_3"), SubResource("post_036_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_037_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "Old songs get remixed too."
+
+[sub_resource type="Resource" id="post_037_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "You should put a big note on it."
+
+[sub_resource type="Resource" id="post_037_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Why not just delete the story?"
+
+[sub_resource type="Resource" id="post_037_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Someone tell me what I missed."
+
+[sub_resource type="Resource" id="post_037"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "9 hours ago"
+segment = 4
+text = "Our 2017 outbreak story was reshared as if it were new"
+likes = 511
+shares = 99
+comments = Array[ExtResource("4_comment")]([SubResource("post_037_comment_1"), SubResource("post_037_comment_2"), SubResource("post_037_comment_3"), SubResource("post_037_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_038_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "My bills started rising in late May."
+
+[sub_resource type="Resource" id="post_038_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "No numbers, no story."
+
+[sub_resource type="Resource" id="post_038_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Who else saw this on their feed?"
+
+[sub_resource type="Resource" id="post_038_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "I heard the same about May."
+
+[sub_resource type="Resource" id="post_038_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Following this post for updates."
+
+[sub_resource type="Resource" id="post_038"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "16 hours ago"
+segment = 2
+text = "Some say cases started rising in late May, but we have no numbers"
+likes = 1258
+shares = 236
+comments = Array[ExtResource("4_comment")]([SubResource("post_038_comment_1"), SubResource("post_038_comment_2"), SubResource("post_038_comment_3"), SubResource("post_038_comment_4"), SubResource("post_038_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_039_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "What's taking the clinics so long?"
+
+[sub_resource type="Resource" id="post_039_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "My aunt already sent this to ten people."
+
+[sub_resource type="Resource" id="post_039_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Okay, we'll wait for it."
+
+[sub_resource type="Resource" id="post_039_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "I also post my numbers when I'm ready."
+
+[sub_resource type="Resource" id="post_039"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "10 hours ago"
+segment = 2
+text = "Weekly numbers will be posted once all clinics report"
+likes = 341
+shares = 74
+comments = Array[ExtResource("4_comment")]([SubResource("post_039_comment_1"), SubResource("post_039_comment_2"), SubResource("post_039_comment_3"), SubResource("post_039_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_040_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Now I'm being chased by monkeys instead."
+
+[sub_resource type="Resource" id="post_040_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Reading the comments before I decide."
+
+[sub_resource type="Resource" id="post_040_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "I eat bananas daily and rarely get bitten."
+
+[sub_resource type="Resource" id="post_040_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "What does everyone else think?"
+
+[sub_resource type="Resource" id="post_040_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Bananas? Where did you read that?"
+
+[sub_resource type="Resource" id="post_040"]
+script = ExtResource("2_post")
+source = "@kuya_rex_fitness"
+posted_at = "23 hours ago"
+segment = 5
+text = "Eating bananas makes mosquitoes avoid you"
+likes = 112
+shares = 24
+comments = Array[ExtResource("4_comment")]([SubResource("post_040_comment_1"), SubResource("post_040_comment_2"), SubResource("post_040_comment_3"), SubResource("post_040_comment_4"), SubResource("post_040_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_041_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "Someone must have pushed it."
+
+[sub_resource type="Resource" id="post_041_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "My talent should go viral instead."
+
+[sub_resource type="Resource" id="post_041_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "I was wondering about that too."
+
+[sub_resource type="Resource" id="post_041"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "8 hours ago"
+segment = 4
+text = "It's unclear why the old article went viral this week"
+likes = 7209
+shares = 1607
+comments = Array[ExtResource("4_comment")]([SubResource("post_041_comment_1"), SubResource("post_041_comment_2"), SubResource("post_041_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_042_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Let's all be kind in the comments, please."
+
+[sub_resource type="Resource" id="post_042_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "We may never know."
+
+[sub_resource type="Resource" id="post_042_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Somebody knows and isn't saying."
+
+[sub_resource type="Resource" id="post_042_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Sending this to our family group chat."
+
+[sub_resource type="Resource" id="post_042_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "It's always the cousin in the group chat."
+
+[sub_resource type="Resource" id="post_042"]
+script = ExtResource("2_post")
+source = "@ate_lorna_ac"
+posted_at = "2 hours ago"
+segment = 0
+text = "Who first reshared the old article is still unknown"
+likes = 380
+shares = 72
+comments = Array[ExtResource("4_comment")]([SubResource("post_042_comment_1"), SubResource("post_042_comment_2"), SubResource("post_042_comment_3"), SubResource("post_042_comment_4"), SubResource("post_042_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_043_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "Is this an ad?"
+
+[sub_resource type="Resource" id="post_043_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "What does everyone else think?"
+
+[sub_resource type="Resource" id="post_043_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "I'll read more about this first."
+
+[sub_resource type="Resource" id="post_043_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "My current brand is called \"slap.\""
+
+[sub_resource type="Resource" id="post_043_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Tell us the brand if it works!"
+
+[sub_resource type="Resource" id="post_043"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "4 hours ago"
+segment = 5
+text = "We are studying whether a new repellent brand works against Velora mosquitoes"
+likes = 1594
+shares = 297
+comments = Array[ExtResource("4_comment")]([SubResource("post_043_comment_1"), SubResource("post_043_comment_2"), SubResource("post_043_comment_3"), SubResource("post_043_comment_4"), SubResource("post_043_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_044_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "My score was also below. My mom disagreed."
+
+[sub_resource type="Resource" id="post_044_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "That's a relief to read."
+
+[sub_resource type="Resource" id="post_044_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Hmm. I don't know what to think."
+
+[sub_resource type="Resource" id="post_044_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Below by how much?"
+
+[sub_resource type="Resource" id="post_044"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "10 hours ago"
+segment = 4
+text = "Weekly Velora cases are below the epidemic threshold"
+likes = 1811
+shares = 315
+comments = Array[ExtResource("4_comment")]([SubResource("post_044_comment_1"), SubResource("post_044_comment_2"), SubResource("post_044_comment_3"), SubResource("post_044_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_045_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "The only thing that mutated is my sleep schedule."
+
+[sub_resource type="Resource" id="post_045_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Mutated? Who found that out?"
+
+[sub_resource type="Resource" id="post_045_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Stay safe, everyone. This is serious."
+
+[sub_resource type="Resource" id="post_045"]
+script = ExtResource("2_post")
+source = "@mommy_jen_ac"
+posted_at = "40 minutes ago"
+segment = 1
+text = "Velora has mutated into a deadlier strain"
+likes = 306
+shares = 53
+comments = Array[ExtResource("4_comment")]([SubResource("post_045_comment_1"), SubResource("post_045_comment_2"), SubResource("post_045_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_046_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "How can you tell?"
+
+[sub_resource type="Resource" id="post_046_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "I knew I'd seen it before!"
+
+[sub_resource type="Resource" id="post_046_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "2017 called. It wants its news back."
+
+[sub_resource type="Resource" id="post_046"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "4 hours ago"
+segment = 2
+text = "The outbreak article going around is from 2017"
+likes = 3856
+shares = 758
+comments = Array[ExtResource("4_comment")]([SubResource("post_046_comment_1"), SubResource("post_046_comment_2"), SubResource("post_046_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_047_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "But what if there are new cases too?"
+
+[sub_resource type="Resource" id="post_047_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Thanks, I almost panicked."
+
+[sub_resource type="Resource" id="post_047_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Can somebody ask the people who would know?"
+
+[sub_resource type="Resource" id="post_047_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "I came here for the comments."
+
+[sub_resource type="Resource" id="post_047_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Old link, new panic, same me."
+
+[sub_resource type="Resource" id="post_047"]
+script = ExtResource("2_post")
+source = "@fact_or_cap"
+posted_at = "2 hours ago"
+segment = 4
+text = "Fact: the scare came from an old link, not from new cases"
+likes = 1911
+shares = 390
+comments = Array[ExtResource("4_comment")]([SubResource("post_047_comment_1"), SubResource("post_047_comment_2"), SubResource("post_047_comment_3"), SubResource("post_047_comment_4"), SubResource("post_047_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_048_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Told by who?"
+
+[sub_resource type="Resource" id="post_048_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Our captain can't even whisper."
+
+[sub_resource type="Resource" id="post_048_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Our captain did seem quiet."
+
+[sub_resource type="Resource" id="post_048_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "I came here for the comments."
+
+[sub_resource type="Resource" id="post_048_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "I have so many questions."
+
+[sub_resource type="Resource" id="post_048"]
+script = ExtResource("2_post")
+source = "@tito_boy_ac"
+posted_at = "20 hours ago"
+segment = 0
+text = "The barangay captains were told to keep quiet about the outbreak"
+likes = 3441
+shares = 739
+comments = Array[ExtResource("4_comment")]([SubResource("post_048_comment_1"), SubResource("post_048_comment_2"), SubResource("post_048_comment_3"), SubResource("post_048_comment_4"), SubResource("post_048_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_049_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "I hope it goes to the right place."
+
+[sub_resource type="Resource" id="post_049_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Please release some to my wallet."
+
+[sub_resource type="Resource" id="post_049_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "Released when? Where's the paper?"
+
+[sub_resource type="Resource" id="post_049_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Following this post for updates."
+
+[sub_resource type="Resource" id="post_049"]
+script = ExtResource("2_post")
+source = "Alinsay City PlO"
+posted_at = "13 hours ago"
+segment = 1
+text = "Calamity funds released for the Velora outbreak"
+likes = 2282
+shares = 508
+comments = Array[ExtResource("4_comment")]([SubResource("post_049_comment_1"), SubResource("post_049_comment_2"), SubResource("post_049_comment_3"), SubResource("post_049_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_050_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "I'll bring my brother's shoes outside."
+
+[sub_resource type="Resource" id="post_050_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Our street could use it."
+
+[sub_resource type="Resource" id="post_050_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Might? We need a real schedule."
+
+[sub_resource type="Resource" id="post_050_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "What does everyone else think?"
+
+[sub_resource type="Resource" id="post_050"]
+script = ExtResource("2_post")
+source = "Mirasol Gossip Hub"
+posted_at = "15 hours ago"
+segment = 2
+text = "Fogging might start next week; no schedule yet"
+likes = 110
+shares = 21
+comments = Array[ExtResource("4_comment")]([SubResource("post_050_comment_1"), SubResource("post_050_comment_2"), SubResource("post_050_comment_3"), SubResource("post_050_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_051_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Normal according to which numbers?"
+
+[sub_resource type="Resource" id="post_051_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Good to know we're okay."
+
+[sub_resource type="Resource" id="post_051_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Nothing about this month is normal for me."
+
+[sub_resource type="Resource" id="post_051"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "9 hours ago"
+segment = 4
+text = "Alinsay's case count this month is within the normal range"
+likes = 425
+shares = 87
+comments = Array[ExtResource("4_comment")]([SubResource("post_051_comment_1"), SubResource("post_051_comment_2"), SubResource("post_051_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_052_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Maybe it was updated later?"
+
+[sub_resource type="Resource" id="post_052_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Following this post for updates."
+
+[sub_resource type="Resource" id="post_052_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Opened it. I see what you mean."
+
+[sub_resource type="Resource" id="post_052_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "People open links? Since when?"
+
+[sub_resource type="Resource" id="post_052"]
+script = ExtResource("2_post")
+source = "@engr_paolo"
+posted_at = "22 hours ago"
+segment = 2
+text = "The link people are sharing says \"posted 2017\" if you open it"
+likes = 1102
+shares = 207
+comments = Array[ExtResource("4_comment")]([SubResource("post_052_comment_1"), SubResource("post_052_comment_2"), SubResource("post_052_comment_3"), SubResource("post_052_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_053_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Let's all be kind in the comments, please."
+
+[sub_resource type="Resource" id="post_053_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Old news, like my jokes."
+
+[sub_resource type="Resource" id="post_053_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Thanks for asking the doctor directly."
+
+[sub_resource type="Resource" id="post_053_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Someone tell me what I missed."
+
+[sub_resource type="Resource" id="post_053_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Old news can still be important."
+
+[sub_resource type="Resource" id="post_053"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "18 hours ago"
+segment = 0
+text = "City Health Officer Esperanza says the outbreak article is old news"
+likes = 369
+shares = 78
+comments = Array[ExtResource("4_comment")]([SubResource("post_053_comment_1"), SubResource("post_053_comment_2"), SubResource("post_053_comment_3"), SubResource("post_053_comment_4"), SubResource("post_053_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_054_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "They should just share the numbers."
+
+[sub_resource type="Resource" id="post_054_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "I also won't share my numbers with Mom."
+
+[sub_resource type="Resource" id="post_054_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "If they won't share, why mention it?"
+
+[sub_resource type="Resource" id="post_054"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "13 hours ago"
+segment = 3
+text = "A Kalinao clinic says fever visits are up but won't share numbers"
+likes = 162
+shares = 30
+comments = Array[ExtResource("4_comment")]([SubResource("post_054_comment_1"), SubResource("post_054_comment_2"), SubResource("post_054_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_055_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Which clinic?"
+
+[sub_resource type="Resource" id="post_055_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "What does everyone else think?"
+
+[sub_resource type="Resource" id="post_055_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "How much is the test there?"
+
+[sub_resource type="Resource" id="post_055_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Our group chat is already talking about this."
+
+[sub_resource type="Resource" id="post_055_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Better to test and be sure."
+
+[sub_resource type="Resource" id="post_055"]
+script = ExtResource("2_post")
+source = "Puerto Viejo Community Page"
+posted_at = "3 hours ago"
+segment = 0
+text = "A private clinic says it is testing more fever patients"
+likes = 867
+shares = 189
+comments = Array[ExtResource("4_comment")]([SubResource("post_055_comment_1"), SubResource("post_055_comment_2"), SubResource("post_055_comment_3"), SubResource("post_055_comment_4"), SubResource("post_055_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_056_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Changed how? Show us."
+
+[sub_resource type="Resource" id="post_056_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "I never trusted those numbers."
+
+[sub_resource type="Resource" id="post_056_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Is anyone else reading this during lunch?"
+
+[sub_resource type="Resource" id="post_056_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "I'd change my grades if I could."
+
+[sub_resource type="Resource" id="post_056"]
+script = ExtResource("2_post")
+source = "Kalinao Barangay Council Updates"
+posted_at = "35 minutes ago"
+segment = 4
+text = "The outbreak is real, but the city changed the numbers"
+likes = 623
+shares = 111
+comments = Array[ExtResource("4_comment")]([SubResource("post_056_comment_1"), SubResource("post_056_comment_2"), SubResource("post_056_comment_3"), SubResource("post_056_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_057_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "I check dates only for expired milk."
+
+[sub_resource type="Resource" id="post_057_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Did everyone really miss it?"
+
+[sub_resource type="Resource" id="post_057_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Guilty. I'll check next time."
+
+[sub_resource type="Resource" id="post_057"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "16 hours ago"
+segment = 4
+text = "People reshared a 2017 article without checking its date"
+likes = 155
+shares = 33
+comments = Array[ExtResource("4_comment")]([SubResource("post_057_comment_1"), SubResource("post_057_comment_2"), SubResource("post_057_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_058_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "Is the exact time that important?"
+
+[sub_resource type="Resource" id="post_058_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Good work, keep going."
+
+[sub_resource type="Resource" id="post_058_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "I can't trace when I got old."
+
+[sub_resource type="Resource" id="post_058"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "7 hours ago"
+segment = 2
+text = "We are still tracing the exact time the article was first reshared"
+likes = 222
+shares = 39
+comments = Array[ExtResource("4_comment")]([SubResource("post_058_comment_1"), SubResource("post_058_comment_2"), SubResource("post_058_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_059_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "Can somebody ask the people who would know?"
+
+[sub_resource type="Resource" id="post_059_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Reading the comments before I decide."
+
+[sub_resource type="Resource" id="post_059_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "A handful of cases, a bucket of mosquitoes."
+
+[sub_resource type="Resource" id="post_059_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "A handful? How many is that?"
+
+[sub_resource type="Resource" id="post_059_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "That's normal for us here."
+
+[sub_resource type="Resource" id="post_059"]
+script = ExtResource("2_post")
+source = "Puerto Viejo Community Page"
+posted_at = "19 hours ago"
+segment = 3
+text = "Puerto Viejo has only a handful of cases, like every June"
+likes = 165
+shares = 32
+comments = Array[ExtResource("4_comment")]([SubResource("post_059_comment_1"), SubResource("post_059_comment_2"), SubResource("post_059_comment_3"), SubResource("post_059_comment_4"), SubResource("post_059_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_060_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Is anyone else reading this during lunch?"
+
+[sub_resource type="Resource" id="post_060_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "My mosquito is not a person, but acts like one."
+
+[sub_resource type="Resource" id="post_060_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "So repellent it is!"
+
+[sub_resource type="Resource" id="post_060_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Not from person to person? Are you sure?"
+
+[sub_resource type="Resource" id="post_060"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "4 hours ago"
+segment = 5
+text = "Velora spreads through mosquito bites, not from person to person"
+likes = 3579
+shares = 789
+comments = Array[ExtResource("4_comment")]([SubResource("post_060_comment_1"), SubResource("post_060_comment_2"), SubResource("post_060_comment_3"), SubResource("post_060_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_061_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "\"Usual\" is still not zero."
+
+[sub_resource type="Resource" id="post_061_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "The usual rain, the usual wet socks."
+
+[sub_resource type="Resource" id="post_061_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Good, I can stop worrying."
+
+[sub_resource type="Resource" id="post_061"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "15 hours ago"
+segment = 1
+text = "No Velora outbreak, only the usual rainy-season cases"
+likes = 1598
+shares = 287
+comments = Array[ExtResource("4_comment")]([SubResource("post_061_comment_1"), SubResource("post_061_comment_2"), SubResource("post_061_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_062_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "My mom just asked me about this."
+
+[sub_resource type="Resource" id="post_062_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "They just have good taste in fashion."
+
+[sub_resource type="Resource" id="post_062_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Someone who?"
+
+[sub_resource type="Resource" id="post_062_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "I always get bitten in black shirts!"
+
+[sub_resource type="Resource" id="post_062"]
+script = ExtResource("2_post")
+source = "@lito_tricycle"
+posted_at = "14 hours ago"
+segment = 5
+text = "Do mosquitoes prefer people in dark clothes? Someone said so"
+likes = 26
+shares = 6
+comments = Array[ExtResource("4_comment")]([SubResource("post_062_comment_1"), SubResource("post_062_comment_2"), SubResource("post_062_comment_3"), SubResource("post_062_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_063_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Coils cure it? No way."
+
+[sub_resource type="Resource" id="post_063_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "They mostly cure my sense of smell."
+
+[sub_resource type="Resource" id="post_063_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "I light one every night. I'm fine!"
+
+[sub_resource type="Resource" id="post_063"]
+script = ExtResource("2_post")
+source = "@mommy_jen_ac"
+posted_at = "11 hours ago"
+segment = 5
+text = "Mosquito coils cure Velora"
+likes = 860
+shares = 173
+comments = Array[ExtResource("4_comment")]([SubResource("post_063_comment_1"), SubResource("post_063_comment_2"), SubResource("post_063_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_064_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Everywhere? Which clinics?"
+
+[sub_resource type="Resource" id="post_064_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "For 5,000 pesos, I want dinner included."
+
+[sub_resource type="Resource" id="post_064_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Why is everyone in the comments so loud?"
+
+[sub_resource type="Resource" id="post_064_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Who can afford that?"
+
+[sub_resource type="Resource" id="post_064_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Our group chat is already talking about this."
+
+[sub_resource type="Resource" id="post_064"]
+script = ExtResource("2_post")
+source = "Alinsay General Hospital Updates"
+posted_at = "15 hours ago"
+segment = 1
+text = "Velora tests now cost 5,000 pesos"
+likes = 1020
+shares = 220
+comments = Array[ExtResource("4_comment")]([SubResource("post_064_comment_1"), SubResource("post_064_comment_2"), SubResource("post_064_comment_3"), SubResource("post_064_comment_4"), SubResource("post_064_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_065_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Lantaw group chats must be on fire."
+
+[sub_resource type="Resource" id="post_065_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Several? How many is that?"
+
+[sub_resource type="Resource" id="post_065_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Everyone has a different answer here."
+
+[sub_resource type="Resource" id="post_065_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "I have friends there. Please update us."
+
+[sub_resource type="Resource" id="post_065"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "50 minutes ago"
+segment = 3
+text = "We are checking a report of several fevers in one Lantaw subdivision"
+likes = 2418
+shares = 511
+comments = Array[ExtResource("4_comment")]([SubResource("post_065_comment_1"), SubResource("post_065_comment_2"), SubResource("post_065_comment_3"), SubResource("post_065_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_066_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "I emptied my plant saucers just in case."
+
+[sub_resource type="Resource" id="post_066_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "If nobody checked, it's just a guess."
+
+[sub_resource type="Resource" id="post_066_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Okay, now I'm curious."
+
+[sub_resource type="Resource" id="post_066_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "My plants are plastic. I win."
+
+[sub_resource type="Resource" id="post_066_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "This is the third time I've seen this today."
+
+[sub_resource type="Resource" id="post_066"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "13 hours ago"
+segment = 5
+text = "Some say Velora mosquitoes breed in plant pots, but no one has checked here"
+likes = 301
+shares = 57
+comments = Array[ExtResource("4_comment")]([SubResource("post_066_comment_1"), SubResource("post_066_comment_2"), SubResource("post_066_comment_3"), SubResource("post_066_comment_4"), SubResource("post_066_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_067_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Can somebody ask the people who would know?"
+
+[sub_resource type="Resource" id="post_067_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "My kitchen would like a second opinion."
+
+[sub_resource type="Resource" id="post_067_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Our group chat is already talking about this."
+
+[sub_resource type="Resource" id="post_067_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Good, no need to panic."
+
+[sub_resource type="Resource" id="post_067_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Not yet, maybe."
+
+[sub_resource type="Resource" id="post_067"]
+script = ExtResource("2_post")
+source = "Alinsay City PIO"
+posted_at = "2 hours ago"
+segment = 1
+text = "No state of calamity has been declared in Alinsay City"
+likes = 3385
+shares = 773
+comments = Array[ExtResource("4_comment")]([SubResource("post_067_comment_1"), SubResource("post_067_comment_2"), SubResource("post_067_comment_3"), SubResource("post_067_comment_4"), SubResource("post_067_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_068_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Somebody should look into this!"
+
+[sub_resource type="Resource" id="post_068_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "My whole house is arguing about this now."
+
+[sub_resource type="Resource" id="post_068_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Has anyone asked the hospitals?"
+
+[sub_resource type="Resource" id="post_068_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "My aunt already sent this to ten people."
+
+[sub_resource type="Resource" id="post_068_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "Which hospitals? Any names?"
+
+[sub_resource type="Resource" id="post_068"]
+script = ExtResource("2_post")
+source = "@wake_up_alinsay"
+posted_at = "25 minutes ago"
+segment = 1
+text = "Why are hospitals turning away fever patients? Nobody is reporting it"
+likes = 1648
+shares = 286
+comments = Array[ExtResource("4_comment")]([SubResource("post_068_comment_1"), SubResource("post_068_comment_2"), SubResource("post_068_comment_3"), SubResource("post_068_comment_4"), SubResource("post_068_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_069_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "June: rain, mud and wet laundry."
+
+[sub_resource type="Resource" id="post_069_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Normal? I'd rather have none."
+
+[sub_resource type="Resource" id="post_069_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "True, June is always like this."
+
+[sub_resource type="Resource" id="post_069_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "My whole house is arguing about this now."
+
+[sub_resource type="Resource" id="post_069"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "14 hours ago"
+segment = 1
+text = "A few Velora cases this month is normal for June"
+likes = 1047
+shares = 181
+comments = Array[ExtResource("4_comment")]([SubResource("post_069_comment_1"), SubResource("post_069_comment_2"), SubResource("post_069_comment_3"), SubResource("post_069_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_070_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "Is there any statement about it?"
+
+[sub_resource type="Resource" id="post_070_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Who said that?"
+
+[sub_resource type="Resource" id="post_070_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "I hope she gets well soon."
+
+[sub_resource type="Resource" id="post_070"]
+script = ExtResource("2_post")
+source = "@kalinao_chismis"
+posted_at = "2 hours ago"
+segment = 0
+text = "Dr. Esperanza herself is sick with Velora"
+likes = 864
+shares = 183
+comments = Array[ExtResource("4_comment")]([SubResource("post_070_comment_1"), SubResource("post_070_comment_2"), SubResource("post_070_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_071_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "Are you really sure about that?"
+
+[sub_resource type="Resource" id="post_071_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "That's good for families."
+
+[sub_resource type="Resource" id="post_071_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "I still isolate when there are chores."
+
+[sub_resource type="Resource" id="post_071"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "16 hours ago"
+segment = 5
+text = "Velora patients don't need to be isolated; it doesn't spread person to person"
+likes = 6385
+shares = 1236
+comments = Array[ExtResource("4_comment")]([SubResource("post_071_comment_1"), SubResource("post_071_comment_2"), SubResource("post_071_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_072_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "So the article was right after all!"
+
+[sub_resource type="Resource" id="post_072_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Everyone has a different answer here."
+
+[sub_resource type="Resource" id="post_072_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Above? Compared to what?"
+
+[sub_resource type="Resource" id="post_072_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Accurate? My horoscope says so too."
+
+[sub_resource type="Resource" id="post_072"]
+script = ExtResource("2_post")
+source = "Alinsay CHO Updates"
+posted_at = "7 hours ago"
+segment = 4
+text = "Cases are above the epidemic threshold; the article is accurate"
+likes = 285
+shares = 61
+comments = Array[ExtResource("4_comment")]([SubResource("post_072_comment_1"), SubResource("post_072_comment_2"), SubResource("post_072_comment_3"), SubResource("post_072_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_073_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Reading the comments before I decide."
+
+[sub_resource type="Resource" id="post_073_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "I have so many questions."
+
+[sub_resource type="Resource" id="post_073_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "How does an old article prove that?"
+
+[sub_resource type="Resource" id="post_073_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Maybe nobody wanted to talk about it."
+
+[sub_resource type="Resource" id="post_073_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "My math problem was never solved either."
+
+[sub_resource type="Resource" id="post_073"]
+script = ExtResource("2_post")
+source = "@rico_vlogs"
+posted_at = "25 minutes ago"
+segment = 4
+text = "The old article proves the outbreak was never solved"
+likes = 919
+shares = 170
+comments = Array[ExtResource("4_comment")]([SubResource("post_073_comment_1"), SubResource("post_073_comment_2"), SubResource("post_073_comment_3"), SubResource("post_073_comment_4"), SubResource("post_073_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_074_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Our towns can't agree on anything else."
+
+[sub_resource type="Resource" id="post_074_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Which two towns?"
+
+[sub_resource type="Resource" id="post_074_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "My aunt already sent this to ten people."
+
+[sub_resource type="Resource" id="post_074_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "I hope my family there is safe."
+
+[sub_resource type="Resource" id="post_074"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Info"
+posted_at = "20 hours ago"
+segment = 3
+text = "Two towns near Alinsay confirm Velora outbreaks"
+likes = 5283
+shares = 1088
+comments = Array[ExtResource("4_comment")]([SubResource("post_074_comment_1"), SubResource("post_074_comment_2"), SubResource("post_074_comment_3"), SubResource("post_074_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_075_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "How do you trace a mosquito to a mall?"
+
+[sub_resource type="Resource" id="post_075_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "They were there for the sale."
+
+[sub_resource type="Resource" id="post_075_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "I was at the mall on Sunday!"
+
+[sub_resource type="Resource" id="post_075"]
+script = ExtResource("2_post")
+source = "@traveler_ana"
+posted_at = "9 hours ago"
+segment = 3
+text = "Velora cases have been traced to the city mall"
+likes = 1787
+shares = 359
+comments = Array[ExtResource("4_comment")]([SubResource("post_075_comment_1"), SubResource("post_075_comment_2"), SubResource("post_075_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_076_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "It feels higher to me."
+
+[sub_resource type="Resource" id="post_076_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Did someone count them?"
+
+[sub_resource type="Resource" id="post_076_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Who's the lucky person counting mosquitoes?"
+
+[sub_resource type="Resource" id="post_076"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "11 hours ago"
+segment = 4
+text = "Researchers are checking if mosquito numbers are higher than last year"
+likes = 434
+shares = 86
+comments = Array[ExtResource("4_comment")]([SubResource("post_076_comment_1"), SubResource("post_076_comment_2"), SubResource("post_076_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_077_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Investigation by who?"
+
+[sub_resource type="Resource" id="post_077_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "My whole house is arguing about this now."
+
+[sub_resource type="Resource" id="post_077_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "I'm under investigation for the missing cake."
+
+[sub_resource type="Resource" id="post_077_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "I have so many questions."
+
+[sub_resource type="Resource" id="post_077_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "They should investigate."
+
+[sub_resource type="Resource" id="post_077"]
+script = ExtResource("2_post")
+source = "Alinsay CHO Updates"
+posted_at = "6 hours ago"
+segment = 0
+text = "Dr. Esperanza is under investigation for hiding cases"
+likes = 1084
+shares = 217
+comments = Array[ExtResource("4_comment")]([SubResource("post_077_comment_1"), SubResource("post_077_comment_2"), SubResource("post_077_comment_3"), SubResource("post_077_comment_4"), SubResource("post_077_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_078_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "I saw a movie about this."
+
+[sub_resource type="Resource" id="post_078_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Who else saw this on their feed?"
+
+[sub_resource type="Resource" id="post_078_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Which lab? Why would they?"
+
+[sub_resource type="Resource" id="post_078_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "They should release butterflies instead."
+
+[sub_resource type="Resource" id="post_078"]
+script = ExtResource("2_post")
+source = "@mommy_jen_ac"
+posted_at = "9 hours ago"
+segment = 4
+text = "Mosquitoes released by a lab caused the outbreak"
+likes = 715
+shares = 150
+comments = Array[ExtResource("4_comment")]([SubResource("post_078_comment_1"), SubResource("post_078_comment_2"), SubResource("post_078_comment_3"), SubResource("post_078_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_079_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "All gatherings? Who said so?"
+
+[sub_resource type="Resource" id="post_079_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "There goes our reunion."
+
+[sub_resource type="Resource" id="post_079_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "My aunt's birthday cannot be banned."
+
+[sub_resource type="Resource" id="post_079"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Info"
+posted_at = "9 hours ago"
+segment = 1
+text = "All public gatherings in Alinsay are banned until further notice"
+likes = 1104
+shares = 236
+comments = Array[ExtResource("4_comment")]([SubResource("post_079_comment_1"), SubResource("post_079_comment_2"), SubResource("post_079_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_080_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "Sending this to our family group chat."
+
+[sub_resource type="Resource" id="post_080_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Then why do people still talk about it?"
+
+[sub_resource type="Resource" id="post_080_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Thank you, Doctor."
+
+[sub_resource type="Resource" id="post_080_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "She also confirms I should sleep earlier."
+
+[sub_resource type="Resource" id="post_080"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "16 hours ago"
+segment = 0
+text = "Dr. Ronalyn Esperanza confirms there is no Velora outbreak"
+likes = 2996
+shares = 516
+comments = Array[ExtResource("4_comment")]([SubResource("post_080_comment_1"), SubResource("post_080_comment_2"), SubResource("post_080_comment_3"), SubResource("post_080_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_081_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "My umbrella is already retired."
+
+[sub_resource type="Resource" id="post_081_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "Better clean the gutters now."
+
+[sub_resource type="Resource" id="post_081_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "May still be? So you're not sure."
+
+[sub_resource type="Resource" id="post_081"]
+script = ExtResource("2_post")
+source = "@tito_boy_ac"
+posted_at = "9 hours ago"
+segment = 2
+text = "The peak of the rainy season may still be weeks away"
+likes = 1094
+shares = 239
+comments = Array[ExtResource("4_comment")]([SubResource("post_081_comment_1"), SubResource("post_081_comment_2"), SubResource("post_081_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_082_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "My classmates were just talking about this."
+
+[sub_resource type="Resource" id="post_082_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "More than usual? Who counted?"
+
+[sub_resource type="Resource" id="post_082_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "They're big enough to pay rent."
+
+[sub_resource type="Resource" id="post_082_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Yes! We can't even sit outside."
+
+[sub_resource type="Resource" id="post_082_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Hmm. I don't know what to think."
+
+[sub_resource type="Resource" id="post_082"]
+script = ExtResource("2_post")
+source = "@lantaw_neighbors"
+posted_at = "7 hours ago"
+segment = 3
+text = "Lantaw residents report more mosquitoes than usual"
+likes = 980
+shares = 181
+comments = Array[ExtResource("4_comment")]([SubResource("post_082_comment_1"), SubResource("post_082_comment_2"), SubResource("post_082_comment_3"), SubResource("post_082_comment_4"), SubResource("post_082_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_083_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Thanks, we need it for planting."
+
+[sub_resource type="Resource" id="post_083_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Forecast: wet. You're welcome."
+
+[sub_resource type="Resource" id="post_083_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "How long does a forecast take?"
+
+[sub_resource type="Resource" id="post_083_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "I came here for the comments."
+
+[sub_resource type="Resource" id="post_083"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "14 hours ago"
+segment = 2
+text = "We are still waiting for the weather forecast for the rest of the rainy season"
+likes = 804
+shares = 149
+comments = Array[ExtResource("4_comment")]([SubResource("post_083_comment_1"), SubResource("post_083_comment_2"), SubResource("post_083_comment_3"), SubResource("post_083_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_084_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Good to see the province speak up."
+
+[sub_resource type="Resource" id="post_084_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "I'll read more about this first."
+
+[sub_resource type="Resource" id="post_084_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Did they post a statement?"
+
+[sub_resource type="Resource" id="post_084_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Two offices, one answer. A miracle!"
+
+[sub_resource type="Resource" id="post_084_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "Can somebody ask the people who would know?"
+
+[sub_resource type="Resource" id="post_084"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "50 minutes ago"
+segment = 0
+text = "The province backs Dr. Esperanza: no Velora outbreak in Alinsay"
+likes = 97
+shares = 21
+comments = Array[ExtResource("4_comment")]([SubResource("post_084_comment_1"), SubResource("post_084_comment_2"), SubResource("post_084_comment_3"), SubResource("post_084_comment_4"), SubResource("post_084_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_085_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "In 2017, I was still young and happy."
+
+[sub_resource type="Resource" id="post_085_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Are you counting everyone?"
+
+[sub_resource type="Resource" id="post_085_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "I remember 2017. It felt much worse."
+
+[sub_resource type="Resource" id="post_085"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "11 hours ago"
+segment = 4
+text = "Our weekly numbers are normal for June; nothing like 2017"
+likes = 1291
+shares = 273
+comments = Array[ExtResource("4_comment")]([SubResource("post_085_comment_1"), SubResource("post_085_comment_2"), SubResource("post_085_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_086_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "My mom just asked me about this."
+
+[sub_resource type="Resource" id="post_086_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "I'll read more about this first."
+
+[sub_resource type="Resource" id="post_086_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "I do this too. I'm sorry!"
+
+[sub_resource type="Resource" id="post_086_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "I read the headline of this post only."
+
+[sub_resource type="Resource" id="post_086_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "How do you know who opened it?"
+
+[sub_resource type="Resource" id="post_086"]
+script = ExtResource("2_post")
+source = "@tita_merle"
+posted_at = "2 hours ago"
+segment = 4
+text = "Many people shared the headline without opening the article"
+likes = 5221
+shares = 1113
+comments = Array[ExtResource("4_comment")]([SubResource("post_086_comment_1"), SubResource("post_086_comment_2"), SubResource("post_086_comment_3"), SubResource("post_086_comment_4"), SubResource("post_086_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_087_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "My aunt in Kalinao said the same."
+
+[sub_resource type="Resource" id="post_087_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Just like before? Are you sure?"
+
+[sub_resource type="Resource" id="post_087_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Kalinao just wants attention."
+
+[sub_resource type="Resource" id="post_087_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "I have so many questions."
+
+[sub_resource type="Resource" id="post_087"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "22 hours ago"
+segment = 3
+text = "Most cases this month are in Kalinao, just like in 2017"
+likes = 189
+shares = 42
+comments = Array[ExtResource("4_comment")]([SubResource("post_087_comment_1"), SubResource("post_087_comment_2"), SubResource("post_087_comment_3"), SubResource("post_087_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_088_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "That's scary. Stay safe, all."
+
+[sub_resource type="Resource" id="post_088_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Does anyone know where this is?"
+
+[sub_resource type="Resource" id="post_088_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Full already? Who saw it?"
+
+[sub_resource type="Resource" id="post_088_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "This is the third time I've seen this today."
+
+[sub_resource type="Resource" id="post_088_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "My classmates were just talking about this."
+
+[sub_resource type="Resource" id="post_088"]
+script = ExtResource("2_post")
+source = "Alinsay General Hospital Updates"
+posted_at = "23 hours ago"
+segment = 3
+text = "Velora ward opened; all beds are full"
+likes = 540
+shares = 102
+comments = Array[ExtResource("4_comment")]([SubResource("post_088_comment_1"), SubResource("post_088_comment_2"), SubResource("post_088_comment_3"), SubResource("post_088_comment_4"), SubResource("post_088_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_089_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "I heard that on my way to work."
+
+[sub_resource type="Resource" id="post_089_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Can someone post the recording?"
+
+[sub_resource type="Resource" id="post_089_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Then they played my song. Great morning."
+
+[sub_resource type="Resource" id="post_089_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "My mom just asked me about this."
+
+[sub_resource type="Resource" id="post_089"]
+script = ExtResource("2_post")
+source = "Mirasol Radyo Patrol"
+posted_at = "6 hours ago"
+segment = 0
+text = "On air: Dr. Esperanza says there is no outbreak this year"
+likes = 60
+shares = 12
+comments = Array[ExtResource("4_comment")]([SubResource("post_089_comment_1"), SubResource("post_089_comment_2"), SubResource("post_089_comment_3"), SubResource("post_089_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_090_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "I remember 2017. I had hair."
+
+[sub_resource type="Resource" id="post_090_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "I remember it too."
+
+[sub_resource type="Resource" id="post_090_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Memories aren't numbers, though."
+
+[sub_resource type="Resource" id="post_090"]
+script = ExtResource("2_post")
+source = "@lola_cora_vlogs"
+posted_at = "10 hours ago"
+segment = 2
+text = "I remember the 2017 outbreak; this year is different"
+likes = 1148
+shares = 261
+comments = Array[ExtResource("4_comment")]([SubResource("post_090_comment_1"), SubResource("post_090_comment_2"), SubResource("post_090_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_091_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "My drum is now wearing a hat."
+
+[sub_resource type="Resource" id="post_091_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Is that all it takes?"
+
+[sub_resource type="Resource" id="post_091_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Covering ours this afternoon."
+
+[sub_resource type="Resource" id="post_091_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "I'll ask my neighbors about this."
+
+[sub_resource type="Resource" id="post_091"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "5 hours ago"
+segment = 5
+text = "Covering water drums stops Velora mosquitoes from breeding"
+likes = 1413
+shares = 262
+comments = Array[ExtResource("4_comment")]([SubResource("post_091_comment_1"), SubResource("post_091_comment_2"), SubResource("post_091_comment_3"), SubResource("post_091_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_092_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "I only saw it last week, so it must be new."
+
+[sub_resource type="Resource" id="post_092_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Last week? Did you check?"
+
+[sub_resource type="Resource" id="post_092_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Last week feels like 2017 anyway."
+
+[sub_resource type="Resource" id="post_092"]
+script = ExtResource("2_post")
+source = "Mirasol Radyo Patrol"
+posted_at = "25 minutes ago"
+segment = 2
+text = "The article going around was published last week"
+likes = 6336
+shares = 1415
+comments = Array[ExtResource("4_comment")]([SubResource("post_092_comment_1"), SubResource("post_092_comment_2"), SubResource("post_092_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_093_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "As someone from Kalinao, thank you."
+
+[sub_resource type="Resource" id="post_093_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Our group chat is already talking about this."
+
+[sub_resource type="Resource" id="post_093_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Saving this to read again later."
+
+[sub_resource type="Resource" id="post_093_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "We only win at eating contests."
+
+[sub_resource type="Resource" id="post_093_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "That's not what people are saying."
+
+[sub_resource type="Resource" id="post_093"]
+script = ExtResource("2_post")
+source = "@bhw_nena_kalinao"
+posted_at = "15 hours ago"
+segment = 3
+text = "Kalinao has no more cases than other districts this year"
+likes = 323
+shares = 74
+comments = Array[ExtResource("4_comment")]([SubResource("post_093_comment_1"), SubResource("post_093_comment_2"), SubResource("post_093_comment_3"), SubResource("post_093_comment_4"), SubResource("post_093_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_094_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Why is everyone in the comments so loud?"
+
+[sub_resource type="Resource" id="post_094_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Please tell us what you find."
+
+[sub_resource type="Resource" id="post_094_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "Shouldn't you know that by now?"
+
+[sub_resource type="Resource" id="post_094_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "My fever for milk tea is higher this week."
+
+[sub_resource type="Resource" id="post_094"]
+script = ExtResource("2_post")
+source = "Alinsay General Hospital"
+posted_at = "23 hours ago"
+segment = 3
+text = "We are checking whether fever visits this week are higher than last week"
+likes = 1341
+shares = 299
+comments = Array[ExtResource("4_comment")]([SubResource("post_094_comment_1"), SubResource("post_094_comment_2"), SubResource("post_094_comment_3"), SubResource("post_094_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_095_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Why does it take so long?"
+
+[sub_resource type="Resource" id="post_095_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "I hope they get their results soon."
+
+[sub_resource type="Resource" id="post_095_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Are they getting help while they wait?"
+
+[sub_resource type="Resource" id="post_095_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Everyone has a different answer here."
+
+[sub_resource type="Resource" id="post_095_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Can someone explain this in simple terms?"
+
+[sub_resource type="Resource" id="post_095"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "22 hours ago"
+segment = 1
+text = "Some fever patients are still waiting for Velora test results"
+likes = 204
+shares = 40
+comments = Array[ExtResource("4_comment")]([SubResource("post_095_comment_1"), SubResource("post_095_comment_2"), SubResource("post_095_comment_3"), SubResource("post_095_comment_4"), SubResource("post_095_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_096_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Even with all this news?"
+
+[sub_resource type="Resource" id="post_096_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Okay, see you all in the long line."
+
+[sub_resource type="Resource" id="post_096_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "I asked my boss. Sadly, it's true."
+
+[sub_resource type="Resource" id="post_096"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "20 minutes ago"
+segment = 1
+text = "City hall confirms classes and offices are open as usual"
+likes = 181
+shares = 39
+comments = Array[ExtResource("4_comment")]([SubResource("post_096_comment_1"), SubResource("post_096_comment_2"), SubResource("post_096_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_097_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "The only thing my family spreads is gossip."
+
+[sub_resource type="Resource" id="post_097_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Without mosquitoes? How?"
+
+[sub_resource type="Resource" id="post_097_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Can somebody ask the people who would know?"
+
+[sub_resource type="Resource" id="post_097_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Better be careful at home too."
+
+[sub_resource type="Resource" id="post_097"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "9 hours ago"
+segment = 5
+text = "Velora can spread between family members at home without mosquitoes"
+likes = 3187
+shares = 686
+comments = Array[ExtResource("4_comment")]([SubResource("post_097_comment_1"), SubResource("post_097_comment_2"), SubResource("post_097_comment_3"), SubResource("post_097_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_098_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Simple steps. Let's do it."
+
+[sub_resource type="Resource" id="post_098_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "I avoid bites and responsibilities."
+
+[sub_resource type="Resource" id="post_098_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Is it really that easy?"
+
+[sub_resource type="Resource" id="post_098_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Following this post for updates."
+
+[sub_resource type="Resource" id="post_098"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "9 hours ago"
+segment = 5
+text = "Removing standing water and avoiding bites is enough to stay safe from Velora"
+likes = 3052
+shares = 686
+comments = Array[ExtResource("4_comment")]([SubResource("post_098_comment_1"), SubResource("post_098_comment_2"), SubResource("post_098_comment_3"), SubResource("post_098_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_099_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "I knew that water was bad."
+
+[sub_resource type="Resource" id="post_099_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "I only use it to water my problems."
+
+[sub_resource type="Resource" id="post_099_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Sending this to our family group chat."
+
+[sub_resource type="Resource" id="post_099_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "Was the water tested?"
+
+[sub_resource type="Resource" id="post_099_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Hmm. I don't know what to think."
+
+[sub_resource type="Resource" id="post_099"]
+script = ExtResource("2_post")
+source = "@wake_up_alinsay"
+posted_at = "16 hours ago"
+segment = 4
+text = "Contaminated water from the new reservoir caused an outbreak"
+likes = 1324
+shares = 249
+comments = Array[ExtResource("4_comment")]([SubResource("post_099_comment_1"), SubResource("post_099_comment_2"), SubResource("post_099_comment_3"), SubResource("post_099_comment_4"), SubResource("post_099_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_100_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Of course they earn from it."
+
+[sub_resource type="Resource" id="post_100_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "At least you were careful to say so."
+
+[sub_resource type="Resource" id="post_100_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "I click on everything and earn nothing."
+
+[sub_resource type="Resource" id="post_100"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "55 minutes ago"
+segment = 0
+text = "We could not confirm whether the resharing page earns money from clicks"
+likes = 1362
+shares = 291
+comments = Array[ExtResource("4_comment")]([SubResource("post_100_comment_1"), SubResource("post_100_comment_2"), SubResource("post_100_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_101_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "It's spreading faster than butter."
+
+[sub_resource type="Resource" id="post_101_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "My relatives in the other town said so too."
+
+[sub_resource type="Resource" id="post_101_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "The whole province? Any list?"
+
+[sub_resource type="Resource" id="post_101"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "3 hours ago"
+segment = 3
+text = "The Velora outbreak is spreading across the whole province"
+likes = 149
+shares = 32
+comments = Array[ExtResource("4_comment")]([SubResource("post_101_comment_1"), SubResource("post_101_comment_2"), SubResource("post_101_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_102_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Hmm. I don't know what to think."
+
+[sub_resource type="Resource" id="post_102_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Following this post for updates."
+
+[sub_resource type="Resource" id="post_102_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Why did it take a day?"
+
+[sub_resource type="Resource" id="post_102_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Thanks for the clear dates."
+
+[sub_resource type="Resource" id="post_102_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Old news with a new haircut."
+
+[sub_resource type="Resource" id="post_102"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "7 hours ago"
+segment = 2
+text = "The old article resurfaced June 19; the health office clarified June 20"
+likes = 1320
+shares = 269
+comments = Array[ExtResource("4_comment")]([SubResource("post_102_comment_1"), SubResource("post_102_comment_2"), SubResource("post_102_comment_3"), SubResource("post_102_comment_4"), SubResource("post_102_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_103_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Unnamed source again?"
+
+[sub_resource type="Resource" id="post_103_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "Good, they should double-check."
+
+[sub_resource type="Resource" id="post_103_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "I'd like to review my own life numbers."
+
+[sub_resource type="Resource" id="post_103_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "My aunt already sent this to ten people."
+
+[sub_resource type="Resource" id="post_103_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Everyone has a different answer here."
+
+[sub_resource type="Resource" id="post_103"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "1 hour ago"
+segment = 0
+text = "An unnamed source says the health office will review its numbers"
+likes = 50
+shares = 10
+comments = Array[ExtResource("4_comment")]([SubResource("post_103_comment_1"), SubResource("post_103_comment_2"), SubResource("post_103_comment_3"), SubResource("post_103_comment_4"), SubResource("post_103_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_104_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "My aunt already sent this to ten people."
+
+[sub_resource type="Resource" id="post_104_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "That canal has its own weather."
+
+[sub_resource type="Resource" id="post_104_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "Please clean it before that happens."
+
+[sub_resource type="Resource" id="post_104_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Could? Then do something now."
+
+[sub_resource type="Resource" id="post_104"]
+script = ExtResource("2_post")
+source = "@engr_paolo"
+posted_at = "14 hours ago"
+segment = 4
+text = "The clogged canal in Puerto Viejo could cause cases later"
+likes = 85
+shares = 16
+comments = Array[ExtResource("4_comment")]([SubResource("post_104_comment_1"), SubResource("post_104_comment_2"), SubResource("post_104_comment_3"), SubResource("post_104_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_105_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "We'll skip the pool this weekend."
+
+[sub_resource type="Resource" id="post_105_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "I can't swim, so I'm immune."
+
+[sub_resource type="Resource" id="post_105_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "Pool water? I'm not convinced."
+
+[sub_resource type="Resource" id="post_105_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "My aunt already sent this to ten people."
+
+[sub_resource type="Resource" id="post_105"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Info"
+posted_at = "3 hours ago"
+segment = 5
+text = "Avoid swimming pools; Velora spreads through pool water"
+likes = 91
+shares = 18
+comments = Array[ExtResource("4_comment")]([SubResource("post_105_comment_1"), SubResource("post_105_comment_2"), SubResource("post_105_comment_3"), SubResource("post_105_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_106_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "It does feel worse this year."
+
+[sub_resource type="Resource" id="post_106_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "My electric bill broke that record first."
+
+[sub_resource type="Resource" id="post_106_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Highest ever? Where's the record?"
+
+[sub_resource type="Resource" id="post_106"]
+script = ExtResource("2_post")
+source = "@rico_vlogs"
+posted_at = "10 minutes ago"
+segment = 2
+text = "Velora cases this June are the highest ever recorded"
+likes = 422
+shares = 93
+comments = Array[ExtResource("4_comment")]([SubResource("post_106_comment_1"), SubResource("post_106_comment_2"), SubResource("post_106_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_107_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Then we shouldn't share it yet."
+
+[sub_resource type="Resource" id="post_107_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "All our streets look like that after ten minutes of rain."
+
+[sub_resource type="Resource" id="post_107_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "It looks like our street last year."
+
+[sub_resource type="Resource" id="post_107"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "8 hours ago"
+segment = 3
+text = "A photo of a flooded Kalinao street has not been dated yet"
+likes = 5019
+shares = 992
+comments = Array[ExtResource("4_comment")]([SubResource("post_107_comment_1"), SubResource("post_107_comment_2"), SubResource("post_107_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_108_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "Can someone explain this in simple terms?"
+
+[sub_resource type="Resource" id="post_108_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "If it's private, how do you know?"
+
+[sub_resource type="Resource" id="post_108_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "I privately worry about everything."
+
+[sub_resource type="Resource" id="post_108_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "I think a lot of doctors feel that way."
+
+[sub_resource type="Resource" id="post_108"]
+script = ExtResource("2_post")
+source = "@anon_hospital_staff"
+posted_at = "16 hours ago"
+segment = 0
+text = "Some doctors privately worry cases are undercounted"
+likes = 2545
+shares = 477
+comments = Array[ExtResource("4_comment")]([SubResource("post_108_comment_1"), SubResource("post_108_comment_2"), SubResource("post_108_comment_3"), SubResource("post_108_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_109_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Good to be ready."
+
+[sub_resource type="Resource" id="post_109_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Things also rise in my grandma's oven."
+
+[sub_resource type="Resource" id="post_109_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "I'll ask my neighbors about this."
+
+[sub_resource type="Resource" id="post_109_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Might? They always say that."
+
+[sub_resource type="Resource" id="post_109_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "My whole house is arguing about this now."
+
+[sub_resource type="Resource" id="post_109"]
+script = ExtResource("2_post")
+source = "@puerto_viejo_pride"
+posted_at = "14 hours ago"
+segment = 2
+text = "Cases in Puerto Viejo might rise later in the rainy season"
+likes = 3664
+shares = 749
+comments = Array[ExtResource("4_comment")]([SubResource("post_109_comment_1"), SubResource("post_109_comment_2"), SubResource("post_109_comment_3"), SubResource("post_109_comment_4"), SubResource("post_109_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_110_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Then don't spread it as a fact."
+
+[sub_resource type="Resource" id="post_110_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "We hang garlic anyway."
+
+[sub_resource type="Resource" id="post_110_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "It keeps people away too."
+
+[sub_resource type="Resource" id="post_110"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "50 minutes ago"
+segment = 5
+text = "Claims that garlic keeps Velora mosquitoes away have not been tested"
+likes = 622
+shares = 119
+comments = Array[ExtResource("4_comment")]([SubResource("post_110_comment_1"), SubResource("post_110_comment_2"), SubResource("post_110_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_111_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Just like my refund."
+
+[sub_resource type="Resource" id="post_111_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Please post it when you know."
+
+[sub_resource type="Resource" id="post_111_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "There should be a fixed date."
+
+[sub_resource type="Resource" id="post_111"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "3 hours ago"
+segment = 2
+text = "There is no date yet for the next weekly case report"
+likes = 513
+shares = 103
+comments = Array[ExtResource("4_comment")]([SubResource("post_111_comment_1"), SubResource("post_111_comment_2"), SubResource("post_111_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_112_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Thanks, I was confused about the source."
+
+[sub_resource type="Resource" id="post_112_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "This is the third time I've seen this today."
+
+[sub_resource type="Resource" id="post_112_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "Then who wrote it?"
+
+[sub_resource type="Resource" id="post_112_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "Not me. I can't even write my thesis."
+
+[sub_resource type="Resource" id="post_112"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "20 hours ago"
+segment = 0
+text = "The outbreak article did not come from the health office; Dr. Esperanza has denied any outbreak"
+likes = 2856
+shares = 589
+comments = Array[ExtResource("4_comment")]([SubResource("post_112_comment_1"), SubResource("post_112_comment_2"), SubResource("post_112_comment_3"), SubResource("post_112_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_113_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "Someone tell me what I missed."
+
+[sub_resource type="Resource" id="post_113_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "My condolences to the family."
+
+[sub_resource type="Resource" id="post_113_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Under review for how long?"
+
+[sub_resource type="Resource" id="post_113_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "What does everyone else think?"
+
+[sub_resource type="Resource" id="post_113_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Will they share the result?"
+
+[sub_resource type="Resource" id="post_113"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "22 hours ago"
+segment = 1
+text = "One reported Velora death is still under review"
+likes = 3428
+shares = 715
+comments = Array[ExtResource("4_comment")]([SubResource("post_113_comment_1"), SubResource("post_113_comment_2"), SubResource("post_113_comment_3"), SubResource("post_113_comment_4"), SubResource("post_113_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_114_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "That's useful to know. Thanks."
+
+[sub_resource type="Resource" id="post_114_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Different places can still mean trouble."
+
+[sub_resource type="Resource" id="post_114_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Finally, all barangays are equal."
+
+[sub_resource type="Resource" id="post_114"]
+script = ExtResource("2_post")
+source = "Alinsay General Hospital"
+posted_at = "1 hour ago"
+segment = 3
+text = "Our Velora patients this month come from different barangays, not one area"
+likes = 927
+shares = 183
+comments = Array[ExtResource("4_comment")]([SubResource("post_114_comment_1"), SubResource("post_114_comment_2"), SubResource("post_114_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_115_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Shared it with my family."
+
+[sub_resource type="Resource" id="post_115_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "My family only shares good-morning flowers."
+
+[sub_resource type="Resource" id="post_115_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Is anyone else reading this during lunch?"
+
+[sub_resource type="Resource" id="post_115_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Why should I trust one over the other?"
+
+[sub_resource type="Resource" id="post_115_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "I'll read more about this first."
+
+[sub_resource type="Resource" id="post_115"]
+script = ExtResource("2_post")
+source = "@nurse_joanne_ac"
+posted_at = "3 hours ago"
+segment = 0
+text = "Dr. Esperanza's office says no outbreak; share their post, not the old article"
+likes = 15
+shares = 3
+comments = Array[ExtResource("4_comment")]([SubResource("post_115_comment_1"), SubResource("post_115_comment_2"), SubResource("post_115_comment_3"), SubResource("post_115_comment_4"), SubResource("post_115_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_116_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Since when? Who declared it?"
+
+[sub_resource type="Resource" id="post_116_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Can someone explain this in simple terms?"
+
+[sub_resource type="Resource" id="post_116_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "I came here for the comments."
+
+[sub_resource type="Resource" id="post_116_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "We need help over here."
+
+[sub_resource type="Resource" id="post_116_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "My desk has been under one since June."
+
+[sub_resource type="Resource" id="post_116"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "50 minutes ago"
+segment = 1
+text = "Alinsay is under a state of calamity because of Velora"
+likes = 2933
+shares = 534
+comments = Array[ExtResource("4_comment")]([SubResource("post_116_comment_1"), SubResource("post_116_comment_2"), SubResource("post_116_comment_3"), SubResource("post_116_comment_4"), SubResource("post_116_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_117_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "It's about time. Those canals are bad."
+
+[sub_resource type="Resource" id="post_117_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "This is the third time I've seen this today."
+
+[sub_resource type="Resource" id="post_117_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "I'll clean it for free snacks."
+
+[sub_resource type="Resource" id="post_117_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "What source?"
+
+[sub_resource type="Resource" id="post_117"]
+script = ExtResource("2_post")
+source = "@citizen_reporter_dan"
+posted_at = "1 hour ago"
+segment = 1
+text = "A source says the council may set aside funds for canal cleaning"
+likes = 2964
+shares = 641
+comments = Array[ExtResource("4_comment")]([SubResource("post_117_comment_1"), SubResource("post_117_comment_2"), SubResource("post_117_comment_3"), SubResource("post_117_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_118_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "The dogs would like a lawyer."
+
+[sub_resource type="Resource" id="post_118_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "There are many strays on our street."
+
+[sub_resource type="Resource" id="post_118_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Fleas? I thought it was mosquitoes."
+
+[sub_resource type="Resource" id="post_118"]
+script = ExtResource("2_post")
+source = "@fact_or_cap"
+posted_at = "10 hours ago"
+segment = 5
+text = "Fleas on stray dogs spread Velora"
+likes = 3370
+shares = 624
+comments = Array[ExtResource("4_comment")]([SubResource("post_118_comment_1"), SubResource("post_118_comment_2"), SubResource("post_118_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_119_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Just in case is good enough for me."
+
+[sub_resource type="Resource" id="post_119_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "My room already looks foggy."
+
+[sub_resource type="Resource" id="post_119_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "My mom just asked me about this."
+
+[sub_resource type="Resource" id="post_119_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "May hold? Please decide."
+
+[sub_resource type="Resource" id="post_119"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "5 minutes ago"
+segment = 1
+text = "The city may hold a fogging drive just in case"
+likes = 1278
+shares = 269
+comments = Array[ExtResource("4_comment")]([SubResource("post_119_comment_1"), SubResource("post_119_comment_2"), SubResource("post_119_comment_3"), SubResource("post_119_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_120_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Are you sure about all three?"
+
+[sub_resource type="Resource" id="post_120_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "The third one broke my heart."
+
+[sub_resource type="Resource" id="post_120_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "I'll ask my neighbors about this."
+
+[sub_resource type="Resource" id="post_120_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Good, that's three worries gone."
+
+[sub_resource type="Resource" id="post_120_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Let's all be kind in the comments, please."
+
+[sub_resource type="Resource" id="post_120"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "15 hours ago"
+segment = 1
+text = "There is no Velora outbreak, no state of calamity and no class suspension"
+likes = 650
+shares = 129
+comments = Array[ExtResource("4_comment")]([SubResource("post_120_comment_1"), SubResource("post_120_comment_2"), SubResource("post_120_comment_3"), SubResource("post_120_comment_4"), SubResource("post_120_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_121_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Where do I apply?"
+
+[sub_resource type="Resource" id="post_121_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Let's all be kind in the comments, please."
+
+[sub_resource type="Resource" id="post_121_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "Paid how much? Show proof."
+
+[sub_resource type="Resource" id="post_121_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "I had a feeling about that."
+
+[sub_resource type="Resource" id="post_121"]
+script = ExtResource("2_post")
+source = "Truth Seekers Alinsay"
+posted_at = "3 hours ago"
+segment = 0
+text = "Fact checkers are paid by the city to deny the outbreak"
+likes = 1229
+shares = 218
+comments = Array[ExtResource("4_comment")]([SubResource("post_121_comment_1"), SubResource("post_121_comment_2"), SubResource("post_121_comment_3"), SubResource("post_121_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_122_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Usual for who?"
+
+[sub_resource type="Resource" id="post_122_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "The usual number, the usual long wait."
+
+[sub_resource type="Resource" id="post_122_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Thank you for your hard work."
+
+[sub_resource type="Resource" id="post_122"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "11 hours ago"
+segment = 1
+text = "Our ER is seeing the usual number of fever cases for the season"
+likes = 232
+shares = 41
+comments = Array[ExtResource("4_comment")]([SubResource("post_122_comment_1"), SubResource("post_122_comment_2"), SubResource("post_122_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_123_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Why is everyone in the comments so loud?"
+
+[sub_resource type="Resource" id="post_123_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "I came here for the comments."
+
+[sub_resource type="Resource" id="post_123_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Somebody should test that."
+
+[sub_resource type="Resource" id="post_123_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "I carry snacks without showing it."
+
+[sub_resource type="Resource" id="post_123_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "That's a little scary to think about."
+
+[sub_resource type="Resource" id="post_123"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "15 hours ago"
+segment = 5
+text = "It's unclear if some people carry Velora without symptoms"
+likes = 1809
+shares = 348
+comments = Array[ExtResource("4_comment")]([SubResource("post_123_comment_1"), SubResource("post_123_comment_2"), SubResource("post_123_comment_3"), SubResource("post_123_comment_4"), SubResource("post_123_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_124_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "This is the third time I've seen this today."
+
+[sub_resource type="Resource" id="post_124_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Stay safe! Sharing this now."
+
+[sub_resource type="Resource" id="post_124_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Is this the real page?"
+
+[sub_resource type="Resource" id="post_124_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Following this post for updates."
+
+[sub_resource type="Resource" id="post_124_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "I declare a nap today."
+
+[sub_resource type="Resource" id="post_124"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "20 hours ago"
+segment = 0
+text = "City Health Office declares a Velora outbreak today"
+likes = 21
+shares = 4
+comments = Array[ExtResource("4_comment")]([SubResource("post_124_comment_1"), SubResource("post_124_comment_2"), SubResource("post_124_comment_3"), SubResource("post_124_comment_4"), SubResource("post_124_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_125_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Why not the night before?"
+
+[sub_resource type="Resource" id="post_125_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "They woke up earlier than I ever have."
+
+[sub_resource type="Resource" id="post_125_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Good that they replied early."
+
+[sub_resource type="Resource" id="post_125_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Who else saw this on their feed?"
+
+[sub_resource type="Resource" id="post_125"]
+script = ExtResource("2_post")
+source = "Mirasol Radyo Patrol"
+posted_at = "7 hours ago"
+segment = 2
+text = "The health office's clarification came out the morning of June 20"
+likes = 849
+shares = 177
+comments = Array[ExtResource("4_comment")]([SubResource("post_125_comment_1"), SubResource("post_125_comment_2"), SubResource("post_125_comment_3"), SubResource("post_125_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_126_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "This is the third time I've seen this today."
+
+[sub_resource type="Resource" id="post_126_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "One person isn't everyone."
+
+[sub_resource type="Resource" id="post_126_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Did they need any medicine?"
+
+[sub_resource type="Resource" id="post_126_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "My mom just asked me about this."
+
+[sub_resource type="Resource" id="post_126_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Glad your neighbor is okay."
+
+[sub_resource type="Resource" id="post_126"]
+script = ExtResource("2_post")
+source = "@rico_vlogs"
+posted_at = "11 hours ago"
+segment = 1
+text = "My neighbor had Velora last week and recovered at home; the doctor said it's the usual season"
+likes = 97
+shares = 21
+comments = Array[ExtResource("4_comment")]([SubResource("post_126_comment_1"), SubResource("post_126_comment_2"), SubResource("post_126_comment_3"), SubResource("post_126_comment_4"), SubResource("post_126_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_127_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "I'll ask my neighbors about this."
+
+[sub_resource type="Resource" id="post_127_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "In one week? Who counted?"
+
+[sub_resource type="Resource" id="post_127_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "300? Please be careful, Kalinao."
+
+[sub_resource type="Resource" id="post_127_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "We don't even have 300 parking spots."
+
+[sub_resource type="Resource" id="post_127"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "14 hours ago"
+segment = 3
+text = "Kalinao has 300 new cases this week"
+likes = 2501
+shares = 573
+comments = Array[ExtResource("4_comment")]([SubResource("post_127_comment_1"), SubResource("post_127_comment_2"), SubResource("post_127_comment_3"), SubResource("post_127_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_128_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Heard from who?"
+
+[sub_resource type="Resource" id="post_128_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Was there an exam that day?"
+
+[sub_resource type="Resource" id="post_128_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "My friend teaches there. I'll ask."
+
+[sub_resource type="Resource" id="post_128"]
+script = ExtResource("2_post")
+source = "@traveler_ana"
+posted_at = "5 hours ago"
+segment = 3
+text = "Heard a school in Marang had many absences"
+likes = 128
+shares = 26
+comments = Array[ExtResource("4_comment")]([SubResource("post_128_comment_1"), SubResource("post_128_comment_2"), SubResource("post_128_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_129_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "We got the same notice."
+
+[sub_resource type="Resource" id="post_129_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "My child wants to appeal this decision."
+
+[sub_resource type="Resource" id="post_129_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Can you post a photo of it?"
+
+[sub_resource type="Resource" id="post_129"]
+script = ExtResource("2_post")
+source = "@teacher_mae"
+posted_at = "1 hour ago"
+segment = 1
+text = "Classes continue; our school got a 'no outbreak' notice"
+likes = 1350
+shares = 235
+comments = Array[ExtResource("4_comment")]([SubResource("post_129_comment_1"), SubResource("post_129_comment_2"), SubResource("post_129_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_130_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "We're only sick of the karaoke."
+
+[sub_resource type="Resource" id="post_130_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "One street isn't the whole city."
+
+[sub_resource type="Resource" id="post_130_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "I have so many questions."
+
+[sub_resource type="Resource" id="post_130_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Same on our street. All good."
+
+[sub_resource type="Resource" id="post_130"]
+script = ExtResource("2_post")
+source = "@kalinao_chismis"
+posted_at = "20 hours ago"
+segment = 3
+text = "Asked around: nobody on our Kalinao street is sick this year"
+likes = 2471
+shares = 469
+comments = Array[ExtResource("4_comment")]([SubResource("post_130_comment_1"), SubResource("post_130_comment_2"), SubResource("post_130_comment_3"), SubResource("post_130_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_131_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Only my stomach is on outbreak status."
+
+[sub_resource type="Resource" id="post_131_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Is anyone else reading this during lunch?"
+
+[sub_resource type="Resource" id="post_131_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "My cousins will be happy to hear that."
+
+[sub_resource type="Resource" id="post_131_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "Maybe they just don't report it."
+
+[sub_resource type="Resource" id="post_131_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "I'll read more about this first."
+
+[sub_resource type="Resource" id="post_131"]
+script = ExtResource("2_post")
+source = "Mirasol Provincial Health Office"
+posted_at = "8 hours ago"
+segment = 3
+text = "No town or city in the province is on outbreak status"
+likes = 6202
+shares = 1107
+comments = Array[ExtResource("4_comment")]([SubResource("post_131_comment_1"), SubResource("post_131_comment_2"), SubResource("post_131_comment_3"), SubResource("post_131_comment_4"), SubResource("post_131_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_132_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "Which barangay?"
+
+[sub_resource type="Resource" id="post_132_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "I hope they're okay."
+
+[sub_resource type="Resource" id="post_132_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "When will there be an update?"
+
+[sub_resource type="Resource" id="post_132"]
+script = ExtResource("2_post")
+source = "Alinsay City Health Office"
+posted_at = "18 hours ago"
+segment = 1
+text = "We are checking reports of more severe cases in one barangay"
+likes = 1447
+shares = 309
+comments = Array[ExtResource("4_comment")]([SubResource("post_132_comment_1"), SubResource("post_132_comment_2"), SubResource("post_132_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_133_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "Following this post for updates."
+
+[sub_resource type="Resource" id="post_133_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "My whole house is arguing about this now."
+
+[sub_resource type="Resource" id="post_133_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@quiet_quincy"
+text = "Disagreed where? Any link?"
+
+[sub_resource type="Resource" id="post_133_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Like my parents and the electric fan."
+
+[sub_resource type="Resource" id="post_133_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "So they don't agree after all."
+
+[sub_resource type="Resource" id="post_133"]
+script = ExtResource("2_post")
+source = "Alinsay Daily Balita"
+posted_at = "19 hours ago"
+segment = 0
+text = "The provincial health office disagreed with Dr. Esperanza's statement"
+likes = 1166
+shares = 265
+comments = Array[ExtResource("4_comment")]([SubResource("post_133_comment_1"), SubResource("post_133_comment_2"), SubResource("post_133_comment_3"), SubResource("post_133_comment_4"), SubResource("post_133_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_134_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "Six years old? It should be in school."
+
+[sub_resource type="Resource" id="post_134_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "Are you sure it's the same story?"
+
+[sub_resource type="Resource" id="post_134_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Oh no, I just shared it. Deleting now."
+
+[sub_resource type="Resource" id="post_134"]
+script = ExtResource("2_post")
+source = "@jun_reyes_ph"
+posted_at = "11 hours ago"
+segment = 2
+text = "Did you check the date? That outbreak story is six years old"
+likes = 235
+shares = 44
+comments = Array[ExtResource("4_comment")]([SubResource("post_134_comment_1"), SubResource("post_134_comment_2"), SubResource("post_134_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_135_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Everyone has a different answer here."
+
+[sub_resource type="Resource" id="post_135_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "I noticed the old signs in the photos."
+
+[sub_resource type="Resource" id="post_135_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Maybe they just reused the photos."
+
+[sub_resource type="Resource" id="post_135_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Show me the photos of me in 2017. Actually, don't."
+
+[sub_resource type="Resource" id="post_135"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "13 hours ago"
+segment = 3
+text = "The 2017 article's photos show Kalinao back then, not Alinsay today"
+likes = 2559
+shares = 537
+comments = Array[ExtResource("4_comment")]([SubResource("post_135_comment_1"), SubResource("post_135_comment_2"), SubResource("post_135_comment_3"), SubResource("post_135_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_136_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "What's been going on since January is my diet."
+
+[sub_resource type="Resource" id="post_136_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "My cousin was sick in January too."
+
+[sub_resource type="Resource" id="post_136_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@laundry_day_liz"
+text = "January? Why hear about it only now?"
+
+[sub_resource type="Resource" id="post_136"]
+script = ExtResource("2_post")
+source = "Alinsay Breaking News PH"
+posted_at = "14 hours ago"
+segment = 2
+text = "The outbreak has been going on since January"
+likes = 391
+shares = 81
+comments = Array[ExtResource("4_comment")]([SubResource("post_136_comment_1"), SubResource("post_136_comment_2"), SubResource("post_136_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_137_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "My son felt sick after it."
+
+[sub_resource type="Resource" id="post_137_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Can someone explain this in simple terms?"
+
+[sub_resource type="Resource" id="post_137_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "The worms have filed a complaint."
+
+[sub_resource type="Resource" id="post_137_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "How would that cause it?"
+
+[sub_resource type="Resource" id="post_137_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Someone tell me what I missed."
+
+[sub_resource type="Resource" id="post_137"]
+script = ExtResource("2_post")
+source = "Natural Cures Mirasol"
+posted_at = "16 hours ago"
+segment = 4
+text = "The school deworming drive caused the outbreak"
+likes = 174
+shares = 31
+comments = Array[ExtResource("4_comment")]([SubResource("post_137_comment_1"), SubResource("post_137_comment_2"), SubResource("post_137_comment_3"), SubResource("post_137_comment_4"), SubResource("post_137_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_138_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "They care more about the fiesta."
+
+[sub_resource type="Resource" id="post_138_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Please don't hide the food too."
+
+[sub_resource type="Resource" id="post_138_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "Hiding it how?"
+
+[sub_resource type="Resource" id="post_138"]
+script = ExtResource("2_post")
+source = "Truth Seekers Alinsay"
+posted_at = "20 hours ago"
+segment = 4
+text = "The city is hiding the outbreak to protect the fiesta crowds"
+likes = 99
+shares = 22
+comments = Array[ExtResource("4_comment")]([SubResource("post_138_comment_1"), SubResource("post_138_comment_2"), SubResource("post_138_comment_3")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_139_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Declared by who?"
+
+[sub_resource type="Resource" id="post_139_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "I saw my breakfast and nothing else."
+
+[sub_resource type="Resource" id="post_139_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Everyone has a different answer here."
+
+[sub_resource type="Resource" id="post_139_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "Yes! I just saw it."
+
+[sub_resource type="Resource" id="post_139"]
+script = ExtResource("2_post")
+source = "@old_posts_reloaded"
+posted_at = "20 hours ago"
+segment = 2
+text = "Did you see? An outbreak was declared this morning, June 19"
+likes = 565
+shares = 119
+comments = Array[ExtResource("4_comment")]([SubResource("post_139_comment_1"), SubResource("post_139_comment_2"), SubResource("post_139_comment_3"), SubResource("post_139_comment_4")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_140_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Some stores? Which ones?"
+
+[sub_resource type="Resource" id="post_140_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "I tried three stores. Nothing."
+
+[sub_resource type="Resource" id="post_140_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "Our group chat is already talking about this."
+
+[sub_resource type="Resource" id="post_140_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@curious_cathy"
+text = "Did my aunt buy them all again?"
+
+[sub_resource type="Resource" id="post_140_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@early_bird_ed"
+text = "Following this post for updates."
+
+[sub_resource type="Resource" id="post_140"]
+script = ExtResource("2_post")
+source = "Kalinao Barangay Council"
+posted_at = "14 hours ago"
+segment = 1
+text = "We are checking reports that repellent is sold out at some Kalinao stores"
+likes = 1083
+shares = 189
+comments = Array[ExtResource("4_comment")]([SubResource("post_140_comment_1"), SubResource("post_140_comment_2"), SubResource("post_140_comment_3"), SubResource("post_140_comment_4"), SubResource("post_140_comment_5")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_141_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "Following this post for updates."
+
+[sub_resource type="Resource" id="post_141_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "The usual? Is it really enough?"
+
+[sub_resource type="Resource" id="post_141_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Our group chat is already talking about this."
+
+[sub_resource type="Resource" id="post_141_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "My dog is upset about his bowl."
+
+[sub_resource type="Resource" id="post_141_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "Doing it every week now."
+
+[sub_resource type="Resource" id="post_141"]
+script = ExtResource("2_post")
+source = "Mirasol Health Watch"
+posted_at = "8 hours ago"
+segment = 5
+text = "The usual prevention works: empty any standing water"
+likes = 44
+shares = 8
+comments = Array[ExtResource("4_comment")]([SubResource("post_141_comment_1"), SubResource("post_141_comment_2"), SubResource("post_141_comment_3"), SubResource("post_141_comment_4"), SubResource("post_141_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_142_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@science_sam"
+text = "I hope your cousin recovers soon."
+
+[sub_resource type="Resource" id="post_142_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "Please don't assume it's Velora."
+
+[sub_resource type="Resource" id="post_142_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "How is your cousin now?"
+
+[sub_resource type="Resource" id="post_142_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "What does everyone else think?"
+
+[sub_resource type="Resource" id="post_142"]
+script = ExtResource("2_post")
+source = "@kalinao_resident_88"
+posted_at = "9 hours ago"
+segment = 3
+text = "My cousin in Dalisay Heights was hospitalized; cause unknown"
+likes = 2634
+shares = 550
+comments = Array[ExtResource("4_comment")]([SubResource("post_142_comment_1"), SubResource("post_142_comment_2"), SubResource("post_142_comment_3"), SubResource("post_142_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_143_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Not even from a cough?"
+
+[sub_resource type="Resource" id="post_143_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "I'll still use it as an excuse."
+
+[sub_resource type="Resource" id="post_143_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@slipper_sol"
+text = "So I can still shake hands at church."
+
+[sub_resource type="Resource" id="post_143"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "3 hours ago"
+segment = 5
+text = "You cannot get Velora from a cough or a handshake"
+likes = 914
+shares = 183
+comments = Array[ExtResource("4_comment")]([SubResource("post_143_comment_1"), SubResource("post_143_comment_2"), SubResource("post_143_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_144_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Thank you for the update from the ER."
+
+[sub_resource type="Resource" id="post_144_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@tricycle_tony"
+text = "Normal season, abnormal coffee intake."
+
+[sub_resource type="Resource" id="post_144_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@low_batt_lito"
+text = "I came here for the comments."
+
+[sub_resource type="Resource" id="post_144_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "That's just one ER."
+
+[sub_resource type="Resource" id="post_144"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "10 hours ago"
+segment = 0
+text = "Dr. Esperanza's statement matches our ER: a normal rainy season"
+likes = 395
+shares = 70
+comments = Array[ExtResource("4_comment")]([SubResource("post_144_comment_1"), SubResource("post_144_comment_2"), SubResource("post_144_comment_3"), SubResource("post_144_comment_4")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_145_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "My containers are cleaner than my room."
+
+[sub_resource type="Resource" id="post_145_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Same here, every Sunday."
+
+[sub_resource type="Resource" id="post_145_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@noodle_nico"
+text = "Every week? Is that needed?"
+
+[sub_resource type="Resource" id="post_145"]
+script = ExtResource("2_post")
+source = "@mommy_jen_ac"
+posted_at = "50 minutes ago"
+segment = 5
+text = "We clean our water containers every week to stop mosquitoes"
+likes = 751
+shares = 157
+comments = Array[ExtResource("4_comment")]([SubResource("post_145_comment_1"), SubResource("post_145_comment_2"), SubResource("post_145_comment_3")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_146_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "Higher by how much?"
+
+[sub_resource type="Resource" id="post_146_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@windblown_wena"
+text = "Wishing them a fast recovery."
+
+[sub_resource type="Resource" id="post_146_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "When will the test results come out?"
+
+[sub_resource type="Resource" id="post_146"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "10 hours ago"
+segment = 1
+text = "A few patients had higher fevers than usual; tests are pending"
+likes = 5533
+shares = 1002
+comments = Array[ExtResource("4_comment")]([SubResource("post_146_comment_1"), SubResource("post_146_comment_2"), SubResource("post_146_comment_3")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_147_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@sari_sari_sally"
+text = "Okay, now I'm curious."
+
+[sub_resource type="Resource" id="post_147_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "The governor? Are you sure?"
+
+[sub_resource type="Resource" id="post_147_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@gutom_gary"
+text = "Reading the comments before I decide."
+
+[sub_resource type="Resource" id="post_147_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@halo_halo_hana"
+text = "I think I saw the governor's post."
+
+[sub_resource type="Resource" id="post_147_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Our governor confirms every ribbon-cutting."
+
+[sub_resource type="Resource" id="post_147"]
+script = ExtResource("2_post")
+source = "Mirasol News Updates"
+posted_at = "17 hours ago"
+segment = 0
+text = "The provincial governor confirmed an outbreak in Alinsay"
+likes = 156
+shares = 31
+comments = Array[ExtResource("4_comment")]([SubResource("post_147_comment_1"), SubResource("post_147_comment_2"), SubResource("post_147_comment_3"), SubResource("post_147_comment_4"), SubResource("post_147_comment_5")])
+factuality = 1
+
+[sub_resource type="Resource" id="post_148_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "The mosquito should wear it instead."
+
+[sub_resource type="Resource" id="post_148_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@mang_oscar"
+text = "That makes sense to me."
+
+[sub_resource type="Resource" id="post_148_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@one_bar_wendy"
+text = "Sending this to our family group chat."
+
+[sub_resource type="Resource" id="post_148_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@jun_jun"
+text = "Can someone explain this in simple terms?"
+
+[sub_resource type="Resource" id="post_148_comment_5"]
+script = ExtResource("4_comment")
+commenter = "@rainy_ramon"
+text = "A mask can't hurt, though."
+
+[sub_resource type="Resource" id="post_148"]
+script = ExtResource("2_post")
+source = "@doc_marvin_md"
+posted_at = "20 hours ago"
+segment = 5
+text = "Velora needs a mosquito to spread, so masks won't help"
+likes = 1367
+shares = 265
+comments = Array[ExtResource("4_comment")]([SubResource("post_148_comment_1"), SubResource("post_148_comment_2"), SubResource("post_148_comment_3"), SubResource("post_148_comment_4"), SubResource("post_148_comment_5")])
+factuality = 0
+
+[sub_resource type="Resource" id="post_149_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@daily_commuter"
+text = "Is anyone else reading this during lunch?"
+
+[sub_resource type="Resource" id="post_149_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@puyat_pat"
+text = "I share things for free like a fool."
+
+[sub_resource type="Resource" id="post_149_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@marie_daldal"
+text = "I'm sure they were paid."
+
+[sub_resource type="Resource" id="post_149_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Thanks for saying it's not confirmed."
+
+[sub_resource type="Resource" id="post_149"]
+script = ExtResource("2_post")
+source = "Isla Mirasol Fact Desk"
+posted_at = "16 hours ago"
+segment = 4
+text = "Whether the resharing pages were paid has not been confirmed"
+likes = 819
+shares = 153
+comments = Array[ExtResource("4_comment")]([SubResource("post_149_comment_1"), SubResource("post_149_comment_2"), SubResource("post_149_comment_3"), SubResource("post_149_comment_4")])
+factuality = 2
+
+[sub_resource type="Resource" id="post_150_comment_1"]
+script = ExtResource("4_comment")
+commenter = "@umbrella_uno"
+text = "I'm staying home this weekend."
+
+[sub_resource type="Resource" id="post_150_comment_2"]
+script = ExtResource("4_comment")
+commenter = "@pandesal_paul"
+text = "Epicenter? That's a big word."
+
+[sub_resource type="Resource" id="post_150_comment_3"]
+script = ExtResource("4_comment")
+commenter = "@karaoke_kim"
+text = "Epicenter of good seafood, maybe."
+
+[sub_resource type="Resource" id="post_150_comment_4"]
+script = ExtResource("4_comment")
+commenter = "@extra_rice_ric"
+text = "Hmm. I don't know what to think."
+
+[sub_resource type="Resource" id="post_150"]
+script = ExtResource("2_post")
+source = "@puerto_viejo_pride"
+posted_at = "11 hours ago"
+segment = 3
+text = "Puerto Viejo is the new Velora epicenter"
+likes = 1411
+shares = 315
+comments = Array[ExtResource("4_comment")]([SubResource("post_150_comment_1"), SubResource("post_150_comment_2"), SubResource("post_150_comment_3"), SubResource("post_150_comment_4")])
+factuality = 1
+
+[resource]
+script = ExtResource("1_situation")
+claim = "There is no Velora virus outbreak in Alinsay City."
+segments = Array[ExtResource("3_segment")]([SubResource("segment_1"), SubResource("segment_2"), SubResource("segment_3"), SubResource("segment_4"), SubResource("segment_5"), SubResource("segment_6")])
+posts = Array[ExtResource("2_post")]([SubResource("post_001"), SubResource("post_002"), SubResource("post_003"), SubResource("post_004"), SubResource("post_005"), SubResource("post_006"), SubResource("post_007"), SubResource("post_008"), SubResource("post_009"), SubResource("post_010"), SubResource("post_011"), SubResource("post_012"), SubResource("post_013"), SubResource("post_014"), SubResource("post_015"), SubResource("post_016"), SubResource("post_017"), SubResource("post_018"), SubResource("post_019"), SubResource("post_020"), SubResource("post_021"), SubResource("post_022"), SubResource("post_023"), SubResource("post_024"), SubResource("post_025"), SubResource("post_026"), SubResource("post_027"), SubResource("post_028"), SubResource("post_029"), SubResource("post_030"), SubResource("post_031"), SubResource("post_032"), SubResource("post_033"), SubResource("post_034"), SubResource("post_035"), SubResource("post_036"), SubResource("post_037"), SubResource("post_038"), SubResource("post_039"), SubResource("post_040"), SubResource("post_041"), SubResource("post_042"), SubResource("post_043"), SubResource("post_044"), SubResource("post_045"), SubResource("post_046"), SubResource("post_047"), SubResource("post_048"), SubResource("post_049"), SubResource("post_050"), SubResource("post_051"), SubResource("post_052"), SubResource("post_053"), SubResource("post_054"), SubResource("post_055"), SubResource("post_056"), SubResource("post_057"), SubResource("post_058"), SubResource("post_059"), SubResource("post_060"), SubResource("post_061"), SubResource("post_062"), SubResource("post_063"), SubResource("post_064"), SubResource("post_065"), SubResource("post_066"), SubResource("post_067"), SubResource("post_068"), SubResource("post_069"), SubResource("post_070"), SubResource("post_071"), SubResource("post_072"), SubResource("post_073"), SubResource("post_074"), SubResource("post_075"), SubResource("post_076"), SubResource("post_077"), SubResource("post_078"), SubResource("post_079"), SubResource("post_080"), SubResource("post_081"), SubResource("post_082"), SubResource("post_083"), SubResource("post_084"), SubResource("post_085"), SubResource("post_086"), SubResource("post_087"), SubResource("post_088"), SubResource("post_089"), SubResource("post_090"), SubResource("post_091"), SubResource("post_092"), SubResource("post_093"), SubResource("post_094"), SubResource("post_095"), SubResource("post_096"), SubResource("post_097"), SubResource("post_098"), SubResource("post_099"), SubResource("post_100"), SubResource("post_101"), SubResource("post_102"), SubResource("post_103"), SubResource("post_104"), SubResource("post_105"), SubResource("post_106"), SubResource("post_107"), SubResource("post_108"), SubResource("post_109"), SubResource("post_110"), SubResource("post_111"), SubResource("post_112"), SubResource("post_113"), SubResource("post_114"), SubResource("post_115"), SubResource("post_116"), SubResource("post_117"), SubResource("post_118"), SubResource("post_119"), SubResource("post_120"), SubResource("post_121"), SubResource("post_122"), SubResource("post_123"), SubResource("post_124"), SubResource("post_125"), SubResource("post_126"), SubResource("post_127"), SubResource("post_128"), SubResource("post_129"), SubResource("post_130"), SubResource("post_131"), SubResource("post_132"), SubResource("post_133"), SubResource("post_134"), SubResource("post_135"), SubResource("post_136"), SubResource("post_137"), SubResource("post_138"), SubResource("post_139"), SubResource("post_140"), SubResource("post_141"), SubResource("post_142"), SubResource("post_143"), SubResource("post_144"), SubResource("post_145"), SubResource("post_146"), SubResource("post_147"), SubResource("post_148"), SubResource("post_149"), SubResource("post_150")])

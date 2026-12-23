@@ -48,6 +48,10 @@ _Avoid_: round, level
 The fictional real-life question a match is about, such as whether classes are suspended. A situation sets the map, the posts and the sources.
 _Avoid_: scenario, level, pack
 
+**Topic**:
+What a group of situations is about, such as a virus outbreak, a class suspension or El Niño. The host picks the topic, and the game picks one of its situations at random. The topic never tells players whether the claim holds.
+_Avoid_: theme, category
+
 **Match timer**:
 The one countdown for a whole match. It pauses during meetings.
 _Avoid_: round timer
@@ -58,11 +62,23 @@ _Avoid_: score bar, trust meter
 
 **Claim**:
 The one statement a situation is about, such as "There is a Ravel virus outbreak in Lunaria City." Checking posts is how players find out whether it holds.
-_Avoid_: headline, topic
+_Avoid_: headline
 
 **Segment**:
 One of the six parts a situation is split into: who, what, when, where, why and how. 
 _Avoid_: category, aspect
+
+**Reconnecting**:
+A player whose phone lost connection during a match. Their seat is held for the grace period, about 5 seconds and still to be tuned, and they can rejoin until it runs out.
+_Avoid_: dropped, disconnected, lagged
+
+**Out**:
+A player whose grace period ran out, or who left on purpose. Out is final for that match: the seat never comes back.
+_Avoid_: kicked, eliminated
+
+**Host handover**:
+When the host's phone loses connection, the first connected player in join order who has not hosted yet becomes the new host and the match goes on under the same lobby code. The old host is Reconnecting like any other player, goes to the back of the line, and only hosts again if no one else can. A host that loses every client at once steps down the same way, because its own network is the likely cause. Players see no reconnecting notice while seats move to the new host; only a failed handover shows a lost connection.
+_Avoid_: host migration, failover
 
 ## Posts
 **Factuality**:
@@ -84,22 +100,30 @@ The person, page or office behind a post. Checking who is behind a post means ch
 A false post. A Peddler fake is planted on purpose. A situation fake comes from a townsperson who believes it.
 _Avoid_: hoax
 
+**Save**:
+To keep a post to carry to workstations. A player saves up to 3 posts, and a save clears when that player gives a verdict on the post or drops it. Saving locks nothing for other players.
+_Avoid_: bookmark, pin
+
 ## Checking
 
 **Workstation**:
 A place on the map where a player checks a post.
 _Avoid_: station, terminal
 
+**Post list**:
+The list a player picks a post from when they open a workstation. Saved posts come first, then every other post in the feed.
+_Avoid_: picker, menu
+
 **Check**:
 A short, one-gesture activity a player runs on one post at a workstation. Each workstation's check answers one question: who is behind the post, what the evidence is, or what other sources say.
 _Avoid_: task, puzzle
 
 **Result**:
-What a check shows about a post. Green backs the post, red shows it is wrong, and yellow if it lacks evidence.
+What a check shows about a post. Green backs the post, red shows it is wrong, and yellow if it lacks evidence. Only the player who ran the check sees the result.
 _Avoid_: sticker, stamp, answer
 
 **Verdict**:
-A player's call on a post: Share, Report or Undecided. Share and Report close the post. Undecided keeps it open.
+A player's own call on a post: Share, Report or Undecided. A verdict never stops other players from checking the post. A player can check the post again afterwards but earns no new points for it.
 _Avoid_: stamp, answer
 
 **Notebook**:

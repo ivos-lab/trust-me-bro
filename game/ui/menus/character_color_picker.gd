@@ -1,7 +1,7 @@
 class_name CharacterColorPicker
 extends PanelContainer
 
-# Standalone character color side panel composing 6 swatch-only ColorSwatchButton widgets.
+## Standalone character color side panel composing 6 swatch-only ColorSwatchButton widgets.
 
 signal color_selected(color_id: StringName)
 
@@ -19,7 +19,7 @@ func _ready() -> void:
 		_color_buttons[button.color_id] = button
 
 
-func update_from_lobby(state: LobbyState, local_player_id: String) -> void:
+func update_from_lobby(state: LobbyState, local_player_id: StringName) -> void:
 	if state == null:
 		return
 
