@@ -160,6 +160,19 @@ func test_scrolled_down_arrival_preserves_scroll_and_shows_new_posts_pill() -> v
 	assert_int(feed_scroll.scroll_vertical).is_equal(0)
 	assert_bool(new_posts_pill.visible).is_false()
 
+	# Reopening with no unread posts keeps scroll position; reopening with unread jumps to top.
+	feed_scroll.scroll_vertical = 150
+	feed.close()
+	feed.open()
+	assert_int(feed_scroll.scroll_vertical).is_greater(0)
+
+	feed.close()
+	feed.add_post(_make_feed_post(&"post_100", "Town Desk", "Unread arrival", 50, 12))
+	assert_int(feed.get_unread_count()).is_equal(1)
+	feed.open()
+	assert_int(feed_scroll.scroll_vertical).is_equal(0)
+	assert_int(feed.get_unread_count()).is_equal(0)
+
 
 func _make_comments(count: int) -> Array[CommentResource]:
 	var comments: Array[CommentResource] = []

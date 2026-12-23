@@ -88,12 +88,15 @@ func open() -> void:
 	if _is_open:
 		return
 	_is_open = true
+	var had_unread := _unread_count > 0
 	_unread_count = 0
 	if is_node_ready():
 		_button_anim.stop()
 		_phone_button.rotation_degrees = 0.0
 		_dim_backdrop.visible = true
 		_phone_panel.visible = true
+		if had_unread:
+			_feed_scroll.scroll_vertical = 0
 		_update_unread_badge()
 		if is_inside_tree() and _phone_anim.has_animation(&"open_phone"):
 			_phone_anim.play(&"open_phone")
