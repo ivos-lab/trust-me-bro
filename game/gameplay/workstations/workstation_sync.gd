@@ -38,6 +38,9 @@ func get_workstation(workstation_id: StringName) -> Workstation:
 
 # --- Host: requests ---
 
+## Player -> Host
+## Request a check from the host based off the current state of the player's
+## checks
 @rpc("any_peer", "call_local", "reliable")
 func request_check(workstation_id: StringName, post_id: StringName) -> void:
 	var sender := _get_sender_on_host()
@@ -46,7 +49,11 @@ func request_check(workstation_id: StringName, post_id: StringName) -> void:
 		return
 
 	var previous_workstation_id := _state.get_workstation_id_used_by(player_id)
-	var check_refusal := _state.start_activity_check(player_id, workstation_id, post_id)
+
+	var check_refusal := WorkstationRules.start_activity_check(
+		_state, player_id, workstation_id, post_id, []
+	)
+
 	if check_refusal != null:
 		reject_check.rpc_id(sender, workstation_id, check_refusal.to_dict())
 		return
