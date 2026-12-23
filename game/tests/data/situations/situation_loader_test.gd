@@ -79,7 +79,7 @@ func test_validate_situation_every_virus_file_passes() -> void:
 		assert_str(problem).append_failure_message(situation_id).is_empty()
 
 
-func test_to_safe_post_has_shares_and_comments_but_no_factuality() -> void:
+func test_to_safe_post_has_shares_and_comments_but_no_host_only_fields() -> void:
 	var post: PostResource = _create_situation().posts[0]
 
 	var safe_post: Dictionary = SituationLoader.to_safe_post(post)
@@ -89,7 +89,7 @@ func test_to_safe_post_has_shares_and_comments_but_no_factuality() -> void:
 	assert_dict(safe_post["comments"][0]).is_equal(
 		{"commenter": "@commenter_0", "text": "Comment 0"}
 	)
-	assert_dict(safe_post).not_contains_keys(["factuality"])
+	assert_dict(safe_post).not_contains_keys(["factuality", "segment"])
 
 
 func _create_situation(comment_count: int = SituationLoader.COMMENTS_MIN) -> SituationResource:
