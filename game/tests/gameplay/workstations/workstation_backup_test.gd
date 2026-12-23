@@ -31,7 +31,7 @@ func test_finished_result_is_kept() -> void:
 	assert_object(investigation).is_not_null()
 	assert_int(investigation.current_phase).is_equal(WorkstationInvestigation.Phase.RECORD_REVEALED)
 	assert_object(investigation.record).is_same(_record)
-	assert_bool(WorkstationRules.can_give_verdict(restored, CITIZEN_ID)).is_true()
+	assert_object(WorkstationRules.validate_verdict(restored, CITIZEN_ID)).is_null()
 
 
 func test_nothing_result_is_kept() -> void:

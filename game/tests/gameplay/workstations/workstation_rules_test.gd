@@ -460,9 +460,9 @@ func test_tear_record_peddler_tears_fake_blocks_planting_for_that_post() -> void
 	var state := _create_state()
 	_reveal_fake(state)
 
-	var torn: bool = WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.PEDDLER, false)
+	var refusal := WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.PEDDLER, false)
 
-	assert_bool(torn).is_true()
+	assert_object(refusal).is_null()
 	assert_bool(_can_plant_again(state)).is_false()
 
 
@@ -470,9 +470,9 @@ func test_tear_record_citizen_tears_fake_allows_planting_again() -> void:
 	var state := _create_state()
 	_reveal_fake(state)
 
-	var torn: bool = WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.CITIZEN, false)
+	var refusal := WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.CITIZEN, false)
 
-	assert_bool(torn).is_true()
+	assert_object(refusal).is_null()
 	assert_bool(_can_plant_again(state)).is_true()
 
 
@@ -481,37 +481,44 @@ func test_tear_record_peddler_tears_genuine_allows_planting() -> void:
 	WorkstationRules.start_activity_check(state, PLAYER_ID, WORKSTATION_ID, POST_ID, [])
 	_finish_minigame(state, [_create_record(&"record_a")])
 
-	var torn: bool = WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.PEDDLER, false)
+	var refusal := WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.PEDDLER, false)
 
-	assert_bool(torn).is_true()
+	assert_object(refusal).is_null()
 	assert_bool(_can_plant_again(state)).is_true()
 
 
-func test_tear_record_voted_out_returns_false_and_keeps_record() -> void:
+func test_tear_record_voted_out_refuses_and_keeps_record() -> void:
 	var state := _create_state()
 	_reveal_fake(state)
 
-	var torn: bool = WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.CITIZEN, true)
+	var refusal := WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.CITIZEN, true)
 
-	assert_bool(torn).is_false()
+	assert_int(refusal.reason).is_equal(TearRefusal.Reason.NOT_ALLOWED)
 	assert_bool(state.get_investigation(PLAYER_ID).can_give_verdict()).is_true()
 
 
-func test_tear_record_without_revealed_record_returns_false() -> void:
+func test_tear_record_without_revealed_record_refuses() -> void:
 	var state := _create_state()
+	var peddler := RoleRules.Role.PEDDLER
 
-	(
-		assert_bool(WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.PEDDLER, false))
-		. is_false()
-	)
-
+	var before_check := WorkstationRules.tear_record(state, PLAYER_ID, peddler, false)
 	WorkstationRules.start_activity_check(state, PLAYER_ID, WORKSTATION_ID, POST_ID, [])
+	var during_minigame := WorkstationRules.tear_record(state, PLAYER_ID, peddler, false)
 
-	(
-		assert_bool(WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.PEDDLER, false))
-		. is_false()
-	)
+	assert_int(before_check.reason).is_equal(TearRefusal.Reason.NO_RECORD)
+	assert_int(during_minigame.reason).is_equal(TearRefusal.Reason.NO_RECORD)
 	assert_bool(_can_plant_again(state)).is_true()
+
+
+func test_tear_record_during_brownout_refuses_and_keeps_record() -> void:
+	var state := _create_state()
+	_reveal_fake(state)
+	state.get_brownout_state().start(&"box_a")
+
+	var refusal := WorkstationRules.tear_record(state, PLAYER_ID, RoleRules.Role.CITIZEN, false)
+
+	assert_int(refusal.reason).is_equal(TearRefusal.Reason.WORKSTATION_UNPOWERED)
+	assert_int(_get_phase(state)).is_equal(WorkstationInvestigation.Phase.RECORD_REVEALED)
 
 
 func test_cancel_unpowered_minigames_returns_players_at_workstations_that_need_power() -> void:
@@ -573,98 +580,104 @@ func test_start_activity_check_post_closed_by_another_player_is_allowed() -> voi
 	assert_object(refusal).is_null()
 
 
-func test_can_give_verdict_revealed_record_returns_true() -> void:
+func test_validate_verdict_revealed_record_is_allowed() -> void:
 	var state := _create_state()
 	_reveal_record_at(state, WORKSTATION_ID)
 
-	assert_bool(WorkstationRules.can_give_verdict(state, PLAYER_ID)).is_true()
+	assert_object(WorkstationRules.validate_verdict(state, PLAYER_ID)).is_null()
 
 
-func test_can_give_verdict_without_investigation_returns_false() -> void:
+func test_validate_verdict_without_investigation_refuses() -> void:
 	var state := _create_state()
 
-	assert_bool(WorkstationRules.can_give_verdict(state, PLAYER_ID)).is_false()
+	var refusal := WorkstationRules.validate_verdict(state, PLAYER_ID)
+	assert_int(refusal.reason).is_equal(VerdictRefusal.Reason.NO_RECORD)
 
 
-func test_can_give_verdict_unfinished_minigame_returns_false() -> void:
+func test_validate_verdict_unfinished_minigame_refuses() -> void:
 	var state := _create_state()
 	WorkstationRules.start_activity_check(state, PLAYER_ID, WORKSTATION_ID, POST_ID, [])
 
-	assert_bool(WorkstationRules.can_give_verdict(state, PLAYER_ID)).is_false()
+	var refusal := WorkstationRules.validate_verdict(state, PLAYER_ID)
+	assert_int(refusal.reason).is_equal(VerdictRefusal.Reason.NO_RECORD)
 
 
-func test_can_give_verdict_nothing_here_returns_false() -> void:
+func test_validate_verdict_nothing_here_refuses() -> void:
 	var state := _create_state()
 	WorkstationRules.start_activity_check(state, PLAYER_ID, WORKSTATION_ID, POST_ID, [])
 	_finish_minigame(state, [])
 
-	assert_bool(WorkstationRules.can_give_verdict(state, PLAYER_ID)).is_false()
+	var refusal := WorkstationRules.validate_verdict(state, PLAYER_ID)
+	assert_int(refusal.reason).is_equal(VerdictRefusal.Reason.NO_RECORD)
 
 
-func test_can_give_verdict_torn_record_returns_false() -> void:
+func test_validate_verdict_torn_record_refuses() -> void:
 	var state := _create_state()
 	_reveal_record_at(state, WORKSTATION_ID)
 	state.tear_record(PLAYER_ID)
 
-	assert_bool(WorkstationRules.can_give_verdict(state, PLAYER_ID)).is_false()
+	var refusal := WorkstationRules.validate_verdict(state, PLAYER_ID)
+	assert_int(refusal.reason).is_equal(VerdictRefusal.Reason.NO_RECORD)
 
 
-func test_can_give_verdict_closed_post_returns_false() -> void:
+func test_validate_verdict_closed_post_refuses() -> void:
 	var state := _create_state()
 	_reveal_record_at(state, WORKSTATION_ID)
 	state.get_verdict_state().close_post(PLAYER_ID, POST_ID)
 
-	assert_bool(WorkstationRules.can_give_verdict(state, PLAYER_ID)).is_false()
+	var refusal := WorkstationRules.validate_verdict(state, PLAYER_ID)
+	assert_int(refusal.reason).is_equal(VerdictRefusal.Reason.POST_CLOSED)
 
 
-func test_can_give_verdict_brownout_returns_false_until_power_is_restored() -> void:
+func test_validate_verdict_brownout_refuses_until_power_is_restored() -> void:
 	var state := _create_state()
 	_reveal_record_at(state, WORKSTATION_ID)
 	state.get_brownout_state().start(&"box_a")
 
-	var during_brownout: bool = WorkstationRules.can_give_verdict(state, PLAYER_ID)
+	var during_brownout := WorkstationRules.validate_verdict(state, PLAYER_ID)
 	state.get_brownout_state().restore(&"box_a")
 
-	assert_bool(during_brownout).is_false()
-	assert_bool(WorkstationRules.can_give_verdict(state, PLAYER_ID)).is_true()
+	assert_int(during_brownout.reason).is_equal(VerdictRefusal.Reason.WORKSTATION_UNPOWERED)
+	assert_object(WorkstationRules.validate_verdict(state, PLAYER_ID)).is_null()
 
 
-func test_can_give_verdict_brownout_at_battery_powered_workstation_returns_true() -> void:
+func test_validate_verdict_brownout_at_battery_powered_workstation_is_allowed() -> void:
 	var state := _create_state()
 	_reveal_record_at(state, &"pisonet_west")
 	state.get_brownout_state().start(&"box_a")
 
-	assert_bool(WorkstationRules.can_give_verdict(state, PLAYER_ID)).is_true()
+	assert_object(WorkstationRules.validate_verdict(state, PLAYER_ID)).is_null()
 
 
 func test_accept_verdict_closes_post_and_ends_investigation() -> void:
 	var state := _create_state()
 	_reveal_record_at(state, WORKSTATION_ID)
 
-	var accepted: bool = WorkstationRules.accept_verdict(state, PLAYER_ID)
+	var refusal := WorkstationRules.accept_verdict(state, PLAYER_ID)
 
-	assert_bool(accepted).is_true()
+	assert_object(refusal).is_null()
 	assert_bool(state.get_verdict_state().is_post_closed(PLAYER_ID, POST_ID)).is_true()
 	assert_object(state.get_investigation(PLAYER_ID)).is_null()
 
 
-func test_accept_verdict_twice_returns_false() -> void:
+func test_accept_verdict_twice_refuses() -> void:
 	var state := _create_state()
 	_reveal_record_at(state, WORKSTATION_ID)
 	WorkstationRules.accept_verdict(state, PLAYER_ID)
 
-	assert_bool(WorkstationRules.accept_verdict(state, PLAYER_ID)).is_false()
+	var refusal := WorkstationRules.accept_verdict(state, PLAYER_ID)
+	assert_int(refusal.reason).is_equal(VerdictRefusal.Reason.NO_RECORD)
 
 
-func test_accept_verdict_during_brownout_returns_false_and_changes_nothing() -> void:
+func test_accept_verdict_during_brownout_refuses_and_changes_nothing() -> void:
 	var state := _create_state()
 	_reveal_record_at(state, WORKSTATION_ID)
 	var investigation := state.get_investigation(PLAYER_ID)
 	state.get_brownout_state().start(&"box_a")
 
-	var accepted: bool = WorkstationRules.accept_verdict(state, PLAYER_ID)
+	var refusal := WorkstationRules.accept_verdict(state, PLAYER_ID)
 
-	assert_bool(accepted).is_false()
+	assert_int(refusal.reason).is_equal(VerdictRefusal.Reason.WORKSTATION_UNPOWERED)
 	assert_bool(state.get_verdict_state().is_post_closed(PLAYER_ID, POST_ID)).is_false()
 	assert_object(state.get_investigation(PLAYER_ID)).is_same(investigation)
 

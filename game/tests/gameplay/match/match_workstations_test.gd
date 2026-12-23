@@ -193,6 +193,9 @@ class TestWorkstation:
 	func show_investigation(investigation_dict: Dictionary) -> void:
 		shown_investigation = investigation_dict
 
+	func show_verdict_saved(_verdict: VerdictState.Verdict) -> void:
+		pass
+
 	func close_activity() -> void:
 		closed_count += 1
 

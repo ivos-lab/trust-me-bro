@@ -68,6 +68,20 @@ func test_finished_record_reaches_only_the_player_who_checked() -> void:
 	assert_int(_host.at(PISONET_EAST).shown_count).is_equal(0)
 
 
+func test_saved_verdict_reaches_only_the_player_who_gave_it() -> void:
+	await _reveal_record(_host, PISONET_EAST)
+	await _reveal_record(_guest, PISONET_EAST)
+
+	_guest.at(PISONET_EAST).give_verdict(VerdictState.Verdict.REPORT)
+	await _wait_until(func() -> bool: return _guest.at(PISONET_EAST).saved_verdicts.size() == 1)
+	await _settle()
+
+	assert_array(_guest.at(PISONET_EAST).saved_verdicts).contains_exactly(
+		[VerdictState.Verdict.REPORT]
+	)
+	assert_array(_host.at(PISONET_EAST).saved_verdicts).is_empty()
+
+
 func test_request_tear_updates_every_phone_viewing_that_record() -> void:
 	_plant_fake(&"pisonet")
 	await _reveal_record(_host, PISONET_EAST, false)
@@ -245,6 +259,7 @@ class TestWorkstation:
 	var closed_count: int = 0
 	var shown_count: int = 0
 	var shown_investigation: Dictionary = {}
+	var saved_verdicts: Array[VerdictState.Verdict] = []
 
 	func open_activity(_post_label: String) -> void:
 		opened_count += 1
@@ -252,6 +267,9 @@ class TestWorkstation:
 	func show_investigation(investigation_dict: Dictionary) -> void:
 		shown_count += 1
 		shown_investigation = investigation_dict
+
+	func show_verdict_saved(verdict: VerdictState.Verdict) -> void:
+		saved_verdicts.append(verdict)
 
 	func close_activity() -> void:
 		closed_count += 1

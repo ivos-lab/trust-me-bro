@@ -4,7 +4,8 @@ extends Node2D
 ## A workstation on the map. It shows a check and reports what the player does.
 ##
 ## Runs on every phone, so it never computes a result. It emits signals, and whoever runs the
-## match answers with open_activity(), show_investigation(), close_activity(), or show_refusal().
+## match answers with open_activity(), show_investigation(), show_verdict_saved(), close_activity(),
+## or show_refusal().
 ## Each workstation extends this and builds its own activity.
 ##
 ## A check starts with the post list: the parent passes in the posts with set_post_options(), the
@@ -32,10 +33,13 @@ var _post_list: PostList
 ## Shows the player-visible result of a finished check.
 @abstract func show_investigation(investigation_dict: Dictionary) -> void
 
+## Shows that the host saved the player's verdict. Never says whether it was correct.
+@abstract func show_verdict_saved(verdict: VerdictState.Verdict) -> void
+
 ## Hides the activity and any result.
 @abstract func close_activity() -> void
 
-## Shows a refusal message to the player.
+## Shows why the host refused what the player just tried. Whatever is on screen stays.
 @abstract func show_refusal(message: String) -> void
 
 

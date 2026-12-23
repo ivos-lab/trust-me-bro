@@ -191,6 +191,15 @@ func test_request_verdict_on_a_record_sends_it_to_the_verdict_system() -> void:
 	)
 
 
+func test_request_verdict_tells_the_player_it_was_saved() -> void:
+	_reveal_record_at_pisonet()
+
+	_pisonet_east.give_verdict(VerdictState.Verdict.UNDECIDED)
+
+	assert_array(_pisonet_east.saved_verdicts).contains_exactly([VerdictState.Verdict.UNDECIDED])
+	assert_int(_pisonet_east.closed_count).is_equal(0)
+
+
 func test_request_verdict_closes_the_post_for_the_player() -> void:
 	_reveal_record_at_pisonet()
 
@@ -210,7 +219,7 @@ func test_request_verdict_twice_counts_once() -> void:
 	assert_int(accepted.size()).is_equal(1)
 
 
-func test_request_verdict_without_a_record_is_ignored() -> void:
+func test_request_verdict_without_a_record_says_why() -> void:
 	var accepted: Array[Array] = _record_accepted_verdicts()
 	_pisonet_east.request_check(POST_ID)
 	_pisonet_east.finish_activity()
@@ -218,6 +227,31 @@ func test_request_verdict_without_a_record_is_ignored() -> void:
 	_pisonet_east.give_verdict(VerdictState.Verdict.SHARE)
 
 	assert_array(accepted).is_empty()
+	assert_str(_pisonet_east.refusal_message).is_equal(
+		VerdictRefusal.MESSAGES[VerdictRefusal.Reason.NO_RECORD]
+	)
+
+
+func test_request_verdict_without_power_says_why_and_keeps_the_record_open() -> void:
+	_reveal_record_at_print_shop()
+	_state.get_brownout_state().start(BOX_A)
+
+	_print_shop.give_verdict(VerdictState.Verdict.SHARE)
+
+	assert_str(_print_shop.refusal_message).is_equal(WorkstationRefusal.UNPOWERED_MESSAGE)
+	assert_int(_print_shop.closed_count).is_equal(0)
+	assert_int(_get_phase()).is_equal(WorkstationInvestigation.Phase.RECORD_REVEALED)
+
+
+func test_actions_on_a_check_the_host_no_longer_has_close_the_workstation() -> void:
+	_reveal_record_at_pisonet()
+	_state.end_activity_check(PLAYER_ID)
+
+	_pisonet_east.give_verdict(VerdictState.Verdict.SHARE)
+	_pisonet_east.request_tear()
+	_pisonet_east.finish_activity()
+
+	assert_int(_pisonet_east.closed_count).is_equal(3)
 
 
 func test_request_verdict_at_another_workstation_is_ignored() -> void:
@@ -272,24 +306,26 @@ func test_request_tear_tells_the_host_whether_it_was_fake() -> void:
 	assert_array(torn).is_equal([[PLAYER_ID, &"pisonet", _state.get_post(POST_ID), true]])
 
 
-func test_request_tear_unknown_role_keeps_the_record() -> void:
+func test_request_tear_unknown_role_says_why_and_keeps_the_record() -> void:
 	_role = RoleRules.Role.NONE
 	_reveal_record_at_pisonet()
 
 	_pisonet_east.request_tear()
 
 	assert_int(_get_phase()).is_equal(WorkstationInvestigation.Phase.RECORD_REVEALED)
+	assert_str(_pisonet_east.refusal_message).is_equal(
+		TearRefusal.MESSAGES[TearRefusal.Reason.NOT_ALLOWED]
+	)
 
 
-func test_request_tear_without_power_keeps_the_record() -> void:
-	_state.get_record_state().plant_fake(PRINT_SHOP, POST_ID, TestRecord.new())
-	_print_shop.request_check(POST_ID)
-	_print_shop.finish_activity()
+func test_request_tear_without_power_says_why_and_keeps_the_record() -> void:
+	_reveal_record_at_print_shop()
 	_state.get_brownout_state().start(BOX_A)
 
 	_print_shop.request_tear()
 
 	assert_int(_get_phase()).is_equal(WorkstationInvestigation.Phase.RECORD_REVEALED)
+	assert_str(_print_shop.refusal_message).is_equal(WorkstationRefusal.UNPOWERED_MESSAGE)
 
 
 func test_request_brownout_as_peddler_cuts_power_and_stops_minigames() -> void:
@@ -446,6 +482,12 @@ func _reveal_record_at_pisonet() -> void:
 	_pisonet_east.finish_activity()
 
 
+func _reveal_record_at_print_shop() -> void:
+	_state.get_record_state().plant_fake(PRINT_SHOP, POST_ID, TestRecord.new())
+	_print_shop.request_check(POST_ID)
+	_print_shop.finish_activity()
+
+
 func _create_resource(workstation_id: StringName) -> WorkstationResource:
 	var resource := WorkstationResource.new()
 	resource.workstation_id = workstation_id
@@ -467,6 +509,8 @@ class TestWorkstation:
 	var refused_count: int = 0
 	var shown_count: int = 0
 	var shown_investigation: Dictionary = {}
+	var saved_verdicts: Array[VerdictState.Verdict] = []
+	var refusal_message: String = ""
 
 	func open_activity(_post_label: String) -> void:
 		opened_count += 1
@@ -475,11 +519,15 @@ class TestWorkstation:
 		shown_count += 1
 		shown_investigation = investigation_dict
 
+	func show_verdict_saved(verdict: VerdictState.Verdict) -> void:
+		saved_verdicts.append(verdict)
+
 	func close_activity() -> void:
 		closed_count += 1
 
-	func show_refusal(_message: String) -> void:
+	func show_refusal(message: String) -> void:
 		refused_count += 1
+		refusal_message = message
 
 
 class TestRecord:
