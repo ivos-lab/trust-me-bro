@@ -26,6 +26,10 @@ signal record_torn(
 ## Any phone. Workstations and power boxes listen to this to show or hide the brownout.
 signal power_changed(is_power_out: bool)
 
+## The phone of the player who already gave a verdict on this post. Post lists listen to this to
+## leave the post out.
+signal post_closed(post_id: StringName)
+
 # Any phone
 var is_power_out := false
 var _workstation_node_by_physical_id: Dictionary[StringName, Workstation] = {}
@@ -156,7 +160,7 @@ func request_check(physical_id: StringName, post_id: StringName) -> void:
 	)
 
 	if check_refusal != null:
-		reject_check.rpc_id(sender, physical_id, check_refusal.reason)
+		reject_check.rpc_id(sender, physical_id, post_id, check_refusal.reason)
 		return
 
 	var investigation := _state.get_investigation(player_id)
@@ -222,7 +226,7 @@ func request_verdict(physical_id: StringName, verdict: VerdictState.Verdict) -> 
 		reject_verdict.rpc_id(sender, physical_id, refusal.reason)
 		return
 
-	accept_verdict.rpc_id(sender, physical_id, verdict)
+	accept_verdict.rpc_id(sender, physical_id, investigation.post.id, verdict)
 	verdict_accepted.emit(player_id, investigation.workstation_id, investigation.post, verdict)
 
 
@@ -333,16 +337,24 @@ func update_investigation(investigation_dict: Dictionary) -> void:
 
 ## The host saved the verdict. It doesn't say whether the verdict was correct.
 @rpc("authority", "call_local", "reliable")
-func accept_verdict(physical_id: StringName, verdict: VerdictState.Verdict) -> void:
+func accept_verdict(
+	physical_id: StringName, post_id: StringName, verdict: VerdictState.Verdict
+) -> void:
 	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
 	if workstation != null:
 		workstation.show_verdict_saved(verdict)
+	post_closed.emit(post_id)
 
 
 @rpc("authority", "call_local", "reliable")
-func reject_check(physical_id: StringName, reason: CheckRefusal.Reason) -> void:
+func reject_check(
+	physical_id: StringName, post_id: StringName, reason: CheckRefusal.Reason
+) -> void:
 	_show_refusal(physical_id, CheckRefusal.new(reason))
+	# This phone forgot the verdict, for example because the game was restarted.
+	if reason == CheckRefusal.Reason.POST_CLOSED:
+		post_closed.emit(post_id)
 
 
 @rpc("authority", "call_local", "reliable")

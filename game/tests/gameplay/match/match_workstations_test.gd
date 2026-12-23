@@ -47,6 +47,40 @@ func test_post_that_has_not_landed_is_refused() -> void:
 	assert_int(_workstation.refused_count).is_equal(1)
 
 
+func test_post_leaves_the_list_after_a_verdict() -> void:
+	_start_host()
+	_land_post(_posts[1])
+	_finish_check()
+
+	_workstation.give_verdict(VerdictState.Verdict.SHARE)
+
+	assert_array(_workstation.get_option_ids()).contains_exactly([WAITING_POST_ID])
+
+
+func test_refused_verdict_keeps_the_post_in_the_list() -> void:
+	_records = []
+	_start_host()
+	_finish_check()
+
+	_workstation.give_verdict(VerdictState.Verdict.SHARE)
+
+	assert_int(_workstation.refused_count).is_equal(1)
+	assert_array(_workstation.get_option_ids()).contains_exactly([LANDED_POST_ID])
+
+
+func test_post_leaves_the_list_when_the_host_says_it_is_closed() -> void:
+	_start_host()
+	_finish_check()
+	_workstation.give_verdict(VerdictState.Verdict.SHARE)
+	_match_workstations._closed_post_ids = []
+	_match_workstations._refresh_post_options()
+
+	_workstation.request_check(LANDED_POST_ID)
+
+	assert_int(_workstation.refused_count).is_equal(1)
+	assert_array(_workstation.get_option_ids()).is_empty()
+
+
 func test_meeting_closes_the_workstation() -> void:
 	_start_host()
 	_land_post(_posts[0])

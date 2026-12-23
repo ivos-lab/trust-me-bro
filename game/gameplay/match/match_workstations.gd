@@ -8,6 +8,8 @@ extends Node
 
 var _feed_sync: FeedSync
 var _workstations: Array[Workstation] = []
+# Posts this phone's player already gave a verdict on. The host refuses them anyway.
+var _closed_post_ids: Array[StringName] = []
 
 # Host only variables
 var _state: WorkstationState  # Null on every phone except the host.
@@ -22,6 +24,7 @@ func setup(feed_sync: FeedSync) -> void:
 	_feed_sync = feed_sync
 	_feed_sync.post_landed.connect(_on_post_landed)
 	_feed_sync.feed_reset.connect(_refresh_post_options)
+	_sync.post_closed.connect(_on_post_closed)
 
 
 ## Every phone. Call once for each level or scene that has workstations, before the host starts.
@@ -89,8 +92,16 @@ func _on_post_landed(post: FeedPost) -> void:
 	_refresh_post_options()
 
 
+func _on_post_closed(post_id: StringName) -> void:
+	if post_id not in _closed_post_ids:
+		_closed_post_ids.append(post_id)
+	_refresh_post_options()
+
+
 func _refresh_post_options() -> void:
-	var options := _feed_sync.build_post_options()
+	var options := _feed_sync.build_post_options().filter(
+		func(option: PostOption) -> bool: return option.post.id not in _closed_post_ids
+	)
 	for workstation: Workstation in _workstations:
 		workstation.set_post_options(options)
 
