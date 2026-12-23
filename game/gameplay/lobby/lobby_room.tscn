@@ -2,11 +2,156 @@
 
 [ext_resource type="Script" uid="uid://c1ync13x4fqw" path="res://gameplay/lobby/lobby_room.gd" id="1_iefg7"]
 [ext_resource type="PackedScene" uid="uid://dt02eokbfrdyj" path="res://ui/hud/touch_control.tscn" id="2_enauc"]
+[ext_resource type="Texture2D" uid="uid://w1n2nfk0o6i8" path="res://assets/textures/lobby/ship_hull.png" id="3_hull"]
+[ext_resource type="Texture2D" uid="uid://yj7111m3m3in" path="res://assets/textures/lobby/ship_trim.png" id="4_trim"]
+[ext_resource type="Texture2D" uid="uid://cc57ieq3gd3vb" path="res://assets/textures/lobby/ship_railing.png" id="5_railing"]
+[ext_resource type="Texture2D" uid="uid://d3ufag4nupqu4" path="res://assets/textures/lobby/ship_logo.png" id="6_logo"]
+[ext_resource type="Shader" uid="uid://c7n8tx0gkwwtc" path="res://gameplay/lobby/sea.gdshader" id="7_sea"]
+[ext_resource type="Texture2D" uid="uid://vrtklvcq508y" path="res://assets/textures/lobby/sea_tile_sheet.png" id="8_sheet"]
+[ext_resource type="SpriteFrames" uid="uid://cgcwgvcvtjxsb" path="res://gameplay/lobby/stern_wave_frames.tres" id="9_stern"]
+[ext_resource type="SpriteFrames" uid="uid://cn24j2vdxwqqj" path="res://gameplay/lobby/hull_waves_frames.tres" id="10_hull"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sea"]
+shader = ExtResource("7_sea")
+shader_parameter/sheet = ExtResource("8_sheet")
+shader_parameter/grid = Vector2(8, 6)
+shader_parameter/frames_per_sec = 8.0
+shader_parameter/tile_size_px = 1024.0
+shader_parameter/drift_px_per_sec = 60.0
+
+[sub_resource type="Animation" id="Animation_bob"]
+resource_name = "bob"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShipBack:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1170, -416), Vector2(-1170, -410)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShipFront:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1170, -416), Vector2(-1170, -410)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ship"]
+_data = {
+&"bob": SubResource("Animation_bob")
+}
 
 [node name="LobbyRoom" type="Node2D" unique_id=1882163040]
 script = ExtResource("1_iefg7")
 
+[node name="Sea" type="ColorRect" parent="." unique_id=74862074]
+material = SubResource("ShaderMaterial_sea")
+offset_left = -3000.0
+offset_top = -1800.0
+offset_right = 3300.0
+offset_bottom = 1900.0
+mouse_filter = 2
+
+[node name="SternWave" type="AnimatedSprite2D" parent="." unique_id=1956839349]
+position = Vector2(-1670, -456)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("9_stern")
+autoplay = "default"
+centered = false
+
+[node name="ShipBack" type="Node2D" parent="." unique_id=971749188]
+position = Vector2(-1170, -416)
+scale = Vector2(1.3, 1.3)
+
+[node name="Hull" type="Sprite2D" parent="ShipBack" unique_id=980350349]
+texture = ExtResource("3_hull")
+centered = false
+
+[node name="TrimBack" type="Sprite2D" parent="ShipBack" unique_id=172248715]
+texture = ExtResource("4_trim")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2000, 235)
+
+[node name="RailingBack" type="Sprite2D" parent="ShipBack" unique_id=1212114788]
+texture = ExtResource("5_railing")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2000, 235)
+
+[node name="DeckWalls" type="StaticBody2D" parent="." unique_id=843659329]
+position = Vector2(-1170, -416)
+
+[node name="DeckOutline" type="CollisionPolygon2D" parent="DeckWalls" unique_id=969436389]
+build_mode = 1
+polygon = PackedVector2Array(474.5, 202.8, 1878.5, 202.8, 1950, 214.5, 2015, 237.9, 2112.5, 286, 2164.5, 318.5, 2210, 364, 2220.4, 383.5, 2190.5, 429, 2119, 481, 2015, 535.6, 1885, 585, 1729, 616.2, 1624, 652, 470, 669)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1383043349]
+
+[node name="SpawnPoint1" type="Marker2D" parent="SpawnPoints" unique_id=116126356]
+position = Vector2(0, -90)
+
+[node name="SpawnPoint2" type="Marker2D" parent="SpawnPoints" unique_id=2073753975]
+position = Vector2(-280, -90)
+
+[node name="SpawnPoint3" type="Marker2D" parent="SpawnPoints" unique_id=1987823948]
+position = Vector2(280, -90)
+
+[node name="SpawnPoint4" type="Marker2D" parent="SpawnPoints" unique_id=524235609]
+position = Vector2(0, 120)
+
+[node name="SpawnPoint5" type="Marker2D" parent="SpawnPoints" unique_id=394517049]
+position = Vector2(-280, 120)
+
+[node name="SpawnPoint6" type="Marker2D" parent="SpawnPoints" unique_id=1149020399]
+position = Vector2(280, 120)
+
 [node name="Players" type="Node2D" parent="." unique_id=2085412891]
 y_sort_enabled = true
 
+[node name="ShipFront" type="Node2D" parent="." unique_id=860962857]
+position = Vector2(-1170, -416)
+scale = Vector2(1.3, 1.3)
+
+[node name="TrimFront" type="Sprite2D" parent="ShipFront" unique_id=771002117]
+position = Vector2(0, 235)
+texture = ExtResource("4_trim")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 235, 2000, 565)
+
+[node name="RailingFront" type="Sprite2D" parent="ShipFront" unique_id=822795228]
+position = Vector2(0, 235)
+texture = ExtResource("5_railing")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 235, 2000, 565)
+
+[node name="Logo" type="Sprite2D" parent="ShipFront" unique_id=1229460894]
+texture = ExtResource("6_logo")
+centered = false
+
+[node name="HullWaves" type="AnimatedSprite2D" parent="." unique_id=1279397528]
+position = Vector2(-910, -56)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("10_hull")
+autoplay = "default"
+centered = false
+
 [node name="TouchControl" parent="." unique_id=743746597 instance=ExtResource("2_enauc")]
+
+[node name="ShipBob" type="AnimationPlayer" parent="." unique_id=864942732]
+libraries/ = SubResource("AnimationLibrary_ship")
+autoplay = &"bob"

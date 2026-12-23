@@ -11,6 +11,7 @@ var local_character: Character = null
 var local_player_id: StringName = &""
 
 @onready var _players: Node2D = $Players
+@onready var _spawn_points: Node2D = $SpawnPoints
 
 func _physics_process(_delta: float) -> void:
 	if local_character == null:
@@ -22,7 +23,8 @@ func spawn_lobby_players () -> void:
 	if lobby_state == null:
 		return
 
-	for player:PlayerInfo in lobby_state.players:
+	for i: int in lobby_state.players.size():
+		var player: PlayerInfo = lobby_state.players[i]
 		if _players.has_node(String(player.id)):
 			continue
 		var character_instance: Character = CHARACTER_SCENE.instantiate()
@@ -34,7 +36,14 @@ func spawn_lobby_players () -> void:
 		if character_instance.is_local:
 			local_character = character_instance
 			
+		character_instance.position = _get_spawn_position(i)
 		_players.add_child(character_instance)
+
+
+## Roster order picks the marker, so every phone gives a player the same spot.
+func _get_spawn_position(player_index: int) -> Vector2:
+	var marker: Marker2D = _spawn_points.get_child(player_index % _spawn_points.get_child_count())
+	return marker.position
 
 
 func move_character(player_id: String, new_position: Vector2)-> void:
