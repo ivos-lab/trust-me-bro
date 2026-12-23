@@ -231,8 +231,8 @@ func test_add_player_duplicate_name_appends_incrementing_number() -> void:
 	assert_bool(first_result.ok).is_true()
 	assert_str(first_result.value).is_equal(String(first_id))
 	assert_str(state.find_player(HOST_ID).display_name).is_equal("wends")
-	assert_str(state.find_player(first_id).display_name).is_equal("wends (2)")
-	assert_str(state.find_player(second_id).display_name).is_equal("wends (3)")
+	assert_str(state.find_player(first_id).display_name).is_equal("wends (1)")
+	assert_str(state.find_player(second_id).display_name).is_equal("wends (2)")
 
 
 func test_add_player_duplicate_name_resolves_unique_name(
@@ -241,19 +241,19 @@ func test_add_player_duplicate_name_resolves_unique_name(
 	raw_name: String,
 	expected_name: String,
 	_test_parameters := [
-		["case-insensitive preserves casing", ["wends"], "Wends", "Wends (2)"],
-		["truncates 16-char name", ["abcdefghijklmnop"], "abcdefghijklmnop", "abcdefghijkl (2)"],
+		["case-insensitive preserves casing", ["wends"], "Wends", "Wends (1)"],
+		["truncates 16-char name", ["abcdefghijklmnop"], "abcdefghijklmnop", "abcdefghijkl (1)"],
 		[
 			"trims trailing space before suffix",
 			["aaaaaaaaaaa bcde"],
 			"aaaaaaaaaaa bcde",
-			"aaaaaaaaaaa (2)",
+			"aaaaaaaaaaa (1)",
 		],
 		[
-			"truncated prefix collision steps to 3",
+			"truncated prefix collision steps to 2",
 			["abcdefghijkl1111", "abcdefghijkl1111", "abcdefghijkl2222"],
 			"abcdefghijkl2222",
-			"abcdefghijkl (3)",
+			"abcdefghijkl (2)",
 		],
 	]
 ) -> void:
@@ -286,7 +286,7 @@ func test_add_player_duplicate_name_reuses_freed_suffix_after_player_leaves() ->
 
 	LobbyRules.add_player(state, state.lobby_code, third_id, "wends")
 
-	assert_str(state.find_player(third_id).display_name).is_equal("wends (2)")
+	assert_str(state.find_player(third_id).display_name).is_equal("wends (1)")
 
 
 func test_can_start_match_returns_whether_player_count_is_in_range(

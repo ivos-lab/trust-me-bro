@@ -75,10 +75,10 @@ func test_start_join_while_rejoining_accepts_numbered_display_name() -> void:
 	var failures: Array[String] = []
 	transport.join_failed.connect(func(message: String) -> void: failures.append(message))
 
-	transport._start_join(HOST_ID, "ABCDE", "hello (2)")
+	transport._start_join(HOST_ID, "ABCDE", "hello (1)")
 
 	assert_array(failures).is_empty()
-	assert_str(transport._pending_name).is_equal("hello (2)")
+	assert_str(transport._pending_name).is_equal("hello (1)")
 	transport._cleanup()
 
 

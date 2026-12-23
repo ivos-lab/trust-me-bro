@@ -11,8 +11,6 @@ enum MatchOutcome {
 const CODE_ALPHABET := "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 const CODE_LENGTH := 5
 const MAX_DISPLAY_NAME_LENGTH := 16
-# First duplicate gets " (2)" because the original player is implicitly #1.
-const FIRST_DUPLICATE_SUFFIX := 2
 
 const ERR_EMPTY_NAME := &"EMPTY_NAME"
 const ERR_NAME_TOO_LONG := &"NAME_TOO_LONG"
@@ -114,7 +112,7 @@ static func validate_display_name(raw: String) -> ValidationResult:
 	return ValidationResult.success(normalized)
 
 
-## Returns normalized display_name if unused in state, or appends " (2)", " (3)", ...
+## Returns normalized display_name if unused in state, or appends " (1)", " (2)", ...
 ## (case-insensitive check) while staying within MAX_DISPLAY_NAME_LENGTH.
 static func resolve_unique_display_name(state: LobbyState, display_name: String) -> String:
 	var base_name: String = normalize_display_name(display_name)
@@ -126,7 +124,7 @@ static func resolve_unique_display_name(state: LobbyState, display_name: String)
 	for player: PlayerInfo in state.players:
 		taken[player.display_name.to_lower()] = true
 
-	var suffix := FIRST_DUPLICATE_SUFFIX
+	var suffix := 1
 	var candidate := base_name
 	while taken.has(candidate.to_lower()):
 		var suffix_text := " (%d)" % suffix
