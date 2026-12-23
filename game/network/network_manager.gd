@@ -126,6 +126,16 @@ func get_player_id(peer_id: int) -> StringName:
 	return _transport.get_player_id(peer_id) if _transport != null else &""
 
 
+## Host only. Returns NONE on every other phone.
+func get_player_role(player_id: StringName) -> RoleRules.Role:
+	return _transport.get_player_role(player_id) if _transport != null else RoleRules.Role.NONE
+
+
+## Host only. Returns the phone that takes over if this one drops, or 0.
+func get_next_host_peer_id() -> int:
+	return _transport.get_next_host_peer_id() if _transport != null else 0
+
+
 func is_host() -> bool:
 	return _transport.is_host() if _transport != null else false
 

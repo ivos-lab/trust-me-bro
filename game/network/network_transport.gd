@@ -54,3 +54,13 @@ func get_admitted_peer_ids() -> Array[int]:
 # Host-only loaded situation carrying secret factuality, or null on non-host transports.
 func get_host_situation() -> SituationResource:
 	return null
+
+
+# Host-only secret role of a player, or NONE on non-host transports.
+func get_player_role(_player_id: StringName) -> RoleRules.Role:
+	return RoleRules.Role.NONE
+
+
+# Host-only peer that holds the role backup and takes over next, or 0 while no phone does.
+func get_next_host_peer_id() -> int:
+	return 0

@@ -89,6 +89,29 @@ func test_try_start_host_server_match_over_on_takeover_ends_without_a_script_err
 	assert_array(ended).contains_exactly([LobbyRules.END_REASON_TIME_UP])
 
 
+func test_get_player_role_answers_only_on_the_host() -> void:
+	var transport: LanTransport = _create_host_in_match()
+	transport._match_roles = {NEXT_HOST_ID: RoleRules.Role.PEDDLER}
+
+	assert_int(transport.get_player_role(NEXT_HOST_ID)).is_equal(RoleRules.Role.PEDDLER)
+	assert_int(transport.get_player_role(&"player_unknown")).is_equal(RoleRules.Role.NONE)
+
+	transport._is_host = false
+	assert_int(transport.get_player_role(NEXT_HOST_ID)).is_equal(RoleRules.Role.NONE)
+
+
+func test_get_next_host_peer_id_is_the_phone_with_the_role_backup() -> void:
+	var transport: LanTransport = _create_host_in_match()
+	assert_int(transport.get_next_host_peer_id()).is_equal(0)
+
+	transport._peer_to_player = {1: HOST_ID, 7: NEXT_HOST_ID}
+	transport._backup_holder = NEXT_HOST_ID
+	assert_int(transport.get_next_host_peer_id()).is_equal(7)
+
+	transport._peer_to_player.erase(7)
+	assert_int(transport.get_next_host_peer_id()).is_equal(0)
+
+
 func test_role_backup_stores_and_discards_situation_id() -> void:
 	var transport: LanTransport = auto_free(LanTransport.new())
 	add_child(transport)

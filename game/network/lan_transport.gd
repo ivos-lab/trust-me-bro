@@ -288,6 +288,18 @@ func get_player_id(peer_id: int) -> StringName:
 	return _peer_to_player.get(peer_id, &"")
 
 
+## Host only. Returns NONE on every other phone and for an unknown player.
+func get_player_role(player_id: StringName) -> RoleRules.Role:
+	return _match_roles.get(player_id, RoleRules.Role.NONE) if _is_host else RoleRules.Role.NONE
+
+
+## Host only. Returns the peer that holds the role backup, or 0 while no phone does.
+func get_next_host_peer_id() -> int:
+	if not _is_host or _backup_holder.is_empty():
+		return 0
+	return maxi(_find_peer_of(_backup_holder), 0)
+
+
 func is_host() -> bool:
 	return _is_host
 
