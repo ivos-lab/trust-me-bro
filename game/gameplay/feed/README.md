@@ -1,22 +1,23 @@
 # Feed
 
-This folder owns the shared match feed: scheduling post drops on the host, syncing landed posts to every phone, storing landed posts, and displaying them in the mobile phone drawer.
+This folder owns the shared match feed: scheduling post drops on the host, syncing landed posts to every phone, storing landed posts, and displaying them in the handheld phone overlay.
 
 ## Files
 
-- `feed_post.gd` (`FeedPost`): Public landed post data (`id`, `source`, `text`, `posted_at`, `likes`, `landed_at_sec`). Builds `PostOption` items for workstations.
+- `feed_post.gd` (`FeedPost`): Public landed post data (`id`, `source`, `text`, `posted_at`, `likes`, `shares`, `comments`, `landed_at_sec`). Reuses `CommentResource` entries and builds `PostOption` items for workstations.
 - `feed_state.gd` (`FeedState`): Public list of landed posts for one match, ordered newest first, with duplicate protection.
 - `feed_scheduler.gd` (`FeedScheduler`): Host-only wave and stagger scheduler. Pure logic with an injectable `RandomNumberGenerator` for deterministic tests.
 - `feed_sync.gd` (`FeedSync`): Match child node at `/root/Main/Match/FeedSync`. Ticks `FeedScheduler` on the host and sends `notify_post_landed` over reliable RPC to admitted client peers.
-- `feed_hud.tscn` / `feed_hud.gd` (`FeedHud`): Bottom-right phone toggle button with unread badge and right-side phone drawer mounted under `Match/HUD`.
-- `feed_post_card.tscn` / `feed_post_card.gd` (`FeedPostCard`): Single post card showing `source`, fictional `posted_at`, `text`, and `likes`, plus a hidden `%ActionRow` container.
+- `feed.tscn` / `feed.gd` (`Feed`): Bottom-right mini-phone toggle button with unread badge and center-bottom handheld phone overlay (`%PhonePanel`, tap-outside `%DimBackdrop`, `"New posts ↑"` scroll pill, and editor-authored `AnimationPlayer` clips `open_phone`, `close_phone`, and `notify`) mounted under `Match/HUD`.
+- `feed_post_card.tscn` / `feed_post_card.gd` (`FeedPostCard`): Single social-media post card showing avatar initial, `source`, fictional `posted_at`, `text`, `likes`, `shares`, collapsed-by-default `"Comments (N)"` toggle, hidden `%ActionRow` container, and editor-authored `landed` highlight animation.
+- `feed_comment_item.tscn` / `feed_comment_item.gd` (`FeedCommentItem`): Single comment bubble lazy-instantiated inside `%CommentsSection` when a player expands comments on a card.
 
 ## Public vs Host-Only Separation
 
 `PostResource.factuality` stays on the host phone at all times:
 
 - **Host only**: `SituationLoader` loads the situation resource and `FeedScheduler` holds the shuffled `Array[PostResource]` pool.
-- **Every phone**: `FeedPost`, `FeedState`, `notify_post_landed` RPC dictionaries, `FeedHud`, and `FeedPostCard` contain only public post fields. `FeedPost.from_dict()` drops unknown keys (including `"factuality"`).
+- **Every phone**: `FeedPost`, `FeedState`, `notify_post_landed` RPC dictionaries, `Feed`, `FeedPostCard`, and `FeedCommentItem` contain only public post fields. `FeedPost.from_dict()` drops unknown keys (including `"factuality"` and `"segment"`).
 
 ## Hook Points for Upcoming Features
 

@@ -26,7 +26,7 @@ var _local_character: Character = null
 @onready var _debug_meeting_button: Button = %DebugMeetingButton
 @onready var _role_reveal: RoleReveal = %RoleReveal
 @onready var _feed_sync: FeedSync = %FeedSync
-@onready var _feed_hud: FeedHud = %FeedHud
+@onready var _feed: Feed = %Feed
 @onready var _players: Node2D = $Players
 @onready var _touch_control: CanvasLayer = $TouchControl
 
@@ -36,9 +36,9 @@ func _ready() -> void:
 	_debug_meeting_button.visible = OS.is_debug_build()
 	_debug_meeting_button.pressed.connect(debug_meeting_requested.emit)
 	_role_reveal.continue_requested.connect(_on_role_reveal_continue)
-	_feed_sync.post_landed.connect(_feed_hud.add_post)
+	_feed_sync.post_landed.connect(_feed.add_post)
 	_feed_sync.feed_reset.connect(_on_feed_reset)
-	_feed_hud.set_posts(_feed_sync.get_posts_newest_first())
+	_feed.set_posts(_feed_sync.get_posts_newest_first())
 	_refresh_debug_roster()
 	_spawn_match_players()
 	if _should_show_role_reveal:
@@ -123,7 +123,7 @@ func _sync_local_controls() -> void:
 
 
 func _on_feed_reset() -> void:
-	_feed_hud.set_posts(_feed_sync.get_posts_newest_first())
+	_feed.set_posts(_feed_sync.get_posts_newest_first())
 
 
 func _start_host_feed_if_needed() -> void:
