@@ -96,6 +96,23 @@ func test_load_situation_assigns_deterministic_unique_post_ids() -> void:
 		seen_ids[post.id] = true
 
 
+func test_load_situation_by_id_loads_exact_situation_with_deterministic_ids() -> void:
+	var situation_ids: Array[StringName] = SituationLoader.list_situation_ids(VIRUS_TOPIC)
+	assert_array(situation_ids).is_not_empty()
+	var target_id: StringName = situation_ids[0]
+
+	var first: SituationResource = SituationLoader.load_situation_by_id(VIRUS_TOPIC, target_id)
+	var second: SituationResource = SituationLoader.load_situation_by_id(VIRUS_TOPIC, target_id)
+
+	assert_object(first).is_not_null()
+	assert_object(second).is_not_null()
+	assert_str(first.claim).is_equal(second.claim)
+	assert_int(first.posts.size()).is_equal(EXPECTED_POST_COUNT)
+	assert_str(String(first.posts[0].id)).is_equal("post_001")
+	assert_object(SituationLoader.load_situation_by_id(&"", target_id)).is_null()
+	assert_object(SituationLoader.load_situation_by_id(VIRUS_TOPIC, &"")).is_null()
+
+
 func test_load_situation_returns_isolated_duplicates() -> void:
 	var first: SituationResource = SituationLoader.load_situation(VIRUS_TOPIC)
 	assert_object(first).is_not_null()

@@ -15,6 +15,10 @@ var _scheduler: FeedScheduler = null
 var _peer_ids_provider := Callable()
 
 
+func _ready() -> void:
+	NetworkManager.lobby_joined.connect(_on_lobby_joined)
+
+
 func _process(delta: float) -> void:
 	if _scheduler == null or not _scheduler.is_running():
 		return
@@ -25,12 +29,33 @@ func _process(delta: float) -> void:
 		_apply_and_broadcast_post(post)
 
 
+func _exit_tree() -> void:
+	if NetworkManager.lobby_joined.is_connected(_on_lobby_joined):
+		NetworkManager.lobby_joined.disconnect(_on_lobby_joined)
+
+
 ## Host only. Resets local feed state and prepares the shuffled situation pool.
 func setup_host(posts: Array[PostResource], peer_ids_provider: Callable = Callable()) -> void:
 	_state.clear()
 	_scheduler = FeedScheduler.new(posts)
 	_peer_ids_provider = peer_ids_provider
 	feed_reset.emit()
+
+
+## New host only. Continues scheduling unseen posts after handover while keeping landed posts.
+func take_over_host(
+	posts: Array[PostResource],
+	elapsed_sec: float,
+	paused: bool,
+	peer_ids_provider: Callable = Callable()
+) -> void:
+	var remaining: Array[PostResource] = []
+	for post: PostResource in posts:
+		if post != null and not _state.has_post(post.id):
+			remaining.append(post)
+	_peer_ids_provider = peer_ids_provider
+	_scheduler = FeedScheduler.new(remaining)
+	_scheduler.resume_after_handover(maxf(elapsed_sec, _get_latest_landed_at_sec()), paused)
 
 
 ## Host only. Drops the first wave immediately and begins scheduling later waves.
@@ -81,6 +106,34 @@ func notify_post_landed(post_dict: Dictionary) -> void:
 		post_landed.emit(post)
 
 
+## A rejoined phone asks for the posts it missed while disconnected.
+@rpc("any_peer", "call_remote", "reliable")
+func request_feed_sync() -> void:
+	if not _is_host_authority():
+		return
+	var sender := multiplayer.get_remote_sender_id()
+	if sender <= 1 or not _get_admitted_peer_ids().has(sender):
+		return
+	var newest := _state.get_posts_newest_first()
+	var payload: Array = []
+	for index: int in range(newest.size() - 1, -1, -1):
+		payload.append(newest[index].to_dict())
+	sync_feed.rpc_id(sender, payload)
+
+
+## Replaces the whole feed on a rejoined client so posts match the host's order.
+@rpc("authority", "call_remote", "reliable")
+func sync_feed(post_dicts: Array) -> void:
+	_scheduler = null
+	_state.clear()
+	for value: Variant in post_dicts:
+		if value is Dictionary:
+			var post := FeedPost.from_dict(value)
+			if post != null:
+				_state.add_post(post)
+	feed_reset.emit()
+
+
 func _apply_and_broadcast_post(post: FeedPost) -> bool:
 	if not _state.add_post(post):
 		return false
@@ -121,3 +174,19 @@ func _is_host_authority() -> bool:
 	if is_inside_tree() and multiplayer.has_multiplayer_peer() and not multiplayer.is_server():
 		return false
 	return true
+
+
+func _on_lobby_joined(lobby: LobbyState) -> void:
+	if lobby == null or lobby.status != LobbyState.Status.IN_MATCH:
+		return
+	if not is_inside_tree() or not multiplayer.has_multiplayer_peer() or multiplayer.is_server():
+		return
+	request_feed_sync.rpc_id(1)
+
+
+func _get_latest_landed_at_sec() -> float:
+	var latest := 0.0
+	for post: FeedPost in _state.get_posts_newest_first():
+		if post.landed_at_sec > latest:
+			latest = post.landed_at_sec
+	return latest

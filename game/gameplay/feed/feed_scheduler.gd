@@ -62,6 +62,16 @@ func start() -> Array[FeedPost]:
 	return landed
 
 
+func resume_after_handover(elapsed_sec: float, paused: bool) -> void:
+	if _started:
+		return
+	_started = true
+	_running = not paused
+	_elapsed_sec = maxf(elapsed_sec, 0.0)
+	if not _pool.is_empty():
+		_wave_left_sec = _next_wave_gap_sec()
+
+
 func pause() -> void:
 	_running = false
 

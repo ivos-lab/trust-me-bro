@@ -16,6 +16,7 @@ const CHARACTER_SPACING_PX := 150.0
 var match_state: MatchState = null
 var _should_show_role_reveal := false
 var _host_feed_started := false
+var _is_match_paused := false
 var _local_character: Character = null
 
 # TEMP: temporary debug match roster HUD; replace with gameplay HUD and loaded situation level.
@@ -38,6 +39,7 @@ func _ready() -> void:
 	_role_reveal.continue_requested.connect(_on_role_reveal_continue)
 	_feed_sync.post_landed.connect(_feed.add_post)
 	_feed_sync.feed_reset.connect(_on_feed_reset)
+	NetworkManager.became_host.connect(_on_became_host)
 	_feed.set_posts(_feed_sync.get_posts_newest_first())
 	_refresh_debug_roster()
 	_spawn_match_players()
@@ -52,6 +54,11 @@ func _physics_process(_delta: float) -> void:
 	if _local_character == null or _role_reveal.visible:
 		return
 	character_position_changed.emit(_local_character.position)
+
+
+func _exit_tree() -> void:
+	if NetworkManager.became_host.is_connected(_on_became_host):
+		NetworkManager.became_host.disconnect(_on_became_host)
 
 
 func setup(state: MatchState) -> void:
@@ -71,9 +78,12 @@ func setup(state: MatchState) -> void:
 		_start_host_feed_if_needed()
 
 
-# Updates the match clock display and pauses or resumes host feed drops with the match.
+# Updates the match clock display and pauses or resumes host feed drops on pause changes.
 func set_match_time(seconds: int, paused: bool) -> void:
 	_match_timer_label.set_time(seconds, paused)
+	if paused == _is_match_paused:
+		return
+	_is_match_paused = paused
 	if paused:
 		_feed_sync.pause_feed()
 	else:
@@ -137,6 +147,21 @@ func _start_host_feed_if_needed() -> void:
 	_host_feed_started = true
 	_feed_sync.setup_host(situation.posts)
 	_feed_sync.start_feed()
+
+
+func _on_became_host() -> void:
+	if not is_node_ready() or not NetworkManager.is_host():
+		return
+	var situation := NetworkManager.get_host_situation()
+	if situation == null:
+		return
+	var paused := NetworkManager.is_match_paused()
+	var elapsed_sec := maxf(
+		MatchTimerRules.MATCH_DURATION_SEC - float(NetworkManager.get_match_seconds_left()), 0.0
+	)
+	_host_feed_started = true
+	_is_match_paused = paused
+	_feed_sync.take_over_host(situation.posts, elapsed_sec, paused)
 
 
 # Privacy invariant: never render match_state.local_role in this HUD.

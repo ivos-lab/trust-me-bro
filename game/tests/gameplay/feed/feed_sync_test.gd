@@ -28,6 +28,13 @@ func test_host_lifecycle_and_match_time_pause_resume() -> void:
 	assert_int(landed_posts.size()).is_equal(1)
 
 	match_scene.set_match_time(180, false)
+	# Repeated unpaused clock ticks must not undo a separate pause.
+	feed_sync.pause_feed()
+	match_scene.set_match_time(179, false)
+	feed_sync._process(30.0)
+	assert_int(landed_posts.size()).is_equal(1)
+
+	feed_sync.resume_feed()
 	for _step: int in range(60):
 		feed_sync._process(2.0)
 
@@ -98,6 +105,94 @@ func test_notify_post_landed_syncs_comments_strips_factuality_and_dedupes() -> v
 	assert_int(emitted.size()).is_equal(1)
 	assert_str(feed_sync.get_posts_newest_first()[0].text).is_equal("Water trucks arrive at noon.")
 	feed_sync.post_landed.disconnect(on_landed)
+
+
+func test_sync_feed_replaces_posts_in_host_order_without_factuality() -> void:
+	var feed_sync: FeedSync = auto_free(FeedSync.new())
+	add_child(feed_sync)
+
+	var reset_events: Array[bool] = []
+	var on_reset := func() -> void: reset_events.append(true)
+	feed_sync.feed_reset.connect(on_reset)
+
+	(
+		feed_sync
+		. notify_post_landed(
+			{
+				"id": "post_stale",
+				"source": "Old",
+				"text": "Stale post",
+				"posted_at": "1h ago",
+				"likes": 1,
+				"shares": 0,
+				"comments": [],
+				"landed_at_sec": 0.0,
+			}
+		)
+	)
+	var payload: Array = [
+		{
+			"id": "post_001",
+			"source": "Town Radio",
+			"text": "First landed",
+			"posted_at": "20 mins ago",
+			"likes": 10,
+			"shares": 2,
+			"comments": [{"commenter": "@ana", "text": "Noted."}],
+			"landed_at_sec": 0.0,
+			"factuality": 0,
+		},
+		{"id": "bad_payload"},
+		{
+			"id": "post_002",
+			"source": "Barangay Desk",
+			"text": "Second landed",
+			"posted_at": "5 mins ago",
+			"likes": 25,
+			"shares": 6,
+			"comments": [],
+			"landed_at_sec": 18.0,
+			"factuality": 1,
+		},
+	]
+	feed_sync.sync_feed(payload)
+
+	assert_int(reset_events.size()).is_equal(1)
+	var posts := feed_sync.get_posts_newest_first()
+	assert_int(posts.size()).is_equal(2)
+	assert_str(String(posts[0].id)).is_equal("post_002")
+	assert_str(String(posts[1].id)).is_equal("post_001")
+	assert_bool(posts[0].to_dict().has("factuality")).is_false()
+	assert_bool(posts[1].to_dict().has("factuality")).is_false()
+	feed_sync.feed_reset.disconnect(on_reset)
+
+
+func test_take_over_host_excludes_landed_posts_and_preserves_pause_and_elapsed() -> void:
+	var feed_sync: FeedSync = auto_free(FeedSync.new())
+	add_child(feed_sync)
+
+	var pool := _make_pool(4)
+	feed_sync.notify_post_landed(FeedPost.from_resource(pool[0], 0.0).to_dict())
+	feed_sync.notify_post_landed(FeedPost.from_resource(pool[1], 16.0).to_dict())
+
+	feed_sync.take_over_host(pool, 45.0, true, _empty_peers)
+
+	# Stays paused while a meeting is active and keeps already-landed posts intact.
+	feed_sync._process(30.0)
+	assert_int(feed_sync.get_posts_newest_first().size()).is_equal(2)
+
+	feed_sync.resume_feed()
+	for _step: int in range(30):
+		feed_sync._process(2.0)
+
+	var posts := feed_sync.get_posts_newest_first()
+	assert_int(posts.size()).is_equal(4)
+	var seen: Dictionary[StringName, bool] = {}
+	for post: FeedPost in posts:
+		assert_bool(seen.has(post.id)).is_false()
+		seen[post.id] = true
+		if post.id == &"post_003" or post.id == &"post_004":
+			assert_float(post.landed_at_sec).is_greater_equal(45.0)
 
 
 func test_build_post_options_marks_saved_ids_newest_first() -> void:
