@@ -68,6 +68,20 @@ func test_cleanup_drops_an_end_that_was_held_for_a_rejoin() -> void:
 	assert_array(ended).is_empty()
 
 
+func test_start_join_while_rejoining_accepts_numbered_display_name() -> void:
+	var transport: LanTransport = auto_free(LanTransport.new())
+	add_child(transport)
+	transport._is_rejoining = true
+	var failures: Array[String] = []
+	transport.join_failed.connect(func(message: String) -> void: failures.append(message))
+
+	transport._start_join(HOST_ID, "ABCDE", "hello (2)")
+
+	assert_array(failures).is_empty()
+	assert_str(transport._pending_name).is_equal("hello (2)")
+	transport._cleanup()
+
+
 ## The match is already over when a phone takes over as host, so ending it must not break the
 ## host start that is still running.
 # gdlint: disable=unused-argument

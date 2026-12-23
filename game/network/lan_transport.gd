@@ -804,10 +804,14 @@ func _apply_character_movement(player_id: StringName, position: Vector2) -> void
 
 
 func _start_join(local_player_id: StringName, lobby_code: String, display_name: String) -> void:
-	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
-	if not name_check.ok:
-		join_failed.emit(name_check.message)
-		return
+	# Rejoining matches by player_id and may carry a host-numbered name containing parentheses.
+	var resolved_name := display_name
+	if not _is_rejoining:
+		var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
+		if not name_check.ok:
+			join_failed.emit(name_check.message)
+			return
+		resolved_name = name_check.value
 
 	var code_check: LobbyRules.ValidationResult = LobbyRules.validate_lobby_code(lobby_code)
 	if not code_check.ok:
@@ -817,7 +821,7 @@ func _start_join(local_player_id: StringName, lobby_code: String, display_name: 
 	_cleanup()
 	_local_id = local_player_id
 	_pending_code = code_check.value
-	_pending_name = name_check.value
+	_pending_name = resolved_name
 	_is_connecting = true
 
 	if not _discovery.start_client(code_check.value):
