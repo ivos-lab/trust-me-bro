@@ -31,6 +31,9 @@ var is_power_out := false
 var _workstation_node_by_physical_id: Dictionary[StringName, Workstation] = {}
 # Only the host's replies change this, so it always matches the check the host last sent.
 var _open_workstation: Workstation
+# True from a request until the host's reply, so a double tap never sends two. Close ignores it, so
+# a player is never stuck.
+var _is_waiting_for_reply := false
 
 # Host only variables
 var _state: WorkstationState  # Null on every phone except the host.
@@ -300,6 +303,7 @@ func request_power_state() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func accept_check(physical_id: StringName, post_label: String) -> void:
+	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
 	if workstation == null:
 		return
@@ -310,6 +314,7 @@ func accept_check(physical_id: StringName, post_label: String) -> void:
 ## Show the investigation to the player through the workstation.
 @rpc("authority", "call_local", "reliable")
 func show_investigation(physical_id: StringName, investigation_dict: Dictionary) -> void:
+	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
 	if workstation == null:
 		return
@@ -321,6 +326,7 @@ func show_investigation(physical_id: StringName, investigation_dict: Dictionary)
 ## A closed workstation stays closed; the player sees the change when they open it again.
 @rpc("authority", "call_local", "reliable")
 func update_investigation(investigation_dict: Dictionary) -> void:
+	_is_waiting_for_reply = false
 	if _open_workstation != null:
 		_open_workstation.show_investigation(investigation_dict)
 
@@ -328,6 +334,7 @@ func update_investigation(investigation_dict: Dictionary) -> void:
 ## The host saved the verdict. It doesn't say whether the verdict was correct.
 @rpc("authority", "call_local", "reliable")
 func accept_verdict(physical_id: StringName, verdict: VerdictState.Verdict) -> void:
+	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
 	if workstation != null:
 		workstation.show_verdict_saved(verdict)
@@ -350,6 +357,7 @@ func reject_tear(physical_id: StringName, reason: TearRefusal.Reason) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func notify_activity_closed(physical_id: StringName) -> void:
+	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
 	if workstation == null:
 		return
@@ -377,12 +385,12 @@ func sync_power(is_out: bool) -> void:
 
 
 func _on_check_requested(physical_id: StringName, post_id: StringName) -> void:
-	if _is_connected():
+	if _start_request():
 		request_check.rpc_id(1, physical_id, post_id)
 
 
 func _on_activity_finished(physical_id: StringName) -> void:
-	if _is_connected():
+	if _start_request():
 		request_complete_minigame.rpc_id(1, physical_id)
 
 
@@ -392,16 +400,24 @@ func _on_check_cancelled(physical_id: StringName) -> void:
 
 
 func _on_verdict_given(physical_id: StringName, verdict: VerdictState.Verdict) -> void:
-	if _is_connected():
+	if _start_request():
 		request_verdict.rpc_id(1, physical_id, verdict)
 
 
 func _on_tear_requested(physical_id: StringName) -> void:
-	if _is_connected():
+	if _start_request():
 		request_tear.rpc_id(1, physical_id)
 
 
 # --- Phone: helpers ---
+
+
+## Returns whether this phone may send a request now, and holds back the next one until the reply.
+func _start_request() -> bool:
+	if _is_waiting_for_reply or not _is_connected():
+		return false
+	_is_waiting_for_reply = true
+	return true
 
 
 ## Returns false while this phone is rejoining, when there is no host to ask.
@@ -422,7 +438,9 @@ func _set_open_workstation(workstation: Workstation) -> void:
 	_open_workstation = workstation
 
 
+## Also ends the wait: whoever closes it this way has stopped the check, or the host is gone.
 func _close_open_workstation() -> void:
+	_is_waiting_for_reply = false
 	if _open_workstation == null:
 		return
 	var workstation := _open_workstation
@@ -432,6 +450,7 @@ func _close_open_workstation() -> void:
 
 ## The workstation keeps showing what it showed, so the player can try something else.
 func _show_refusal(physical_id: StringName, refusal: WorkstationRefusal) -> void:
+	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
 	if workstation != null:
 		workstation.show_refusal(refusal.message)

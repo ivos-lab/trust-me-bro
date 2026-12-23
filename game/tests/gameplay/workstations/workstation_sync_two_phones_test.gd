@@ -82,6 +82,52 @@ func test_saved_verdict_reaches_only_the_player_who_gave_it() -> void:
 	assert_array(_host.at(PISONET_EAST).saved_verdicts).is_empty()
 
 
+func test_double_tap_on_a_verdict_sends_only_the_first() -> void:
+	await _reveal_record(_guest, PISONET_EAST)
+
+	_guest.at(PISONET_EAST).give_verdict(VerdictState.Verdict.REPORT)
+	_guest.at(PISONET_EAST).give_verdict(VerdictState.Verdict.SHARE)
+	await _wait_until(func() -> bool: return _guest.at(PISONET_EAST).saved_verdicts.size() == 1)
+	await _settle()
+
+	assert_array(_guest.at(PISONET_EAST).saved_verdicts).contains_exactly(
+		[VerdictState.Verdict.REPORT]
+	)
+	assert_int(_guest.at(PISONET_EAST).closed_count).is_equal(0)
+
+
+func test_close_works_while_waiting_for_a_reply() -> void:
+	await _reveal_record(_guest, PISONET_EAST)
+
+	_guest.at(PISONET_EAST).request_tear()
+	_guest.at(PISONET_EAST).cancel_check()
+	await _wait_until(func() -> bool: return _guest.at(PISONET_EAST).closed_count == 1)
+
+	assert_int(_guest.at(PISONET_EAST).closed_count).is_equal(1)
+
+
+func test_verdict_sent_as_a_meeting_starts_does_not_block_the_next_check() -> void:
+	await _reveal_record(_guest, PISONET_EAST)
+	_host.sync.set_meeting_active(true)
+	_guest.at(PISONET_EAST).give_verdict(VerdictState.Verdict.SHARE)
+	await _settle()
+	_host.sync.set_meeting_active(false)
+
+	_guest.at(PISONET_EAST).request_check(POST_ID)
+	await _wait_until(func() -> bool: return _guest.at(PISONET_EAST).shown_count == 2)
+
+	assert_int(_guest.at(PISONET_EAST).shown_count).is_equal(2)
+	assert_array(_guest.at(PISONET_EAST).saved_verdicts).is_empty()
+
+
+func test_losing_the_host_ends_the_wait() -> void:
+	_guest.at(PISONET_EAST).request_check(POST_ID)
+	_host.api.multiplayer_peer.close()
+	await _wait_until(func() -> bool: return not _guest.sync._is_waiting_for_reply)
+
+	assert_bool(_guest.sync._is_waiting_for_reply).is_false()
+
+
 func test_request_tear_updates_every_phone_viewing_that_record() -> void:
 	_plant_fake(&"pisonet")
 	await _reveal_record(_host, PISONET_EAST, false)
