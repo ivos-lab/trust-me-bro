@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LostAndFoundRecordResource" format=3 uid="uid://ba050uyxrojwt"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_resource.gd" id="1_6b8br"]
+
+[resource]
+script = ExtResource("1_6b8br")
+item_name = "No umbrella on the shelf"
+found_at = "School library"
+logged_at = "June 20, 6:45 AM"
+id = &"lost_and_found_004"
+workstation_id = &"lost_and_found"
+title = "Umbrella shelf check"
+body = "Nobody turned in an umbrella this month."
+related_post_ids = Array[StringName]([&"post_042"])
+segment = 3

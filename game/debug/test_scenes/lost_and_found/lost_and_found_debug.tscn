@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://cwsehh2utqh5"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found_debug.gd" id="1_g37do"]
+[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/mock_situation/lost_and_found_mock.tres" id="2_hhaq6"]
+[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/lost_and_found.tres" id="3_1h8wo"]
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_resource.gd" id="4_85xqh"]
+[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/mock_situation/lost_and_found_mock/records/lost_and_found/lost_and_found_001.tres" id="5_xpt3t"]
+[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/mock_situation/lost_and_found_mock/records/lost_and_found/lost_and_found_003.tres" id="6_u6nuo"]
+[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/mock_situation/lost_and_found_mock/records/lost_and_found/lost_and_found_005.tres" id="7_8vrui"]
+[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/mock_situation/lost_and_found_mock/records/lost_and_found/lost_and_found_006.tres" id="8_sirjj"]
+[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/mock_situation/lost_and_found_mock/planted_fake_records/lost_and_found/lost_and_found_002.tres" id="9_ww4il"]
+[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/mock_situation/lost_and_found_mock/planted_fake_records/lost_and_found/lost_and_found_004.tres" id="10_3o2xb"]
+[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/mock_situation/lost_and_found_mock/planted_fake_records/lost_and_found/lost_and_found_007.tres" id="11_vxvvr"]
+[ext_resource type="Script" path="res://gameplay/workstations/workstation_sync.gd" id="12_sdgn3"]
+[ext_resource type="PackedScene" path="res://debug/test_scenes/lost_and_found/lost_and_found.tscn" id="13_thy3d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdc5f"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.08, 0.08, 0.12, 0.94)
+border_color = Color(0.16, 0.14, 0.2, 1)
+
+[node name="LostAndFoundDebug" type="Node2D" unique_id=1448731477]
+script = ExtResource("1_g37do")
+situation = ExtResource("2_hhaq6")
+workstation_resource = ExtResource("3_1h8wo")
+genuine_records = Array[ExtResource("4_85xqh")]([ExtResource("5_xpt3t"), ExtResource("6_u6nuo"), ExtResource("7_8vrui"), ExtResource("8_sirjj")])
+planted_fake_records = Array[ExtResource("4_85xqh")]([ExtResource("9_ww4il"), ExtResource("10_3o2xb"), ExtResource("11_vxvvr")])
+
+[node name="Grass" type="ColorRect" parent="." unique_id=1590157318]
+offset_left = -700.0
+offset_top = -400.0
+offset_right = 2000.0
+offset_bottom = 1200.0
+mouse_filter = 2
+color = Color(0.55, 0.74, 0.42, 1)
+
+[node name="Path" type="ColorRect" parent="." unique_id=1094567965]
+offset_left = -700.0
+offset_top = 440.0
+offset_right = 2000.0
+offset_bottom = 570.0
+mouse_filter = 2
+color = Color(0.85, 0.75, 0.55, 1)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=608713433]
+position = Vector2(640, 360)
+
+[node name="WorkstationSync" type="Node" parent="." unique_id=1431838335]
+unique_name_in_owner = true
+script = ExtResource("12_sdgn3")
+
+[node name="LostAndFoundEast" parent="." unique_id=369641256 instance=ExtResource("13_thy3d")]
+unique_name_in_owner = true
+position = Vector2(860, 350)
+scale = Vector2(1.4, 1.4)
+physical_id = &"lost_and_found_east"
+
+[node name="EastLabel" type="Label" parent="." unique_id=571531508]
+offset_left = 690.0
+offset_top = 478.0
+offset_right = 1030.0
+offset_bottom = 518.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+text = "Lost and Found (East)"
+horizontal_alignment = 1
+
+[node name="LostAndFoundWest" parent="." unique_id=995795079 instance=ExtResource("13_thy3d")]
+unique_name_in_owner = true
+position = Vector2(420, 350)
+scale = Vector2(1.4, 1.4)
+physical_id = &"lost_and_found_west"
+
+[node name="WestLabel" type="Label" parent="." unique_id=1971886301]
+offset_left = 250.0
+offset_top = 478.0
+offset_right = 590.0
+offset_bottom = 518.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+text = "Lost and Found (West)"
+horizontal_alignment = 1
+
+[node name="HelpLabel" type="Label" parent="." unique_id=402907758]
+offset_left = 140.0
+offset_top = 620.0
+offset_right = 1140.0
+offset_bottom = 660.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+text = "Tap a desk to check a post. Open Debug to be the Peddler, cut the power, and more."
+horizontal_alignment = 1
+
+[node name="DebugUi" type="CanvasLayer" parent="." unique_id=157242509]
+layer = 10
+
+[node name="DebugPanel" type="PanelContainer" parent="DebugUi" unique_id=1014730916]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = 70.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fdc5f")
+
+[node name="Column" type="VBoxContainer" parent="DebugUi/DebugPanel" unique_id=1692873333]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Buttons" type="GridContainer" parent="DebugUi/DebugPanel/Column" unique_id=427665133]
+layout_mode = 2
+columns = 2
+
+[node name="RoleButton" type="Button" parent="DebugUi/DebugPanel/Column/Buttons" unique_id=780262005]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Role: Citizen"
+
+[node name="VotedOutButton" type="Button" parent="DebugUi/DebugPanel/Column/Buttons" unique_id=57276483]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Voted out: No"
+
+[node name="PlantButton" type="Button" parent="DebugUi/DebugPanel/Column/Buttons" unique_id=2067002678]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Plant fake records"
+
+[node name="OtherTearButton" type="Button" parent="DebugUi/DebugPanel/Column/Buttons" unique_id=1461090122]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Ben tears my record"
+
+[node name="PowerButton" type="Button" parent="DebugUi/DebugPanel/Column/Buttons" unique_id=1767640593]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Cut power"
+
+[node name="MeetingButton" type="Button" parent="DebugUi/DebugPanel/Column/Buttons" unique_id=236900843]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Start meeting"
+
+[node name="DropButton" type="Button" parent="DebugUi/DebugPanel/Column/Buttons" unique_id=747809450]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Drop and rejoin"
+
+[node name="ResetButton" type="Button" parent="DebugUi/DebugPanel/Column/Buttons" unique_id=1830458098]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "New match"
+
+[node name="HostTitle" type="Label" parent="DebugUi/DebugPanel/Column" unique_id=2072231538]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "What the host knows"
+autowrap_mode = 3
+
+[node name="HostLabel" type="Label" parent="DebugUi/DebugPanel/Column" unique_id=1548835988]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 3
+
+[node name="LogTitle" type="Label" parent="DebugUi/DebugPanel/Column" unique_id=419971237]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "What just happened"
+autowrap_mode = 3
+
+[node name="LogLabel" type="Label" parent="DebugUi/DebugPanel/Column" unique_id=113123370]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+autowrap_mode = 3
+
+[node name="PanelButton" type="Button" parent="DebugUi" unique_id=566513408]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 60.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "Debug"

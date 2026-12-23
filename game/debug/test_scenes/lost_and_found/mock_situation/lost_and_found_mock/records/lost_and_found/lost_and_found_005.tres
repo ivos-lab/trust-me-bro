@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LostAndFoundRecordResource" format=3 uid="uid://22jwgjjkoo53"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_resource.gd" id="1_fdm15"]
+
+[resource]
+script = ExtResource("1_fdm15")
+item_name = "Blue umbrella with a wooden handle"
+found_at = "School library, second floor"
+logged_at = "June 20, 10:05 AM"
+id = &"lost_and_found_005"
+workstation_id = &"lost_and_found"
+title = "Blue umbrella"
+body = "The owner can claim it with a school ID."
+related_post_ids = Array[StringName]([&"post_042"])
+segment = 3
