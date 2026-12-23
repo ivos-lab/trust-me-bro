@@ -11,6 +11,8 @@ const ACTION_DOWN := &"down"
 const SPEED_PX_PER_SEC := 300.0
 # Higher follows the network position faster; lower looks smoother.
 const CATCH_UP_SPEED_PER_SEC := 10.0
+# The tail puts the body this far off-center in the art. The sprite shifts, never the collision shape.
+const BODY_OFFSET_PX := 18.0
 
 var is_local : bool = false
 var target_position := Vector2.ZERO
@@ -57,6 +59,8 @@ func _play_animation(direction: Vector2) -> void:
 		_character_sprite.play("walk_" + _last_direction)
 	else:
 		_character_sprite.play("idle_" + _last_direction)
+
+	_character_sprite.position.x = -BODY_OFFSET_PX if _last_direction == "right" else BODY_OFFSET_PX
 
 
 func _follow_target(delta: float) -> void:
