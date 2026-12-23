@@ -1,3 +1,5 @@
+# gdlint: disable=max-public-methods
+# RPCs must sit on one node with one path, and gdlint counts each of them as a public method.
 class_name WorkstationSync
 extends Node
 
@@ -70,6 +72,25 @@ func setup_host(
 	_power_box_ids = power_box_ids.duplicate()
 	_find_records = find_records
 	_find_player_id = find_player_id
+	_is_meeting_active = false
+
+
+## New host only. Call after restoring the old host's state. The handover stopped this phone's own
+## check too, and the backup may be a moment old, so every phone shows the power the host has.
+func continue_after_handover() -> void:
+	_close_open_workstation()
+	_send_power_to_everyone()
+
+
+## A phone that is no longer the host. Drops everything only the host may know.
+func stop_hosting() -> void:
+	_close_open_workstation()
+	_state = null
+	_find_role = Callable()
+	_find_voted_out = Callable()
+	_find_records = Callable()
+	_find_player_id = Callable()
+	_power_box_ids = []
 
 
 ## Every phone. Match setup calls this once for each workstation on the map.
@@ -335,26 +356,42 @@ func sync_power(is_out: bool) -> void:
 
 
 func _on_check_requested(physical_id: StringName, post_id: StringName) -> void:
-	request_check.rpc_id(1, physical_id, post_id)
+	if _is_connected():
+		request_check.rpc_id(1, physical_id, post_id)
 
 
 func _on_activity_finished(physical_id: StringName) -> void:
-	request_complete_minigame.rpc_id(1, physical_id)
+	if _is_connected():
+		request_complete_minigame.rpc_id(1, physical_id)
 
 
 func _on_check_cancelled(physical_id: StringName) -> void:
-	request_cancel.rpc_id(1, physical_id)
+	if _is_connected():
+		request_cancel.rpc_id(1, physical_id)
 
 
 func _on_verdict_given(physical_id: StringName, verdict: VerdictState.Verdict) -> void:
-	request_verdict.rpc_id(1, physical_id, verdict)
+	if _is_connected():
+		request_verdict.rpc_id(1, physical_id, verdict)
 
 
 func _on_tear_requested(physical_id: StringName) -> void:
-	request_tear.rpc_id(1, physical_id)
+	if _is_connected():
+		request_tear.rpc_id(1, physical_id)
 
 
 # --- Phone: helpers ---
+
+
+## Returns false while this phone is rejoining, when there is no host to ask.
+func _is_connected() -> bool:
+	return (
+		multiplayer.has_multiplayer_peer()
+		and (
+			multiplayer.multiplayer_peer.get_connection_status()
+			== MultiplayerPeer.CONNECTION_CONNECTED
+		)
+	)
 
 
 ## A phone shows one workstation at a time, so opening another closes the old one.

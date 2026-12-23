@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found_match.gd" id="1_lfmat"]
+[ext_resource type="PackedScene" path="res://debug/test_scenes/lost_and_found/lost_and_found.tscn" id="2_lfsta"]
+
+[node name="LostAndFoundMatch" type="Node2D"]
+script = ExtResource("1_lfmat")
+
+[node name="LostAndFound" parent="." instance=ExtResource("2_lfsta")]
+position = Vector2(-225, -10)
+physical_id = &"lost_and_found"

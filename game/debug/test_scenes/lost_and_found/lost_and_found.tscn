@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_close.svg" id="24_qhiup"]
 [ext_resource type="PackedScene" path="res://debug/test_scenes/lost_and_found/lost_and_found_minigame.tscn" id="25_m47xb"]
 [ext_resource type="PackedScene" path="res://gameplay/workstations/post_list.tscn" id="26_q5fbs"]
+[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/lost_and_found.tres" id="27_lfres"]
 
 [sub_resource type="Theme" id="Theme_7ek70"]
 default_font_size = 26
@@ -770,6 +771,7 @@ transitions = ["Start", "closed", SubResource("AnimationNodeStateMachineTransiti
 
 [node name="LostAndFound" type="Node2D" unique_id=369641256]
 script = ExtResource("1_a1blm")
+resource = ExtResource("27_lfres")
 
 [node name="UseButton" type="TextureButton" parent="." unique_id=989499157]
 unique_name_in_owner = true
@@ -801,6 +803,7 @@ texture = ExtResource("4_ijo12")
 expand_mode = 1
 
 [node name="Ui" type="CanvasLayer" parent="." unique_id=869724663]
+layer = 2
 
 [node name="Screen" type="Control" parent="Ui" unique_id=659179178]
 unique_name_in_owner = true

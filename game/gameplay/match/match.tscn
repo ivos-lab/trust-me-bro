@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://q1ncca4f25pd" path="res://ui/widgets/match_timer_label.tscn" id="4_7wq2k"]
 [ext_resource type="Script" uid="uid://cwbabxdjgnjft" path="res://gameplay/feed/feed_sync.gd" id="4_fsync"]
 [ext_resource type="PackedScene" uid="uid://de0153ce5bw8v" path="res://gameplay/feed/feed.tscn" id="5_fhud"]
+[ext_resource type="Script" path="res://gameplay/match/match_workstations.gd" id="6_mwork"]
+[ext_resource type="Script" path="res://gameplay/workstations/workstation_sync.gd" id="7_wsync"]
+[ext_resource type="Script" path="res://gameplay/match/host_backup_sync.gd" id="8_hback"]
 
 [node name="Match" type="Node" unique_id=684164606]
 script = ExtResource("1_mg30v")
@@ -14,6 +17,18 @@ script = ExtResource("1_mg30v")
 [node name="FeedSync" type="Node" parent="." unique_id=2139639758]
 unique_name_in_owner = true
 script = ExtResource("4_fsync")
+
+[node name="HostBackupSync" type="Node" parent="." unique_id=1402957713]
+unique_name_in_owner = true
+script = ExtResource("8_hback")
+
+[node name="Workstations" type="Node" parent="." unique_id=1838204465]
+unique_name_in_owner = true
+script = ExtResource("6_mwork")
+
+[node name="WorkstationSync" type="Node" parent="Workstations" unique_id=572019386]
+unique_name_in_owner = true
+script = ExtResource("7_wsync")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=976919392]
 
@@ -24,6 +39,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Margin" type="MarginContainer" parent="HUD/Root" unique_id=227423742]
 layout_mode = 0
@@ -33,10 +49,12 @@ theme_override_constants/margin_left = 48
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 48
 theme_override_constants/margin_bottom = 32
+mouse_filter = 2
 
 [node name="RootBox" type="VBoxContainer" parent="HUD/Root/Margin" unique_id=1851878420]
 layout_mode = 2
 theme_override_constants/separation = 20
+mouse_filter = 2
 
 [node name="MatchTitleLabel" type="Label" parent="HUD/Root/Margin/RootBox" unique_id=250000519]
 layout_mode = 2
@@ -56,6 +74,7 @@ size_flags_vertical = 3
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 16
 columns = 3
+mouse_filter = 2
 
 [node name="Seat1" parent="HUD/Root/Margin/RootBox/MatchPlayerGrid" unique_id=57659361 instance=ExtResource("2_6v3fu")]
 layout_mode = 2
