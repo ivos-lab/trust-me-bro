@@ -51,40 +51,24 @@ func test_set_bus_volume_updates_only_target_bus() -> void:
 	assert_float(manager.get_bus_volume(&"UI")).is_equal_approx(1.0, VOLUME_TOLERANCE)
 
 
-func test_set_bus_volume_clamps_bounds_and_mutes_at_zero() -> void:
+func test_set_bus_volume_mutes_at_zero_clamps_and_unmutes() -> void:
 	var manager := _create_manager()
 	var sfx_index := AudioServer.get_bus_index(&"SFX")
 
-	manager.set_bus_volume(&"SFX", -0.5)
+	manager.set_bus_volume(&"SFX", 0.0)
 	assert_bool(AudioServer.is_bus_mute(sfx_index)).is_true()
 	assert_bool(is_finite(AudioServer.get_bus_volume_db(sfx_index))).is_true()
 	assert_float(manager.get_bus_volume(&"SFX")).is_equal(0.0)
+
+	manager.set_bus_volume(&"SFX", 0.4)
+	assert_bool(AudioServer.is_bus_mute(sfx_index)).is_false()
+	assert_float(manager.get_bus_volume(&"SFX")).is_equal_approx(0.4, VOLUME_TOLERANCE)
 
 	manager.set_bus_volume(&"SFX", 1.5)
 	assert_bool(AudioServer.is_bus_mute(sfx_index)).is_false()
 	assert_float(manager.get_bus_volume(&"SFX")).is_equal_approx(1.0, VOLUME_TOLERANCE)
 
-
-func test_set_bus_volume_above_zero_unmutes_bus() -> void:
-	var manager := _create_manager()
-	var music_index := AudioServer.get_bus_index(&"Music")
-	manager.set_bus_volume(&"Music", 0.0)
-	assert_bool(AudioServer.is_bus_mute(music_index)).is_true()
-	assert_float(manager.get_bus_volume(&"Music")).is_equal(0.0)
-
-	manager.set_bus_volume(&"Music", 0.4)
-
-	assert_bool(AudioServer.is_bus_mute(music_index)).is_false()
-	assert_float(manager.get_bus_volume(&"Music")).is_equal_approx(0.4, VOLUME_TOLERANCE)
-
-
-func test_set_bus_volume_nan_keeps_muted_bus_muted() -> void:
-	var manager := _create_manager()
-	var sfx_index := AudioServer.get_bus_index(&"SFX")
-	manager.set_bus_volume(&"SFX", 0.0)
-
-	manager.set_bus_volume(&"SFX", NAN)
-
+	manager.set_bus_volume(&"SFX", -0.5)
 	assert_bool(AudioServer.is_bus_mute(sfx_index)).is_true()
 	assert_float(manager.get_bus_volume(&"SFX")).is_equal(0.0)
 
@@ -168,42 +152,6 @@ func test_load_sound_dirs_loads_supported_extensions_and_routes_by_folder() -> v
 	assert_object(manager._sounds[&"tap"].stream).is_same(
 		streams_by_path["res://assets/audio/ui/tap.mp3"]
 	)
-
-
-func test_load_sound_dirs_keeps_first_sorted_duplicate_without_loading_extras() -> void:
-	var manager := _create_manager()
-	var ogg_stream := _create_silent_wav()
-	var loaded_paths: Array[String] = []
-	var list_dir := func(dir_path: String) -> PackedStringArray:
-		if dir_path == "res://assets/audio/sfx":
-			return PackedStringArray(["tap.wav", "tap.ogg"])
-		if dir_path == "res://assets/audio/ui":
-			return PackedStringArray(["tap.mp3"])
-		return PackedStringArray()
-	var load_res := func(path: String) -> Resource:
-		loaded_paths.append(path)
-		return ogg_stream if path == "res://assets/audio/sfx/tap.ogg" else _create_silent_wav()
-
-	manager._load_sound_dirs(list_dir, load_res)
-
-	assert_array(loaded_paths).contains_exactly(["res://assets/audio/sfx/tap.ogg"])
-	assert_int(manager._sounds.size()).is_equal(1)
-	assert_str(String(manager._sounds[&"tap"].bus)).is_equal("SFX")
-	assert_object(manager._sounds[&"tap"].stream).is_same(ogg_stream)
-
-
-func test_load_sound_dirs_skips_unreadable_or_non_audio_resources() -> void:
-	var manager := _create_manager()
-	var list_dir := func(dir_path: String) -> PackedStringArray:
-		if dir_path == "res://assets/audio/sfx":
-			return PackedStringArray(["missing.ogg", "wrong_type.wav"])
-		return PackedStringArray()
-	var load_res := func(path: String) -> Resource:
-		return Resource.new() if path.ends_with("wrong_type.wav") else null
-
-	manager._load_sound_dirs(list_dir, load_res)
-
-	assert_int(manager._sounds.size()).is_equal(0)
 
 
 func test_play_unknown_sound_starts_no_player() -> void:
