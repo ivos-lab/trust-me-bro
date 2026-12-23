@@ -78,6 +78,14 @@ func _on_post_list_cancelled() -> void:
 	pass
 
 
+## Returns a post this workstation was given, or null. Use it to show the post beside its record.
+func _find_post(post_id: StringName) -> FeedPost:
+	for option: PostOption in _post_options:
+		if option.post.id == post_id:
+			return option.post
+	return null
+
+
 func _get_post_list() -> PostList:
 	if _post_list == null:
 		_post_list = get_node("%PostList")

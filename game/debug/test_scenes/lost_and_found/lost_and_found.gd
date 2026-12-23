@@ -33,7 +33,6 @@ const NO_POWER_MESSAGE := "No power. You can only close this until the power is 
 const NOTICE_SEC := 2.5
 const NOTICE_FADE_SEC := 0.2
 
-var _posts: Dictionary[StringName, Dictionary] = {}
 var _post_id: StringName
 var _shown_state := STATE_CLOSED
 var _message := ""
@@ -98,7 +97,7 @@ func open_activity(post_label: String) -> void:
 
 func show_investigation(investigation_dict: Dictionary) -> void:
 	_post_id = investigation_dict["post_id"]
-	_show_post(_posts.get(_post_id, {}))
+	_show_post(_find_post(_post_id))
 	var phase: WorkstationInvestigation.Phase = investigation_dict["phase"]
 	if phase == WorkstationInvestigation.Phase.RECORD_REVEALED:
 		_record_card.show_record(investigation_dict["record"])
@@ -126,11 +125,6 @@ func show_refusal(message: String) -> void:
 
 
 # --- Passed in by the parent ---
-
-
-# TEMP: safe posts by id, passed in; replace with FeedState.get_post() once the feed merges.
-func set_posts(safe_posts: Dictionary[StringName, Dictionary]) -> void:
-	_posts = safe_posts
 
 
 func show_power(is_power_out: bool) -> void:
@@ -199,11 +193,13 @@ func _show_message(message: String) -> void:
 	_update_controls()
 
 
-func _show_post(post: Dictionary) -> void:
-	_source_label.text = post.get("source", "")
-	_posted_at_label.text = post.get("posted_at", "")
-	_post_text_label.text = post.get("text", "")
-	_counts_label.text = "%d likes   %d shares" % [post.get("likes", 0), post.get("shares", 0)]
+func _show_post(post: FeedPost) -> void:
+	if post == null:
+		return
+	_source_label.text = post.source
+	_posted_at_label.text = post.posted_at
+	_post_text_label.text = post.text
+	_counts_label.text = "%d likes   %d shares" % [post.likes, post.shares]
 
 
 func _on_use_pressed() -> void:

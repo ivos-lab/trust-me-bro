@@ -166,5 +166,4 @@ func to_dict() -> Dictionary:
 
 
 func to_post_option(is_saved: bool = false) -> PostOption:
-	var label := '%s: "%s"' % [source, text]
-	return PostOption.new(id, label, is_saved)
+	return PostOption.new(self, is_saved)

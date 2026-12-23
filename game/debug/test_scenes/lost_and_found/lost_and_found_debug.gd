@@ -67,17 +67,14 @@ func _process(_delta: float) -> void:
 
 func _start_match() -> void:
 	_state = WorkstationState.new([], situation.posts)
-	var safe_posts: Dictionary[StringName, Dictionary] = {}
 	var options: Array[PostOption] = []
 	for post: PostResource in situation.posts:
-		safe_posts[post.id] = SituationLoader.to_safe_post(post)
 		# The second post stands in for a saved one, to show that saved posts come first.
 		options.append(
-			PostOption.new(post.id, _state.get_post_label(post.id), post == situation.posts[1])
+			PostOption.new(FeedPost.from_resource(post, 0.0), post == situation.posts[1])
 		)
 	for station: LostAndFound in _stations:
 		_state.register_workstation(station.physical_id, workstation_resource)
-		station.set_posts(safe_posts)
 		station.set_post_options(options)
 	_sync.setup_host(
 		_state,

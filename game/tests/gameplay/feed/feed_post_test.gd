@@ -83,14 +83,13 @@ func test_rpc_dict_round_trip_with_comments_rejects_malformed_and_strips_private
 	assert_object(FeedPost.from_dict(blank_id)).is_null()
 
 
-func test_to_post_option_formats_label_and_saved_flag() -> void:
+func test_to_post_option_carries_post_and_saved_flag() -> void:
 	var post := FeedPost.from_resource(_make_post_resource(TEST_ID), TEST_LANDED_AT)
 
 	var unsaved := post.to_post_option()
 	var saved := post.to_post_option(true)
 
-	assert_str(String(unsaved.post_id)).is_equal(String(TEST_ID))
-	assert_str(unsaved.label).is_equal('%s: "%s"' % [TEST_SOURCE, TEST_TEXT])
+	assert_object(unsaved.post).is_same(post)
 	assert_bool(unsaved.is_saved).is_false()
 	assert_bool(saved.is_saved).is_true()
 

@@ -208,14 +208,14 @@ func test_build_post_options_marks_saved_ids_newest_first() -> void:
 	var options := feed_sync.build_post_options(saved_ids)
 
 	assert_int(options.size()).is_equal(3)
-	assert_str(String(options[0].post_id)).is_equal("post_003")
-	assert_str(options[0].label).is_equal('Source C: "Claim C"')
+	assert_str(String(options[0].post.id)).is_equal("post_003")
+	assert_str(options[0].post.text).is_equal("Claim C")
 	assert_bool(options[0].is_saved).is_true()
 
-	assert_str(String(options[1].post_id)).is_equal("post_002")
+	assert_str(String(options[1].post.id)).is_equal("post_002")
 	assert_bool(options[1].is_saved).is_false()
 
-	assert_str(String(options[2].post_id)).is_equal("post_001")
+	assert_str(String(options[2].post.id)).is_equal("post_001")
 	assert_bool(options[2].is_saved).is_true()
 
 
