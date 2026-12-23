@@ -1,3 +1,5 @@
+# gdlint: disable=max-public-methods
+# One place holds the whole state of one match; what players may do is in WorkstationRules.
 class_name WorkstationState
 
 ## Tracks active workstation checks and computes results for one match.
@@ -154,6 +156,44 @@ func complete_activity_check(player_id: StringName, now: float) -> WorkstationRe
 
 func end_activity_check(player_id: StringName) -> void:
 	_investigation_by_player.erase(player_id)
+
+
+# --- Host handover ---
+
+
+## Returns everything the next host needs, as IDs only. Unfinished minigames are left out,
+## because a handover stops them.
+func to_backup() -> Dictionary:
+	var investigation_by_player: Dictionary = {}
+	for player_id: StringName in _investigation_by_player:
+		var investigation := _investigation_by_player[player_id]
+		if investigation.current_phase != WorkstationInvestigation.Phase.MINIGAME:
+			investigation_by_player[player_id] = investigation.to_backup()
+	return {
+		"investigation_by_player": investigation_by_player,
+		"records": _record_state.to_backup(),
+		"closed_post_keys": _verdict_state.to_backup(),
+		"brownout": _brownout_state.to_backup(),
+	}
+
+
+## New host only. Call after registering the posts, so the investigations can find theirs.
+## find_record takes a record id and returns that record, or null when the situation has none.
+func restore_backup(backup: Dictionary, find_record: Callable) -> void:
+	_record_state.restore_backup(backup.get("records", {}), find_record)
+	_verdict_state.restore_backup(backup.get("closed_post_keys", []))
+	_brownout_state.restore_backup(backup.get("brownout", {}))
+
+	var investigation_by_player: Dictionary = backup.get("investigation_by_player", {})
+	for player_id: StringName in investigation_by_player:
+		var investigation_backup: Dictionary = investigation_by_player[player_id]
+		var investigation := WorkstationInvestigation.from_backup(
+			investigation_backup,
+			get_post(investigation_backup["post_id"]),
+			find_record.call(investigation_backup["record_id"])
+		)
+		if investigation != null:
+			_investigation_by_player[player_id] = investigation
 
 
 # --- Utilities ---

@@ -15,6 +15,30 @@ func _init(p_workstation_id: StringName, p_post: PostResource) -> void:
 	post = p_post
 
 
+## Returns null when the new host cannot find the post or the record, so the player checks again.
+static func from_backup(
+	backup: Dictionary, p_post: PostResource, p_record: WorkstationRecordResource
+) -> WorkstationInvestigation:
+	var phase: Phase = backup["phase"]
+	if p_post == null or (phase == Phase.RECORD_REVEALED and p_record == null):
+		return null
+
+	var investigation := WorkstationInvestigation.new(backup["workstation_id"], p_post)
+	investigation.current_phase = phase
+	investigation.record = p_record
+	return investigation
+
+
+## Host only, for the next host. IDs only, because the new host has the same situation.
+func to_backup() -> Dictionary:
+	return {
+		"workstation_id": workstation_id,
+		"post_id": post.id,
+		"phase": current_phase,
+		"record_id": record.id if record != null else &"",
+	}
+
+
 ## The only fields a phone may receive.
 func to_public_dict() -> Dictionary:
 	var record_dict: Dictionary = {}
