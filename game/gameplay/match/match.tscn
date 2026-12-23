@@ -3,10 +3,17 @@
 [ext_resource type="Script" uid="uid://dw7nr83ij1xk4" path="res://gameplay/match/match.gd" id="1_mg30v"]
 [ext_resource type="PackedScene" uid="uid://c748tm4se7ddh" path="res://ui/widgets/player_seat_card.tscn" id="2_6v3fu"]
 [ext_resource type="PackedScene" uid="uid://dt02eokbfrdyj" path="res://ui/hud/touch_control.tscn" id="3_4jm0m"]
+[ext_resource type="PackedScene" uid="uid://dky0tpxk1bwd" path="res://ui/menus/role_reveal.tscn" id="3_rrevl"]
 [ext_resource type="PackedScene" uid="uid://q1ncca4f25pd" path="res://ui/widgets/match_timer_label.tscn" id="4_7wq2k"]
+[ext_resource type="Script" uid="uid://cwbabxdjgnjft" path="res://gameplay/feed/feed_sync.gd" id="4_fsync"]
+[ext_resource type="PackedScene" uid="uid://de0153ce5bw8v" path="res://gameplay/feed/feed.tscn" id="5_fhud"]
 
 [node name="Match" type="Node" unique_id=684164606]
 script = ExtResource("1_mg30v")
+
+[node name="FeedSync" type="Node" parent="." unique_id=2139639758]
+unique_name_in_owner = true
+script = ExtResource("4_fsync")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=976919392]
 
@@ -106,7 +113,17 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 text = "Leave Match"
 
+[node name="Feed" parent="HUD" unique_id=1939965964 instance=ExtResource("5_fhud")]
+unique_name_in_owner = true
+
 [node name="Players" type="Node2D" parent="." unique_id=1181435130]
 y_sort_enabled = true
 
 [node name="TouchControl" parent="." unique_id=743746597 instance=ExtResource("3_4jm0m")]
+
+[node name="RoleRevealOverlay" type="CanvasLayer" parent="." unique_id=1963305264]
+layer = 5
+
+[node name="RoleReveal" parent="RoleRevealOverlay" unique_id=1867328928 instance=ExtResource("3_rrevl")]
+unique_name_in_owner = true
+visible = false
