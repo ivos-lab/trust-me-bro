@@ -15,6 +15,18 @@ func _init(p_workstation_id: StringName, p_post: PostResource) -> void:
 	post = p_post
 
 
+## The only fields a phone may receive.
+func to_public_dict() -> Dictionary:
+	var record_dict: Dictionary = {}
+	if record != null:
+		record_dict = record.to_public_dict()
+	return {
+		"post_id": post.id,
+		"phase": current_phase,
+		"record": record_dict,
+	}
+
+
 func complete_minigame(found_record: WorkstationRecordResource) -> bool:
 	if current_phase != Phase.MINIGAME:
 		return false

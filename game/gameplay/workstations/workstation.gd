@@ -4,18 +4,20 @@ extends Node2D
 ## A workstation on the map. It shows a check and reports what the player does.
 ##
 ## Runs on every phone, so it never computes a result. It emits signals, and whoever runs the
-## match answers with open_activity(), show_activity_result(), close_activity(), or show_refusal().
+## match answers with open_activity(), show_investigation(), close_activity(), or show_refusal().
 ## Each workstation extends this and builds its own activity.
 ##
 ## A check starts with the post list: the parent passes in the posts with set_post_options(), the
 ## workstation calls open_post_list(), and picking a post requests the check. Every workstation
 ## scene must have a PostList node with the unique name %PostList.
 
-signal check_requested(workstation_id: StringName, post_id: StringName)
-signal activity_finished(workstation_id: StringName)
-signal check_cancelled(workstation_id: StringName)
+signal check_requested(physical_id: StringName, post_id: StringName)
+signal activity_finished(physical_id: StringName)
+signal check_cancelled(physical_id: StringName)
+signal verdict_given(physical_id: StringName, verdict: VerdictState.Verdict)
+signal tear_requested(physical_id: StringName)
 
-@export var workstation_id: StringName
+@export var physical_id: StringName
 
 var _post_options: Array[PostOption] = []
 var _post_list: PostList
@@ -24,7 +26,7 @@ var _post_list: PostList
 @abstract func open_activity(post_label: String) -> void
 
 ## Shows the player-visible result of a finished check.
-@abstract func show_activity_result(result: WorkstationResult) -> void
+@abstract func show_investigation(investigation_dict: Dictionary) -> void
 
 ## Hides the activity and any result.
 @abstract func close_activity() -> void
@@ -48,17 +50,27 @@ func open_post_list() -> void:
 
 ## Asks the host to start a check on one post. The post list calls this when a post is picked.
 func request_check(post_id: StringName) -> void:
-	check_requested.emit(workstation_id, post_id)
+	check_requested.emit(physical_id, post_id)
 
 
 ## Call when the player finishes the check's gesture.
 func finish_activity() -> void:
-	activity_finished.emit(workstation_id)
+	activity_finished.emit(physical_id)
 
 
 ## Call from the workstation's Cancel or Close button.
 func cancel_check() -> void:
-	check_cancelled.emit(workstation_id)
+	check_cancelled.emit(physical_id)
+
+
+## Call from the workstation's Share, Report, or Undecided button.
+func give_verdict(verdict: VerdictState.Verdict) -> void:
+	verdict_given.emit(physical_id, verdict)
+
+
+## Call from the workstation's Tear button.
+func request_tear() -> void:
+	tear_requested.emit(physical_id)
 
 
 ## Override to react when the player backs out of the post list without picking a post.
@@ -70,7 +82,7 @@ func _get_post_list() -> PostList:
 	if _post_list == null:
 		_post_list = get_node("%PostList")
 		assert(
-			_post_list != null, "Workstation %s needs a PostList named %%PostList." % workstation_id
+			_post_list != null, "Workstation %s needs a PostList named %%PostList." % physical_id
 		)
 		_post_list.post_picked.connect(request_check)
 		_post_list.cancelled.connect(_on_post_list_cancelled)

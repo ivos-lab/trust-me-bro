@@ -2,6 +2,8 @@ class_name VerdictState
 
 ## Remembers which posts each player has already given a verdict on.
 
+enum Verdict { SHARE, REPORT, UNDECIDED }
+
 var _closed_post_keys: Dictionary[String, bool] = {}
 
 
