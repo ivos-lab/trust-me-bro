@@ -1,7 +1,6 @@
 class_name LobbyRoom
 extends Node2D
 
-
 signal character_position_changed(position: Vector2)
 
 const CHARACTER_SCENE = preload("res://gameplay/character/character.tscn")
@@ -13,13 +12,14 @@ var local_player_id: StringName = &""
 @onready var _players: Node2D = $Players
 @onready var _spawn_points: Node2D = $SpawnPoints
 
+
 func _physics_process(_delta: float) -> void:
 	if local_character == null:
 		return
 	character_position_changed.emit(local_character.position)
 
 
-func spawn_lobby_players () -> void:
+func spawn_lobby_players() -> void:
 	if lobby_state == null:
 		return
 
@@ -29,13 +29,13 @@ func spawn_lobby_players () -> void:
 			continue
 		var character_instance: Character = CHARACTER_SCENE.instantiate()
 		character_instance.name = player.id
-		
+
 		var is_local: bool = player.id == local_player_id
 		character_instance.is_local = is_local
 		character_instance.display_name = player.display_name
 		if character_instance.is_local:
 			local_character = character_instance
-			
+
 		character_instance.position = _get_spawn_position(i)
 		_players.add_child(character_instance)
 
@@ -46,21 +46,21 @@ func _get_spawn_position(player_index: int) -> Vector2:
 	return marker.position
 
 
-func move_character(player_id: String, new_position: Vector2)-> void:
+func move_character(player_id: String, new_position: Vector2) -> void:
 	if not _players.has_node(player_id):
 		return
-	
+
 	var character: Character = _players.get_node(player_id)
-	
+
 	if character.is_local:
 		return
 	character.target_position = new_position
 
 
-func remove_missing_players()-> void:
+func remove_missing_players() -> void:
 	if lobby_state == null:
 		return
-		
+
 	for character: Character in _players.get_children():
 		if not lobby_state.has_player(character.name):
 			character.queue_free()

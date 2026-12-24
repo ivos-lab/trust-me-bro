@@ -159,4 +159,5 @@ custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 
 [node name="CharacterColorPicker" parent="Margin/Columns/Phone/ScreenMargin/ScreenBox" unique_id=1104246972 instance=ExtResource("2_s4shg")]
+unique_name_in_owner = true
 layout_mode = 2

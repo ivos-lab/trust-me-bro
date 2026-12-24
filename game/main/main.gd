@@ -13,7 +13,7 @@ enum Screen {
 }
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
-const LOBBY_SCENE:= preload("res://gameplay/lobby/lobby_room.tscn")
+const LOBBY_SCENE := preload("res://gameplay/lobby/lobby_room.tscn")
 # Optional debug-only resource loaded dynamically so game/debug/ can be excluded on export.
 const DEV_SETTINGS_PATH := "res://debug/tools/dev_settings.tres"
 const PROP_SKIP_PROFILE_SAVE := &"skip_profile_save"
@@ -24,7 +24,6 @@ var _profile_path := ProfileStore.DEFAULT_PATH
 var _match_state: MatchState = null
 var _match_scene: Match = null
 var _lobby_room: LobbyRoom = null
-
 
 @onready var _main_menu: MainMenu = $UILayer/MainMenu
 @onready var _display_name_modal: DisplayNameModal = %DisplayNameModal
@@ -182,7 +181,7 @@ func _on_lobby_entered(state: LobbyState) -> void:
 			_match_scene.refresh_roster()
 		_show_match_if_ready()
 		return
-	if state!= null and state.status == LobbyState.Status.LOBBY:
+	if state != null and state.status == LobbyState.Status.LOBBY:
 		_teardown_lobby_room()
 		_lobby_room = LOBBY_SCENE.instantiate()
 		_lobby_room.lobby_state = state
@@ -204,7 +203,7 @@ func _on_lobby_updated(state: LobbyState) -> void:
 		return
 	_lobby_room.lobby_state = state
 	_lobby_room.spawn_lobby_players()
-	_lobby_room.remove_missing_players() 
+	_lobby_room.remove_missing_players()
 
 
 func _on_join_failed(message: String) -> void:
@@ -262,7 +261,7 @@ func _on_lobby_closed(reason: String) -> void:
 	_teardown_lobby_room()
 	_match_state = null
 	_show_screen(Screen.MAIN_MENU)
-	
+
 	if not reason.is_empty():
 		_main_menu.show_message(reason)
 	else:
@@ -275,7 +274,7 @@ func _teardown_match_scene() -> void:
 		_match_scene = null
 
 
-func _teardown_lobby_room()-> void:
+func _teardown_lobby_room() -> void:
 	if _lobby_room != null:
 		_lobby_room.queue_free()
 		_lobby_room = null

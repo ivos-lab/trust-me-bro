@@ -11,10 +11,11 @@ const ACTION_DOWN := &"down"
 const SPEED_PX_PER_SEC := 300.0
 # Higher follows the network position faster; lower looks smoother.
 const CATCH_UP_SPEED_PER_SEC := 10.0
-# The tail puts the body this far off-center in the art. The sprite shifts, never the collision shape.
+# The tail puts the body this far off-center in the art.
+# The sprite shifts, never the collision shape.
 const BODY_OFFSET_PX := 18.0
 
-var is_local : bool = false
+var is_local: bool = false
 var target_position := Vector2.ZERO
 var display_name: String = ""
 var _last_direction := "right"

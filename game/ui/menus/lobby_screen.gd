@@ -15,10 +15,12 @@ var _copy_reset_sec := 0.0
 
 @onready var _leave_lobby_button: Button = $Margin/Columns/RootBox/TopBar/LeaveLobbyButton
 @onready var _host_name_label: Label = $Margin/Columns/Phone/ScreenMargin/ScreenBox/HostNameLabel
-@onready var _lobby_code_label: Label = $Margin/Columns/Phone/ScreenMargin/ScreenBox/CodeRow/LobbyCodeLabel
-@onready var _copy_code_button: Button = $Margin/Columns/Phone/ScreenMargin/ScreenBox/CodeRow/CopyCodeButton
+@onready
+var _lobby_code_label: Label = $Margin/Columns/Phone/ScreenMargin/ScreenBox/CodeRow/LobbyCodeLabel
+@onready
+var _copy_code_button: Button = $Margin/Columns/Phone/ScreenMargin/ScreenBox/CodeRow/CopyCodeButton
 @onready var _player_count_label: Label = $Margin/Columns/RootBox/TopBar/PlayerCountLabel
-@onready var _color_picker: CharacterColorPicker = $Margin/Columns/Phone/ScreenMargin/ScreenBox/CharacterColorPicker
+@onready var _color_picker: CharacterColorPicker = %CharacterColorPicker
 @onready var _status_hint_label: Label = $Margin/Columns/RootBox/BottomBar/StatusHintLabel
 @onready var _start_match_button: Button = $Margin/Columns/RootBox/BottomBar/StartMatchButton
 
