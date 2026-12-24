@@ -8,7 +8,7 @@ extends Button
 
 signal color_picked(color_id: StringName)
 
-# Desaturates taken swatches so unavailable colors read clearly as grayed out on dark panels.
+# Desaturates taken swatches so unavailable colors read clearly as grayed out.
 const DISABLED_SWATCH_DESATURATION := 0.85
 # Dims taken swatches while keeping the grid cell visible against the picker panel.
 const DISABLED_SWATCH_ALPHA := 0.35
