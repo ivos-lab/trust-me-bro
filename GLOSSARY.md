@@ -4,7 +4,7 @@ The words this project uses for the game's ideas. Use them in code, scenes, UI t
 
 ## How the words fit together
 
-Players join a **lobby** and play a **match** about one **situation**. Each player gets a secret **role**: most are **Citizens**, and one is the **Peddler**. **Posts** land in the **feed**, and some of them are **fake posts**. Citizens take posts to **workstations** and run **checks**: each check finishes a short **minigame** and shows one **record** beside the post. Players can **compare records** across workstations, **tear** (or tear down) a **fake record**, and give each post a **verdict**. Earned **check cards** and **trace cards** go into the player's **notebook** as **evidence cards**. The Peddler can **upload a fake post** at a **Pisonet**, **plant a fake record** at a workstation, or trigger a **brownout**. Any player can call a **meeting** to present evidence cards and **vote**. Play pushes the **blue/red bar** toward one side, and the side ahead when the **match timer** runs out wins.
+Players join a **lobby** and play a **match** about one **situation**. Each player gets a secret **role**: most are **Citizens**, and one is the **Peddler**. **Posts** land in the **feed**, and some of them are **fake posts**. Citizens **carry** a post to **workstations** and run **checks**: each check finishes a short **minigame** and shows one **record** beside the post. Players can **compare records** across workstations, **tear** (or tear down) a **fake record**, and give each post a **verdict**. Earned **check cards** and **trace cards** go into the player's **notebook** as **evidence cards**. The Peddler can **upload a fake post** at a **Pisonet**, **plant a fake record** at a workstation, or trigger a **brownout**. Any active player can call a **meeting** to present evidence cards and **vote**. Play pushes the **blue/red bar** toward one side, and the side ahead when the **match timer** runs out wins.
 
 ## People
 
@@ -102,7 +102,7 @@ _Avoid_: fake, hoax
 
 **Carry**:
 To pick one **post** to carry across **workstations** while investigating it. A player carries one post at a time, and the slot clears when that player submits a **verdict** or drops the post. Carrying a post never blocks other players from checking it.
-_Avoid_: bookmark, pin
+_Avoid_: save, bookmark, pin
 
 ## Checking
 
@@ -123,7 +123,7 @@ A short touch activity completed at a **workstation** before its **record** appe
 _Avoid_: puzzle, quiz
 
 **Record**:
-The single genuine or **fake record** shown beside the carried **post** after finishing a **workstation**'s **minigame**. Each workstation has its own presentation and one consistent fake clue:
+The single genuine or **fake record** shown beside the carried **post** after finishing a **workstation**'s **minigame**. The game never marks whether a record is genuine or agrees with the post. Each workstation has its own presentation and one consistent flaw:
 - **Barangay Hall**: issuing office missing from the town directory
 - **Print Shop**: mismatched typeface on a disputed line
 - **Pisonet**: changed domain ending in the web address
@@ -161,7 +161,7 @@ The **Peddler**'s move at a **Pisonet** that adds a **fake post** to the **feed*
 _Avoid_: plant a fake
 
 **Fake record**:
-A false **record** the **Peddler** plants at a **workstation**, replacing genuine records for eligible posts checked at that workstation until each post's fake record is **torn**. At most one workstation is compromised at a time, so checking another workstation still shows genuine records. Players spot a fake record through that workstation's one consistent fake clue.
+A false **record** the **Peddler** plants at a **workstation**, replacing genuine records for eligible posts checked at that workstation until each post's fake record is **torn**. At most one workstation is compromised at a time, so checking another workstation still shows genuine records. Players spot a fake record through that workstation's one consistent flaw.
 _Avoid_: look-alike, planted fake, spoof, decoy, fake source, fake reference
 
 **Plant a fake record**:
@@ -169,13 +169,13 @@ The **Peddler**'s move at an eligible **workstation** to compromise it with **fa
 _Avoid_: interfere, sabotage, hack
 
 **Brownout**:
-A town-wide power cut triggered when the **Peddler** flips a power box down. Print Shop, Radio Booth, Health Center, and Supermarket close; Barangay Hall, Sari-Sari Store, and Barangay Gym stay open; and **Pisonet** runs on battery so **checks**, **tears**, and **fake post** uploads continue. **Planting a fake record** is blocked everywhere during a brownout. Flipping the power box back up restores power and awards no card.
+A town-wide power cut triggered when the **Peddler** flips a power box down. Print Shop, Radio Booth, Health Center, and Supermarket close; Barangay Hall, Sari-Sari Store, and Barangay Gym stay open; and **Pisonet** runs on battery so **checks**, **tears**, and **fake post** uploads continue. **Planting a fake record** is blocked everywhere during a brownout. Active players can still call a **meeting** during a brownout, and power stays out afterward until someone flips the power box back up (which awards no card).
 _Avoid_: blackout, power outage
 
 ## Meetings
 
 **Evidence card**:
-A card in a player's **notebook** that the player can present at a **meeting**: either a **check card** or a **trace card**.
+A card generated by the game and kept in a player's **notebook** across **meetings**: either a **check card** or a **trace card**. Cards never name a player, and each card can be shown at most once per meeting.
 _Avoid_: clue, item, result card, log card, sealed tear card
 
 **Check card**:
@@ -187,13 +187,13 @@ A purple **evidence card** earned when **tearing** a **fake record**, including 
 _Avoid_: sealed tear card, log card, stub, visitor strip
 
 **Meeting**:
-A pause in the **match**, called by ringing the bell, where the game anonymously announces where the most players submitted wrong **verdicts** since the last bell (or that nobody got fooled). Players then take presenter turns to show one **evidence card** and chat, then chat opens for everyone (with one more card each), and **vote**.
+A pause in the **match**, called by any active player ringing the bell, where the game anonymously announces where the most players submitted wrong **verdicts** since the last bell (naming all tied workstations, or saying nobody got fooled). Active players then take presenter turns (caller first) to chat and show up to one **evidence card** while other players' chat is locked, followed by open text chat for active players (with up to one more card each, once per card per meeting), and a **vote**.
 _Avoid_: emergency meeting
 
 **Vote**:
-Each player's pick of a suspect, or a skip, at the end of a meeting. A tie or a majority of skips removes no one.
+Each active player's pick of a suspect, or a skip, at the end of a **meeting**. Votes stay hidden until all active players vote or time runs out, then reveal together with names. Voting out the **Peddler** wins the match for **Citizens**; voting out a Citizen makes them a **Spectator** with no direct **blue/red bar** penalty; a tie or Skip getting the most votes removes no one.
 _Avoid_: eject
 
 **Spectator**:
-A **Citizen** who was voted out. They can still check **workstations**, but they cannot **vote** or contribute to the **blue/red bar**.
+A **Citizen** who was voted out. They can still check **workstations** and look at **records**, but they cannot affect the match: no **blue/red bar** movement, no **tearing** records, no **evidence cards**, not counted in the bell summary, no ringing the bell, no chat, and no **voting**.
 _Avoid_: ghost, dead player
