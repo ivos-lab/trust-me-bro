@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b8atmk3yq5w2e"]
+
+[ext_resource type="Script" uid="uid://c7ujtt87lxfoh" path="res://gameplay/workstations/supermarket/atm/atm_key.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://bce6l4lulr06g" path="res://assets/textures/workstations/supermarket/atm_key_normal.svg" id="normal"]
+[ext_resource type="Texture2D" uid="uid://ji67s20632um" path="res://assets/textures/workstations/supermarket/atm_key_pressed.svg" id="pressed"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("normal")
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("pressed")
+
+[node name="AtmKey" type="Label" unique_id=1816087198]
+offset_right = 151.0
+offset_bottom = 128.0
+mouse_filter = 0
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 74
+theme_override_styles/normal = SubResource("normal")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("script")
+normal_style = SubResource("normal")
+pressed_style = SubResource("pressed")
