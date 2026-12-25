@@ -61,7 +61,7 @@ You may make these lighter or darker, and you may pick a colour from your own bu
 ## Shapes
 
 - A button, panel or card is a sheet of paper whose four corners do not quite line up. Its edges are straight. Only a rip is jagged.
-- They all live in the shared Godot Theme, so nobody makes a button as a picture.
+- They all live in the shared Godot Theme, so nobody makes their own button for one screen.
 - A pressed button loses its shadow and gets darker: yellow becomes `#E0A91F`, light purple becomes `#543AA0`. A button that is off is `#D8CFEE` with `#7B6BA8` words.
 - The Check button is the lizard's eye with the word "Check" under it. Too far: shut and dim. Close enough: the sly eye from the logo, with a small pop. While tapping: a squint.
 - Tap areas are at least 96 x 96, with 16 between them. A button near the edge of the screen reacts all the way to the edge.
@@ -86,7 +86,11 @@ You may make these lighter or darker, and you may pick a colour from your own bu
 | Ink, 4 wide | Paper things: posts, records and check cards. Also panels on a light background |
 | None | Yellow buttons, the dark shape behind a screen title, icons, words, lizards, the town and minigame art |
 
-In the Godot Theme these are `shadow_offset`, `shadow_color` and `border_width` on a `StyleBoxFlat`. Keep `shadow_size` at 1, because a bigger number blurs the edge.
+**In the Godot Theme**, buttons, panels and cards use a `StyleBoxTexture`: a small SVG with the uneven corners, the line and the shadow drawn in. Each state that looks different has its own SVG.
+
+- Set the `texture_margin` values so the corners keep their size and only the middle stretches.
+- Set the `expand_margin` values so the shadow falls outside the button.
+- Plain straight boxes, such as the strip behind the buttons, use a `StyleBoxFlat`. It can slant a whole box but cannot move one corner.
 
 ## The two sides
 
