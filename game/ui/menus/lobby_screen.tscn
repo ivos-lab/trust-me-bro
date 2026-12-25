@@ -52,10 +52,30 @@ theme_override_constants/separation = 20
 [node name="LeaveLobbyButton" type="Button" parent="Margin/Columns/RootBox/TopBar" unique_id=1868943925]
 custom_minimum_size = Vector2(110, 48)
 layout_mode = 2
+theme_type_variation = &"SecondaryButton"
 theme_override_font_sizes/font_size = 20
 text = "Leave"
 
 [node name="PlayerCountLabel" type="Label" parent="Margin/Columns/RootBox/TopBar" unique_id=323483030]
+[node name="CodeRow" type="HBoxContainer" parent="Margin/RootBox/TopBar" unique_id=2002740195]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LobbyCodeLabel" type="Label" parent="Margin/RootBox/TopBar/CodeRow" unique_id=1775360945]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Lobby Code: -----"
+
+[node name="CopyCodeButton" type="Button" parent="Margin/RootBox/TopBar/CodeRow" unique_id=1242722682]
+custom_minimum_size = Vector2(84, 44)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+theme_override_font_sizes/font_size = 18
+text = "Copy"
+
+[node name="PlayerCountLabel" type="Label" parent="Margin/RootBox/TopBar" unique_id=323483030]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
