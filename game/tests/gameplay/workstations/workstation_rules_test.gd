@@ -716,9 +716,8 @@ func _create_record(id: StringName) -> WorkstationRecordResource:
 func _create_state() -> WorkstationState:
 	var post := PostResource.new()
 	post.id = POST_ID
-	var checks: Array[WorkstationCheck] = [TestCheck.new(WORKSTATION_ID)]
 	var posts: Array[PostResource] = [post]
-	var state := WorkstationState.new(checks, posts)
+	var state := WorkstationState.new(posts)
 	var print_shop := _create_workstation(
 		WORKSTATION_ID, WorkstationResource.PowerBehavior.REQUIRES_POWER
 	)
@@ -742,13 +741,6 @@ func _create_workstation(
 	workstation.workstation_id = workstation_id
 	workstation.power_behavior = power_behavior
 	return workstation
-
-
-class TestCheck:
-	extends WorkstationCheck
-
-	func _compute_result(_post: PostResource, _now: float) -> WorkstationResult:
-		return null
 
 
 class TestRecord:

@@ -66,7 +66,7 @@ func _process(_delta: float) -> void:
 
 
 func _start_match() -> void:
-	_state = WorkstationState.new([], situation.posts)
+	_state = WorkstationState.new(situation.posts)
 	var options: Array[PostOption] = []
 	for post: PostResource in situation.posts:
 		# The second post stands in for a saved one, to show that saved posts come first.

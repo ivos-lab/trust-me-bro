@@ -20,7 +20,7 @@ var _genuine_records: Array[WorkstationRecordResource]
 func before_test() -> void:
 	var post := PostResource.new()
 	post.id = POST_ID
-	_state = WorkstationState.new([], [post])
+	_state = WorkstationState.new([post])
 	_state.register_workstation(PISONET_EAST, _create_resource(&"pisonet"))
 	var print_shop := _create_resource(PRINT_SHOP)
 	print_shop.power_behavior = WorkstationResource.PowerBehavior.REQUIRES_POWER
