@@ -13,8 +13,12 @@ signal packed(item: GroceryItem)
 signal placed(item: GroceryItem)
 
 const RETURN_SEC := 0.3
-const PACK_SEC := 0.35
-const PACKED_SCALE := 0.4
+const HOP_SEC := 0.25
+const DROP_SEC := 0.2
+# Small enough to hide completely behind the front of the bag.
+const PACKED_SCALE := 0.75
+# Lifts the item over the front of the bag until it drops in.
+const HELD_Z_INDEX := 1
 const PLACE_SEC := 0.25
 # Small enough to sit on a shelf. GrocerySlot draws its outline at the same scale.
 const PLACED_SCALE := 0.6
@@ -41,6 +45,7 @@ func reset() -> void:
 	_is_placed = false
 	position = _home_position
 	scale = Vector2.ONE
+	z_index = 0
 	modulate.a = 1.0
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
@@ -56,17 +61,26 @@ func return_home() -> void:
 	stop()
 	_tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(self, ^"position", _home_position, RETURN_SEC)
+	_tween.tween_property(self, ^"z_index", 0, 0.0)
 
 
-## Takes the item out of the player's hand and drops it into the bag.
-func pack(bag_center: Vector2) -> void:
+## Takes the item out of the player's hand, hops it over the bag and drops it inside.
+##
+## The bag needs a back drawn before the items and a front drawn after them.
+func pack(bag_rect: Rect2) -> void:
 	stop()
 	_is_packed = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_tween.tween_property(self, ^"global_position", bag_center - size / 2.0, PACK_SEC)
-	_tween.parallel().tween_property(self, ^"scale", Vector2.ONE * PACKED_SCALE, PACK_SEC)
-	_tween.tween_property(self, ^"modulate:a", 0.0, PACK_SEC / 2.0)
+	z_index = HELD_Z_INDEX
+	var inside := position + bag_rect.get_center() - get_center()
+	var above := inside
+	above.y -= (bag_rect.size.y + size.y * PACKED_SCALE) / 2.0
+	_tween = create_tween().set_trans(Tween.TRANS_QUAD)
+	_tween.tween_property(self, ^"position", above, HOP_SEC).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(self, ^"scale", Vector2.ONE * PACKED_SCALE, HOP_SEC)
+	_tween.tween_property(self, ^"z_index", 0, 0.0)
+	_tween.tween_property(self, ^"position", inside, DROP_SEC).set_ease(Tween.EASE_IN)
+	_tween.tween_property(self, ^"modulate:a", 0.0, 0.0)
 	_tween.tween_callback(packed.emit.bind(self))
 
 
@@ -100,7 +114,7 @@ func set_home_position(new_home: Vector2) -> void:
 
 
 func get_center() -> Vector2:
-	return get_global_rect().get_center()
+	return get_global_transform() * (size / 2.0)
 
 
 # Touches arrive here as mouse events, because Godot emulates the mouse from touch.
@@ -121,6 +135,7 @@ func _on_gui_input(event: InputEvent) -> void:
 func _start_drag(grab_point: Vector2) -> void:
 	stop()
 	_is_dragging = true
+	z_index = HELD_Z_INDEX
 	_grab_point = grab_point
 	move_to_front()
 	drag_started.emit(self)

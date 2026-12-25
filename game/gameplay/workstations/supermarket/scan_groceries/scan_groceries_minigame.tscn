@@ -1,29 +1,31 @@
 [gd_scene format=3 uid="uid://wsp2ovnkan0s"]
 
-[ext_resource type="Script" path="res://gameplay/workstations/supermarket/scan_groceries/scan_groceries_minigame.gd" id="1"]
-[ext_resource type="Script" path="res://gameplay/workstations/supermarket/grocery_item.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/textures/supermarket/fridge_shelves.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/item_bread.svg" id="4"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/item_soap.svg" id="5"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/item_juice.svg" id="6"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/scanner.svg" id="7"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/register.svg" id="8"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/shopping_bag.svg" id="9"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/button_close.svg" id="10"]
-
-[sub_resource type="StyleBoxFlat" id="bar_back"]
-bg_color = Color(0.172549, 0.203922, 0.25098, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="bar_fill"]
-bg_color = Color(0.482353, 0.819608, 0.247059, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[ext_resource type="Script" uid="uid://r3ex67qkgksg" path="res://gameplay/workstations/supermarket/scan_groceries/scan_groceries_minigame.gd" id="1"]
+[ext_resource type="Script" uid="uid://s8l5xt3sk1hn" path="res://gameplay/workstations/supermarket/grocery_item.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://cq3ksudkwyoo3" path="res://assets/textures/workstations/supermarket/scanner.svg" id="3_iwdgl"]
+[ext_resource type="Texture2D" uid="uid://dgq5diotf58qk" path="res://assets/textures/workstations/supermarket/checkout_background.svg" id="background"]
+[ext_resource type="Texture2D" uid="uid://b52siamnlgh0g" path="res://assets/textures/workstations/supermarket/shopping_bag_back.svg" id="bag_back"]
+[ext_resource type="Texture2D" uid="uid://qfny4obid7lp" path="res://assets/textures/workstations/supermarket/shopping_bag_front.svg" id="bag_front"]
+[ext_resource type="Texture2D" uid="uid://dpxma0npbwkpt" path="res://assets/textures/ui/icons/icon_close.svg" id="icon_close"]
+[ext_resource type="Texture2D" uid="uid://deir6oto5eooo" path="res://assets/textures/workstations/supermarket/item_apple.svg" id="item_apple"]
+[ext_resource type="Texture2D" uid="uid://dnn8t4cd1uofy" path="res://assets/textures/workstations/supermarket/item_blue_can.svg" id="item_blue_can"]
+[ext_resource type="Texture2D" uid="uid://cw111t7jkr1uo" path="res://assets/textures/workstations/supermarket/item_blue_jar.svg" id="item_blue_jar"]
+[ext_resource type="Texture2D" uid="uid://dah6xwe257htn" path="res://assets/textures/workstations/supermarket/item_blue_pack.svg" id="item_blue_pack"]
+[ext_resource type="Texture2D" uid="uid://dufc4hrp5d418" path="res://assets/textures/workstations/supermarket/item_bread.svg" id="item_bread"]
+[ext_resource type="Texture2D" uid="uid://c4yhk47mv36ho" path="res://assets/textures/workstations/supermarket/item_brown_bottle.svg" id="item_brown_bottle"]
+[ext_resource type="Texture2D" uid="uid://gm1d7vykmcn5" path="res://assets/textures/workstations/supermarket/item_cabbage.svg" id="item_cabbage"]
+[ext_resource type="Texture2D" uid="uid://dwuie1nlmavwm" path="res://assets/textures/workstations/supermarket/item_crackers.svg" id="item_crackers"]
+[ext_resource type="Texture2D" uid="uid://caj7spll8vp5u" path="res://assets/textures/workstations/supermarket/item_cucumbers.svg" id="item_cucumbers"]
+[ext_resource type="Texture2D" uid="uid://ss57xcrcsneq" path="res://assets/textures/workstations/supermarket/item_green_bottle.svg" id="item_green_bottle"]
+[ext_resource type="Texture2D" uid="uid://bauphqfq7jdxb" path="res://assets/textures/workstations/supermarket/item_ham.svg" id="item_ham"]
+[ext_resource type="Texture2D" uid="uid://b8bfuykymjq5l" path="res://assets/textures/workstations/supermarket/item_lime_bottle.svg" id="item_lime_bottle"]
+[ext_resource type="Texture2D" uid="uid://cyb313x745fl1" path="res://assets/textures/workstations/supermarket/item_lime_pack.svg" id="item_lime_pack"]
+[ext_resource type="Texture2D" uid="uid://dkaydcjh42etg" path="res://assets/textures/workstations/supermarket/item_orange.svg" id="item_orange"]
+[ext_resource type="Texture2D" uid="uid://ypb1dlu8mvsy" path="res://assets/textures/workstations/supermarket/item_purple_bottle.svg" id="item_purple_bottle"]
+[ext_resource type="Texture2D" uid="uid://gclnq5oojgah" path="res://assets/textures/workstations/supermarket/item_shadow.svg" id="item_shadow"]
+[ext_resource type="Texture2D" uid="uid://bi3y4lxkr7j1" path="res://assets/textures/workstations/supermarket/item_soap.svg" id="item_soap"]
+[ext_resource type="Texture2D" uid="uid://bm5thl0slrbh8" path="res://assets/textures/workstations/supermarket/item_white_tub.svg" id="item_white_tub"]
+[ext_resource type="Texture2D" uid="uid://h2ht12f7oxkl" path="res://assets/textures/workstations/supermarket/item_yellow_bottle.svg" id="item_yellow_bottle"]
 
 [node name="ScanGroceriesMinigame" type="Control" unique_id=1246875966]
 layout_mode = 3
@@ -33,42 +35,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+grocery_textures = Array[Texture2D]([ExtResource("item_apple"), ExtResource("item_blue_can"), ExtResource("item_blue_jar"), ExtResource("item_blue_pack"), ExtResource("item_bread"), ExtResource("item_brown_bottle"), ExtResource("item_cabbage"), ExtResource("item_crackers"), ExtResource("item_cucumbers"), ExtResource("item_green_bottle"), ExtResource("item_ham"), ExtResource("item_lime_bottle"), ExtResource("item_lime_pack"), ExtResource("item_orange"), ExtResource("item_purple_bottle"), ExtResource("item_soap"), ExtResource("item_white_tub"), ExtResource("item_yellow_bottle")])
 
 [node name="Wall" type="ColorRect" parent="." unique_id=261649826]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.247059, 0.294118, 0.329412, 1)
-
-[node name="Fridge" type="TextureRect" parent="." unique_id=771125892]
-layout_mode = 0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -248.0
-offset_bottom = 16.0
-mouse_filter = 2
-texture = ExtResource("3")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="Counter" type="ColorRect" parent="." unique_id=1592383940]
-layout_mode = 0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 16.0
-mouse_filter = 2
-color = Color(0.8, 0.847059, 0.870588, 1)
-
-[node name="CounterEdge" type="ColorRect" parent="." unique_id=1214404119]
-layout_mode = 0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -36.0
-mouse_filter = 2
-color = Color(0.592157, 0.694118, 0.74902, 1)
+color = Color(0.337255, 0.360784, 0.4, 1)
 
 [node name="Stage" type="Control" parent="." unique_id=17412470]
 anchors_preset = 0
@@ -82,130 +55,254 @@ offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
-[node name="Register" type="TextureRect" parent="Stage" unique_id=1450090654]
+[node name="Background" type="TextureRect" parent="Stage" unique_id=771125893]
 layout_mode = 0
-offset_left = 710.0
-offset_top = 176.0
-offset_right = 930.0
-offset_bottom = 376.0
+offset_left = -160.0
+offset_right = 1440.0
+offset_bottom = 758.0
 mouse_filter = 2
-texture = ExtResource("8")
+texture = ExtResource("background")
 expand_mode = 1
 
-[node name="CountLabel" type="Label" parent="Stage/Register" unique_id=1286449581]
-unique_name_in_owner = true
+[node name="BackgroundDim" type="ColorRect" parent="Stage" unique_id=771125894]
 layout_mode = 0
-offset_left = 28.0
-offset_top = 46.0
-offset_right = 192.0
-offset_bottom = 150.0
-theme_override_font_sizes/font_size = 60
-theme_override_colors/font_color = Color(0.482353, 0.819608, 0.247059, 1)
-text = "0/3"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ScanZone" type="TextureRect" parent="Stage" unique_id=1853001953]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 680.0
-offset_top = 396.0
-offset_right = 960.0
-offset_bottom = 632.0
+offset_left = -160.0
+offset_right = 1440.0
+offset_bottom = 763.0
 mouse_filter = 2
-texture = ExtResource("7")
+color = Color(0.16862746, 0.101960786, 0.34117648, 0.21960784)
+
+[node name="Scanner" type="TextureRect" parent="Stage" unique_id=1450090654]
+layout_mode = 0
+offset_left = 757.0
+offset_top = 217.0
+offset_right = 992.0
+offset_bottom = 419.0
+mouse_filter = 2
+texture = ExtResource("3_iwdgl")
 expand_mode = 1
 
-[node name="Laser" type="ColorRect" parent="Stage/ScanZone" unique_id=896688448]
+[node name="Laser" type="ColorRect" parent="Stage/Scanner" unique_id=896688448]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 40.0
-offset_top = 110.0
-offset_right = 240.0
-offset_bottom = 116.0
+offset_left = 34.0
+offset_top = 105.0
+offset_right = 203.0
+offset_bottom = 111.0
 mouse_filter = 2
 color = Color(0.698039, 0.231373, 0.164706, 1)
 
-[node name="Bag" type="TextureRect" parent="Stage" unique_id=518112812]
+[node name="ScanZone" type="Control" parent="Stage" unique_id=1853001953]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 1030.0
-offset_top = 356.0
-offset_right = 1230.0
-offset_bottom = 636.0
+anchors_preset = 0
+offset_left = 745.0
+offset_top = 400.0
+offset_right = 1005.0
+offset_bottom = 610.0
 mouse_filter = 2
-texture = ExtResource("9")
+
+[node name="CornerTopLeft" type="Line2D" parent="Stage/ScanZone" unique_id=814500371]
+points = PackedVector2Array(76, 108, 40, 108, 31, 128)
+width = 6.0
+default_color = Color(0.937255, 0.901961, 0.811765, 1)
+
+[node name="CornerTopRight" type="Line2D" parent="Stage/ScanZone" unique_id=814508290]
+points = PackedVector2Array(184, 108, 220, 108, 229, 128)
+width = 6.0
+default_color = Color(0.937255, 0.901961, 0.811765, 1)
+
+[node name="CornerBottomLeft" type="Line2D" parent="Stage/ScanZone" unique_id=814516209]
+points = PackedVector2Array(48, 180, 12, 180, 21, 160)
+width = 6.0
+default_color = Color(0.937255, 0.901961, 0.811765, 1)
+
+[node name="CornerBottomRight" type="Line2D" parent="Stage/ScanZone" unique_id=814524128]
+points = PackedVector2Array(212, 180, 248, 180, 239, 160)
+width = 6.0
+default_color = Color(0.937255, 0.901961, 0.811765, 1)
+
+[node name="Light" type="Polygon2D" parent="Stage/ScanZone" unique_id=731905482]
+unique_name_in_owner = true
+visible = false
+polygon = PackedVector2Array(45, 19, 215, 19, 255, 184, 5, 184)
+vertex_colors = PackedColorArray(1, 1, 1, 0.6, 1, 1, 1, 0.6, 1, 1, 1, 0, 1, 1, 1, 0)
+
+[node name="BagShadow" type="TextureRect" parent="Stage" unique_id=1117267405]
+layout_mode = 0
+offset_left = 1037.0
+offset_top = 541.0
+offset_right = 1261.0
+offset_bottom = 579.0
+mouse_filter = 2
+texture = ExtResource("item_shadow")
 expand_mode = 1
 
-[node name="Items" type="Control" parent="Stage" unique_id=452834775]
+[node name="BagBack" type="TextureRect" parent="Stage" unique_id=1117267404]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1026.0
+offset_top = 270.0
+offset_right = 1254.0
+offset_bottom = 566.0
+pivot_offset = Vector2(114, 292)
+mouse_filter = 2
+texture = ExtResource("bag_back")
+expand_mode = 1
+
+[node name="Shadows" type="Control" parent="Stage" unique_id=452834776]
 unique_name_in_owner = true
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Bread" type="TextureRect" parent="Stage/Items" unique_id=1546019289]
+[node name="Shadow1" type="TextureRect" parent="Stage/Shadows" unique_id=452834777]
 layout_mode = 0
-offset_left = 60.0
-offset_top = 420.0
-offset_right = 210.0
-offset_bottom = 610.0
-texture = ExtResource("4")
-expand_mode = 1
-script = ExtResource("2")
-
-[node name="Soap" type="TextureRect" parent="Stage/Items" unique_id=1544620999]
-layout_mode = 0
-offset_left = 250.0
-offset_top = 420.0
-offset_right = 400.0
-offset_bottom = 610.0
-texture = ExtResource("5")
-expand_mode = 1
-script = ExtResource("2")
-
-[node name="Juice" type="TextureRect" parent="Stage/Items" unique_id=1815767129]
-layout_mode = 0
-offset_left = 440.0
-offset_top = 420.0
-offset_right = 590.0
-offset_bottom = 610.0
-texture = ExtResource("6")
-expand_mode = 1
-script = ExtResource("2")
-
-[node name="ScanBar" type="ProgressBar" parent="Stage" unique_id=1242242359]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 690.0
-offset_top = 644.0
-offset_right = 950.0
-offset_bottom = 672.0
+offset_left = 199.0
+offset_top = 468.0
+offset_right = 319.0
+offset_bottom = 488.0
 mouse_filter = 2
-theme_override_styles/background = SubResource("bar_back")
-theme_override_styles/fill = SubResource("bar_fill")
-step = 0.0
-show_percentage = false
+texture = ExtResource("item_shadow")
+expand_mode = 1
 
-[node name="CloseButton" type="TextureButton" parent="." unique_id=1068866387]
+[node name="Shadow2" type="TextureRect" parent="Stage/Shadows" unique_id=452834778]
+layout_mode = 0
+offset_left = 399.0
+offset_top = 468.0
+offset_right = 519.0
+offset_bottom = 488.0
+mouse_filter = 2
+texture = ExtResource("item_shadow")
+expand_mode = 1
+
+[node name="Shadow3" type="TextureRect" parent="Stage/Shadows" unique_id=452834779]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 468.0
+offset_right = 719.0
+offset_bottom = 488.0
+mouse_filter = 2
+texture = ExtResource("item_shadow")
+expand_mode = 1
+
+[node name="Shadow4" type="TextureRect" parent="Stage/Shadows" unique_id=452834780]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 562.0
+offset_right = 404.0
+offset_bottom = 582.0
+mouse_filter = 2
+texture = ExtResource("item_shadow")
+expand_mode = 1
+
+[node name="Shadow5" type="TextureRect" parent="Stage/Shadows" unique_id=452834781]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 572.0
+offset_right = 185.0
+offset_bottom = 592.0
+mouse_filter = 2
+texture = ExtResource("item_shadow")
+expand_mode = 1
+
+[node name="Items" type="Control" parent="Stage" unique_id=452834775]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Item1" type="TextureRect" parent="Stage/Items" unique_id=320545803]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 260.0
+offset_right = 340.0
+offset_bottom = 488.0
+pivot_offset = Vector2(90, 114)
+texture = ExtResource("item_bread")
+expand_mode = 1
+script = ExtResource("2")
+
+[node name="Item2" type="TextureRect" parent="Stage/Items" unique_id=1973055467]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 260.0
+offset_right = 540.0
+offset_bottom = 488.0
+pivot_offset = Vector2(90, 114)
+texture = ExtResource("item_brown_bottle")
+expand_mode = 1
+script = ExtResource("2")
+
+[node name="Item3" type="TextureRect" parent="Stage/Items" unique_id=776941765]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 260.0
+offset_right = 740.0
+offset_bottom = 488.0
+pivot_offset = Vector2(90, 114)
+texture = ExtResource("item_lime_pack")
+expand_mode = 1
+script = ExtResource("2")
+
+[node name="Item4" type="TextureRect" parent="Stage/Items" unique_id=1919449313]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 354.0
+offset_right = 425.0
+offset_bottom = 582.0
+pivot_offset = Vector2(90, 114)
+texture = ExtResource("item_apple")
+expand_mode = 1
+script = ExtResource("2")
+
+[node name="Item5" type="TextureRect" parent="Stage/Items" unique_id=466405328]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 360.0
+offset_right = 196.0
+offset_bottom = 588.0
+pivot_offset = Vector2(90, 114)
+texture = ExtResource("item_orange")
+expand_mode = 1
+script = ExtResource("2")
+
+[node name="BagFront" type="TextureRect" parent="Stage" unique_id=381174165]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 24.0
-offset_top = 8.0
-offset_right = 120.0
-offset_bottom = 104.0
+offset_left = 1026.0
+offset_top = 270.0
+offset_right = 1254.0
+offset_bottom = 566.0
+pivot_offset = Vector2(114, 292)
+mouse_filter = 2
+texture = ExtResource("bag_front")
+expand_mode = 1
+
+[node name="CloseButton" type="Button" parent="Stage" unique_id=1068866387]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1160.0
+offset_top = 6.0
+offset_right = 1256.0
+offset_bottom = 102.0
 focus_mode = 0
-texture_normal = ExtResource("10")
-ignore_texture_size = true
-stretch_mode = 0
+theme_type_variation = &"IconButton"
+icon = ExtResource("icon_close")
+icon_alignment = 1
 
-[node name="PromptLabel" type="Label" parent="." unique_id=2011754195]
+[node name="PromptLabel" type="Label" parent="Stage" unique_id=2011754195]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 144.0
-offset_top = 16.0
-offset_right = 1100.0
-offset_bottom = 96.0
+offset_left = 32.0
+offset_top = 12.0
+offset_right = 1130.0
+offset_bottom = 92.0
+theme_type_variation = &"SignLabel"
 theme_override_font_sizes/font_size = 44
 text = "Drag each item to the scanner"
 vertical_alignment = 1

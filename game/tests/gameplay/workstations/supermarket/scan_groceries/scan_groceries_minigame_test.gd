@@ -4,8 +4,9 @@ extends GdUnitTestSuite
 
 const SCENE := "res://gameplay/workstations/supermarket/scan_groceries/scan_groceries_minigame.tscn"
 const HALF_SCAN_SEC := ScanGroceriesMinigame.SCAN_SEC / 2.0
-# Longer than any item animation, so every tween has ended.
-const ANIMATION_WAIT_MSEC := 800
+# Longer than an item dropping in and the bag settling, so every tween has ended.
+const ANIMATION_WAIT_MSEC := 1_200
+const ITEM_COUNT := 5
 
 var _minigame: ScanGroceriesMinigame
 var _completed_count: int
@@ -18,6 +19,25 @@ func before_test() -> void:
 	_minigame.set_process(false)
 	_completed_count = 0
 	_minigame.completed.connect(func() -> void: _completed_count += 1)
+
+
+func test_start_picks_five_different_groceries() -> void:
+	var textures: Array[Texture2D] = []
+	for item: GroceryItem in _minigame.get_items():
+		if not textures.has(item.texture):
+			textures.append(item.texture)
+
+	assert_int(textures.size()).is_equal(ITEM_COUNT)
+	assert_array(_minigame.grocery_textures).contains(textures)
+
+
+func test_drop_too_early_keeps_front_items_in_front() -> void:
+	var item := _minigame.get_items()[0]
+	_drag_to_scanner(item)
+
+	_release(item)
+
+	assert_int(item.get_index()).is_equal(0)
 
 
 func test_advance_scan_item_held_long_enough_scans_it() -> void:
@@ -83,7 +103,7 @@ func test_close_after_last_scan_sends_only_closed() -> void:
 	_minigame.closed.connect(func() -> void: closed_count[0] += 1)
 	_scan_all_items()
 
-	(_minigame.get_node("%CloseButton") as TextureButton).pressed.emit()
+	(_minigame.get_node("%CloseButton") as Button).pressed.emit()
 	await await_millis(ANIMATION_WAIT_MSEC)
 
 	assert_int(closed_count[0]).is_equal(1)
@@ -130,16 +150,16 @@ func _drag_to_scanner(item: GroceryItem) -> void:
 
 
 func _press(item: GroceryItem) -> void:
-	_send_button(item, true)
+	_send_button(item, true, item.size / 2.0)
 
 
 func _release(item: GroceryItem) -> void:
-	_send_button(item, false)
+	_send_button(item, false, item.size / 2.0)
 
 
-func _send_button(item: GroceryItem, is_pressed: bool) -> void:
+func _send_button(item: GroceryItem, is_pressed: bool, point: Vector2) -> void:
 	var event := InputEventMouseButton.new()
 	event.button_index = MOUSE_BUTTON_LEFT
 	event.pressed = is_pressed
-	event.position = item.size / 2.0
+	event.position = point
 	item.gui_input.emit(event)
