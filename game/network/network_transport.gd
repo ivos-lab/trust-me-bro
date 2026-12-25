@@ -40,3 +40,17 @@ func join_lobby(local_player_id: StringName, lobby_code: String, display_name: S
 # TEMP: debug-only hook to cut the connection; remove with NetworkManager.debug_drop_connection.
 func debug_drop_connection() -> void:
 	pass
+
+
+func is_host() -> bool:
+	return false
+
+
+# Returns admitted remote client peer IDs, or an empty array outside a host transport.
+func get_admitted_peer_ids() -> Array[int]:
+	return []
+
+
+# Host-only loaded situation carrying secret factuality, or null on non-host transports.
+func get_host_situation() -> SituationResource:
+	return null
