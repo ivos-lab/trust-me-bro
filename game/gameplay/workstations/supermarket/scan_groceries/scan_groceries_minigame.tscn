@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://wsp2ovnkan0s"]
 
-[ext_resource type="Script" path="res://gameplay/workstations/supermarket/supermarket_minigame.gd" id="1"]
+[ext_resource type="Script" path="res://gameplay/workstations/supermarket/scan_groceries/scan_groceries_minigame.gd" id="1"]
 [ext_resource type="Script" path="res://gameplay/workstations/supermarket/grocery_item.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/textures/supermarket/fridge_shelves.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/item_bread.svg" id="4"]
@@ -25,7 +25,7 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[node name="SupermarketMinigame" type="Control" unique_id=1246875966]
+[node name="ScanGroceriesMinigame" type="Control" unique_id=1246875966]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

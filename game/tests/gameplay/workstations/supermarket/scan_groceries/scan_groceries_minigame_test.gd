@@ -2,12 +2,12 @@ extends GdUnitTestSuite
 
 ## Tests scanning, letting go too early, finishing once, and starting again.
 
-const SCENE := "res://gameplay/workstations/supermarket/supermarket_minigame.tscn"
-const HALF_SCAN_SEC := SupermarketMinigame.SCAN_SEC / 2.0
+const SCENE := "res://gameplay/workstations/supermarket/scan_groceries/scan_groceries_minigame.tscn"
+const HALF_SCAN_SEC := ScanGroceriesMinigame.SCAN_SEC / 2.0
 # Longer than any item animation, so every tween has ended.
 const ANIMATION_WAIT_MSEC := 800
 
-var _minigame: SupermarketMinigame
+var _minigame: ScanGroceriesMinigame
 var _completed_count: int
 
 
@@ -24,7 +24,7 @@ func test_advance_scan_item_held_long_enough_scans_it() -> void:
 	var item := _minigame.get_items()[0]
 	_drag_to_scanner(item)
 
-	_minigame.advance_scan(SupermarketMinigame.SCAN_SEC)
+	_minigame.advance_scan(ScanGroceriesMinigame.SCAN_SEC)
 
 	assert_int(_minigame.get_scanned_count()).is_equal(1)
 	assert_bool(item.is_packed()).is_true()
@@ -57,7 +57,7 @@ func test_drop_too_early_loses_the_scan_progress() -> void:
 func test_advance_scan_item_away_from_scanner_scans_nothing() -> void:
 	_press(_minigame.get_items()[0])
 
-	_minigame.advance_scan(SupermarketMinigame.SCAN_SEC)
+	_minigame.advance_scan(ScanGroceriesMinigame.SCAN_SEC)
 
 	assert_int(_minigame.get_scanned_count()).is_equal(0)
 
@@ -98,7 +98,7 @@ func test_start_after_hiding_mid_scan_resets_everything() -> void:
 
 	_minigame.show()
 	_minigame.start()
-	_minigame.advance_scan(SupermarketMinigame.SCAN_SEC)
+	_minigame.advance_scan(ScanGroceriesMinigame.SCAN_SEC)
 
 	assert_int(_minigame.get_scanned_count()).is_equal(0)
 	assert_vector(item.position).is_equal(item.get_home_position())
@@ -118,7 +118,7 @@ func test_start_after_finishing_can_be_completed_again() -> void:
 func _scan_all_items() -> void:
 	for item: GroceryItem in _minigame.get_items():
 		_drag_to_scanner(item)
-		_minigame.advance_scan(SupermarketMinigame.SCAN_SEC)
+		_minigame.advance_scan(ScanGroceriesMinigame.SCAN_SEC)
 
 
 func _drag_to_scanner(item: GroceryItem) -> void:

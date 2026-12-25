@@ -1,7 +1,7 @@
-class_name SupermarketMinigame
+class_name ScanGroceriesMinigame
 extends Control
 
-## The Supermarket activity: hold every grocery on the scanner until it is scanned.
+## The Supermarket's scanning activity: hold every grocery on the scanner until it is scanned.
 ##
 ## Letting go too early only sends that item home. Finishing says nothing about the post.
 
