@@ -178,3 +178,15 @@ jobs:
           echo "::endgroup::"
 
           exit "$status"
+
+  picture-sizes:
+    name: Picture Sizes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check picture sizes
+        run: |
+          mapfile -d '' -t files < <(git ls-files -z -- 'game/assets/*.png' ':!game/assets/mock_assets/**')
+          python3 .github/scripts/check_asset_sizes.py "${files[@]}"
