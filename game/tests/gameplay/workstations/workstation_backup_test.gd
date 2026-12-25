@@ -151,7 +151,7 @@ func _find_record(record_id: StringName) -> WorkstationRecordResource:
 
 
 func _create_state(posts: Array[PostResource]) -> WorkstationState:
-	var state := WorkstationState.new([], posts)
+	var state := WorkstationState.new(posts)
 	var pisonet := WorkstationResource.new()
 	pisonet.workstation_id = PISONET
 	state.register_workstation(&"pisonet_east", pisonet)
