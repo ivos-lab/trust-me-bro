@@ -226,21 +226,21 @@ theme_type_variation = &"PostLabel"
 text = "PostCard with a PostLabel that wraps"
 autowrap_mode = 3
 
-[node name="RecordCard" type="PanelContainer" parent="PageScroll/Page/Cards/Margin/Column/Row" unique_id=27023152]
+[node name="WhiteCard" type="PanelContainer" parent="PageScroll/Page/Cards/Margin/Column/Row" unique_id=27023152]
 layout_mode = 2
 size_flags_vertical = 0
-theme_type_variation = &"RecordCard"
+theme_type_variation = &"WhiteCard"
 
-[node name="Column" type="VBoxContainer" parent="PageScroll/Page/Cards/Margin/Column/Row/RecordCard" unique_id=1175651891]
+[node name="Column" type="VBoxContainer" parent="PageScroll/Page/Cards/Margin/Column/Row/WhiteCard" unique_id=1175651891]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/RecordCard/Column" unique_id=64061327]
+[node name="Title" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/WhiteCard/Column" unique_id=64061327]
 layout_mode = 2
 theme_type_variation = &"PaperTitleLabel"
-text = "RecordCard"
+text = "WhiteCard"
 
-[node name="Words" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/RecordCard/Column" unique_id=308496201]
+[node name="Words" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/WhiteCard/Column" unique_id=308496201]
 custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
 theme_type_variation = &"PostLabel"

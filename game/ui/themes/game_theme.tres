@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://cffwdxar43xj2" path="res://assets/textures/ui/theme/panel_button_pressed.svg" id="18_xrie4"]
 [ext_resource type="Texture2D" uid="uid://caf0womarusjf" path="res://assets/textures/ui/theme/place_sign.svg" id="19_twbqf"]
 [ext_resource type="Texture2D" uid="uid://qxojvxfqcqj4" path="res://assets/textures/ui/theme/post_card.svg" id="20_whmrh"]
-[ext_resource type="Texture2D" uid="uid://mrj64yh31bhb" path="res://assets/textures/ui/theme/record_card.svg" id="21_lhhga"]
+[ext_resource type="Texture2D" uid="uid://mrj64yh31bhb" path="res://assets/textures/ui/theme/white_card.svg" id="21_lhhga"]
 [ext_resource type="Texture2D" uid="uid://bgkns0hnbdpqu" path="res://assets/textures/ui/theme/secondary_button_off.svg" id="22_7lcp4"]
 [ext_resource type="Texture2D" uid="uid://dvdd30ynq65gb" path="res://assets/textures/ui/theme/progress_bar_back.svg" id="23_6oxsf"]
 [ext_resource type="Texture2D" uid="uid://di56qwdycjnxc" path="res://assets/textures/ui/theme/secondary_button_normal.svg" id="23_horwo"]
@@ -474,7 +474,7 @@ expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gxwvk"]
-resource_name = "record_card"
+resource_name = "white_card"
 content_margin_left = 28.0
 content_margin_top = 26.0
 content_margin_right = 28.0
@@ -728,8 +728,6 @@ ProgressBar/font_sizes/font_size = 32
 ProgressBar/fonts/font = SubResource("FontVariation_jq4kh")
 ProgressBar/styles/background = SubResource("StyleBoxTexture_xfoyg")
 ProgressBar/styles/fill = SubResource("StyleBoxTexture_j027i")
-RecordCard/base_type = &"PanelContainer"
-RecordCard/styles/panel = SubResource("StyleBoxTexture_gxwvk")
 ScrollContainer/styles/focus = SubResource("StyleBoxEmpty_gk6vr")
 ScrollContainer/styles/panel = SubResource("StyleBoxEmpty_xmih4")
 SecondaryButton/base_type = &"Button"
@@ -775,3 +773,5 @@ VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_jpq5b")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_jpq5b")
 VScrollBar/styles/scroll = SubResource("StyleBoxFlat_7ywgp")
 VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_7ywgp")
+WhiteCard/base_type = &"PanelContainer"
+WhiteCard/styles/panel = SubResource("StyleBoxTexture_gxwvk")
