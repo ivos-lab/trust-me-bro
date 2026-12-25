@@ -14,7 +14,8 @@ var _closed_post_ids: Array[StringName] = []
 # Host only variables
 var _state: WorkstationState  # Null on every phone except the host.
 var _posts: Array[PostResource] = []
-var _records: Array[WorkstationRecordResource] = []
+var _genuine_records: Array[WorkstationRecordResource] = []
+var _fake_records: Array[WorkstationRecordResource] = []
 
 @onready var _sync: WorkstationSync = %WorkstationSync
 
@@ -37,10 +38,15 @@ func add_workstations_from(root: Node) -> void:
 	_refresh_post_options()
 
 
-## Host only. Runs the checks for this match. records are the situation's genuine and fake ones.
-func start_host(posts: Array[PostResource], records: Array[WorkstationRecordResource]) -> void:
+## Host only. Runs the checks for this match. Players see a fake record only while it is planted.
+func start_host(
+	posts: Array[PostResource],
+	genuine_records: Array[WorkstationRecordResource],
+	fake_records: Array[WorkstationRecordResource]
+) -> void:
 	_posts = posts
-	_records = records
+	_genuine_records = genuine_records
+	_fake_records = fake_records
 	_state = WorkstationState.new()
 	for workstation: Workstation in _workstations:
 		_state.register_workstation(workstation.physical_id, workstation.resource)
@@ -53,11 +59,12 @@ func start_host(posts: Array[PostResource], records: Array[WorkstationRecordReso
 ## New host only. Goes on from the old host's backup.
 func take_over_host(
 	posts: Array[PostResource],
-	records: Array[WorkstationRecordResource],
+	genuine_records: Array[WorkstationRecordResource],
+	fake_records: Array[WorkstationRecordResource],
 	is_meeting_active: bool,
 	backup: Dictionary
 ) -> void:
-	start_host(posts, records)
+	start_host(posts, genuine_records, fake_records)
 	_state.restore_backup(backup, _find_record)
 	_sync.continue_after_handover()
 	_sync.set_meeting_active(is_meeting_active)
@@ -72,7 +79,8 @@ func create_backup() -> Dictionary:
 func rejoin_host() -> void:
 	_state = null
 	_posts = []
-	_records = []
+	_genuine_records = []
+	_fake_records = []
 	_sync.stop_hosting()
 	_sync.request_power_state.rpc_id(1)
 
@@ -121,14 +129,15 @@ func _register_landed_post(post_id: StringName) -> void:
 func _find_genuine_records(
 	workstation_id: StringName, post: PostResource
 ) -> Array[WorkstationRecordResource]:
-	return _records.filter(
+	return _genuine_records.filter(
 		func(record: WorkstationRecordResource) -> bool:
 			return record.workstation_id == workstation_id and record.is_about(post)
 	)
 
 
+## Finds fake records too, so the ones the Peddler planted survive a host handover.
 func _find_record(record_id: StringName) -> WorkstationRecordResource:
-	for record: WorkstationRecordResource in _records:
+	for record: WorkstationRecordResource in _genuine_records + _fake_records:
 		if record.id == record_id:
 			return record
 	return null

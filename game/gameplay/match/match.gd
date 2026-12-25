@@ -164,7 +164,9 @@ func _start_host_if_needed() -> void:
 		return
 	_is_host_started = true
 	# Workstations go first, so they are ready for the posts that land right away.
-	_workstations.start_host(situation.posts, _get_records(situation))
+	_workstations.start_host(
+		situation.posts, _get_genuine_records(situation), _get_fake_records(situation)
+	)
 	_feed_sync.setup_host(situation.posts)
 	_feed_sync.start_feed()
 	_start_host_backup()
@@ -184,7 +186,11 @@ func _on_became_host() -> void:
 	_is_match_paused = paused
 	var backup := _host_backup.take_backup()
 	_workstations.take_over_host(
-		situation.posts, _get_records(situation), paused, backup.get(BACKUP_WORKSTATIONS, {})
+		situation.posts,
+		_get_genuine_records(situation),
+		_get_fake_records(situation),
+		paused,
+		backup.get(BACKUP_WORKSTATIONS, {})
 	)
 	_feed_sync.take_over_host(situation.posts, elapsed_sec, paused)
 	_start_host_backup()
@@ -218,10 +224,15 @@ func _add_debug_level() -> void:
 
 
 # TEMP: only mock records exist; return the situation's own records once IV-198 merges.
-func _get_records(situation: SituationResource) -> Array[WorkstationRecordResource]:
+func _get_genuine_records(situation: SituationResource) -> Array[WorkstationRecordResource]:
 	if _debug_level == null:
 		return []
 	return _debug_level.call(&"create_mock_records", situation.posts)
+
+
+# TEMP: no fake records exist; return the situation's own fake records once IV-198 merges.
+func _get_fake_records(_situation: SituationResource) -> Array[WorkstationRecordResource]:
+	return []
 
 
 # Privacy invariant: never render match_state.local_role in this HUD.

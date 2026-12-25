@@ -7,17 +7,20 @@ const LANDED_POST_ID := &"post_1"
 const WAITING_POST_ID := &"post_2"
 const WORKSTATION_ID := &"pisonet"
 const RECORD_ID := &"pisonet_001"
+const FAKE_ID := &"pisonet_002"
 
 var _feed_sync: FeedSync
 var _match_workstations: MatchWorkstations
 var _workstation: TestWorkstation
 var _posts: Array[PostResource] = []
 var _records: Array[WorkstationRecordResource] = []
+var _fake_records: Array[WorkstationRecordResource] = []
 
 
 func before_test() -> void:
 	_posts = [_create_post(LANDED_POST_ID), _create_post(WAITING_POST_ID)]
-	_records = [_create_record()]
+	_records = [_create_record(RECORD_ID)]
+	_fake_records = [_create_record(FAKE_ID)]
 	_feed_sync = auto_free(FeedSync.new())
 	add_child(_feed_sync)
 	_match_workstations = _create_match_workstations()
@@ -45,6 +48,17 @@ func test_post_that_has_not_landed_is_refused() -> void:
 
 	assert_int(_workstation.opened_count).is_equal(0)
 	assert_int(_workstation.refused_count).is_equal(1)
+
+
+func test_fake_record_nobody_planted_is_never_found() -> void:
+	_records = []
+	_start_host()
+
+	_finish_check()
+
+	assert_int(_workstation.shown_investigation["phase"]).is_equal(
+		WorkstationInvestigation.Phase.NOTHING
+	)
 
 
 func test_post_leaves_the_list_after_a_verdict() -> void:
@@ -111,7 +125,7 @@ func test_take_over_host_goes_on_with_the_finished_result() -> void:
 	var new_host := _create_match_workstations()
 	var new_workstation := _add_level_with_workstation(new_host)
 
-	new_host.take_over_host(_posts, _records, false, backup)
+	new_host.take_over_host(_posts, _records, _fake_records, false, backup)
 	_use_test_player(new_host)
 	new_workstation.request_check(LANDED_POST_ID)
 
@@ -119,9 +133,28 @@ func test_take_over_host_goes_on_with_the_finished_result() -> void:
 	assert_that(new_workstation.shown_investigation["record"]["id"]).is_equal(RECORD_ID)
 
 
+func test_take_over_host_keeps_a_planted_fake() -> void:
+	_start_host()
+	_land_post(_posts[0])
+	_match_workstations._state.get_record_state().plant_fake(
+		WORKSTATION_ID, LANDED_POST_ID, _fake_records[0]
+	)
+	var new_host := _create_match_workstations()
+	var new_workstation := _add_level_with_workstation(new_host)
+
+	new_host.take_over_host(
+		_posts, _records, _fake_records, false, _match_workstations.create_backup()
+	)
+	_use_test_player(new_host)
+	new_workstation.request_check(LANDED_POST_ID)
+	new_workstation.finish_activity()
+
+	assert_that(new_workstation.shown_investigation["record"]["id"]).is_equal(FAKE_ID)
+
+
 func test_take_over_host_during_a_meeting_refuses_checks_until_it_ends() -> void:
 	_land_post(_posts[0])
-	_match_workstations.take_over_host(_posts, _records, true, {})
+	_match_workstations.take_over_host(_posts, _records, _fake_records, true, {})
 	_use_test_player(_match_workstations)
 
 	_workstation.request_check(LANDED_POST_ID)
@@ -143,7 +176,7 @@ func test_rejoin_host_forgets_the_host_data() -> void:
 
 
 func _start_host() -> void:
-	_match_workstations.start_host(_posts, _records)
+	_match_workstations.start_host(_posts, _records, _fake_records)
 	_use_test_player(_match_workstations)
 
 
@@ -199,9 +232,9 @@ func _create_post(post_id: StringName) -> PostResource:
 	return post
 
 
-func _create_record() -> WorkstationRecordResource:
+func _create_record(record_id: StringName) -> WorkstationRecordResource:
 	var record := TestRecord.new()
-	record.id = RECORD_ID
+	record.id = record_id
 	record.workstation_id = WORKSTATION_ID
 	record.related_post_ids = [LANDED_POST_ID]
 	return record
