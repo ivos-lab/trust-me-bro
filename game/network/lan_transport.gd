@@ -1,5 +1,5 @@
 # gdlint: disable=max-public-methods,max-file-lines
-# 9 NetworkTransport overrides + 14 public @rpc handlers exceed gdlint's 20-method cap; ENet and
+# 12 NetworkTransport overrides + 14 public @rpc handlers exceed gdlint's 20-method cap; ENet and
 # handover stay together in one node until split after real-phone testing.
 class_name LanTransport
 extends NetworkTransport
@@ -66,8 +66,10 @@ var _handover_state: LobbyState = null
 var _is_handover_candidate := false
 # Client side: non-empty when the host announced a planned handover to this player ID.
 var _planned_handover_host_id := &""
-# Client side: secret role table held only by the next-in-line host and never shown.
+# Client side: secret role table and situation ID held only by the next-in-line host.
 var _role_backup: Dictionary[StringName, RoleRules.Role] = {}
+var _situation_topic_backup := &""
+var _situation_id_backup := &""
 # Maps admitted ENet peer IDs -> player IDs so broadcasts never reach unadmitted peers.
 var _peer_to_player: Dictionary[int, StringName] = {}
 var _reject_timers: Dictionary[int, float] = {}
@@ -81,6 +83,8 @@ var _backup_holder := &""
 var _match_roles: Dictionary[StringName, RoleRules.Role] = {}
 # Host-only: holds the factuality so it won't be sent to other players.
 var _situation: SituationResource = null
+var _situation_topic := &""
+var _situation_id := &""
 # Keeps the peer open briefly after match end or intentional leave until peers disconnect.
 var _is_ending_match := false
 var _is_leaving_match := false
@@ -94,6 +98,8 @@ var _handover_rejoin_name := ""
 # Next-host side: retries ENET_PORT bind briefly if the departing host still holds the port.
 var _pending_host_state: LobbyState = null
 var _pending_host_roles: Dictionary[StringName, RoleRules.Role] = {}
+var _pending_host_topic := &""
+var _pending_host_situation_id := &""
 var _host_bind_retry_left := 0.0
 var _host_bind_attempt_cooldown := 0.0
 # Host side after handover: stays true until at least one Reconnecting player rejoins.
@@ -240,7 +246,10 @@ func start_match() -> void:
 	if roles.size() != _state.players.size() or not roles.has(_local_id):
 		return
 
-	var situation: SituationResource = SituationLoader.load_situation(DEFAULT_TOPIC)
+	var situation_id: StringName = SituationLoader.pick_situation_id(DEFAULT_TOPIC)
+	var situation: SituationResource = SituationLoader.load_situation_by_id(
+		DEFAULT_TOPIC, situation_id
+	)
 	if situation == null:
 		return
 
@@ -249,6 +258,8 @@ func start_match() -> void:
 
 	_match_roles = roles
 	_situation = situation
+	_situation_topic = DEFAULT_TOPIC
+	_situation_id = situation_id
 	var snapshot: Dictionary = _state.to_dict()
 	for peer_id: int in _get_connected_client_peers():
 		var peer_player_id: StringName = _peer_to_player[peer_id]
@@ -275,6 +286,20 @@ func end_match(reason: StringName) -> void:
 ## Only the host fills _peer_to_player, so on a client phone this always returns &"".
 func get_player_id(peer_id: int) -> StringName:
 	return _peer_to_player.get(peer_id, &"")
+
+
+func is_host() -> bool:
+	return _is_host
+
+
+func get_admitted_peer_ids() -> Array[int]:
+	if not _is_host:
+		return []
+	return _get_connected_client_peers()
+
+
+func get_host_situation() -> SituationResource:
+	return _situation if _is_host else null
 
 
 # TEMP: debug-only drop simulation; remove with NetworkManager.debug_drop_connection.
@@ -377,6 +402,8 @@ func accept_join(state_dict: Dictionary) -> void:
 	_planned_handover_host_id = &""
 	# The host re-sends the role table right after this if this phone is still next in line.
 	_role_backup.clear()
+	_situation_topic_backup = &""
+	_situation_id_backup = &""
 	_state = LobbyState.from_dict(state_dict)
 	lobby_joined.emit(_state.duplicate_state())
 
@@ -415,9 +442,11 @@ func notify_match_ended(reason: StringName) -> void:
 		match_ended.emit(reason)
 
 
-# Holds the role table in memory only; nothing shows it.
+# Holds the role table and situation ID in memory only; nothing shows them.
 @rpc("authority", "call_remote", "reliable")
-func sync_role_backup(serialized_roles: Dictionary) -> void:
+func sync_role_backup(
+	serialized_roles: Dictionary, topic_id: StringName = &"", situation_id: StringName = &""
+) -> void:
 	if _is_host or not _is_joined:
 		return
 	_role_backup.clear()
@@ -425,12 +454,16 @@ func sync_role_backup(serialized_roles: Dictionary) -> void:
 		var role := int(serialized_roles[raw_id])
 		if RoleRules.is_valid_assigned_role(role):
 			_role_backup[StringName(str(raw_id))] = role as RoleRules.Role
+	_situation_topic_backup = topic_id
+	_situation_id_backup = situation_id
 
 
 @rpc("authority", "call_remote", "reliable")
 func notify_role_backup_discarded() -> void:
 	if not _is_host:
 		_role_backup.clear()
+		_situation_topic_backup = &""
+		_situation_id_backup = &""
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -754,7 +787,7 @@ func _sync_role_backup() -> void:
 	var serialized := {}
 	for player_id: StringName in _match_roles.keys():
 		serialized[String(player_id)] = int(_match_roles[player_id])
-	sync_role_backup.rpc_id(next_peer, serialized)
+	sync_role_backup.rpc_id(next_peer, serialized, _situation_topic, _situation_id)
 	_backup_holder = next_host
 
 
@@ -806,10 +839,14 @@ func _apply_character_movement(player_id: StringName, position: Vector2) -> void
 
 
 func _start_join(local_player_id: StringName, lobby_code: String, display_name: String) -> void:
-	var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
-	if not name_check.ok:
-		join_failed.emit(name_check.message)
-		return
+	# Rejoining matches by player_id and may carry a host-numbered name containing parentheses.
+	var resolved_name := display_name
+	if not _is_rejoining:
+		var name_check: LobbyRules.ValidationResult = LobbyRules.validate_display_name(display_name)
+		if not name_check.ok:
+			join_failed.emit(name_check.message)
+			return
+		resolved_name = name_check.value
 
 	var code_check: LobbyRules.ValidationResult = LobbyRules.validate_lobby_code(lobby_code)
 	if not code_check.ok:
@@ -819,7 +856,7 @@ func _start_join(local_player_id: StringName, lobby_code: String, display_name: 
 	_cleanup()
 	_local_id = local_player_id
 	_pending_code = code_check.value
-	_pending_name = name_check.value
+	_pending_name = resolved_name
 	_is_connecting = true
 
 	if not _discovery.start_client(code_check.value):
@@ -909,20 +946,26 @@ func _stop_rejoin() -> void:
 	_is_handover_candidate = false
 	_planned_handover_host_id = &""
 	_role_backup.clear()
+	_situation_topic_backup = &""
+	_situation_id_backup = &""
 
 
 # Next host opens a new ENet host for the running match under the same lobby code and waits.
 func _become_host() -> void:
 	var last_state: LobbyState = _handover_state
 	var roles: Dictionary[StringName, RoleRules.Role] = _role_backup.duplicate()
+	var topic_id: StringName = _situation_topic_backup
+	var situation_id: StringName = _situation_id_backup
 	_stop_rejoin()
 	_cleanup()
 	if last_state == null:
 		lobby_closed.emit(MATCH_LOST_REASON)
 		return
-	if not _try_start_host_server(last_state, roles):
+	if not _try_start_host_server(last_state, roles, topic_id, situation_id):
 		_pending_host_state = last_state
 		_pending_host_roles = roles
+		_pending_host_topic = topic_id
+		_pending_host_situation_id = situation_id
 		_host_bind_retry_left = HOST_BIND_RETRY_SEC
 		_host_bind_attempt_cooldown = HOST_BIND_RETRY_INTERVAL_SEC
 
@@ -932,7 +975,12 @@ func _tick_host_bind_retry(delta: float) -> void:
 	_host_bind_attempt_cooldown -= delta
 	if _host_bind_attempt_cooldown <= 0.0:
 		_host_bind_attempt_cooldown = HOST_BIND_RETRY_INTERVAL_SEC
-		if _try_start_host_server(_pending_host_state, _pending_host_roles):
+		if _try_start_host_server(
+			_pending_host_state,
+			_pending_host_roles,
+			_pending_host_topic,
+			_pending_host_situation_id
+		):
 			_clear_pending_host_bind()
 			return
 	if _host_bind_retry_left <= 0.0:
@@ -943,12 +991,17 @@ func _tick_host_bind_retry(delta: float) -> void:
 func _clear_pending_host_bind() -> void:
 	_pending_host_state = null
 	_pending_host_roles = {}
+	_pending_host_topic = &""
+	_pending_host_situation_id = &""
 	_host_bind_retry_left = 0.0
 	_host_bind_attempt_cooldown = 0.0
 
 
 func _try_start_host_server(
-	last_state: LobbyState, roles: Dictionary[StringName, RoleRules.Role]
+	last_state: LobbyState,
+	roles: Dictionary[StringName, RoleRules.Role],
+	topic_id: StringName = &"",
+	situation_id: StringName = &""
 ) -> bool:
 	var enet := ENetMultiplayerPeer.new()
 	if enet.create_server(ENET_PORT, MAX_ENET_PEERS) != OK:
@@ -969,6 +1022,11 @@ func _try_start_host_server(
 	_is_joined = true
 	_peer_to_player = {1: _local_id}
 	_match_roles = roles.duplicate()
+	if not topic_id.is_empty() and not situation_id.is_empty():
+		_situation = SituationLoader.load_situation_by_id(topic_id, situation_id)
+		if _situation != null:
+			_situation_topic = topic_id
+			_situation_id = situation_id
 	for player: PlayerInfo in _state.players:
 		if player.connection_state == PlayerInfo.ConnectionState.RECONNECTING:
 			_drop_timers[player.id] = LobbyRules.DROP_GRACE_SEC
@@ -1049,6 +1107,8 @@ func _cleanup() -> void:
 	_pending_end_reason = &""
 	_planned_handover_host_id = &""
 	_situation = null
+	_situation_topic = &""
+	_situation_id = &""
 	_is_leaving_match = false
 	_close_flush_left = 0.0
 

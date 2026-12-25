@@ -1,0 +1,737 @@
+[gd_scene format=3 uid="uid://de0153ce5bw8v"]
+
+[ext_resource type="Script" uid="uid://bsj0qsb2heb4l" path="res://gameplay/feed/feed.gd" id="1_feed_hud"]
+[ext_resource type="PackedScene" uid="uid://b3tq51bxdkw0x" path="res://gameplay/feed/feed_post_card.tscn" id="2_tc2qg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hg1tn"]
+bg_color = Color(0.078431375, 0.09803922, 0.13725491, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1764706, 0.21568628, 0.28235295, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.34901962)
+shadow_size = 14
+shadow_offset = Vector2(0, -4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jam7"]
+bg_color = Color(0.16470589, 0.2, 0.25882354, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badbh"]
+bg_color = Color(0.9490196, 0.95686275, 0.972549, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j8y8u"]
+bg_color = Color(1, 1, 1, 1)
+border_width_bottom = 1
+border_color = Color(0.8862745, 0.9098039, 0.9411765, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrgw7"]
+bg_color = Color(0.94509804, 0.9607843, 0.9764706, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_61cfx"]
+bg_color = Color(0.79607844, 0.8352941, 0.88235295, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6acox"]
+bg_color = Color(0.8862745, 0.9098039, 0.9411765, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dc20r"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.14509805, 0.3882353, 0.92156863, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
+shadow_color = Color(0.05882353, 0.09019608, 0.16470589, 0.2509804)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_167xe"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11764706, 0.2509804, 0.6862745, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5q87"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
+shadow_color = Color(0.05882353, 0.09019608, 0.16470589, 0.2509804)
+shadow_size = 6
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ha653"]
+bg_color = Color(0.2784314, 0.33333334, 0.4117647, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i1jct"]
+bg_color = Color(0.078431375, 0.09803922, 0.13725491, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2784314, 0.33333334, 0.4117647, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.3019608)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tpsm7"]
+bg_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3764706, 0.64705884, 0.98039216, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gwwg1"]
+bg_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.3019608)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7u2m2"]
+bg_color = Color(0.2, 0.25490198, 0.33333334, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rkmn8"]
+bg_color = Color(0.9490196, 0.95686275, 0.972549, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xhkma"]
+bg_color = Color(0.2784314, 0.33333334, 0.4117647, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kssth"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.8627451, 0.14901961, 0.14901961, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="Animation" id="Animation_h52od"]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PhonePanel:offset_top")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [92.0, 740.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PhonePanel:offset_bottom")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [16.0, 664.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PhonePanel:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DimBackdrop:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DimBackdrop:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PhoneButton:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PhoneButton:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.85, 0.85), Vector2(1.04, 1.04), Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PhoneButton:modulate:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_n6lco"]
+length = 0.26
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PhonePanel:offset_top")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.26),
+"transitions": PackedFloat32Array(0.45, 1, 1),
+"update": 0,
+"values": [740.0, 82.0, 92.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PhonePanel:offset_bottom")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.26),
+"transitions": PackedFloat32Array(0.45, 1, 1),
+"update": 0,
+"values": [664.0, 6.0, 16.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PhonePanel:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DimBackdrop:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DimBackdrop:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PhoneButton:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.85, 0.85)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PhoneButton:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PhoneButton:visible")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vcmui"]
+_data = {
+&"close_phone": SubResource("Animation_h52od"),
+&"open_phone": SubResource("Animation_n6lco")
+}
+
+[sub_resource type="Animation" id="Animation_gb3hh"]
+length = 0.38
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PhoneButton:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.14, 0.22, 0.3, 0.38),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -9.0, 9.0, -5.0, 4.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PhoneButton:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.38),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.12, 1.12), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PhoneButton/UnreadBadge:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.38),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.25, 1.25), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wflii"]
+_data = {
+&"notify": SubResource("Animation_gb3hh")
+}
+
+[node name="Feed" type="Control" unique_id=1939965964]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_feed_hud")
+
+[node name="DimBackdrop" type="ColorRect" parent="." unique_id=243615026]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.4509804)
+
+[node name="PhonePanel" type="PanelContainer" parent="." unique_id=1837826962]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = 92.0
+offset_right = 260.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hg1tn")
+
+[node name="BezelPadding" type="MarginContainer" parent="PhonePanel" unique_id=593240160]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 24
+
+[node name="PhoneColumn" type="VBoxContainer" parent="PhonePanel/BezelPadding" unique_id=658065237]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerRow" type="CenterContainer" parent="PhonePanel/BezelPadding/PhoneColumn" unique_id=46536301]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SpeakerPill" type="Panel" parent="PhonePanel/BezelPadding/PhoneColumn/SpeakerRow" unique_id=1326113639]
+custom_minimum_size = Vector2(72, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6jam7")
+
+[node name="ScreenPanel" type="PanelContainer" parent="PhonePanel/BezelPadding/PhoneColumn" unique_id=957274705]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_badbh")
+
+[node name="ScreenColumn" type="VBoxContainer" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel" unique_id=337274969]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="AppBar" type="PanelContainer" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn" unique_id=318091129]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j8y8u")
+
+[node name="AppBarPadding" type="MarginContainer" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/AppBar" unique_id=1906013566]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="AppBarRow" type="HBoxContainer" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/AppBar/AppBarPadding" unique_id=302938436]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/AppBar/AppBarPadding/AppBarRow" unique_id=863691224]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+theme_override_font_sizes/font_size = 22
+text = "Feed"
+vertical_alignment = 1
+
+[node name="PostCountLabel" type="Label" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/AppBar/AppBarPadding/AppBarRow" unique_id=1692186320]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+theme_override_font_sizes/font_size = 16
+text = "(2)"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/AppBar/AppBarPadding/AppBarRow" unique_id=470946615]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 40)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.2, 0.25490198, 0.33333334, 1)
+theme_override_colors/font_pressed_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+theme_override_colors/font_hover_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_lrgw7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_61cfx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6acox")
+text = "X"
+
+[node name="FeedArea" type="Control" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn" unique_id=2070731479]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="FeedScroll" type="ScrollContainer" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/FeedArea" unique_id=285797436]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="ScrollPadding" type="MarginContainer" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/FeedArea/FeedScroll" unique_id=1016165938]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 14
+
+[node name="ScrollContent" type="VBoxContainer" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/FeedArea/FeedScroll/ScrollPadding" unique_id=241023999]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="EmptyLabel" type="Label" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/FeedArea/FeedScroll/ScrollPadding/ScrollContent" unique_id=381810300]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(1, 140)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+theme_override_font_sizes/font_size = 17
+text = "Waiting for posts..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CardList" type="VBoxContainer" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/FeedArea/FeedScroll/ScrollPadding/ScrollContent" unique_id=1430929995]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="PreviewCard1" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/FeedArea/FeedScroll/ScrollPadding/ScrollContent/CardList" unique_id=308142568 instance=ExtResource("2_tc2qg")]
+layout_mode = 2
+
+[node name="PreviewCard2" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/FeedArea/FeedScroll/ScrollPadding/ScrollContent/CardList" unique_id=675190600 instance=ExtResource("2_tc2qg")]
+layout_mode = 2
+
+[node name="NewPostsPill" type="Button" parent="PhonePanel/BezelPadding/PhoneColumn/ScreenPanel/ScreenColumn/FeedArea" unique_id=2097335555]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(148, 34)
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -74.0
+offset_top = 10.0
+offset_right = 74.0
+offset_bottom = 44.0
+grow_horizontal = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_dc20r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_167xe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_v5q87")
+text = "New posts ↑"
+
+[node name="HomeBarRow" type="CenterContainer" parent="PhonePanel/BezelPadding/PhoneColumn" unique_id=1946899783]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HomeIndicator" type="Panel" parent="PhonePanel/BezelPadding/PhoneColumn/HomeBarRow" unique_id=646645893]
+custom_minimum_size = Vector2(110, 5)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ha653")
+
+[node name="PhoneButton" type="Button" parent="." unique_id=707534307]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 116)
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -140.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(48, 58)
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_i1jct")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tpsm7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gwwg1")
+
+[node name="MiniBezelPadding" type="MarginContainer" parent="PhoneButton" unique_id=464552116]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="MiniPhoneColumn" type="VBoxContainer" parent="PhoneButton/MiniBezelPadding" unique_id=306839838]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="MiniSpeakerRow" type="CenterContainer" parent="PhoneButton/MiniBezelPadding/MiniPhoneColumn" unique_id=1939540834]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MiniSpeaker" type="Panel" parent="PhoneButton/MiniBezelPadding/MiniPhoneColumn/MiniSpeakerRow" unique_id=1206414324]
+custom_minimum_size = Vector2(24, 3)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7u2m2")
+
+[node name="MiniScreen" type="PanelContainer" parent="PhoneButton/MiniBezelPadding/MiniPhoneColumn" unique_id=2019214073]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rkmn8")
+
+[node name="MiniScreenLabel" type="Label" parent="PhoneButton/MiniBezelPadding/MiniPhoneColumn/MiniScreen" unique_id=1684200662]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05882353, 0.09019608, 0.16470589, 1)
+theme_override_font_sizes/font_size = 17
+text = "Feed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MiniHomeRow" type="CenterContainer" parent="PhoneButton/MiniBezelPadding/MiniPhoneColumn" unique_id=1818949691]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MiniHome" type="Panel" parent="PhoneButton/MiniBezelPadding/MiniPhoneColumn/MiniHomeRow" unique_id=1869663946]
+custom_minimum_size = Vector2(30, 3)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xhkma")
+
+[node name="UnreadBadge" type="PanelContainer" parent="PhoneButton" unique_id=1087644464]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -22.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 22.0
+grow_horizontal = 0
+pivot_offset = Vector2(16, 16)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kssth")
+
+[node name="UnreadCountLabel" type="Label" parent="PhoneButton/UnreadBadge" unique_id=1740992320]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PhoneAnim" type="AnimationPlayer" parent="." unique_id=776113945]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_vcmui")
+
+[node name="ButtonAnim" type="AnimationPlayer" parent="." unique_id=423360830]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_wflii")

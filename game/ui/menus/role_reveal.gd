@@ -1,7 +1,7 @@
 class_name RoleReveal
 extends Control
 
-## Standalone private role reveal screen shown when a match starts.
+## Private in-match role reveal modal shown when a match starts.
 
 # TEMP: plain unstyled role reveal controls; apply the game theme and final art once ready.
 
@@ -10,11 +10,9 @@ signal continue_requested
 const CITIZEN_DESCRIPTION := "Check posts at workstations, give verdicts, and find the Peddler."
 const PEDDLER_DESCRIPTION := "Blend in, plant fakes at the pisonet, and interfere with checks."
 
-@onready var _role_title_label: Label = $Margin/Center/Card/CardPadding/CardBox/RoleTitleLabel
-@onready var _role_description_label: Label = get_node(
-	"Margin/Center/Card/CardPadding/CardBox/RoleDescriptionLabel"
-)
-@onready var _continue_button: Button = $Margin/Center/Card/CardPadding/CardBox/ContinueButton
+@onready var _role_title_label: Label = %RoleTitleLabel
+@onready var _role_description_label: Label = %RoleDescriptionLabel
+@onready var _continue_button: Button = %ContinueButton
 
 
 func _ready() -> void:
