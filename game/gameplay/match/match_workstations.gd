@@ -6,6 +6,11 @@ extends Node
 ## WorkstationSync runs the checks and knows nothing about the lobby, the feed or the situation.
 ## This script passes those in, so a workstation only has to be on the map to work in a match.
 
+const REGISTER_ERROR := (
+	"Workstation '%s' was not registered. It needs a resource with a workstation_id, and a "
+	+ "physical_id that no other workstation has."
+)
+
 var _feed_sync: FeedSync
 var _workstations: Array[Workstation] = []
 # Posts this phone's player already gave a verdict on. The host refuses them anyway.
@@ -49,7 +54,8 @@ func start_host(
 	_fake_records = fake_records
 	_state = WorkstationState.new()
 	for workstation: Workstation in _workstations:
-		_state.register_workstation(workstation.physical_id, workstation.resource)
+		if not _state.register_workstation(workstation.physical_id, workstation.resource):
+			push_error(REGISTER_ERROR % workstation.physical_id)
 	for post: FeedPost in _feed_sync.get_posts_newest_first():
 		_register_landed_post(post.id)
 	# TEMP: nobody can be voted out and the map has no power boxes; pass both in once they exist.
@@ -76,7 +82,7 @@ func create_backup() -> Dictionary:
 
 
 ## A phone that rejoined. Another phone runs the match now, so this one forgets its host data.
-func rejoin_host() -> void:
+func rejoin_as_client() -> void:
 	_state = null
 	_posts = []
 	_genuine_records = []

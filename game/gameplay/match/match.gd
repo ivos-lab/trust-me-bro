@@ -201,7 +201,7 @@ func _on_lobby_joined(lobby: LobbyState) -> void:
 	if lobby.status != LobbyState.Status.IN_MATCH or NetworkManager.is_host():
 		return
 	_host_backup.stop()
-	_workstations.rejoin_host()
+	_workstations.rejoin_as_client()
 
 
 func _start_host_backup() -> void:

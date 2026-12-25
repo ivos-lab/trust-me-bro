@@ -61,6 +61,14 @@ func test_fake_record_nobody_planted_is_never_found() -> void:
 	)
 
 
+func test_workstation_without_a_resource_reports_an_error() -> void:
+	_workstation.resource = null
+
+	await assert_error(_start_host).is_push_error(
+		MatchWorkstations.REGISTER_ERROR % _workstation.physical_id
+	)
+
+
 func test_post_leaves_the_list_after_a_verdict() -> void:
 	_start_host()
 	_land_post(_posts[1])
@@ -165,11 +173,11 @@ func test_take_over_host_during_a_meeting_refuses_checks_until_it_ends() -> void
 	assert_int(_workstation.opened_count).is_equal(1)
 
 
-func test_rejoin_host_forgets_the_host_data() -> void:
+func test_rejoin_as_client_forgets_the_host_data() -> void:
 	_start_host()
 	_finish_check()
 
-	_match_workstations.rejoin_host()
+	_match_workstations.rejoin_as_client()
 
 	assert_dict(_match_workstations.create_backup()).is_empty()
 	assert_int(_workstation.closed_count).is_equal(1)
