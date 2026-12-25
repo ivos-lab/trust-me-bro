@@ -21,5 +21,7 @@ static func is_correct(factuality: PostResource.Factuality, verdict: VerdictStat
 
 ## Returns whether a verdict moves the blue/red bar and counts at the bell. Only an active
 ## Citizen's does, so the Peddler can't give wrong verdicts on purpose to help red.
+## Only for the bar and the bell. Never use it for Check Cards: the Peddler earns them too, and
+## a Peddler without any would stand out.
 static func is_counted(role: RoleRules.Role, is_voted_out: bool) -> bool:
 	return role == RoleRules.Role.CITIZEN and not is_voted_out
