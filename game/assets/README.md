@@ -17,12 +17,21 @@ Scenes, scripts and `.tres` resources live in the folder that owns them under [`
 ```text
 assets/
 ├── audio/
-│   ├── sfx/        Sounds from the town and the match
-│   └── ui/         Sounds from buttons and menus
-├── fonts/          Font files and their licences
-├── textures/       Images: map, characters, UI, icons
-└── STYLE.md        Colours, letters, shapes and records
+│   ├── sfx/              Sounds from the town and the match
+│   └── ui/               Sounds from buttons and menus
+├── fonts/                Font files and their licences
+├── textures/
+│   ├── characters/       Lizards and their parts
+│   ├── lobby/            Lobby pictures
+│   ├── map/              Town map pieces
+│   ├── ui/
+│   │   ├── icons/        Icons any screen can use
+│   │   └── theme/        Button, card, panel and bar shapes for the Theme
+│   └── workstations/     One folder per place, such as pisonet/
+└── STYLE.md              Colours, letters, shapes and records
 ```
+
+Make a folder when its first file arrives. Keep `fonts/`, `audio/sfx/` and `audio/ui/` flat.
 
 `mock_assets/` holds early test art. Put new files in the folders above.
 
