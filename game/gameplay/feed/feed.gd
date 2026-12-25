@@ -49,12 +49,15 @@ func _ready() -> void:
 
 
 func set_posts(posts_newest_first: Array[FeedPost]) -> void:
-	_unread_count = 0
+	# shortcut: derives seen count from length because match feeds only append;
+	# track seen IDs if posts can ever be removed mid-match.
+	var seen_count := maxi(_post_count - _unread_count, 0)
 	_has_unseen_while_scrolled = false
 	_clear_cards()
 	_populate_cards(posts_newest_first)
 	_feed_scroll.scroll_vertical = 0
 	_new_posts_pill.visible = false
+	_unread_count = 0 if _is_open else maxi(_post_count - seen_count, 0)
 	_update_post_count()
 	_update_empty_state()
 	_update_unread_badge()
