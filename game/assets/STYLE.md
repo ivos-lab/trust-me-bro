@@ -28,7 +28,7 @@ These skip the town: the loading screen, the yellow burst when the bell rings, a
 | Paper | `#FFF8E8` | Posts, name tags, words on dark |
 | White | `#FFFFFF` | Records made of plain paper or a screen |
 | Ink | `#2B1A57` | Words on paper, timer box |
-| Yellow | `#FBC93F` | The button to tap, the chosen thing |
+| Yellow | `#FBC93F` | The button to tap, the chosen thing. After a verdict: the post lacks evidence |
 | Purple | `#5236A6` | Panels, place names, titles on paper |
 | Light purple | `#6B4DC0` | Other buttons, such as Leave |
 | Dark purple | `#38237A` | Button strip: the bar behind the buttons at the bottom of the screen |
@@ -39,6 +39,7 @@ These skip the town: the loading screen, the yellow burst when the bell rings, a
 
 - Words reach 4.5:1 contrast against the busiest part of what is behind them.
 - Yellow on paper is too faint. Put yellow on purple, dark purple or ink.
+- Yellow has two jobs, so "lacks evidence" never looks like a button. It is a flat tag with an icon and the words, with no shadow.
 - Before a player answers, no colour hints at whether a post is true, false or lacks evidence. Share, Report and Undecided look the same.
 - Colour never works alone. Add a word or an icon, because red and green look alike to some players.
 
