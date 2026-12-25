@@ -101,6 +101,30 @@ func test_feed_tracks_unread_badge_newest_first_order_and_open_close() -> void:
 	feed.closed.disconnect(on_closed)
 
 
+func test_set_posts_preserves_unread_across_resync() -> void:
+	var feed: Feed = auto_free(FEED_SCENE.instantiate())
+	add_child(feed)
+
+	var p1 := _make_feed_post(&"post_001", "Source 1", "First post", 10, 2)
+	var p2 := _make_feed_post(&"post_002", "Source 2", "Second post", 20, 4)
+	var p3 := _make_feed_post(&"post_003", "Source 3", "Third post", 30, 6)
+
+	feed.add_post(p1)
+	feed.set_posts([p2, p1])
+	assert_int(feed.get_unread_count()).is_equal(2)
+
+	feed.open()
+	feed.close()
+	feed.set_posts([p2, p1])
+	assert_int(feed.get_unread_count()).is_equal(0)
+
+	feed.set_posts([p3, p2, p1])
+	assert_int(feed.get_unread_count()).is_equal(1)
+
+	feed.set_posts([])
+	assert_int(feed.get_unread_count()).is_equal(0)
+
+
 func test_scrolled_down_arrival_preserves_scroll_and_shows_new_posts_pill() -> void:
 	var viewport_host: Control = auto_free(Control.new())
 	viewport_host.size = Vector2(1280.0, 720.0)
