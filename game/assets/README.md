@@ -23,7 +23,7 @@ assets/
 ├── textures/
 │   ├── characters/       Lizards and their parts
 │   ├── lobby/            Lobby pictures
-│   ├── map/              Town map pieces
+│   ├── town_map/         Town map pieces
 │   ├── ui/
 │   │   ├── icons/        Icons any screen can use
 │   │   └── theme/        Button, card, panel and bar shapes for the Theme

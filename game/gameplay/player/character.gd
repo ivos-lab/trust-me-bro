@@ -33,6 +33,14 @@ func _physics_process(delta: float) -> void:
 	_play_remote_animation()
 
 
+# The camera stops at these edges, so the player never sees past the level.
+func set_camera_limits(limits: Rect2i) -> void:
+	_camera.limit_left = limits.position.x
+	_camera.limit_top = limits.position.y
+	_camera.limit_right = limits.end.x
+	_camera.limit_bottom = limits.end.y
+
+
 func _process_movement() -> void:
 	# Get the input direction and handle the movement/deceleration.
 	if not is_local:

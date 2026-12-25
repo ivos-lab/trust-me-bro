@@ -6,6 +6,7 @@ const HOST_NAME := "Host"
 const PLAYER_ID_FORMAT := "player_%d"
 const PLAYER_NAME_FORMAT := "Player %d"
 const FIXED_SEED := 42
+const PLAYERS_PATH := "TownMap/Objects/Players"
 
 
 func test_match_started_instantiates_match_immediately_with_role_reveal() -> void:
@@ -94,7 +95,7 @@ func test_match_updates_arrive_while_role_reveal_is_visible() -> void:
 	var match_node: Match = main.get_node("Match")
 	var role_reveal: RoleReveal = match_node.get_node("%RoleReveal")
 	var timer_label: MatchTimerLabel = match_node.get_node("%MatchTimerLabel")
-	var remote_character: Character = match_node.get_node("Players/player_1")
+	var remote_character: Character = match_node.get_node("%s/player_1" % PLAYERS_PATH)
 	var moved_position := Vector2(240.0, 80.0)
 
 	main._on_match_time_changed(125, false)
