@@ -1,4 +1,4 @@
-class_name LobbyRoom
+class_name LobbyMap
 extends Node2D
 
 signal character_position_changed(position: Vector2)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://w1n2nfk0o6i8"
-path="res://.godot/imported/ship_hull.png-8d3c7189a9c669f19fd453c47c284b1b.ctex"
+uid="uid://60erxc67mt0y"
+path="res://.godot/imported/ship_back.png-73a014977ac390709be3cbd77c08e908.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/lobby/ship_hull.png"
-dest_files=["res://.godot/imported/ship_hull.png-8d3c7189a9c669f19fd453c47c284b1b.ctex"]
+source_file="res://assets/textures/lobby/ship_back.png"
+dest_files=["res://.godot/imported/ship_back.png-73a014977ac390709be3cbd77c08e908.ctex"]
 
 [params]
 

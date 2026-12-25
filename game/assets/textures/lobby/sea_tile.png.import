@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vrtklvcq508y"
-path="res://.godot/imported/sea_tile_sheet.png-6a6c3f74187d83a0873e91ca2a794e27.ctex"
+uid="uid://du5kgm3rqeqqv"
+path="res://.godot/imported/sea_tile.png-306a0d2e96b31d6f7fe68f7c69fcdb5c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/lobby/sea_tile_sheet.png"
-dest_files=["res://.godot/imported/sea_tile_sheet.png-6a6c3f74187d83a0873e91ca2a794e27.ctex"]
+source_file="res://assets/textures/lobby/sea_tile.png"
+dest_files=["res://.godot/imported/sea_tile.png-306a0d2e96b31d6f7fe68f7c69fcdb5c.ctex"]
 
 [params]
 
