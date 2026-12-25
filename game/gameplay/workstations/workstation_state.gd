@@ -161,10 +161,13 @@ func restore_backup(backup: Dictionary, find_record: Callable) -> void:
 	var investigation_by_player: Dictionary = backup.get("investigation_by_player", {})
 	for player_id: StringName in investigation_by_player:
 		var investigation_backup: Dictionary = investigation_by_player[player_id]
+		var record_id: StringName = investigation_backup["record_id"]
+		# Only a revealed record has an ID; the other results have no record to look up.
+		var record: WorkstationRecordResource = (
+			find_record.call(record_id) if record_id != &"" else null
+		)
 		var investigation := WorkstationInvestigation.from_backup(
-			investigation_backup,
-			get_post(investigation_backup["post_id"]),
-			find_record.call(investigation_backup["record_id"])
+			investigation_backup, get_post(investigation_backup["post_id"]), record
 		)
 		if investigation != null:
 			_investigation_by_player[player_id] = investigation

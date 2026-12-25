@@ -595,6 +595,16 @@ func test_validate_verdict_without_investigation_refuses() -> void:
 	assert_int(refusal.reason).is_equal(VerdictRefusal.Reason.NO_RECORD)
 
 
+func test_validate_verdict_unregistered_workstation_refuses() -> void:
+	var state := _create_state()
+	state.start_investigation(PLAYER_ID, &"unregistered", state.get_post(POST_ID))
+	state.complete_minigame(PLAYER_ID, _create_record(&"record_a"))
+
+	var refusal := WorkstationRules.validate_verdict(state, PLAYER_ID)
+	assert_object(refusal).is_not_null()
+	assert_int(refusal.reason).is_equal(VerdictRefusal.Reason.NO_RECORD)
+
+
 func test_validate_verdict_unfinished_minigame_refuses() -> void:
 	var state := _create_state()
 	WorkstationRules.start_activity_check(state, PLAYER_ID, WORKSTATION_ID, POST_ID, [])

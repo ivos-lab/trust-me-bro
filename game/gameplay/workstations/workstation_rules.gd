@@ -261,7 +261,12 @@ static func validate_verdict(state: WorkstationState, player_id: StringName) -> 
 	if state.get_verdict_state().is_post_closed(player_id, investigation.post.id):
 		return VerdictRefusal.new(VerdictRefusal.Reason.POST_CLOSED)
 
-	if is_unpowered(state, state.get_workstation_by_shared_id(investigation.workstation_id)):
+	# A record from a workstation that isn't in this match doesn't count.
+	var workstation := state.get_workstation_by_shared_id(investigation.workstation_id)
+	if workstation == null:
+		return VerdictRefusal.new(VerdictRefusal.Reason.NO_RECORD)
+
+	if is_unpowered(state, workstation):
 		return VerdictRefusal.new(VerdictRefusal.Reason.WORKSTATION_UNPOWERED)
 
 	return null
