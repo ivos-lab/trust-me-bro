@@ -222,13 +222,14 @@ func test_start_activity_check_nothing_starts_over_only_once_record_is_restored(
 	assert_int(_get_phase(state)).is_equal(WorkstationInvestigation.Phase.MINIGAME)
 
 
-func test_can_restore_power_active_citizen_returns_true() -> void:
+func test_can_restore_power_active_player_returns_true() -> void:
 	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.CITIZEN, false)).is_true()
+	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.PEDDLER, false)).is_true()
 
 
 func test_can_restore_power_anyone_else_returns_false() -> void:
 	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.CITIZEN, true)).is_false()
-	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.PEDDLER, false)).is_false()
+	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.PEDDLER, true)).is_false()
 	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.NONE, false)).is_false()
 
 

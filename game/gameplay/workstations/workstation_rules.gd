@@ -156,7 +156,7 @@ static func can_resume(
 
 
 static func can_restore_power(role: RoleRules.Role, is_voted_out: bool) -> bool:
-	return role == RoleRules.Role.CITIZEN and not is_voted_out
+	return RoleRules.is_valid_assigned_role(role) and not is_voted_out
 
 
 static func can_start_brownout(role: RoleRules.Role, is_voted_out: bool) -> bool:

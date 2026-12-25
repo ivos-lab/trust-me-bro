@@ -327,15 +327,21 @@ func test_request_brownout_unknown_box_is_ignored() -> void:
 	assert_bool(_state.get_brownout_state().is_active()).is_false()
 
 
-func test_request_restore_power_only_works_for_citizens() -> void:
+func test_request_restore_power_as_citizen_restores_power() -> void:
+	_state.get_brownout_state().start(BOX_A)
+
+	_sync.request_restore_power.rpc_id(1, BOX_A)
+
+	assert_bool(_state.get_brownout_state().is_active()).is_false()
+
+
+func test_request_restore_power_as_peddler_restores_power() -> void:
 	_role = RoleRules.Role.PEDDLER
 	_sync.request_brownout.rpc_id(1, BOX_A)
-
-	_sync.request_restore_power.rpc_id(1, BOX_A)
 	assert_bool(_sync.is_power_out).is_true()
 
-	_role = RoleRules.Role.CITIZEN
 	_sync.request_restore_power.rpc_id(1, BOX_A)
+
 	assert_bool(_sync.is_power_out).is_false()
 
 
