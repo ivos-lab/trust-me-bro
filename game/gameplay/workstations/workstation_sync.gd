@@ -271,7 +271,10 @@ func request_tear(physical_id: StringName) -> void:
 		reject_tear.rpc_id(sender, physical_id, refusal.reason)
 		return
 
+	accept_tear.rpc_id(sender, investigation.to_public_dict())
 	for viewer_id: StringName in viewer_ids:
+		if viewer_id == player_id:
+			continue
 		var viewed := _state.get_investigation(viewer_id)
 		var peer_id := _get_peer_id(viewer_id)
 		if viewed.current_phase == WorkstationInvestigation.Phase.RECORD_TORN and peer_id != 0:
@@ -347,15 +350,23 @@ func show_investigation(physical_id: StringName, investigation_dict: Dictionary)
 
 ## Another player's action changed the check on this phone's screen, such as a tear.
 ## A closed workstation stays closed; the player sees the change when they open it again.
+## This answers no request, so a phone waiting for a reply keeps waiting.
 @rpc("authority", "call_local", "reliable")
 func update_investigation(investigation_dict: Dictionary) -> void:
-	_is_waiting_for_reply = false
 	if _open_workstation != null:
 		_open_workstation.show_investigation(investigation_dict)
 
 
+## The host tore the record this player asked to tear.
+@rpc("authority", "call_local", "reliable")
+func accept_tear(investigation_dict: Dictionary) -> void:
+	_is_waiting_for_reply = false
+	update_investigation(investigation_dict)
+
+
 ## The host saved the verdict. Only this player learns whether it was correct. Never send
 ## is_counted here, because the Peddler's screen must look the same as a Citizen's.
+## A workstation the player closed in the meantime stays closed, but the post still leaves the list.
 @rpc("authority", "call_local", "reliable")
 func accept_verdict(
 	physical_id: StringName,
@@ -366,7 +377,7 @@ func accept_verdict(
 ) -> void:
 	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
-	if workstation != null:
+	if workstation != null and workstation == _open_workstation:
 		workstation.show_verdict_result(verdict, is_correct, is_voted_out)
 	post_closed.emit(post_id)
 

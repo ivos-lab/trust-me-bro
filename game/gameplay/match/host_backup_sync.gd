@@ -39,12 +39,19 @@ func start_sending(create_backup: Callable, find_next_host_peer: Callable) -> vo
 	_find_next_host_peer = find_next_host_peer
 
 
+## Host only. Sends the latest changes without waiting for the next turn. Call before a handover.
+func flush_now() -> void:
+	if _create_backup.is_valid():
+		_send_if_changed()
+
+
 ## Any phone. Forgets everything: this phone rejoined, so another phone runs the match.
 func stop() -> void:
 	_create_backup = Callable()
 	_find_next_host_peer = Callable()
 	_holder_peer_id = 0
 	_sent_backup = {}
+	_seconds_until_send = 0.0
 	_backup = {}
 
 
@@ -76,7 +83,7 @@ func _send_if_changed() -> void:
 		_discard_old_copy()
 		_holder_peer_id = next_peer_id
 		_sent_backup = {}
-	if _holder_peer_id == 0:
+	if not _can_reach_holder():
 		return
 
 	var backup: Dictionary = _create_backup.call()
@@ -87,7 +94,15 @@ func _send_if_changed() -> void:
 
 
 func _discard_old_copy() -> void:
-	if _holder_peer_id == 0 or not multiplayer.has_multiplayer_peer():
-		return
-	if _holder_peer_id in multiplayer.get_peers():
+	if _can_reach_holder():
 		notify_backup_discarded.rpc_id(_holder_peer_id)
+
+
+## Returns false while there is no next host, and once this phone stopped hosting or lost it.
+func _can_reach_holder() -> bool:
+	return (
+		_holder_peer_id != 0
+		and multiplayer.has_multiplayer_peer()
+		and multiplayer.is_server()
+		and _holder_peer_id in multiplayer.get_peers()
+	)

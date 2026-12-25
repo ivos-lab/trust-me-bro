@@ -42,6 +42,20 @@ func test_nothing_result_is_kept() -> void:
 	assert_int(investigation.current_phase).is_equal(WorkstationInvestigation.Phase.NOTHING)
 
 
+func test_result_without_a_record_looks_none_up() -> void:
+	_finish_check(CITIZEN_ID, null)
+	var looked_up_ids: Array[StringName] = []
+
+	_create_state(_posts).restore_backup(
+		_state.to_backup(),
+		func(record_id: StringName) -> WorkstationRecordResource:
+			looked_up_ids.append(record_id)
+			return null
+	)
+
+	assert_array(looked_up_ids).is_empty()
+
+
 func test_unfinished_minigame_is_dropped() -> void:
 	_state.start_investigation(CITIZEN_ID, PISONET, _posts[0])
 
@@ -151,7 +165,7 @@ func _find_record(record_id: StringName) -> WorkstationRecordResource:
 
 
 func _create_state(posts: Array[PostResource]) -> WorkstationState:
-	var state := WorkstationState.new([], posts)
+	var state := WorkstationState.new(posts)
 	var pisonet := WorkstationResource.new()
 	pisonet.workstation_id = PISONET
 	state.register_workstation(&"pisonet_east", pisonet)

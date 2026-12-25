@@ -50,6 +50,7 @@ func _ready() -> void:
 	_add_debug_level()
 	NetworkManager.became_host.connect(_on_became_host)
 	NetworkManager.lobby_joined.connect(_on_lobby_joined)
+	NetworkManager.handover_starting.connect(_host_backup.flush_now)
 	_feed.set_posts(_feed_sync.get_posts_newest_first())
 	_refresh_debug_roster()
 	_spawn_match_players()
@@ -71,6 +72,8 @@ func _exit_tree() -> void:
 		NetworkManager.became_host.disconnect(_on_became_host)
 	if NetworkManager.lobby_joined.is_connected(_on_lobby_joined):
 		NetworkManager.lobby_joined.disconnect(_on_lobby_joined)
+	if NetworkManager.handover_starting.is_connected(_host_backup.flush_now):
+		NetworkManager.handover_starting.disconnect(_host_backup.flush_now)
 
 
 func setup(state: MatchState) -> void:
@@ -161,7 +164,9 @@ func _start_host_if_needed() -> void:
 		return
 	_is_host_started = true
 	# Workstations go first, so they are ready for the posts that land right away.
-	_workstations.start_host(situation.posts, _get_records(situation))
+	_workstations.start_host(
+		situation.posts, _get_genuine_records(situation), _get_fake_records(situation)
+	)
 	_feed_sync.setup_host(situation.posts)
 	_feed_sync.start_feed()
 	_start_host_backup()
@@ -181,7 +186,11 @@ func _on_became_host() -> void:
 	_is_match_paused = paused
 	var backup := _host_backup.take_backup()
 	_workstations.take_over_host(
-		situation.posts, _get_records(situation), paused, backup.get(BACKUP_WORKSTATIONS, {})
+		situation.posts,
+		_get_genuine_records(situation),
+		_get_fake_records(situation),
+		paused,
+		backup.get(BACKUP_WORKSTATIONS, {})
 	)
 	_feed_sync.take_over_host(situation.posts, elapsed_sec, paused)
 	_start_host_backup()
@@ -192,7 +201,7 @@ func _on_lobby_joined(lobby: LobbyState) -> void:
 	if lobby.status != LobbyState.Status.IN_MATCH or NetworkManager.is_host():
 		return
 	_host_backup.stop()
-	_workstations.rejoin_host()
+	_workstations.rejoin_as_client()
 
 
 func _start_host_backup() -> void:
@@ -215,10 +224,15 @@ func _add_debug_level() -> void:
 
 
 # TEMP: only mock records exist; return the situation's own records once IV-198 merges.
-func _get_records(situation: SituationResource) -> Array[WorkstationRecordResource]:
+func _get_genuine_records(situation: SituationResource) -> Array[WorkstationRecordResource]:
 	if _debug_level == null:
 		return []
 	return _debug_level.call(&"create_mock_records", situation.posts)
+
+
+# TEMP: no fake records exist; return the situation's own fake records once IV-198 merges.
+func _get_fake_records(_situation: SituationResource) -> Array[WorkstationRecordResource]:
+	return []
 
 
 # Privacy invariant: never render match_state.local_role in this HUD.
