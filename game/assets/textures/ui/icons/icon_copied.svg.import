@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf781p6n1mghl"
-path="res://.godot/imported/phone.png-68365452f104a3ebbacec9634ece51a3.ctex"
+uid="uid://dsdyw57743g6w"
+path="res://.godot/imported/icon_copied.svg-0070917b3ce72d3df64341c2dae6460b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/ui/phone.png"
-dest_files=["res://.godot/imported/phone.png-68365452f104a3ebbacec9634ece51a3.ctex"]
+source_file="res://assets/textures/ui/icons/icon_copied.svg"
+dest_files=["res://.godot/imported/icon_copied.svg-0070917b3ce72d3df64341c2dae6460b.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

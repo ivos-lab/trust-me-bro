@@ -1,32 +1,37 @@
 [gd_scene format=3 uid="uid://ss8m2a4s3qaa"]
 
 [ext_resource type="Script" uid="uid://d1mifledtk7gv" path="res://ui/widgets/color_swatch_button.gd" id="1_ul6n8"]
+[ext_resource type="Texture2D" uid="uid://cwneoup5cl0cy" path="res://assets/textures/ui/theme/swatch_edge.svg" id="2_edge"]
+[ext_resource type="Texture2D" uid="uid://cfo4exfww67bd" path="res://assets/textures/ui/theme/swatch_taken.svg" id="3_taken"]
+[ext_resource type="Texture2D" uid="uid://crlvy0wn6qv5r" path="res://assets/textures/ui/theme/swatch_chosen.svg" id="4_chosen"]
+[ext_resource type="Texture2D" uid="uid://b7iyelet7caag" path="res://assets/textures/ui/theme/swatch_shadow.svg" id="5_shadow"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ul6n8"]
-draw_center = false
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.2, 0.15, 0.26, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_shadow"]
+texture = ExtResource("5_shadow")
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 10.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_chosen"]
+texture = ExtResource("4_chosen")
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 10.0
+expand_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flat"]
 
 [node name="ColorSwatchButton" type="Button" unique_id=2119869008]
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(80, 80)
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_styles/normal = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/normal = SubResource("StyleBoxTexture_shadow")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_flat")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/hover = SubResource("StyleBoxTexture_shadow")
 theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_flat")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_flat")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_flat")
-flat = true
 script = ExtResource("1_ul6n8")
 
 [node name="SwatchPadding" type="MarginContainer" parent="." unique_id=983210108]
@@ -34,15 +39,34 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
+theme_override_constants/margin_left = 13
+theme_override_constants/margin_top = 13
+theme_override_constants/margin_right = 11
+theme_override_constants/margin_bottom = 11
 
 [node name="Swatch" type="ColorRect" parent="SwatchPadding" unique_id=953305948]
 layout_mode = 2
 mouse_filter = 2
 color = Color(0.86, 0.24, 0.24, 1)
+
+[node name="Edge" type="TextureRect" parent="." unique_id=1119463143]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 90.0
+offset_bottom = 92.0
+mouse_filter = 2
+texture = ExtResource("2_edge")
+
+[node name="TakenMark" type="TextureRect" parent="." unique_id=2088074270]
+visible = false
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 90.0
+offset_bottom = 92.0
+mouse_filter = 2
+texture = ExtResource("3_taken")
 
 [node name="SelectionRing" type="Panel" parent="." unique_id=1060794613]
 visible = false
@@ -50,4 +74,4 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ul6n8")
+theme_override_styles/panel = SubResource("StyleBoxTexture_chosen")
