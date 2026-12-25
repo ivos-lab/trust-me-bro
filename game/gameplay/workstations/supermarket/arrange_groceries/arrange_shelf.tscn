@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dwnmkfnmb2q10"]
+
+[ext_resource type="Script" path="res://gameplay/workstations/supermarket/arrange_groceries/arrange_section.gd" id="1"]
+[ext_resource type="Script" path="res://gameplay/workstations/supermarket/grocery_item.gd" id="2"]
+[ext_resource type="PackedScene" path="res://gameplay/workstations/supermarket/arrange_groceries/grocery_slot.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/supermarket/shelf_bread_crackers.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/supermarket/shelf_ham_soap.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/item_bread.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/item_crackers.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/item_soap.svg" id="8"]
+
+[node name="ArrangeShelf" type="Control" unique_id=378262281]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+script = ExtResource("1")
+section_name = "shelf"
+
+[node name="BreadCrackersShelf" type="TextureRect" parent="." unique_id=91844575]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 124.0
+offset_right = 620.0
+offset_bottom = 444.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="HamSoapShelf" type="TextureRect" parent="." unique_id=487884124]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 124.0
+offset_right = 980.0
+offset_bottom = 444.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+
+[node name="Slots" type="Control" parent="." unique_id=236066864]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="BreadSlot" parent="Slots" unique_id=1999620793 node_paths=PackedStringArray("expected_item") instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 124.0
+offset_right = 450.0
+offset_bottom = 444.0
+expected_item = NodePath("../../Items/Bread")
+
+[node name="CrackersSlot" parent="Slots" unique_id=2015244734 node_paths=PackedStringArray("expected_item") instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 124.0
+offset_right = 620.0
+offset_bottom = 444.0
+expected_item = NodePath("../../Items/Crackers")
+
+[node name="SoapSlot" parent="Slots" unique_id=2106440574 node_paths=PackedStringArray("expected_item") instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 124.0
+offset_right = 980.0
+offset_bottom = 444.0
+expected_item = NodePath("../../Items/Soap")
+
+[node name="Items" type="Control" parent="." unique_id=1751915000]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Bread" type="TextureRect" parent="Items" unique_id=896378213]
+layout_mode = 0
+offset_left = 265.0
+offset_top = 486.0
+offset_right = 415.0
+offset_bottom = 676.0
+texture = ExtResource("6")
+expand_mode = 1
+script = ExtResource("2")
+
+[node name="Crackers" type="TextureRect" parent="Items" unique_id=1979334676]
+layout_mode = 0
+offset_left = 565.0
+offset_top = 486.0
+offset_right = 715.0
+offset_bottom = 676.0
+texture = ExtResource("7")
+expand_mode = 1
+script = ExtResource("2")
+
+[node name="Soap" type="TextureRect" parent="Items" unique_id=144572887]
+layout_mode = 0
+offset_left = 865.0
+offset_top = 486.0
+offset_right = 1015.0
+offset_bottom = 676.0
+texture = ExtResource("8")
+expand_mode = 1
+script = ExtResource("2")

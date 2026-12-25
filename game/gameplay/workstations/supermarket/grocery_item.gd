@@ -3,20 +3,25 @@ extends TextureRect
 
 ## One grocery the player drags with a finger.
 ##
-## It only knows how to follow the finger, slide home and go into the bag. The minigame decides
-## when.
+## It only knows how to follow the finger, slide home, go into the bag and settle in a slot. The
+## minigame decides when.
 
 signal drag_started(item: GroceryItem)
 signal dragged(item: GroceryItem)
 signal dropped(item: GroceryItem)
 signal packed(item: GroceryItem)
+signal placed(item: GroceryItem)
 
 const RETURN_SEC := 0.3
 const PACK_SEC := 0.35
 const PACKED_SCALE := 0.4
+const PLACE_SEC := 0.25
+# Small enough to sit on a shelf. GrocerySlot draws its outline at the same scale.
+const PLACED_SCALE := 0.6
 
 var _is_dragging := false
 var _is_packed := false
+var _is_placed := false
 # Where on the item the finger landed, so the item does not jump to the finger.
 var _grab_point: Vector2
 var _home_position: Vector2
@@ -33,6 +38,7 @@ func _ready() -> void:
 func reset() -> void:
 	stop()
 	_is_packed = false
+	_is_placed = false
 	position = _home_position
 	scale = Vector2.ONE
 	modulate.a = 1.0
@@ -64,6 +70,22 @@ func pack(bag_center: Vector2) -> void:
 	_tween.tween_callback(packed.emit.bind(self))
 
 
+## Takes the item out of the player's hand and settles it in a slot, where it stays.
+func place(slot_center: Vector2) -> void:
+	stop()
+	_is_placed = true
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var target := position + slot_center - get_center()
+	_tween = create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(self, ^"position", target, PLACE_SEC)
+	_tween.parallel().tween_property(self, ^"scale", Vector2.ONE * PLACED_SCALE, PLACE_SEC)
+	_tween.tween_callback(placed.emit.bind(self))
+
+
+func is_placed() -> bool:
+	return _is_placed
+
+
 func is_packed() -> bool:
 	return _is_packed
 
@@ -72,13 +94,18 @@ func get_home_position() -> Vector2:
 	return _home_position
 
 
+## Changes where the item starts and returns to. Call reset() afterwards to move it there.
+func set_home_position(new_home: Vector2) -> void:
+	_home_position = new_home
+
+
 func get_center() -> Vector2:
 	return get_global_rect().get_center()
 
 
 # Touches arrive here as mouse events, because Godot emulates the mouse from touch.
 func _on_gui_input(event: InputEvent) -> void:
-	if _is_packed:
+	if _is_packed or _is_placed:
 		return
 
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
