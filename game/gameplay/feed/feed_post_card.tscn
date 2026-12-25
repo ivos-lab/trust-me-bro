@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://b3tq51bxdkw0x"]
+
+[ext_resource type="Script" uid="uid://cw850f2e72tj0" path="res://gameplay/feed/feed_post_card.gd" id="1_feed_post_card"]
+[ext_resource type="PackedScene" uid="uid://w2clla06c7ue" path="res://gameplay/feed/feed_comment_item.tscn" id="2_7m75a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_imsi4"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8627451, 0.8862745, 0.9254902, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.06, 0.1, 0.18, 0.08)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejihy"]
+bg_color = Color(0.14509805, 0.3882353, 0.92156863, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fgdu"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.85882354, 0.91764706, 0.99607843, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5764706, 0.77254903, 0.99215686, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_7a78h"]
+color = Color(0.8980392, 0.9137255, 0.9411765, 1)
+
+[sub_resource type="Animation" id="Animation_wm0wg"]
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.84, 0.93, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Padding/ContentBox/HeaderRow/NewPill:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Padding/ContentBox/HeaderRow/NewPill:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r72mc"]
+_data = {
+&"landed": SubResource("Animation_wm0wg")
+}
+
+[node name="FeedPostCard" type="PanelContainer" unique_id=308142568]
+offset_right = 456.0
+offset_bottom = 240.0
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_imsi4")
+script = ExtResource("1_feed_post_card")
+
+[node name="Padding" type="MarginContainer" parent="." unique_id=2025447983]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="ContentBox" type="VBoxContainer" parent="Padding" unique_id=1405383998]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="Padding/ContentBox" unique_id=299231929]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="AvatarBadge" type="PanelContainer" parent="Padding/ContentBox/HeaderRow" unique_id=1462780643]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ejihy")
+
+[node name="AvatarLabel" type="Label" parent="Padding/ContentBox/HeaderRow/AvatarBadge" unique_id=1372049062]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "M"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MetaBox" type="VBoxContainer" parent="Padding/ContentBox/HeaderRow" unique_id=782345134]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="SourceLabel" type="Label" parent="Padding/ContentBox/HeaderRow/MetaBox" unique_id=1709729006]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+theme_override_font_sizes/font_size = 16
+text = "Mirasol News"
+autowrap_mode = 3
+
+[node name="PostedAtLabel" type="Label" parent="Padding/ContentBox/HeaderRow/MetaBox" unique_id=585949358]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+theme_override_font_sizes/font_size = 13
+text = "3 hours ago"
+
+[node name="NewPill" type="PanelContainer" parent="Padding/ContentBox/HeaderRow" unique_id=1387075937]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8fgdu")
+
+[node name="NewPillLabel" type="Label" parent="Padding/ContentBox/HeaderRow/NewPill" unique_id=1367608865]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
+theme_override_font_sizes/font_size = 11
+text = "NEW"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BodyLabel" type="Label" parent="Padding/ContentBox" unique_id=1018111355]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.12156863, 0.16078432, 0.21568628, 1)
+theme_override_font_sizes/font_size = 16
+text = "Clinic cases doubled this week. Check the official bulletin before sharing."
+autowrap_mode = 3
+
+[node name="FooterDivider" type="HSeparator" parent="Padding/ContentBox" unique_id=582375570]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_7a78h")
+
+[node name="FooterRow" type="HBoxContainer" parent="Padding/ContentBox" unique_id=452768533]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="LikesLabel" type="Label" parent="Padding/ContentBox/FooterRow" unique_id=269608037]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2784314, 0.33333334, 0.4117647, 1)
+theme_override_font_sizes/font_size = 13
+text = "1,309 likes"
+
+[node name="DotSeparator" type="Label" parent="Padding/ContentBox/FooterRow" unique_id=1044333687]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_font_sizes/font_size = 13
+text = "·"
+
+[node name="SharesLabel" type="Label" parent="Padding/ContentBox/FooterRow" unique_id=1125042891]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.2784314, 0.33333334, 0.4117647, 1)
+theme_override_font_sizes/font_size = 13
+text = "274 shares"
+
+[node name="CommentsToggleButton" type="Button" parent="Padding/ContentBox/FooterRow" unique_id=468587574]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.14509805, 0.3882353, 0.92156863, 1)
+theme_override_colors/font_pressed_color = Color(0.11764706, 0.2509804, 0.6862745, 1)
+theme_override_colors/font_hover_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
+theme_override_font_sizes/font_size = 13
+text = "Comments (2)"
+flat = true
+
+[node name="ActionRow" type="HBoxContainer" parent="Padding/ContentBox/FooterRow" unique_id=2002327101]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="CommentsSection" type="VBoxContainer" parent="Padding/ContentBox" unique_id=1079030223]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="PreviewComment1" parent="Padding/ContentBox/CommentsSection" unique_id=1266093910 instance=ExtResource("2_7m75a")]
+layout_mode = 2
+
+[node name="PreviewComment2" parent="Padding/ContentBox/CommentsSection" unique_id=12789704 instance=ExtResource("2_7m75a")]
+layout_mode = 2
+
+[node name="CardAnim" type="AnimationPlayer" parent="." unique_id=1924773396]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_r72mc")

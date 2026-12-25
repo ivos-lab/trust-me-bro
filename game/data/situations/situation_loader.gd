@@ -44,6 +44,14 @@ static func load_situation(topic_id: StringName) -> SituationResource:
 	var situation_id: StringName = pick_situation_id(topic_id)
 	if situation_id.is_empty():
 		return null
+	return load_situation_by_id(topic_id, situation_id)
+
+
+static func load_situation_by_id(
+	topic_id: StringName, situation_id: StringName
+) -> SituationResource:
+	if topic_id.is_empty() or situation_id.is_empty():
+		return null
 
 	return load_situation_file(RESOURCE_DIR + topic_id + "/" + situation_id + ".tres")
 
@@ -137,6 +145,7 @@ static func to_safe_post(post: PostResource) -> Dictionary:
 		)
 
 	return {
+		"id": String(post.id),
 		"source": post.source,
 		"posted_at": post.posted_at,
 		"segment": post.segment,
