@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ddmixs1fpfuhx"]
 
 [ext_resource type="Script" uid="uid://dgbd7cptgg0lo" path="res://ui/menus/main_menu.gd" id="1_5oih7"]
-[ext_resource type="Texture2D" uid="uid://8vj7sgr8w6p0" path="res://assets/textures/ui/icon_edit.svg" id="2_edit"]
-[ext_resource type="Texture2D" uid="uid://cxbw3jc38lyql" path="res://assets/textures/ui/icon_check.svg" id="3_check"]
+[ext_resource type="Texture2D" uid="uid://8vj7sgr8w6p0" path="res://assets/textures/ui/icons/icon_edit.svg" id="2_edit"]
+[ext_resource type="Texture2D" uid="uid://cxbw3jc38lyql" path="res://assets/textures/ui/icons/icon_check.svg" id="3_check"]
 
 [node name="MainMenu" type="Control" unique_id=1554015020]
 layout_mode = 3
