@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://d2i1j1rcb0ygv" path="res://assets/textures/ui/loading_screen/ripples.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://be3pby6hhrguu" path="res://assets/textures/ui/loading_screen/ripple_guide.png" id="9"]
 [ext_resource type="Script" uid="uid://cvmcom2bu3hmw" path="res://ui/menus/loading_screen/loading_tips.gd" id="10"]
+[ext_resource type="Texture2D" uid="uid://f185likj4qyv" path="res://assets/textures/ui/loading_screen/placeholder_logo.png" id="11"]
+[ext_resource type="FontFile" uid="uid://3l5qu776ns3y" path="res://assets/fonts/lilita_one_regular.ttf" id="12"]
 
 [sub_resource type="ShaderMaterial" id="water"]
 shader = ExtResource("2")
@@ -19,7 +21,7 @@ shader_parameter/heading = 1.0
 shader_parameter/ribbon_color = Color(0.49, 0.769, 0.878, 1)
 shader_parameter/sway = 1.0
 shader_parameter/breathe = 1.0
-shader_parameter/lizard = Vector2(1540, 660)
+shader_parameter/lizard = Vector2(1610, 750)
 
 [sub_resource type="ShaderMaterial" id="shadow"]
 shader = ExtResource("3")
@@ -64,7 +66,7 @@ centered = false
 [node name="Shadow" type="Sprite2D" parent="Art" unique_id=433749774]
 unique_name_in_owner = true
 material = SubResource("shadow")
-position = Vector2(1103, 405)
+position = Vector2(1173, 495)
 scale = Vector2(5, 4.984)
 texture = ExtResource("9")
 centered = false
@@ -72,37 +74,79 @@ centered = false
 [node name="Ripples" type="Sprite2D" parent="Art" unique_id=1788960920]
 unique_name_in_owner = true
 material = SubResource("ripples")
-position = Vector2(1061, 211)
+position = Vector2(1131, 301)
 scale = Vector2(5, 4.984)
 texture = ExtResource("9")
 centered = false
 
 [node name="Lizard" type="Sprite2D" parent="Art" unique_id=1483167543]
 unique_name_in_owner = true
-position = Vector2(1275, 515)
+position = Vector2(1345, 605)
 texture = ExtResource("7")
 centered = false
 hframes = 8
 vframes = 8
 
-[node name="TipLabel" type="Label" parent="." unique_id=1390274615]
+[node name="Logo" type="TextureRect" parent="." unique_id=1589542462]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -186.0
+offset_top = 36.0
+offset_right = -64.0
+offset_bottom = 105.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("11")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Control" parent="." unique_id=896664636]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = -110.0
-offset_right = -40.0
-offset_bottom = -30.0
 grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LoadingLabel" type="RichTextLabel" parent="Words" unique_id=819471471]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -123.0
+offset_right = 364.0
+offset_bottom = -83.0
 grow_vertical = 0
-theme_override_colors/font_outline_color = Color(0, 0.2, 0.27, 1)
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 34
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("12")
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "[wave amp=25 freq=4]Loading...[/wave]"
+scroll_active = false
+
+[node name="TipLabel" type="Label" parent="Words" unique_id=1390274615]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -77.0
+offset_right = 864.0
+offset_bottom = -49.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
 text = "Check a post before you give a verdict. A guess proves nothing."
-horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 script = ExtResource("10")

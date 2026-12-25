@@ -12,9 +12,10 @@ enum Moves { WATER_FLOWS_NORTHEAST, LIZARD_GOES_NORTHEAST }
 const LOOP_SEC := 15.0
 const TAIL_FRAMES := 64
 const ART := Vector2(3120, 1440)
-const RIPPLES := Vector2(1061, 211)  # top-left corner of the ripples in the art
-const BODY := Vector2(1275, 515)  # top-left corner of the lizard frame in the art
+const RIPPLES := Vector2(1131, 301)  # top-left corner of the ripples in the art
+const BODY := Vector2(1345, 605)  # top-left corner of the lizard frame in the art
 const SHADOW := Vector2(42, 194)  # shadow position compared with the lizard
+const WORDS_DRIFT := 0.6  # how much of the lizard's ride the words follow
 
 ## Scene to load. Leave empty to only play the animation.
 @export_file("*.tscn") var next_scene := ""
@@ -34,6 +35,7 @@ var _done := false
 @onready var ripples: Sprite2D = %Ripples
 @onready var shadow: Sprite2D = %Shadow
 @onready var water: Sprite2D = %Water
+@onready var words: Control = %Words
 
 
 func _ready() -> void:
@@ -67,6 +69,7 @@ func _process(delta: float) -> void:
 	lizard.position = BODY + ride
 	ripples.position = RIPPLES + ride
 	shadow.position = RIPPLES + SHADOW + Vector2(side * 1.3, lift * 0.6)  # rises away from its shadow
+	words.position = ride * WORDS_DRIFT
 	if next_scene != "" and not _done:
 		_check_loading()
 

@@ -5,17 +5,17 @@ extends Label
 ##
 ## Players see these before their role, so every tip must be fine for a Citizen and the Peddler.
 
-const TIP_SEC := 2.5
+const TIP_SEC := 3.0
 const FADE_SEC := 0.2
 const TIPS: Array[String] = [
 	"Check a post before you give a verdict. A guess proves nothing.",
 	"Who is behind the post? Check its source.",
 	"What is the evidence? Look for it at a workstation.",
-	"What do other sources say? Don't stop at one post.",
+	"Surface features don't prove a post is true.",
 	"Not enough evidence? Undecided is a real answer.",
 	"A shocking post can still be true. Check it first.",
-	"You can save up to 3 posts to carry to workstations.",
 	"Meetings pause the match timer. Show your evidence cards!",
+	"Brownouts can cause some workstations to close.",
 	"If a vote ends in a tie, no one is removed.",
 	"Fakes are uploaded at a pisonet. Notice who goes there.",
 ]

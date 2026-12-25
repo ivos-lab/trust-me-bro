@@ -5,7 +5,7 @@ extends GdUnitTestSuite
 const SCENE := "res://ui/menus/loading_screen/loading_screen.tscn"
 const TIP_COUNT := 10
 # A little longer than one tip stays on screen.
-const NEXT_TIP_WAIT_MSEC := 2800
+const NEXT_TIP_WAIT_MSEC := 3300
 
 var _tips: LoadingTips
 
@@ -16,7 +16,7 @@ func before_test() -> void:
 	_tips = screen.get_node("%TipLabel")
 
 
-func test_there_are_ten_different_tips() -> void:
+func test_every_tip_is_different() -> void:
 	var unique_tips: Dictionary[String, bool] = {}
 	for tip: String in LoadingTips.TIPS:
 		unique_tips[tip] = true
