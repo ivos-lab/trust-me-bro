@@ -171,10 +171,10 @@ script = ExtResource("1_wvk08")
 
 [node name="NameLabel" type="Label" parent="." unique_id=1405166749]
 custom_minimum_size = Vector2(140, 0)
-offset_left = -70.0
-offset_top = -191.0
-offset_right = 70.0
-offset_bottom = -142.0
+offset_left = -87.0
+offset_top = -266.0
+offset_right = 88.0
+offset_bottom = -178.0
 text = "Name Test"
 horizontal_alignment = 1
 vertical_alignment = 2
@@ -187,7 +187,7 @@ position = Vector2(0, -90)
 texture_filter = 4
 position = Vector2(-18, -80)
 sprite_frames = SubResource("SpriteFrames_78vjv")
-animation = &"idle"
+animation = &"walk"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1038395215]
