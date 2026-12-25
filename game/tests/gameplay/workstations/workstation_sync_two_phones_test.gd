@@ -106,6 +106,23 @@ func test_close_works_while_waiting_for_a_reply() -> void:
 	assert_int(_guest.at(PISONET_EAST).closed_count).is_equal(1)
 
 
+func test_verdict_sent_after_close_counts_but_does_not_reopen_the_workstation() -> void:
+	await _reveal_record(_guest, PISONET_EAST)
+	var closed_post_ids: Array[StringName] = []
+	_guest.sync.post_closed.connect(
+		func(post_id: StringName) -> void: closed_post_ids.append(post_id)
+	)
+
+	_guest.at(PISONET_EAST).cancel_check()
+	_guest.at(PISONET_EAST).give_verdict(VerdictState.Verdict.REPORT)
+	await _wait_until(func() -> bool: return not closed_post_ids.is_empty())
+
+	assert_array(closed_post_ids).contains_exactly([POST_ID])
+	assert_int(_guest.at(PISONET_EAST).closed_count).is_equal(1)
+	assert_array(_guest.at(PISONET_EAST).saved_verdicts).is_empty()
+	assert_bool(_state.get_verdict_state().is_post_closed(GUEST_PLAYER, POST_ID)).is_true()
+
+
 func test_verdict_sent_as_a_meeting_starts_does_not_block_the_next_check() -> void:
 	await _reveal_record(_guest, PISONET_EAST)
 	_host.sync.set_meeting_active(true)
@@ -139,6 +156,21 @@ func test_request_tear_updates_every_phone_viewing_that_record() -> void:
 
 	assert_int(_guest.get_phase(PISONET_WEST)).is_equal(torn)
 	assert_int(_host.get_phase(PISONET_EAST)).is_equal(torn)
+
+
+func test_tear_by_another_player_does_not_end_the_wait_for_a_reply() -> void:
+	_plant_fake(&"pisonet")
+	await _reveal_record(_host, PISONET_EAST, false)
+	await _reveal_record(_guest, PISONET_WEST, false)
+	_guest.sync._is_waiting_for_reply = true
+
+	_host.at(PISONET_EAST).request_tear()
+	var torn := WorkstationInvestigation.Phase.RECORD_TORN
+	await _wait_until(func() -> bool: return _guest.get_phase(PISONET_WEST) == torn)
+
+	assert_int(_guest.get_phase(PISONET_WEST)).is_equal(torn)
+	assert_bool(_guest.sync._is_waiting_for_reply).is_true()
+	assert_bool(_host.sync._is_waiting_for_reply).is_false()
 
 
 func test_request_tear_does_not_reopen_a_closed_workstation() -> void:
