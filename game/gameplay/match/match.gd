@@ -9,15 +9,20 @@ signal character_position_changed(position: Vector2)
 # TEMP: debug meeting toggle; replace with the call-a-meeting flow.
 signal debug_meeting_requested
 
+# TEMP: gives debug builds a workstation and mock records; replace with the level's workstations
+# and the situation's records once they exist. Loaded by path so exports can leave out game/debug/.
+const DEBUG_LEVEL_PATH := "res://debug/test_scenes/lost_and_found/lost_and_found_match.tscn"
 const CHARACTER_SCENE := preload("res://gameplay/player/character.tscn")
 # Spreads characters in a row so they don't all spawn on the same spot.
 const CHARACTER_SPACING_PX := 150.0
+const BACKUP_WORKSTATIONS := "workstations"
 
 var match_state: MatchState = null
 var _should_show_role_reveal := false
-var _host_feed_started := false
+var _is_host_started := false
 var _is_match_paused := false
 var _local_character: Character = null
+var _debug_level: Node = null
 
 # TEMP: temporary debug match roster HUD; replace with gameplay HUD and loaded situation level.
 @onready var _lobby_code_label: Label = $HUD/Root/Margin/RootBox/MatchLobbyCodeLabel
@@ -28,6 +33,8 @@ var _local_character: Character = null
 @onready var _role_reveal: RoleReveal = %RoleReveal
 @onready var _feed_sync: FeedSync = %FeedSync
 @onready var _feed: Feed = %Feed
+@onready var _workstations: MatchWorkstations = %Workstations
+@onready var _host_backup: HostBackupSync = %HostBackupSync
 @onready var _players: Node2D = $Players
 @onready var _touch_control: CanvasLayer = $TouchControl
 
@@ -39,7 +46,11 @@ func _ready() -> void:
 	_role_reveal.continue_requested.connect(_on_role_reveal_continue)
 	_feed_sync.post_landed.connect(_feed.add_post)
 	_feed_sync.feed_reset.connect(_on_feed_reset)
+	_workstations.setup(_feed_sync)
+	_add_debug_level()
 	NetworkManager.became_host.connect(_on_became_host)
+	NetworkManager.lobby_joined.connect(_on_lobby_joined)
+	NetworkManager.handover_starting.connect(_host_backup.flush_now)
 	_feed.set_posts(_feed_sync.get_posts_newest_first())
 	_refresh_debug_roster()
 	_spawn_match_players()
@@ -47,7 +58,7 @@ func _ready() -> void:
 		_show_role_reveal()
 	else:
 		_sync_local_controls()
-	_start_host_feed_if_needed()
+	_start_host_if_needed()
 
 
 func _physics_process(_delta: float) -> void:
@@ -59,6 +70,10 @@ func _physics_process(_delta: float) -> void:
 func _exit_tree() -> void:
 	if NetworkManager.became_host.is_connected(_on_became_host):
 		NetworkManager.became_host.disconnect(_on_became_host)
+	if NetworkManager.lobby_joined.is_connected(_on_lobby_joined):
+		NetworkManager.lobby_joined.disconnect(_on_lobby_joined)
+	if NetworkManager.handover_starting.is_connected(_host_backup.flush_now):
+		NetworkManager.handover_starting.disconnect(_host_backup.flush_now)
 
 
 func setup(state: MatchState) -> void:
@@ -75,15 +90,16 @@ func setup(state: MatchState) -> void:
 		else:
 			_role_reveal.visible = false
 			_sync_local_controls()
-		_start_host_feed_if_needed()
+		_start_host_if_needed()
 
 
-# Updates the match clock display and pauses or resumes host feed drops on pause changes.
+# Updates the match clock display. A pause is a meeting, so it also stops feed drops and checks.
 func set_match_time(seconds: int, paused: bool) -> void:
 	_match_timer_label.set_time(seconds, paused)
 	if paused == _is_match_paused:
 		return
 	_is_match_paused = paused
+	_workstations.set_meeting_active(paused)
 	if paused:
 		_feed_sync.pause_feed()
 	else:
@@ -94,6 +110,8 @@ func refresh_roster() -> void:
 	if is_node_ready():
 		_refresh_debug_roster()
 		_remove_missing_players()
+		if match_state != null and match_state.lobby != null:
+			_workstations.update_roster(match_state.lobby)
 
 
 # This phone's own character is moved by input, never by the network.
@@ -136,17 +154,22 @@ func _on_feed_reset() -> void:
 	_feed.set_posts(_feed_sync.get_posts_newest_first())
 
 
-func _start_host_feed_if_needed() -> void:
-	if _host_feed_started or match_state == null or not is_node_ready():
+func _start_host_if_needed() -> void:
+	if _is_host_started or match_state == null or not is_node_ready():
 		return
 	if not NetworkManager.is_host():
 		return
 	var situation := NetworkManager.get_host_situation()
 	if situation == null:
 		return
-	_host_feed_started = true
+	_is_host_started = true
+	# Workstations go first, so they are ready for the posts that land right away.
+	_workstations.start_host(
+		situation.posts, _get_genuine_records(situation), _get_fake_records(situation)
+	)
 	_feed_sync.setup_host(situation.posts)
 	_feed_sync.start_feed()
+	_start_host_backup()
 
 
 func _on_became_host() -> void:
@@ -159,9 +182,57 @@ func _on_became_host() -> void:
 	var elapsed_sec := maxf(
 		MatchTimerRules.MATCH_DURATION_SEC - float(NetworkManager.get_match_seconds_left()), 0.0
 	)
-	_host_feed_started = true
+	_is_host_started = true
 	_is_match_paused = paused
+	var backup := _host_backup.take_backup()
+	_workstations.take_over_host(
+		situation.posts,
+		_get_genuine_records(situation),
+		_get_fake_records(situation),
+		paused,
+		backup.get(BACKUP_WORKSTATIONS, {})
+	)
 	_feed_sync.take_over_host(situation.posts, elapsed_sec, paused)
+	_start_host_backup()
+
+
+# This phone dropped and came back. If it was the host, another phone runs the match now.
+func _on_lobby_joined(lobby: LobbyState) -> void:
+	if lobby.status != LobbyState.Status.IN_MATCH or NetworkManager.is_host():
+		return
+	_host_backup.stop()
+	_workstations.rejoin_as_client()
+
+
+func _start_host_backup() -> void:
+	_host_backup.start_sending(_create_host_backup, NetworkManager.get_next_host_peer_id)
+
+
+# Host only. Each system that keeps host-only data adds one entry here and takes it back in
+# _on_became_host().
+func _create_host_backup() -> Dictionary:
+	return {BACKUP_WORKSTATIONS: _workstations.create_backup()}
+
+
+func _add_debug_level() -> void:
+	if not OS.is_debug_build() or not ResourceLoader.exists(DEBUG_LEVEL_PATH):
+		return
+	var debug_level_scene: PackedScene = load(DEBUG_LEVEL_PATH)
+	_debug_level = debug_level_scene.instantiate()
+	add_child(_debug_level)
+	_workstations.add_workstations_from(_debug_level)
+
+
+# TEMP: only mock records exist; return the situation's own records once IV-198 merges.
+func _get_genuine_records(situation: SituationResource) -> Array[WorkstationRecordResource]:
+	if _debug_level == null:
+		return []
+	return _debug_level.call(&"create_mock_records", situation.posts)
+
+
+# TEMP: no fake records exist; return the situation's own fake records once IV-198 merges.
+func _get_fake_records(_situation: SituationResource) -> Array[WorkstationRecordResource]:
+	return []
 
 
 # Privacy invariant: never render match_state.local_role in this HUD.

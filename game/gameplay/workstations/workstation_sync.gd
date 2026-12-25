@@ -1,3 +1,5 @@
+# gdlint: disable=max-public-methods
+# RPCs must sit on one node with one path, and gdlint counts each of them as a public method.
 class_name WorkstationSync
 extends Node
 
@@ -24,11 +26,18 @@ signal record_torn(
 ## Any phone. Workstations and power boxes listen to this to show or hide the brownout.
 signal power_changed(is_power_out: bool)
 
+## The phone of the player who already gave a verdict on this post. Post lists listen to this to
+## leave the post out.
+signal post_closed(post_id: StringName)
+
 # Any phone
 var is_power_out := false
 var _workstation_node_by_physical_id: Dictionary[StringName, Workstation] = {}
 # Only the host's replies change this, so it always matches the check the host last sent.
 var _open_workstation: Workstation
+# True from a request until the host's reply, so a double tap never sends two. Close ignores it, so
+# a player is never stuck.
+var _is_waiting_for_reply := false
 
 # Host only variables
 var _state: WorkstationState  # Null on every phone except the host.
@@ -70,6 +79,25 @@ func setup_host(
 	_power_box_ids = power_box_ids.duplicate()
 	_find_records = find_records
 	_find_player_id = find_player_id
+	_is_meeting_active = false
+
+
+## New host only. Call after restoring the old host's state. The handover stopped this phone's own
+## check too, and the backup may be a moment old, so every phone shows the power the host has.
+func continue_after_handover() -> void:
+	_close_open_workstation()
+	_send_power_to_everyone()
+
+
+## A phone that is no longer the host. Drops everything only the host may know.
+func stop_hosting() -> void:
+	_close_open_workstation()
+	_state = null
+	_find_role = Callable()
+	_find_voted_out = Callable()
+	_find_records = Callable()
+	_find_player_id = Callable()
+	_power_box_ids = []
 
 
 ## Every phone. Match setup calls this once for each workstation on the map.
@@ -117,21 +145,22 @@ func release_missing_players(lobby: LobbyState) -> void:
 
 
 # --- Player -> Host Functions ---
-# The host ignores every action during a meeting, so whichever it handles first wins.
+# The host refuses every action during a meeting, so whichever it handles first wins. It answers
+# every request a normal game can send, so a phone never waits for nothing.
 
 ## Request a check from the host based off the current state of the player's checks
 @rpc("any_peer", "call_local", "reliable")
 func request_check(physical_id: StringName, post_id: StringName) -> void:
 	var sender := _get_sender_on_host()
-	var player_id := _get_player_id(sender)
-	if player_id == &"" or _is_meeting_active:
+	var player_id := _get_acting_player_id(sender)
+	if player_id == &"":
 		return
 	var check_refusal := WorkstationRules.start_activity_check(
 		_state, player_id, physical_id, post_id, _get_genuine_records(physical_id, post_id)
 	)
 
 	if check_refusal != null:
-		reject_check.rpc_id(sender, physical_id, check_refusal.to_dict())
+		reject_check.rpc_id(sender, physical_id, post_id, check_refusal.reason)
 		return
 
 	var investigation := _state.get_investigation(player_id)
@@ -148,26 +177,26 @@ func request_check(physical_id: StringName, post_id: StringName) -> void:
 @rpc("any_peer", "call_local", "reliable")
 func request_complete_minigame(physical_id: StringName) -> void:
 	var sender := _get_sender_on_host()
-	var player_id := _get_player_id(sender)
-	if player_id == &"" or _is_meeting_active:
+	var player_id := _get_acting_player_id(sender)
+	if player_id == &"":
 		return
 
 	if not _is_checking_at(player_id, physical_id):
+		notify_activity_closed.rpc_id(sender, physical_id)
 		return
 
+	# A minigame that already finished stays as it is, and the phone shows its result again.
 	var investigation: WorkstationInvestigation = _state.get_investigation(player_id)
 	var genuine_records := _get_genuine_records(physical_id, investigation.post.id)
-	if not WorkstationRules.finish_minigame(_state, player_id, genuine_records, _rng):
-		return
-
+	WorkstationRules.finish_minigame(_state, player_id, genuine_records, _rng)
 	show_investigation.rpc_id(sender, physical_id, investigation.to_public_dict())
 
 
 @rpc("any_peer", "call_local", "reliable")
 func request_cancel(physical_id: StringName) -> void:
 	var sender := _get_sender_on_host()
-	var player_id := _get_player_id(sender)
-	if player_id == &"" or _is_meeting_active:
+	var player_id := _get_acting_player_id(sender)
+	if player_id == &"":
 		return
 
 	# Closing drops an unfinished minigame. A finished result stays for when they come back.
@@ -179,45 +208,54 @@ func request_cancel(physical_id: StringName) -> void:
 @rpc("any_peer", "call_local", "reliable")
 func request_verdict(physical_id: StringName, verdict: VerdictState.Verdict) -> void:
 	var sender := _get_sender_on_host()
-	var player_id := _get_player_id(sender)
-	if player_id == &"" or _is_meeting_active:
+	var player_id := _get_acting_player_id(sender)
+	if player_id == &"":
 		return
 
-	if not _is_checking_at(player_id, physical_id):
-		return
-
+	# Only a changed game sends an unknown verdict, so it gets no reply.
 	if not verdict in VerdictState.Verdict.values():
 		return
 
+	if not _is_checking_at(player_id, physical_id):
+		notify_activity_closed.rpc_id(sender, physical_id)
+		return
+
 	var investigation := _state.get_investigation(player_id)
-	if investigation == null:
+	var refusal := WorkstationRules.accept_verdict(_state, player_id)
+	if refusal != null:
+		reject_verdict.rpc_id(sender, physical_id, refusal.reason)
 		return
 
-	if not WorkstationRules.accept_verdict(_state, player_id):
-		return
-
+	accept_verdict.rpc_id(sender, physical_id, investigation.post.id, verdict)
 	verdict_accepted.emit(player_id, investigation.workstation_id, investigation.post, verdict)
 
 
 ## Tears the record the player is viewing, and updates every player whose record this removed.
 @rpc("any_peer", "call_local", "reliable")
 func request_tear(physical_id: StringName) -> void:
-	var player_id := _get_player_id(_get_sender_on_host())
-	if player_id == &"" or _is_meeting_active:
+	var sender := _get_sender_on_host()
+	var player_id := _get_acting_player_id(sender)
+	if player_id == &"":
 		return
 
-	if not _is_checking_at(player_id, physical_id) or not _has_power_at(physical_id):
+	if not _is_checking_at(player_id, physical_id):
+		notify_activity_closed.rpc_id(sender, physical_id)
 		return
 
 	var investigation := _state.get_investigation(player_id)
 	var was_fake := _state.is_viewing_fake(player_id)
 	var viewer_ids := _get_record_viewer_ids()
-	if not WorkstationRules.tear_record(
+	var refusal := WorkstationRules.tear_record(
 		_state, player_id, _get_role(player_id), _is_voted_out(player_id)
-	):
+	)
+	if refusal != null:
+		reject_tear.rpc_id(sender, physical_id, refusal.reason)
 		return
 
+	accept_tear.rpc_id(sender, investigation.to_public_dict())
 	for viewer_id: StringName in viewer_ids:
+		if viewer_id == player_id:
+			continue
 		var viewed := _state.get_investigation(viewer_id)
 		var peer_id := _get_peer_id(viewer_id)
 		if viewed.current_phase == WorkstationInvestigation.Phase.RECORD_TORN and peer_id != 0:
@@ -272,6 +310,7 @@ func request_power_state() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func accept_check(physical_id: StringName, post_label: String) -> void:
+	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
 	if workstation == null:
 		return
@@ -282,6 +321,7 @@ func accept_check(physical_id: StringName, post_label: String) -> void:
 ## Show the investigation to the player through the workstation.
 @rpc("authority", "call_local", "reliable")
 func show_investigation(physical_id: StringName, investigation_dict: Dictionary) -> void:
+	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
 	if workstation == null:
 		return
@@ -291,23 +331,56 @@ func show_investigation(physical_id: StringName, investigation_dict: Dictionary)
 
 ## Another player's action changed the check on this phone's screen, such as a tear.
 ## A closed workstation stays closed; the player sees the change when they open it again.
+## This answers no request, so a phone waiting for a reply keeps waiting.
 @rpc("authority", "call_local", "reliable")
 func update_investigation(investigation_dict: Dictionary) -> void:
 	if _open_workstation != null:
 		_open_workstation.show_investigation(investigation_dict)
 
 
+## The host tore the record this player asked to tear.
 @rpc("authority", "call_local", "reliable")
-func reject_check(physical_id: StringName, check_refusal_dict: Dictionary) -> void:
-	var check_refusal := CheckRefusal.from_dict(check_refusal_dict)
+func accept_tear(investigation_dict: Dictionary) -> void:
+	_is_waiting_for_reply = false
+	update_investigation(investigation_dict)
+
+
+## The host saved the verdict. It doesn't say whether the verdict was correct.
+## A workstation the player closed in the meantime stays closed, but the post still leaves the list.
+@rpc("authority", "call_local", "reliable")
+func accept_verdict(
+	physical_id: StringName, post_id: StringName, verdict: VerdictState.Verdict
+) -> void:
+	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
-	if workstation == null:
-		return
-	workstation.show_refusal(check_refusal.message)
+	if workstation != null and workstation == _open_workstation:
+		workstation.show_verdict_saved(verdict)
+	post_closed.emit(post_id)
+
+
+@rpc("authority", "call_local", "reliable")
+func reject_check(
+	physical_id: StringName, post_id: StringName, reason: CheckRefusal.Reason
+) -> void:
+	_show_refusal(physical_id, CheckRefusal.new(reason))
+	# This phone forgot the verdict, for example because the game was restarted.
+	if reason == CheckRefusal.Reason.POST_CLOSED:
+		post_closed.emit(post_id)
+
+
+@rpc("authority", "call_local", "reliable")
+func reject_verdict(physical_id: StringName, reason: VerdictRefusal.Reason) -> void:
+	_show_refusal(physical_id, VerdictRefusal.new(reason))
+
+
+@rpc("authority", "call_local", "reliable")
+func reject_tear(physical_id: StringName, reason: TearRefusal.Reason) -> void:
+	_show_refusal(physical_id, TearRefusal.new(reason))
 
 
 @rpc("authority", "call_local", "reliable")
 func notify_activity_closed(physical_id: StringName) -> void:
+	_is_waiting_for_reply = false
 	var workstation := get_workstation_node(physical_id)
 	if workstation == null:
 		return
@@ -335,26 +408,50 @@ func sync_power(is_out: bool) -> void:
 
 
 func _on_check_requested(physical_id: StringName, post_id: StringName) -> void:
-	request_check.rpc_id(1, physical_id, post_id)
+	if _start_request():
+		request_check.rpc_id(1, physical_id, post_id)
 
 
 func _on_activity_finished(physical_id: StringName) -> void:
-	request_complete_minigame.rpc_id(1, physical_id)
+	if _start_request():
+		request_complete_minigame.rpc_id(1, physical_id)
 
 
 func _on_check_cancelled(physical_id: StringName) -> void:
-	request_cancel.rpc_id(1, physical_id)
+	if _is_connected():
+		request_cancel.rpc_id(1, physical_id)
 
 
 func _on_verdict_given(physical_id: StringName, verdict: VerdictState.Verdict) -> void:
-	request_verdict.rpc_id(1, physical_id, verdict)
+	if _start_request():
+		request_verdict.rpc_id(1, physical_id, verdict)
 
 
 func _on_tear_requested(physical_id: StringName) -> void:
-	request_tear.rpc_id(1, physical_id)
+	if _start_request():
+		request_tear.rpc_id(1, physical_id)
 
 
 # --- Phone: helpers ---
+
+
+## Returns whether this phone may send a request now, and holds back the next one until the reply.
+func _start_request() -> bool:
+	if _is_waiting_for_reply or not _is_connected():
+		return false
+	_is_waiting_for_reply = true
+	return true
+
+
+## Returns false while this phone is rejoining, when there is no host to ask.
+func _is_connected() -> bool:
+	return (
+		multiplayer.has_multiplayer_peer()
+		and (
+			multiplayer.multiplayer_peer.get_connection_status()
+			== MultiplayerPeer.CONNECTION_CONNECTED
+		)
+	)
 
 
 ## A phone shows one workstation at a time, so opening another closes the old one.
@@ -364,12 +461,22 @@ func _set_open_workstation(workstation: Workstation) -> void:
 	_open_workstation = workstation
 
 
+## Also ends the wait: whoever closes it this way has stopped the check, or the host is gone.
 func _close_open_workstation() -> void:
+	_is_waiting_for_reply = false
 	if _open_workstation == null:
 		return
 	var workstation := _open_workstation
 	_open_workstation = null
 	workstation.close_activity()
+
+
+## The workstation keeps showing what it showed, so the player can try something else.
+func _show_refusal(physical_id: StringName, refusal: WorkstationRefusal) -> void:
+	_is_waiting_for_reply = false
+	var workstation := get_workstation_node(physical_id)
+	if workstation != null:
+		workstation.show_refusal(refusal.message)
 
 
 # --- Host: helpers ---
@@ -389,6 +496,16 @@ func _get_player_id(sender: int) -> StringName:
 	if _find_player_id.is_valid():
 		return StringName(_find_player_id.call(sender))
 	return StringName(NetworkManager.get_player_id(sender))
+
+
+## Returns the player who may act now, or &"" during a meeting. A phone that asked just before it
+## heard about the meeting still gets a reply, which closes its workstation.
+func _get_acting_player_id(sender: int) -> StringName:
+	var player_id := _get_player_id(sender)
+	if player_id != &"" and _is_meeting_active:
+		notify_check_interrupted.rpc_id(sender)
+		return &""
+	return player_id
 
 
 ## Returns whether the player's current check is at this workstation. Both pisonets count as one.
@@ -445,11 +562,6 @@ func _get_genuine_records(
 	if workstation == null or post == null or not _find_records.is_valid():
 		return []
 	return _find_records.call(workstation.workstation_id, post)
-
-
-func _has_power_at(physical_id: StringName) -> bool:
-	var workstation := _state.get_workstation_resource(physical_id)
-	return not (workstation.requires_power() and _state.get_brownout_state().is_active())
 
 
 func _send_power_to_everyone() -> void:

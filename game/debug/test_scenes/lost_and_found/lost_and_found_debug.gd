@@ -116,7 +116,7 @@ func _on_verdict_accepted(
 		message = "Correct! There isn't enough evidence to know."
 	elif is_correct:
 		message = "Correct! You earned a Check Card."
-	_get_open_station().show_verdict_feedback(verdict, message)
+	_get_open_station().show_verdict_feedback(message)
 	_log("%s gave a verdict: %s" % [player_id, VerdictState.Verdict.find_key(verdict)])
 
 
