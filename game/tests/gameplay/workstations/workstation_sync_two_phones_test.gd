@@ -25,7 +25,7 @@ var _port: int
 func before_test() -> void:
 	var post := PostResource.new()
 	post.id = POST_ID
-	_state = WorkstationState.new([], [post])
+	_state = WorkstationState.new([post])
 	var pisonet := _create_resource(&"pisonet", WorkstationResource.PowerBehavior.BATTERY_POWERED)
 	_state.register_workstation(PISONET_EAST, pisonet)
 	_state.register_workstation(PISONET_WEST, pisonet)

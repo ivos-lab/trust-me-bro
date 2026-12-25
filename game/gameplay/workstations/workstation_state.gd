@@ -2,14 +2,13 @@
 # One place holds the whole state of one match; what players may do is in WorkstationRules.
 class_name WorkstationState
 
-## Tracks active workstation checks and computes results for one match.
+## Tracks each player's active workstation check for one match.
 ##
 ## Host only, one per match, never sent to a phone. Each player has at most one active check;
 ## starting a new one replaces the old one. A result goes only to the player who ran the check,
 ## and no player's check limits another's: anyone can check any post at any time.
 
 var _investigation_by_player: Dictionary[StringName, WorkstationInvestigation] = {}
-var _check_by_workstation_id: Dictionary[StringName, WorkstationCheck] = {}
 var _post_by_id: Dictionary[StringName, PostResource] = {}
 var _workstation_by_physical_id: Dictionary[StringName, WorkstationResource] = {}
 
@@ -21,15 +20,9 @@ var _verdict_state: VerdictState = VerdictState.new()
 # --- Instantiation ---
 
 
-func _init(checks: Array[WorkstationCheck] = [], posts: Array[PostResource] = []) -> void:
-	for check: WorkstationCheck in checks:
-		_register_check(check)
+func _init(posts: Array[PostResource] = []) -> void:
 	for post: PostResource in posts:
 		register_post(post)
-
-
-func _register_check(check: WorkstationCheck) -> void:
-	_check_by_workstation_id[check.workstation_id] = check
 
 
 func register_post(post: PostResource) -> void:
@@ -133,25 +126,6 @@ func is_viewing_fake(player_id: StringName) -> bool:
 		_record_state.get_active_fake(investigation.workstation_id, investigation.post.id)
 		== investigation.record
 	)
-
-
-func complete_activity_check(player_id: StringName, now: float) -> WorkstationResult:
-	var investigation := get_investigation(player_id)
-	if investigation == null:
-		return null
-
-	end_activity_check(player_id)
-
-	var check: WorkstationCheck = _check_by_workstation_id.get(investigation.workstation_id, null)
-	if check == null:
-		return null
-
-	var result: WorkstationResult = check._compute_result(investigation.post, now)
-	if result == null:
-		return null
-
-	result.segment = investigation.post.segment
-	return result
 
 
 func end_activity_check(player_id: StringName) -> void:

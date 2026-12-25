@@ -66,7 +66,7 @@ func _process(_delta: float) -> void:
 
 
 func _start_match() -> void:
-	_state = WorkstationState.new([], situation.posts)
+	_state = WorkstationState.new(situation.posts)
 	var options: Array[PostOption] = []
 	for post: PostResource in situation.posts:
 		# The second post stands in for a saved one, to show that saved posts come first.
@@ -164,13 +164,12 @@ func _on_other_tear_pressed() -> void:
 	_log("%s tore the record you were viewing" % OTHER_PLAYER_ID)
 
 
-## Flips the power box as whoever is allowed to: the Peddler cuts, a Citizen restores.
+## Flips the power box as whoever is allowed to: only the Peddler cuts, but anyone restores.
 func _on_power_pressed() -> void:
 	var own_role := _role
 	var was_voted_out := _is_voted_out
 	_is_voted_out = false
 	if _sync.is_power_out:
-		_role = RoleRules.Role.CITIZEN
 		_sync.request_restore_power.rpc_id(1, POWER_BOX_ID)
 	else:
 		# Skips the cooldown, so the button always works outside a meeting.

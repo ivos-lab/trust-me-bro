@@ -222,13 +222,14 @@ func test_start_activity_check_nothing_starts_over_only_once_record_is_restored(
 	assert_int(_get_phase(state)).is_equal(WorkstationInvestigation.Phase.MINIGAME)
 
 
-func test_can_restore_power_active_citizen_returns_true() -> void:
+func test_can_restore_power_active_player_returns_true() -> void:
 	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.CITIZEN, false)).is_true()
+	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.PEDDLER, false)).is_true()
 
 
 func test_can_restore_power_anyone_else_returns_false() -> void:
 	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.CITIZEN, true)).is_false()
-	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.PEDDLER, false)).is_false()
+	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.PEDDLER, true)).is_false()
 	assert_bool(WorkstationRules.can_restore_power(RoleRules.Role.NONE, false)).is_false()
 
 
@@ -728,9 +729,8 @@ func _create_record(id: StringName) -> WorkstationRecordResource:
 func _create_state() -> WorkstationState:
 	var post := PostResource.new()
 	post.id = POST_ID
-	var checks: Array[WorkstationCheck] = [TestCheck.new(WORKSTATION_ID)]
 	var posts: Array[PostResource] = [post]
-	var state := WorkstationState.new(checks, posts)
+	var state := WorkstationState.new(posts)
 	var print_shop := _create_workstation(
 		WORKSTATION_ID, WorkstationResource.PowerBehavior.REQUIRES_POWER
 	)
@@ -754,13 +754,6 @@ func _create_workstation(
 	workstation.workstation_id = workstation_id
 	workstation.power_behavior = power_behavior
 	return workstation
-
-
-class TestCheck:
-	extends WorkstationCheck
-
-	func _compute_result(_post: PostResource, _now: float) -> WorkstationResult:
-		return null
 
 
 class TestRecord:
