@@ -6,16 +6,18 @@ Everything a player sees follows this page. File sizes, folders and names are in
 
 A sunny, painted town, and cheeky lizards who talk big. The town is calm. The lizards and the words are the loud part.
 
-1. **The town is always there.** Full screens show the town behind them, a little blurred. The time of day says what kind of moment it is.
+1. **The town is always there.** Full screens show the map behind them, a little blurred, with a see-through colour laid over it. The colour says what kind of moment it is.
 2. **One loud thing per screen.** A big word, a big face or a big fact. Everything else stays quiet.
 3. **Paper is for reading.** Anything a player must read sits on cream or white, in dark ink.
 
-| Moment | Town light |
+| Moment | Colour over the map |
 |---|---|
-| Walking, checking, title | Day |
-| Lobby, meeting, vote | Evening, with the rooms lit |
-| Good for the Citizens | Blue morning |
-| Good for the Peddler | Red sunset |
+| Walking, checking, title | None |
+| Lobby, meeting, vote | Purple `#8066CC` |
+| Good for the Citizens | Blue `#70ADFA` |
+| Good for the Peddler | Red `#F26B57` |
+
+In Godot, tint the map with Multiply, such as with a `CanvasModulate`, so its details still show.
 
 These skip the town: the loading screen, the yellow burst when the bell rings, and close-ups such as a minigame.
 
@@ -29,14 +31,14 @@ These skip the town: the loading screen, the yellow burst when the bell rings, a
 | Yellow | `#FBC93F` | The button to tap, the chosen thing |
 | Purple | `#5236A6` | Panels, place names, titles on paper |
 | Light purple | `#6B4DC0` | Other buttons, such as Leave |
-| Night | `#38237A` | Button strip: the bar behind the buttons at the bottom of the screen |
+| Dark purple | `#38237A` | Button strip: the bar behind the buttons at the bottom of the screen |
 | Blue | `#2C6FBE` | Citizens' side |
 | Red | `#C0392E` | Peddler's side, wrong |
 | Green | `#17805A` | Right answer, always with a tick |
 | Logo purple | `#5129B5` | Logo, app icon, loading and title only |
 
 - Words reach 4.5:1 contrast against the busiest part of what is behind them.
-- Yellow on paper is too faint. Put yellow on purple, night or ink.
+- Yellow on paper is too faint. Put yellow on purple, dark purple or ink.
 - Before a player answers, no colour hints at whether a post is true, false or lacks evidence. Share, Report and Undecided look the same.
 - Colour never works alone. Add a word or an icon, because red and green look alike to some players.
 
