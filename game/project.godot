@@ -40,6 +40,10 @@ enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg", "res://addons/gdUn
 settings/test/test_lookup_folder="tests"
 settings/test/test_suite_naming_convention=1
 
+[gui]
+
+theme/custom="res://ui/themes/game_theme.tres"
+
 [input]
 
 left={
