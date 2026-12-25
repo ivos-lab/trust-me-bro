@@ -1,0 +1,147 @@
+[gd_resource type="Resource" script_class="SituationResource" format=3 uid="uid://fe287uo6kyd6"]
+
+[ext_resource type="Script" path="res://data/situations/post_resource.gd" id="1_prvmx"]
+[ext_resource type="Script" path="res://data/situations/comment_resource.gd" id="2_thst2"]
+[ext_resource type="Script" path="res://data/situations/situation_resource.gd" id="3_yp7u1"]
+[ext_resource type="Script" path="res://data/situations/situation_segment_resource.gd" id="4_s4ie0"]
+
+[sub_resource type="Resource" id="Resource_g681j"]
+script = ExtResource("2_thst2")
+commenter = "@puyat_pat"
+text = "Not again!"
+
+[sub_resource type="Resource" id="Resource_2tv37"]
+script = ExtResource("2_thst2")
+commenter = "@curious_cathy"
+text = "Who saw it happen?"
+
+[sub_resource type="Resource" id="Resource_d18ef"]
+script = ExtResource("2_thst2")
+commenter = "@karaoke_kim"
+text = "There goes karaoke night."
+
+[sub_resource type="Resource" id="Resource_u0cxe"]
+script = ExtResource("1_prvmx")
+id = &"post_017"
+source = "Barangay Buzz"
+posted_at = "3 hours ago"
+segment = 1
+text = "Thieves stole our school's speaker last night! Lock your doors, everyone."
+likes = 842
+shares = 391
+comments = Array[ExtResource("2_thst2")]([SubResource("Resource_g681j"), SubResource("Resource_2tv37"), SubResource("Resource_d18ef")])
+factuality = 1
+
+[sub_resource type="Resource" id="Resource_vbm42"]
+script = ExtResource("2_thst2")
+commenter = "@rainy_ramon"
+text = "I need one today."
+
+[sub_resource type="Resource" id="Resource_of35i"]
+script = ExtResource("2_thst2")
+commenter = "@one_bar_wendy"
+text = "Is it the big one?"
+
+[sub_resource type="Resource" id="Resource_7kvcv"]
+script = ExtResource("2_thst2")
+commenter = "@low_batt_lito"
+text = "Mine is red, sayang."
+
+[sub_resource type="Resource" id="Resource_qdhox"]
+script = ExtResource("1_prvmx")
+id = &"post_042"
+source = "Student Council"
+posted_at = "1 hour ago"
+segment = 3
+text = "Lost a blue umbrella with a wooden handle? It's at the Lost and Found desk. Bring your school ID."
+likes = 96
+shares = 12
+comments = Array[ExtResource("2_thst2")]([SubResource("Resource_vbm42"), SubResource("Resource_of35i"), SubResource("Resource_7kvcv")])
+
+[sub_resource type="Resource" id="Resource_u73ft"]
+script = ExtResource("2_thst2")
+commenter = "@sari_sari_sally"
+text = "Which cousin?"
+
+[sub_resource type="Resource" id="Resource_htm1h"]
+script = ExtResource("2_thst2")
+commenter = "@puyat_pat"
+text = "Ask the desk."
+
+[sub_resource type="Resource" id="Resource_ikuav"]
+script = ExtResource("2_thst2")
+commenter = "@curious_cathy"
+text = "Is there a photo?"
+
+[sub_resource type="Resource" id="Resource_ttuvt"]
+script = ExtResource("1_prvmx")
+id = &"post_063"
+source = "@tita_baby"
+posted_at = "5 hours ago"
+text = "The gold ring from the market belongs to my cousin. The finder is hiding it!"
+likes = 310
+shares = 154
+comments = Array[ExtResource("2_thst2")]([SubResource("Resource_u73ft"), SubResource("Resource_htm1h"), SubResource("Resource_ikuav")])
+factuality = 2
+
+[sub_resource type="Resource" id="Resource_01kwm"]
+script = ExtResource("2_thst2")
+commenter = "@karaoke_kim"
+text = "Setting my alarm."
+
+[sub_resource type="Resource" id="Resource_7vg0u"]
+script = ExtResource("2_thst2")
+commenter = "@rainy_ramon"
+text = "With egg?"
+
+[sub_resource type="Resource" id="Resource_ict6a"]
+script = ExtResource("2_thst2")
+commenter = "@one_bar_wendy"
+text = "Save me a bowl."
+
+[sub_resource type="Resource" id="Resource_rcow8"]
+script = ExtResource("1_prvmx")
+id = &"post_088"
+source = "Plaza Vendors"
+posted_at = "20 minutes ago"
+segment = 2
+text = "Free lugaw for everyone at the plaza at 6 AM tomorrow!"
+likes = 1204
+shares = 678
+comments = Array[ExtResource("2_thst2")]([SubResource("Resource_01kwm"), SubResource("Resource_7vg0u"), SubResource("Resource_ict6a")])
+factuality = 2
+
+[sub_resource type="Resource" id="Resource_8pkli"]
+script = ExtResource("4_s4ie0")
+text = "The school janitor turned in the speaker."
+
+[sub_resource type="Resource" id="Resource_kparu"]
+script = ExtResource("4_s4ie0")
+segment = 1
+text = "The speaker was left behind after practice. Nothing was stolen."
+
+[sub_resource type="Resource" id="Resource_wx7us"]
+script = ExtResource("4_s4ie0")
+segment = 2
+text = "It was found on the morning of June 20."
+
+[sub_resource type="Resource" id="Resource_ufweh"]
+script = ExtResource("4_s4ie0")
+segment = 3
+text = "It was under the stage at the covered court."
+
+[sub_resource type="Resource" id="Resource_jihie"]
+script = ExtResource("4_s4ie0")
+segment = 4
+text = "The dance club forgot to return it."
+
+[sub_resource type="Resource" id="Resource_ril5h"]
+script = ExtResource("4_s4ie0")
+segment = 5
+text = "The janitor brought it to the Lost and Found desk."
+
+[resource]
+script = ExtResource("3_yp7u1")
+claim = "Someone stole the school's speaker."
+segments = Array[ExtResource("4_s4ie0")]([SubResource("Resource_8pkli"), SubResource("Resource_kparu"), SubResource("Resource_wx7us"), SubResource("Resource_ufweh"), SubResource("Resource_jihie"), SubResource("Resource_ril5h")])
+posts = Array[ExtResource("1_prvmx")]([SubResource("Resource_u0cxe"), SubResource("Resource_qdhox"), SubResource("Resource_ttuvt"), SubResource("Resource_rcow8")])

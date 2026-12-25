@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://b1pv5dxpae31b"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_card.gd" id="1_22hlq"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/record_paper.svg" id="2_2fvl2"]
+
+[node name="LostAndFoundRecordCard" type="Control" unique_id=1174334949]
+custom_minimum_size = Vector2(640, 448)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 448.0
+mouse_filter = 2
+script = ExtResource("1_22hlq")
+
+[node name="Paper" type="TextureRect" parent="." unique_id=1964327793]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 448.0
+mouse_filter = 2
+texture = ExtResource("2_2fvl2")
+expand_mode = 1
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1585620862]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 10.0
+offset_right = 612.0
+offset_bottom = 68.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Title"
+vertical_alignment = 1
+
+[node name="ItemCaption" type="Label" parent="." unique_id=185875918]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 92.0
+offset_right = 162.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+text = "Item"
+
+[node name="ItemLabel" type="Label" parent="." unique_id=1462801766]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 166.0
+offset_top = 92.0
+offset_right = 612.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+text = "..."
+text_overrun_behavior = 3
+
+[node name="FoundAtCaption" type="Label" parent="." unique_id=945780275]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 142.0
+offset_right = 162.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+text = "Found at"
+
+[node name="FoundAtLabel" type="Label" parent="." unique_id=1458800757]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 166.0
+offset_top = 142.0
+offset_right = 612.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+text = "..."
+text_overrun_behavior = 3
+
+[node name="LoggedAtCaption" type="Label" parent="." unique_id=1515458262]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 192.0
+offset_right = 162.0
+offset_bottom = 230.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+text = "Logged"
+
+[node name="LoggedAtLabel" type="Label" parent="." unique_id=861367633]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 166.0
+offset_top = 192.0
+offset_right = 612.0
+offset_bottom = 230.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+text = "..."
+text_overrun_behavior = 3
+
+[node name="BodyLabel" type="Label" parent="." unique_id=116569177]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 32.0
+offset_top = 258.0
+offset_right = 608.0
+offset_bottom = 368.0
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+text = "..."
+autowrap_mode = 3
+
+[node name="DeskHoursLabel" type="Label" parent="." unique_id=456191159]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 396.0
+offset_right = 608.0
+offset_bottom = 430.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+text = "Desk hours: 8:00 AM to 5:00 PM"

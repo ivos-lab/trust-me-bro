@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LostAndFoundRecordResource" format=3 uid="uid://dxxwxa6xflwvp"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_resource.gd" id="1_yagaw"]
+
+[resource]
+script = ExtResource("1_yagaw")
+item_name = "Speaker, umbrella, water bottles"
+found_at = "School and covered court"
+logged_at = "June 20, 4:30 PM"
+id = &"lost_and_found_003"
+workstation_id = &"lost_and_found"
+title = "Turned in this week"
+body = "Nobody reported a theft. The umbrella is still waiting for its owner."
+related_post_ids = Array[StringName]([&"post_017", &"post_042"])
+segment = 1
