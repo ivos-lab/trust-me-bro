@@ -1,6 +1,6 @@
 # Style guide
 
-**Status: agreed by the group on 25 December 2026**, except the close-up look, which still needs a yes. Everything a player sees follows this page. File sizes, folders and names are in [`README.md`](README.md).
+Everything a player sees follows this page. File sizes, folders and names are in [`README.md`](README.md).
 
 ## The idea
 
@@ -120,15 +120,15 @@ What the record is made of, its shape, the minigame, its sound and how it tears 
 
 ## Looks
 
-Each kind of picture has one sample to follow. The person assigned to IV-154 picks it, and the group approves it.
+Each kind of picture has one sample to follow.
 
-| Kind of picture | Follow this | Where it stands |
-|---|---|---|
-| The town and its buildings | The town map | Settled |
-| Lizards and the logo | The original drawings | Settled |
-| Close-ups, such as minigames and props | `.agents/skills/make-asset/looks/close-up.png` | Picked. Needs the group's yes |
-| Buttons, panels and the post card | "Colours", "Letters", "Shapes" and "Shadows and lines" above | Settled |
-| Records | Whoever owns the workstation designs it | Free |
+| Kind of picture | Follow this |
+|---|---|
+| The town and its buildings | The town map |
+| Lizards and the logo | The original drawings |
+| Close-ups, such as minigames and props | `.agents/skills/make-asset/looks/close-up.png` |
+| Buttons, panels and the post card | "Colours", "Letters", "Shapes" and "Shadows and lines" above |
+| Records | Whoever owns the workstation designs it |
 
 If your kind of picture is not here, settle its look first. The `make-asset` skill has the steps.
 
