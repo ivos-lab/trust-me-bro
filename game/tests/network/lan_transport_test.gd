@@ -89,6 +89,52 @@ func test_try_start_host_server_match_over_on_takeover_ends_without_a_script_err
 	assert_array(ended).contains_exactly([LobbyRules.END_REASON_TIME_UP])
 
 
+func test_role_backup_stores_and_discards_situation_id() -> void:
+	var transport: LanTransport = auto_free(LanTransport.new())
+	add_child(transport)
+	transport._is_host = false
+	transport._is_joined = true
+	var situation_id: StringName = SituationLoader.list_situation_ids(LanTransport.DEFAULT_TOPIC)[0]
+
+	transport.sync_role_backup(
+		{String(HOST_ID): int(RoleRules.Role.CITIZEN)}, LanTransport.DEFAULT_TOPIC, situation_id
+	)
+
+	assert_str(String(transport._situation_topic_backup)).is_equal(
+		String(LanTransport.DEFAULT_TOPIC)
+	)
+	assert_str(String(transport._situation_id_backup)).is_equal(String(situation_id))
+
+	transport.notify_role_backup_discarded()
+
+	assert_dict(transport._role_backup).is_empty()
+	assert_str(String(transport._situation_topic_backup)).is_empty()
+	assert_str(String(transport._situation_id_backup)).is_empty()
+
+
+func test_try_start_host_server_loads_backed_up_situation(
+	do_skip := not _is_enet_port_free(), skip_reason := "ENet port is in use"
+) -> void:
+	var transport: LanTransport = auto_free(LanTransport.new())
+	add_child(transport)
+	transport._local_id = NEXT_HOST_ID
+	var state: LobbyState = _create_state_in_match()
+	var situation_id: StringName = SituationLoader.list_situation_ids(LanTransport.DEFAULT_TOPIC)[0]
+
+	var is_started: bool = transport._try_start_host_server(
+		state,
+		{HOST_ID: RoleRules.Role.CITIZEN, NEXT_HOST_ID: RoleRules.Role.PEDDLER},
+		LanTransport.DEFAULT_TOPIC,
+		situation_id
+	)
+
+	assert_bool(is_started).is_true()
+	assert_object(transport.get_host_situation()).is_not_null()
+	assert_str(String(transport._situation_topic)).is_equal(String(LanTransport.DEFAULT_TOPIC))
+	assert_str(String(transport._situation_id)).is_equal(String(situation_id))
+	transport._cleanup()
+
+
 # gdlint: enable=unused-argument
 func _create_host_in_match() -> LanTransport:
 	var transport: LanTransport = auto_free(LanTransport.new())
