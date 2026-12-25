@@ -26,6 +26,22 @@ func test_match_started_instantiates_match_immediately_with_role_reveal() -> voi
 	assert_bool(lobby_screen.visible).is_false()
 
 
+func test_match_started_frees_the_lobby_scene_from_memory() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+	var lobby := _create_in_match_lobby()
+	lobby.status = LobbyState.Status.LOBBY
+	main._on_lobby_entered(lobby)
+	assert_object(main.get_node_or_null("LobbyRoom")).is_not_null()
+
+	lobby.status = LobbyState.Status.IN_MATCH
+	main._on_match_started(lobby, RoleRules.Role.CITIZEN)
+	await get_tree().process_frame
+
+	assert_object(main.get_node_or_null("LobbyRoom")).is_null()
+	assert_bool(ResourceLoader.has_cached(Main.LOBBY_SCENE_PATH)).is_false()
+
+
 func test_rejoin_in_match_keeps_single_match_and_dismissed_role_reveal() -> void:
 	var main: Main = auto_free(MAIN_SCENE.instantiate())
 	add_child(main)

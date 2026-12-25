@@ -12,7 +12,8 @@ enum Screen {
 }
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
-const LOBBY_SCENE := preload("res://gameplay/lobby/lobby_room.tscn")
+# Loaded only when the lobby opens, so its large art does not stay in memory during the match.
+const LOBBY_SCENE_PATH := "res://gameplay/lobby/lobby_room.tscn"
 # Optional debug-only resource loaded dynamically so game/debug/ can be excluded on export.
 const DEV_SETTINGS_PATH := "res://debug/tools/dev_settings.tres"
 const PROP_SKIP_PROFILE_SAVE := &"skip_profile_save"
@@ -173,7 +174,7 @@ func _on_lobby_entered(state: LobbyState) -> void:
 		return
 	if state != null and state.status == LobbyState.Status.LOBBY:
 		_teardown_lobby_room()
-		_lobby_room = LOBBY_SCENE.instantiate()
+		_lobby_room = (load(LOBBY_SCENE_PATH) as PackedScene).instantiate()
 		_lobby_room.lobby_state = state
 		_lobby_room.local_player_id = NetworkManager.local_player_id
 		add_child(_lobby_room)
