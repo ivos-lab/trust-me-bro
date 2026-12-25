@@ -15,6 +15,7 @@ description: Start work on a Linear issue (IV-<n>) - read it, create the branch 
 5. Before writing code, give the person:
    - The acceptance criteria as a checklist, plus the Definition of Done items that apply: it runs on a low-end Android phone, all text is in English, and network features are tested on 4 to 6 phones.
    - The scene files (`.tscn`) you expect to edit, as a draft comment for them to post on the issue. Team Conventions allow one editor per scene at a time.
+   - Whether the issue needs a picture, such as an icon, prop, background or minigame scene. If it does, tell them to run `make-asset` before building that screen.
    - Any open question on the issue that blocks the work, and any game word the glossary does not cover.
 
 Done when the branch exists on top of the latest `origin/dev`, and the person has the checklist and the draft comment.
