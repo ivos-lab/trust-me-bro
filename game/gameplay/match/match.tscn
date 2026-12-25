@@ -7,9 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://q1ncca4f25pd" path="res://ui/widgets/match_timer_label.tscn" id="4_7wq2k"]
 [ext_resource type="Script" uid="uid://cwbabxdjgnjft" path="res://gameplay/feed/feed_sync.gd" id="4_fsync"]
 [ext_resource type="PackedScene" uid="uid://de0153ce5bw8v" path="res://gameplay/feed/feed.tscn" id="5_fhud"]
+[ext_resource type="PackedScene" uid="uid://ckff85aj6747g" path="res://levels/town_map/town_map.tscn" id="9_tmap"]
 
 [node name="Match" type="Node" unique_id=684164606]
 script = ExtResource("1_mg30v")
+
+[node name="TownMap" parent="." unique_id=622332854 instance=ExtResource("9_tmap")]
+unique_name_in_owner = true
 
 [node name="FeedSync" type="Node" parent="." unique_id=2139639758]
 unique_name_in_owner = true
@@ -115,9 +119,6 @@ text = "Leave Match"
 
 [node name="Feed" parent="HUD" unique_id=1939965964 instance=ExtResource("5_fhud")]
 unique_name_in_owner = true
-
-[node name="Players" type="Node2D" parent="." unique_id=1181435130]
-y_sort_enabled = true
 
 [node name="TouchControl" parent="." unique_id=743746597 instance=ExtResource("3_4jm0m")]
 
