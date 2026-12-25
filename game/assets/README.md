@@ -7,7 +7,7 @@ Scenes, scripts and `.tres` resources live in the folder that owns them under [`
 ## Add an asset
 
 1. Check the size and format in the table below.
-2. Name the file in `snake_case`. If it is a stand-in, start the name with `placeholder_`.
+2. Name the file in `snake_case`. If it is a stand-in image or font, start the name with `placeholder_`. A sound gets its final name from the start.
 3. Put it in the right folder. Images go in a subfolder for their feature, such as `textures/lobby/`. Sounds go straight into `audio/sfx/` or `audio/ui/`, and the file name is the name scenes play.
 4. Open the project in Godot so it imports the file, then set the import settings below.
 5. Commit the file and its `.import` file together.
@@ -62,6 +62,8 @@ A PNG's file size says little about the memory it uses. A 2048 x 2048 image take
 
 ## Placeholders
 
-A `placeholder_` file is a stand-in for art, sound or a font that is still being made. When the final file arrives, add it under its own name, point the scenes at it, then delete the placeholder.
+A `placeholder_` file is a stand-in for an image or a font that is still being made. When the final file arrives, add it under its own name, point the scenes at it, then delete the placeholder.
+
+Sounds never use the prefix, because scenes play a sound by its file name. Give a stand-in sound its final name, and say in the pull request that it is a stand-in. When the real one arrives, replace the file and keep the name.
 
 Rename and move files inside the Godot editor, so scenes keep pointing at them.
