@@ -136,6 +136,7 @@ func test_load_sound_dirs_loads_supported_extensions_and_routes_by_folder() -> v
 			return PackedStringArray(["tap.mp3"])
 		return PackedStringArray()
 	var load_res := func(path: String) -> Resource: return streams_by_path.get(path, null)
+	_register_test_sound(manager, &"stale", _create_silent_wav(), &"SFX")
 
 	manager._load_sound_dirs(list_dir, load_res)
 
@@ -166,6 +167,7 @@ func test_play_unknown_sound_starts_no_player() -> void:
 func _create_manager() -> Node:
 	var manager: Node = auto_free(AUDIO_MANAGER_SCRIPT.new())
 	add_child(manager)
+	manager._sounds.clear()
 	return manager
 
 

@@ -28,10 +28,10 @@ func _ready() -> void:
 
 
 func play(sound_name: StringName) -> void:
-	if not _sounds.has(sound_name):
+	var entry: _SoundEntry = _sounds.get(sound_name)
+	if entry == null:
 		push_warning("AudioManager: unknown sound '%s'" % sound_name)
 		return
-	var entry: _SoundEntry = _sounds[sound_name]
 	var player := _acquire_player()
 	player.stream = entry.stream
 	player.bus = entry.bus
@@ -67,6 +67,7 @@ func _load_sound_dirs(
 	list_directory: Callable = Callable(),
 	load_resource: Callable = Callable(),
 ) -> void:
+	_sounds.clear()
 	for dir_path: String in SOUND_DIRS:
 		var bus_name: StringName = SOUND_DIRS[dir_path]
 		var file_names: PackedStringArray = (
