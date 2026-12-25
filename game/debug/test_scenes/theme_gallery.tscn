@@ -364,6 +364,38 @@ custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="LoudWords" type="MarginContainer" parent="PageScroll/Page" unique_id=795425564]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="PageScroll/Page/LoudWords" unique_id=423946139]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.32156864, 0.21176471, 0.6509804, 1)
+
+[node name="Margin" type="MarginContainer" parent="PageScroll/Page/LoudWords" unique_id=947876999]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="Row" type="HBoxContainer" parent="PageScroll/Page/LoudWords/Margin" unique_id=1497871144]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Name" type="Label" parent="PageScroll/Page/LoudWords/Margin/Row" unique_id=203694312]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "LoudLabel, with Uppercase on"
+autowrap_mode = 3
+
+[node name="LoudLabel" type="Label" parent="PageScroll/Page/LoudWords/Margin/Row" unique_id=255555737]
+layout_mode = 2
+theme_type_variation = &"LoudLabel"
+text = "Peddler!"
+uppercase = true
+
 [node name="FieldsAndBars" type="MarginContainer" parent="PageScroll/Page" unique_id=1924999707]
 layout_mode = 2
 

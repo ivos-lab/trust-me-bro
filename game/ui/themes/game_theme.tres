@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://p4hvg7m4hvnr" path="res://assets/textures/ui/theme/blue_red_bar_peddler.svg" id="1_dtjmf"]
 [ext_resource type="FontFile" uid="uid://3l5qu776ns3y" path="res://assets/fonts/lilita_one_regular.ttf" id="1_xeoym"]
 [ext_resource type="FontFile" uid="uid://bf6uf6wk65wfl" path="res://assets/fonts/mona_sans_variable.ttf" id="2_v7eob"]
+[ext_resource type="FontFile" uid="uid://fncdglvvmfts" path="res://assets/fonts/luckiest_guy_regular.ttf" id="3_loudf"]
 [ext_resource type="Texture2D" uid="uid://b4qxf2vs0f36q" path="res://assets/textures/ui/theme/blue_red_bar_citizens.svg" id="2_x7uoh"]
 [ext_resource type="Texture2D" uid="uid://ddvdyb51upjms" path="res://assets/textures/ui/theme/button_off.svg" id="3_wfanq"]
 [ext_resource type="Texture2D" uid="uid://x3idhdlnlbbn" path="res://assets/textures/ui/theme/button_normal.svg" id="4_xujjt"]
@@ -72,6 +73,12 @@ variation_opentype = {
 resource_name = "BigFont"
 fallbacks = Array[Font]([SubResource("FontVariation_6oxsf")])
 base_font = ExtResource("1_xeoym")
+
+[sub_resource type="FontVariation" id="FontVariation_loudf"]
+resource_name = "LoudFont"
+fallbacks = Array[Font]([SubResource("FontVariation_6oxsf")])
+base_font = ExtResource("3_loudf")
+baseline_offset = 0.145
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1vndp"]
 resource_name = "button_off"
@@ -659,6 +666,11 @@ LineEdit/font_sizes/font_size = 32
 LineEdit/styles/focus = SubResource("StyleBoxTexture_fix3o")
 LineEdit/styles/normal = SubResource("StyleBoxTexture_dovm2")
 LineEdit/styles/read_only = SubResource("StyleBoxTexture_0ul2k")
+LoudLabel/base_type = &"Label"
+LoudLabel/colors/font_color = Color(1, 0.972549, 0.9098039, 1)
+LoudLabel/constants/line_spacing = 0
+LoudLabel/font_sizes/font_size = 128
+LoudLabel/fonts/font = SubResource("FontVariation_loudf")
 NameLabel/base_type = &"Label"
 NameLabel/colors/font_color = Color(0.16862746, 0.101960786, 0.34117648, 1)
 NameLabel/constants/line_spacing = 0

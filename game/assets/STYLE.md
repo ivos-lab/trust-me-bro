@@ -51,11 +51,13 @@ You may make these lighter or darker, and you may pick a colour from your own bu
 
 | Font | Job | Size on the 1280 x 720 screen |
 |---|---|---|
-| Lilita One | Big words, titles, buttons, names, timers | 32 to 170 |
+| Luckiest Guy | One loud word at a big moment, such as PEDDLER! | 96 to 170 |
+| Lilita One | Titles, buttons, names, timers | 32 to 170 |
 | Mona Sans, weight 600 to 700 | Everything a player stops to read | 32 and up. Small notes 28 |
 
 - Nothing goes under 28.
 - Capitals are for one or two big words, such as FOOLED!
+- For a loud word, use the Theme's `LoudLabel` and turn on **Uppercase** in the Inspector. Luckiest Guy's small e, m and n do not match its capitals.
 - The logo is a drawing. Place the logo file, and never type it in a font.
 
 ## Shapes

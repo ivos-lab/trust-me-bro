@@ -44,7 +44,7 @@ Make a folder when its first file arrives. Keep `fonts/`, `audio/sfx/` and `audi
 | Character | PNG sprite sheet | 8 frames per animation. Every frame is the same size, with the feet on the same line. |
 | Sound effect | WAV | One sound per file. |
 | Music | Ogg Vorbis | Trim the file so that it loops cleanly. |
-| Font | TTF or OTF | Open Font License (OFL) only. Keep the licence file beside the font. |
+| Font | TTF or OTF | Open Font License (OFL) or Apache 2.0 only. Keep the licence file beside the font. |
 
 The art is smooth, not pixel art.
 
