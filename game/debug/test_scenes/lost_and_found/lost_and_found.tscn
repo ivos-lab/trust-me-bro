@@ -1,32 +1,32 @@
 [gd_scene format=3 uid="uid://ble775jhd337l"]
 
-[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found.gd" id="1_a1blm"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/station.svg" id="2_3bgrf"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/station_no_power.svg" id="3_nh0l3"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/arrow_down.svg" id="4_ijo12"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/backdrop.svg" id="5_2np2g"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/post_card.svg" id="6_m4oxj"]
-[ext_resource type="PackedScene" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_card.tscn" id="7_b0r8j"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/record_empty.svg" id="8_oj6op"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/record_torn_left.svg" id="9_60ue1"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/record_torn_right.svg" id="10_f7hdy"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_share.svg" id="11_3vxrb"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_share_pressed.svg" id="12_r3crd"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/icon_share.svg" id="13_j8iku"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_report.svg" id="14_wsytb"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_report_pressed.svg" id="15_ptvn7"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/icon_report.svg" id="16_myp5s"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_undecided.svg" id="17_4drwb"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_undecided_pressed.svg" id="18_8cbdi"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/icon_undecided.svg" id="19_06qdi"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_tear.svg" id="20_nhm23"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_tear_pressed.svg" id="21_786ty"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/icon_tear.svg" id="22_hk0mx"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/icon_lost_and_found.svg" id="23_3lgv2"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_close.svg" id="24_qhiup"]
-[ext_resource type="PackedScene" path="res://debug/test_scenes/lost_and_found/lost_and_found_minigame.tscn" id="25_m47xb"]
-[ext_resource type="PackedScene" path="res://gameplay/workstations/post_list.tscn" id="26_q5fbs"]
-[ext_resource type="Resource" path="res://debug/test_scenes/lost_and_found/lost_and_found.tres" id="27_lfres"]
+[ext_resource type="Script" uid="uid://c2pth1a4dqslk" path="res://debug/test_scenes/lost_and_found/lost_and_found.gd" id="1_a1blm"]
+[ext_resource type="Texture2D" uid="uid://bo0sqfp0fks6f" path="res://assets/mock_assets/lost_and_found/station.svg" id="2_3bgrf"]
+[ext_resource type="Texture2D" uid="uid://hwp64tfrp4fa" path="res://assets/mock_assets/lost_and_found/station_no_power.svg" id="3_nh0l3"]
+[ext_resource type="Texture2D" uid="uid://d1l1266owhif6" path="res://assets/mock_assets/lost_and_found/arrow_down.svg" id="4_ijo12"]
+[ext_resource type="Texture2D" uid="uid://bw0hd4c6n7o5h" path="res://assets/mock_assets/lost_and_found/backdrop.svg" id="5_2np2g"]
+[ext_resource type="Texture2D" uid="uid://s4aym5igexja" path="res://assets/mock_assets/lost_and_found/post_card.svg" id="6_m4oxj"]
+[ext_resource type="PackedScene" uid="uid://b1pv5dxpae31b" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_card.tscn" id="7_b0r8j"]
+[ext_resource type="Texture2D" uid="uid://bbsa5a8gp6ey8" path="res://assets/mock_assets/lost_and_found/record_empty.svg" id="8_oj6op"]
+[ext_resource type="Texture2D" uid="uid://c308uo3ltfvbu" path="res://assets/mock_assets/lost_and_found/record_torn_left.svg" id="9_60ue1"]
+[ext_resource type="Texture2D" uid="uid://dsvq4v5alv742" path="res://assets/mock_assets/lost_and_found/record_torn_right.svg" id="10_f7hdy"]
+[ext_resource type="Texture2D" uid="uid://cfpohpvvbvqwo" path="res://assets/mock_assets/lost_and_found/button_share.svg" id="11_3vxrb"]
+[ext_resource type="Texture2D" uid="uid://d1770j1asnioq" path="res://assets/mock_assets/lost_and_found/button_share_pressed.svg" id="12_r3crd"]
+[ext_resource type="Texture2D" uid="uid://beoktgtbsjfpa" path="res://assets/mock_assets/lost_and_found/icon_share.svg" id="13_j8iku"]
+[ext_resource type="Texture2D" uid="uid://btvca7mnti8uf" path="res://assets/mock_assets/lost_and_found/button_report.svg" id="14_wsytb"]
+[ext_resource type="Texture2D" uid="uid://bgqchv26oydqo" path="res://assets/mock_assets/lost_and_found/button_report_pressed.svg" id="15_ptvn7"]
+[ext_resource type="Texture2D" uid="uid://dg1odbg01d2jx" path="res://assets/mock_assets/lost_and_found/icon_report.svg" id="16_myp5s"]
+[ext_resource type="Texture2D" uid="uid://itwfexdpkc62" path="res://assets/mock_assets/lost_and_found/button_undecided.svg" id="17_4drwb"]
+[ext_resource type="Texture2D" uid="uid://dkapecoafixrb" path="res://assets/mock_assets/lost_and_found/button_undecided_pressed.svg" id="18_8cbdi"]
+[ext_resource type="Texture2D" uid="uid://c1e7vqfl1u75a" path="res://assets/mock_assets/lost_and_found/icon_undecided.svg" id="19_06qdi"]
+[ext_resource type="Texture2D" uid="uid://dbvdnx8jrb87g" path="res://assets/mock_assets/lost_and_found/button_tear.svg" id="20_nhm23"]
+[ext_resource type="Texture2D" uid="uid://ba2gj7sqn5af2" path="res://assets/mock_assets/lost_and_found/button_tear_pressed.svg" id="21_786ty"]
+[ext_resource type="Texture2D" uid="uid://dwkx8lpsxe3i4" path="res://assets/mock_assets/lost_and_found/icon_tear.svg" id="22_hk0mx"]
+[ext_resource type="Texture2D" uid="uid://bovdwd2drxmli" path="res://assets/mock_assets/lost_and_found/icon_lost_and_found.svg" id="23_3lgv2"]
+[ext_resource type="Texture2D" uid="uid://b2og08efl67kq" path="res://assets/mock_assets/lost_and_found/button_close.svg" id="24_qhiup"]
+[ext_resource type="PackedScene" uid="uid://x1hillvofqt3" path="res://debug/test_scenes/lost_and_found/lost_and_found_minigame.tscn" id="25_m47xb"]
+[ext_resource type="PackedScene" uid="uid://c847204yxe8ab" path="res://gameplay/workstations/post_list.tscn" id="26_q5fbs"]
+[ext_resource type="Resource" uid="uid://dhx0rxiblv1ni" path="res://debug/test_scenes/lost_and_found/lost_and_found.tres" id="27_lfres"]
 
 [sub_resource type="Theme" id="Theme_7ek70"]
 default_font_size = 26
@@ -812,6 +812,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = SubResource("Theme_7ek70")
 
 [node name="Backdrop" type="TextureRect" parent="Ui/Screen" unique_id=1891020956]
@@ -854,8 +856,8 @@ offset_left = 98.0
 offset_top = 20.0
 offset_right = 434.0
 offset_bottom = 56.0
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(0.153, 0.188, 0.353, 1)
+theme_override_font_sizes/font_size = 26
 text = "Source"
 
 [node name="PostedAtLabel" type="Label" parent="Ui/Screen/Stage/PostCard" unique_id=2113222973]
@@ -865,8 +867,8 @@ offset_left = 98.0
 offset_top = 54.0
 offset_right = 434.0
 offset_bottom = 82.0
-theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+theme_override_font_sizes/font_size = 18
 text = "Time"
 
 [node name="PostTextLabel" type="Label" parent="Ui/Screen/Stage/PostCard" unique_id=1373056645]
@@ -876,8 +878,8 @@ offset_left = 24.0
 offset_top = 92.0
 offset_right = 428.0
 offset_bottom = 222.0
-theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+theme_override_font_sizes/font_size = 24
 text = "Text"
 autowrap_mode = 3
 
@@ -888,8 +890,8 @@ offset_left = 24.0
 offset_top = 226.0
 offset_right = 428.0
 offset_bottom = 254.0
-theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+theme_override_font_sizes/font_size = 18
 text = "0 likes"
 
 [node name="Stamp" type="PanelContainer" parent="Ui/Screen/Stage/PostCard" unique_id=798657967]
@@ -907,8 +909,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_kohts")
 [node name="StampLabel" type="Label" parent="Ui/Screen/Stage/PostCard/Stamp" unique_id=1987828891]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 34
 theme_override_colors/font_color = Color(0.153, 0.188, 0.353, 1)
+theme_override_font_sizes/font_size = 34
 text = "UNDECIDED"
 horizontal_alignment = 1
 
@@ -919,8 +921,8 @@ offset_left = 54.0
 offset_top = 428.0
 offset_right = 500.0
 offset_bottom = 558.0
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
 autowrap_mode = 3
 
 [node name="RecordCard" parent="Ui/Screen/Stage" unique_id=1174334949 instance=ExtResource("7_b0r8j")]
@@ -949,8 +951,8 @@ layout_mode = 0
 offset_top = 260.0
 offset_right = 640.0
 offset_bottom = 320.0
-theme_override_font_sizes/font_size = 36
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
 text = "Nothing here"
 horizontal_alignment = 1
 
@@ -1022,8 +1024,8 @@ offset_left = 66.0
 offset_top = 16.0
 offset_right = 234.0
 offset_bottom = 76.0
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
 text = "Share"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1057,8 +1059,8 @@ offset_left = 66.0
 offset_top = 16.0
 offset_right = 234.0
 offset_bottom = 76.0
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
 text = "Report"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1092,8 +1094,8 @@ offset_left = 66.0
 offset_top = 16.0
 offset_right = 234.0
 offset_bottom = 76.0
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
 text = "Undecided"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1128,8 +1130,8 @@ offset_left = 66.0
 offset_top = 16.0
 offset_right = 234.0
 offset_bottom = 76.0
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
 text = "Tear"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1164,8 +1166,8 @@ offset_left = 66.0
 offset_top = 16.0
 offset_right = 234.0
 offset_bottom = 76.0
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
 text = "Check again"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1203,8 +1205,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_xvgnc")
 [node name="MinigamePostLabel" type="Label" parent="Ui/Screen/Minigame/MinigamePost" unique_id=381713763]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+theme_override_font_sizes/font_size = 24
 text = "Post"
 vertical_alignment = 1
 autowrap_mode = 3
@@ -1231,8 +1233,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_rxow3")
 [node name="NoticeLabel" type="Label" parent="Ui/Notice" unique_id=2067330957]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -1246,5 +1248,6 @@ libraries/ = SubResource("AnimationLibrary_rt4na")
 [node name="ScreenTree" type="AnimationTree" parent="." unique_id=1998274963]
 unique_name_in_owner = true
 active = false
+root_node = NodePath("%ScreenTree/..")
 tree_root = SubResource("AnimationNodeStateMachine_bn47c")
 anim_player = NodePath("../ScreenAnimation")
