@@ -24,6 +24,10 @@ signal character_moved(player_id: StringName, position: Vector2)
 # This phone took over as host after a host handover; the match goes on under it.
 @warning_ignore("unused_signal")
 signal became_host
+# Host only. This phone is about to hand the match over; systems send the next host their last
+# changes now. The next host is already picked, and it hears about the handover after this.
+@warning_ignore("unused_signal")
+signal handover_starting
 
 @abstract func create_lobby(local_player_id: StringName, display_name: String) -> void
 @abstract

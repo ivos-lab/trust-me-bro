@@ -12,6 +12,7 @@ signal match_ended(reason: StringName)
 signal match_time_changed(seconds: int, paused: bool)
 signal character_moved(player_id: StringName, position: Vector2)
 signal became_host
+signal handover_starting
 
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
 const TRANSPORT_NODE_NAME := &"Transport"
@@ -74,6 +75,7 @@ func set_transport(transport: NetworkTransport) -> void:
 	_transport.match_ended.connect(_on_transport_match_ended)
 	_transport.became_host.connect(_match_sync.take_over_clock)
 	_transport.became_host.connect(became_host.emit)
+	_transport.handover_starting.connect(handover_starting.emit)
 	_transport.lobby_created.connect(lobby_created.emit)
 	_transport.lobby_joined.connect(lobby_joined.emit)
 	_transport.lobby_updated.connect(lobby_updated.emit)

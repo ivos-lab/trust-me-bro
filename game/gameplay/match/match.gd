@@ -50,6 +50,7 @@ func _ready() -> void:
 	_add_debug_level()
 	NetworkManager.became_host.connect(_on_became_host)
 	NetworkManager.lobby_joined.connect(_on_lobby_joined)
+	NetworkManager.handover_starting.connect(_host_backup.flush_now)
 	_feed.set_posts(_feed_sync.get_posts_newest_first())
 	_refresh_debug_roster()
 	_spawn_match_players()
@@ -71,6 +72,8 @@ func _exit_tree() -> void:
 		NetworkManager.became_host.disconnect(_on_became_host)
 	if NetworkManager.lobby_joined.is_connected(_on_lobby_joined):
 		NetworkManager.lobby_joined.disconnect(_on_lobby_joined)
+	if NetworkManager.handover_starting.is_connected(_host_backup.flush_now):
+		NetworkManager.handover_starting.disconnect(_host_backup.flush_now)
 
 
 func setup(state: MatchState) -> void:

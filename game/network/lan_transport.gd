@@ -578,6 +578,7 @@ func _begin_planned_handover(rejoin_after: bool) -> bool:
 		return false
 
 	_sync_role_backup()
+	handover_starting.emit()
 	_is_closing_for_handover = true
 	_is_joined = false
 	_discovery.stop()
