@@ -52,15 +52,16 @@ func _process_movement() -> void:
 func _play_animation(direction: Vector2) -> void:
 	if direction.x > 0:
 		_last_direction = "right"
-		_character_sprite.play("walk_right")
+		_character_sprite.play("walk")
 	elif direction.x < 0:
 		_last_direction = "left"
-		_character_sprite.play("walk_left")
+		_character_sprite.play("walk")
 	elif direction.y > 0 or direction.y < 0:
-		_character_sprite.play("walk_" + _last_direction)
+		_character_sprite.play("walk")
 	else:
-		_character_sprite.play("idle_" + _last_direction)
+		_character_sprite.play("idle")
 
+	_character_sprite.flip_h = _last_direction == "left"
 	_character_sprite.position.x = -BODY_OFFSET_PX if _last_direction == "right" else BODY_OFFSET_PX
 
 

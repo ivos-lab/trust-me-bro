@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddtbpijqv6jru"
-path="res://.godot/imported/character_left.png-92d788415e8895c197221023a5242dce.ctex"
+uid="uid://chyp0o57e3c3o"
+path="res://.godot/imported/character_sheet.png-bd672b49a93755d7d67d7fe413fcdfbc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/character/character_left.png"
-dest_files=["res://.godot/imported/character_left.png-92d788415e8895c197221023a5242dce.ctex"]
+source_file="res://assets/textures/characters/character_sheet.png"
+dest_files=["res://.godot/imported/character_sheet.png-bd672b49a93755d7d67d7fe413fcdfbc.ctex"]
 
 [params]
 
