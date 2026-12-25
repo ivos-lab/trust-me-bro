@@ -23,13 +23,16 @@ const MESSAGE_BY_STATE: Dictionary[StringName, String] = {
 	STATE_RECORD: "Compare the record with the post. What do you think?",
 	STATE_NOTHING: "Nothing here about this post. Try another workstation.",
 	STATE_TORN: "This record was torn. Check again to look for another one.",
-	STATE_ANSWERED: "Verdict saved. You can't change it anymore.",
 }
 const STAMP_BY_VERDICT: Dictionary[VerdictState.Verdict, String] = {
 	VerdictState.Verdict.SHARE: "SHARED",
 	VerdictState.Verdict.REPORT: "REPORTED",
 	VerdictState.Verdict.UNDECIDED: "UNDECIDED",
 }
+const CORRECT_MESSAGE := "Correct!"
+const CORRECT_UNDECIDED_MESSAGE := "Correct! There isn't enough evidence to know."
+const WRONG_MESSAGE := "Not quite. You can't change your answer."
+const VOTED_OUT_MESSAGE := "You're voted out, so this doesn't count."
 const NO_POWER_MESSAGE := "No power. You can only close this until the power is back."
 const NOTICE_SEC := 2.5
 const NOTICE_FADE_SEC := 0.2
@@ -105,9 +108,12 @@ func show_investigation(investigation_dict: Dictionary) -> void:
 	_show_state(STATE_BY_PHASE[phase])
 
 
-func show_verdict_saved(verdict: VerdictState.Verdict) -> void:
+func show_verdict_result(
+	verdict: VerdictState.Verdict, is_correct: bool, is_voted_out: bool
+) -> void:
 	_stamp_label.text = STAMP_BY_VERDICT[verdict]
 	_show_state(STATE_ANSWERED)
+	_show_message(_get_result_message(verdict, is_correct, is_voted_out))
 
 
 func close_activity() -> void:
@@ -139,12 +145,6 @@ func show_power(is_power_out: bool) -> void:
 	_is_power_out = is_power_out
 	_station_animation.play(&"power_out" if is_power_out else &"powered")
 	_update_controls()
-
-
-## The verdict system calls this on the phone of the player who gave the verdict, after
-## show_verdict_saved().
-func show_verdict_feedback(message: String) -> void:
-	_show_message(message)
 
 
 ## The tear system calls this on the phone of the player who tore the record.
@@ -196,6 +196,17 @@ func _update_controls() -> void:
 func _show_message(message: String) -> void:
 	_message = message
 	_update_controls()
+
+
+## A wrong answer never says which answer was right.
+func _get_result_message(
+	verdict: VerdictState.Verdict, is_correct: bool, is_voted_out: bool
+) -> String:
+	var message := WRONG_MESSAGE
+	if is_correct:
+		var is_undecided := verdict == VerdictState.Verdict.UNDECIDED
+		message = CORRECT_UNDECIDED_MESSAGE if is_undecided else CORRECT_MESSAGE
+	return "%s\n%s" % [message, VOTED_OUT_MESSAGE] if is_voted_out else message
 
 
 func _show_post(post: FeedPost) -> void:
