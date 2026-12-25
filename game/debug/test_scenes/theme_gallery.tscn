@@ -1,0 +1,636 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_share.svg" id="1_p1d4p"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_leave.svg" id="2_4ccck"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_close.svg" id="3_5b8nm"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_citizen.svg" id="4_j8iur"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_peddler.svg" id="5_t4o43"]
+
+[node name="ThemeGallery" type="Control" unique_id=540831977]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PageScroll" type="ScrollContainer" parent="." unique_id=533580772]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Page" type="VBoxContainer" parent="PageScroll" unique_id=1693400644]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Buttons" type="MarginContainer" parent="PageScroll/Page" unique_id=2039343441]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="PageScroll/Page/Buttons" unique_id=1360555384]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.32941177, 0.49019608, 0.5647059, 1)
+
+[node name="Margin" type="MarginContainer" parent="PageScroll/Page/Buttons" unique_id=179891159]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Column" type="VBoxContainer" parent="PageScroll/Page/Buttons/Margin" unique_id=89990687]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="ButtonRow" type="HBoxContainer" parent="PageScroll/Page/Buttons/Margin/Column" unique_id=1356156940]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Name" type="Label" parent="PageScroll/Page/Buttons/Margin/Column/ButtonRow" unique_id=1597320648]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "Button"
+autowrap_mode = 3
+
+[node name="Normal" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/ButtonRow" unique_id=1576962449]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Share"
+icon = ExtResource("1_p1d4p")
+
+[node name="Pressed" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/ButtonRow" unique_id=1762958525]
+layout_mode = 2
+size_flags_vertical = 4
+toggle_mode = true
+button_pressed = true
+text = "Share"
+icon = ExtResource("1_p1d4p")
+
+[node name="Off" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/ButtonRow" unique_id=1994501743]
+layout_mode = 2
+size_flags_vertical = 4
+disabled = true
+text = "Share"
+icon = ExtResource("1_p1d4p")
+
+[node name="SecondaryButtonRow" type="HBoxContainer" parent="PageScroll/Page/Buttons/Margin/Column" unique_id=1120721418]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Name" type="Label" parent="PageScroll/Page/Buttons/Margin/Column/SecondaryButtonRow" unique_id=2006446588]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "SecondaryButton"
+autowrap_mode = 3
+
+[node name="Normal" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/SecondaryButtonRow" unique_id=948614992]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"SecondaryButton"
+text = "Leave"
+icon = ExtResource("2_4ccck")
+
+[node name="Pressed" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/SecondaryButtonRow" unique_id=383808199]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"SecondaryButton"
+toggle_mode = true
+button_pressed = true
+text = "Leave"
+icon = ExtResource("2_4ccck")
+
+[node name="Off" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/SecondaryButtonRow" unique_id=2001940263]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"SecondaryButton"
+disabled = true
+text = "Leave"
+icon = ExtResource("2_4ccck")
+
+[node name="IconButtonRow" type="HBoxContainer" parent="PageScroll/Page/Buttons/Margin/Column" unique_id=1419522410]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Name" type="Label" parent="PageScroll/Page/Buttons/Margin/Column/IconButtonRow" unique_id=440959625]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "IconButton"
+autowrap_mode = 3
+
+[node name="Normal" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/IconButtonRow" unique_id=1795978539]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"IconButton"
+icon = ExtResource("3_5b8nm")
+
+[node name="Pressed" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/IconButtonRow" unique_id=1125455377]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"IconButton"
+toggle_mode = true
+button_pressed = true
+icon = ExtResource("3_5b8nm")
+
+[node name="Off" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/IconButtonRow" unique_id=278806719]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"IconButton"
+disabled = true
+icon = ExtResource("3_5b8nm")
+
+[node name="HudButtonRow" type="HBoxContainer" parent="PageScroll/Page/Buttons/Margin/Column" unique_id=1031930007]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Name" type="Label" parent="PageScroll/Page/Buttons/Margin/Column/HudButtonRow" unique_id=1407469433]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "HudButton"
+autowrap_mode = 3
+
+[node name="Normal" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/HudButtonRow" unique_id=1167889222]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"HudButton"
+text = "Feed"
+
+[node name="Pressed" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/HudButtonRow" unique_id=1835179880]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"HudButton"
+toggle_mode = true
+button_pressed = true
+text = "Feed"
+
+[node name="Off" type="Button" parent="PageScroll/Page/Buttons/Margin/Column/HudButtonRow" unique_id=126191469]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"HudButton"
+disabled = true
+text = "Feed"
+
+[node name="Wide" type="Button" parent="PageScroll/Page/Buttons/Margin/Column" unique_id=2089808671]
+layout_mode = 2
+size_flags_vertical = 4
+text = "A much longer button"
+
+[node name="Cards" type="MarginContainer" parent="PageScroll/Page" unique_id=2107556017]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="PageScroll/Page/Cards" unique_id=214618780]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.32941177, 0.49019608, 0.5647059, 1)
+
+[node name="Margin" type="MarginContainer" parent="PageScroll/Page/Cards" unique_id=321239288]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Column" type="VBoxContainer" parent="PageScroll/Page/Cards/Margin" unique_id=439143784]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Row" type="HBoxContainer" parent="PageScroll/Page/Cards/Margin/Column" unique_id=206452379]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="PostCard" type="PanelContainer" parent="PageScroll/Page/Cards/Margin/Column/Row" unique_id=1638912128]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PostCard"
+
+[node name="Column" type="VBoxContainer" parent="PageScroll/Page/Cards/Margin/Column/Row/PostCard" unique_id=1166001702]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Source" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/PostCard/Column" unique_id=579535927]
+layout_mode = 2
+theme_type_variation = &"PaperLabel"
+text = "PaperLabel"
+
+[node name="Time" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/PostCard/Column" unique_id=1926909667]
+layout_mode = 2
+theme_type_variation = &"PaperNoteLabel"
+text = "PaperNoteLabel"
+
+[node name="Words" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/PostCard/Column" unique_id=687455545]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_type_variation = &"PostLabel"
+text = "PostCard with a PostLabel that wraps"
+autowrap_mode = 3
+
+[node name="RecordCard" type="PanelContainer" parent="PageScroll/Page/Cards/Margin/Column/Row" unique_id=27023152]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"RecordCard"
+
+[node name="Column" type="VBoxContainer" parent="PageScroll/Page/Cards/Margin/Column/Row/RecordCard" unique_id=1175651891]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/RecordCard/Column" unique_id=64061327]
+layout_mode = 2
+theme_type_variation = &"PaperTitleLabel"
+text = "RecordCard"
+
+[node name="Words" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/RecordCard/Column" unique_id=308496201]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_type_variation = &"PostLabel"
+text = "White, for plain paper or a screen"
+autowrap_mode = 3
+
+[node name="Tags" type="VBoxContainer" parent="PageScroll/Page/Cards/Margin/Column/Row" unique_id=846476631]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="PlaceSign" type="PanelContainer" parent="PageScroll/Page/Cards/Margin/Column/Row/Tags" unique_id=675024922]
+layout_mode = 2
+theme_type_variation = &"PlaceSign"
+
+[node name="SignLabel" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/Tags/PlaceSign" unique_id=1311126934]
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "PlaceSign"
+
+[node name="NameTag" type="PanelContainer" parent="PageScroll/Page/Cards/Margin/Column/Row/Tags" unique_id=354519096]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"NameTag"
+
+[node name="NameLabel" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/Tags/NameTag" unique_id=535099428]
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+text = "NameTag"
+
+[node name="HudBox" type="PanelContainer" parent="PageScroll/Page/Cards/Margin/Column/Row/Tags" unique_id=939018347]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"HudBox"
+
+[node name="TimerLabel" type="Label" parent="PageScroll/Page/Cards/Margin/Column/Row/Tags/HudBox" unique_id=1948330716]
+layout_mode = 2
+theme_type_variation = &"TimerLabel"
+text = "3:30"
+
+[node name="Panels" type="MarginContainer" parent="PageScroll/Page" unique_id=650156822]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="PageScroll/Page/Panels" unique_id=704838014]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.8666667, 0.8901961, 0.8627451, 1)
+
+[node name="Margin" type="MarginContainer" parent="PageScroll/Page/Panels" unique_id=1857333157]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Column" type="VBoxContainer" parent="PageScroll/Page/Panels/Margin" unique_id=2140101269]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Row" type="HBoxContainer" parent="PageScroll/Page/Panels/Margin/Column" unique_id=319651341]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="PanelContainer" type="PanelContainer" parent="PageScroll/Page/Panels/Margin/Column/Row" unique_id=690269140]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Column" type="VBoxContainer" parent="PageScroll/Page/Panels/Margin/Column/Row/PanelContainer" unique_id=1949406203]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="PageScroll/Page/Panels/Margin/Column/Row/PanelContainer/Column" unique_id=760232268]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "TitleLabel"
+
+[node name="Words" type="Label" parent="PageScroll/Page/Panels/Margin/Column/Row/PanelContainer/Column" unique_id=2132932260]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "PanelContainer, for a dark or busy background"
+autowrap_mode = 3
+
+[node name="PanelButton" type="Button" parent="PageScroll/Page/Panels/Margin/Column/Row/PanelContainer/Column" unique_id=1619550982]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PanelButton"
+text = "PanelButton"
+
+[node name="LightPanel" type="PanelContainer" parent="PageScroll/Page/Panels/Margin/Column/Row" unique_id=1904287787]
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"LightPanel"
+
+[node name="Column" type="VBoxContainer" parent="PageScroll/Page/Panels/Margin/Column/Row/LightPanel" unique_id=708851274]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="PageScroll/Page/Panels/Margin/Column/Row/LightPanel/Column" unique_id=1894655882]
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "LightPanel"
+
+[node name="Words" type="Label" parent="PageScroll/Page/Panels/Margin/Column/Row/LightPanel/Column" unique_id=655660040]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "For a light background"
+autowrap_mode = 3
+
+[node name="Note" type="Label" parent="PageScroll/Page/Panels/Margin/Column/Row/LightPanel/Column" unique_id=106859374]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "NoteLabel is 28"
+
+[node name="PanelButton" type="Button" parent="PageScroll/Page/Panels/Margin/Column/Row/LightPanel/Column" unique_id=1919092649]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PanelButton"
+text = "Ok"
+
+[node name="Panel" type="Panel" parent="PageScroll/Page/Panels/Margin/Column/Row" unique_id=2081995776]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="FieldsAndBars" type="MarginContainer" parent="PageScroll/Page" unique_id=1924999707]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="PageScroll/Page/FieldsAndBars" unique_id=1740205216]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.32156864, 0.21176471, 0.6509804, 1)
+
+[node name="Margin" type="MarginContainer" parent="PageScroll/Page/FieldsAndBars" unique_id=321489073]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Column" type="VBoxContainer" parent="PageScroll/Page/FieldsAndBars/Margin" unique_id=156370481]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Fields" type="HBoxContainer" parent="PageScroll/Page/FieldsAndBars/Margin/Column" unique_id=250753744]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Empty" type="LineEdit" parent="PageScroll/Page/FieldsAndBars/Margin/Column/Fields" unique_id=429160911]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "LineEdit"
+
+[node name="Filled" type="LineEdit" parent="PageScroll/Page/FieldsAndBars/Margin/Column/Fields" unique_id=1572253794]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "K7M2P"
+
+[node name="ReadOnly" type="LineEdit" parent="PageScroll/Page/FieldsAndBars/Margin/Column/Fields" unique_id=93133289]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Read only"
+editable = false
+
+[node name="ProgressBarRow" type="HBoxContainer" parent="PageScroll/Page/FieldsAndBars/Margin/Column" unique_id=1067793202]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ProgressBar" type="ProgressBar" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ProgressBarRow" unique_id=734897664]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 60.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ProgressBarRow" unique_id=943643124]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "60%"
+
+[node name="ProgressBarLowRow" type="HBoxContainer" parent="PageScroll/Page/FieldsAndBars/Margin/Column" unique_id=11100213]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ProgressBarLow" type="ProgressBar" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ProgressBarLowRow" unique_id=1458903028]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 2.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ProgressBarLowRow" unique_id=15242098]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "2%"
+
+[node name="BlueRedBarRow" type="MarginContainer" parent="PageScroll/Page/FieldsAndBars/Margin/Column" unique_id=1665816976]
+layout_mode = 2
+theme_override_constants/margin_left = 52
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 52
+theme_override_constants/margin_bottom = 24
+
+[node name="BlueRedBar" type="ProgressBar" parent="PageScroll/Page/FieldsAndBars/Margin/Column/BlueRedBarRow" unique_id=771988831]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"BlueRedBar"
+value = 50.0
+show_percentage = false
+
+[node name="Citizens" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/BlueRedBarRow/BlueRedBar" unique_id=80813847]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 68.0
+offset_top = -28.0
+offset_right = 268.0
+offset_bottom = 28.0
+theme_type_variation = &"SignLabel"
+text = "Citizens"
+vertical_alignment = 1
+
+[node name="CitizensIcon" type="TextureRect" parent="PageScroll/Page/FieldsAndBars/Margin/Column/BlueRedBarRow/BlueRedBar" unique_id=919369777]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -52.0
+offset_right = 52.0
+offset_bottom = 52.0
+texture = ExtResource("4_j8iur")
+expand_mode = 1
+
+[node name="Peddler" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/BlueRedBarRow/BlueRedBar" unique_id=449437634]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -268.0
+offset_top = -28.0
+offset_right = -68.0
+offset_bottom = 28.0
+theme_type_variation = &"SignLabel"
+text = "Peddler"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PeddlerIcon" type="TextureRect" parent="PageScroll/Page/FieldsAndBars/Margin/Column/BlueRedBarRow/BlueRedBar" unique_id=2046853646]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -52.0
+offset_right = 52.0
+offset_bottom = 52.0
+texture = ExtResource("5_t4o43")
+expand_mode = 1
+
+[node name="BlueRedBarLowRow" type="MarginContainer" parent="PageScroll/Page/FieldsAndBars/Margin/Column" unique_id=1907681892]
+layout_mode = 2
+theme_override_constants/margin_left = 52
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 52
+theme_override_constants/margin_bottom = 24
+
+[node name="BlueRedBarLow" type="ProgressBar" parent="PageScroll/Page/FieldsAndBars/Margin/Column/BlueRedBarLowRow" unique_id=958642195]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"BlueRedBar"
+value = 20.0
+show_percentage = false
+
+[node name="Citizens" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/BlueRedBarLowRow/BlueRedBarLow" unique_id=577196448]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 68.0
+offset_top = -28.0
+offset_right = 268.0
+offset_bottom = 28.0
+theme_type_variation = &"SignLabel"
+text = "Citizens"
+vertical_alignment = 1
+
+[node name="CitizensIcon" type="TextureRect" parent="PageScroll/Page/FieldsAndBars/Margin/Column/BlueRedBarLowRow/BlueRedBarLow" unique_id=1885439133]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -52.0
+offset_right = 52.0
+offset_bottom = 52.0
+texture = ExtResource("4_j8iur")
+expand_mode = 1
+
+[node name="Peddler" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/BlueRedBarLowRow/BlueRedBarLow" unique_id=651138022]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -268.0
+offset_top = -28.0
+offset_right = -68.0
+offset_bottom = 28.0
+theme_type_variation = &"SignLabel"
+text = "Peddler"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PeddlerIcon" type="TextureRect" parent="PageScroll/Page/FieldsAndBars/Margin/Column/BlueRedBarLowRow/BlueRedBarLow" unique_id=1969216092]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -52.0
+offset_right = 52.0
+offset_bottom = 52.0
+texture = ExtResource("5_t4o43")
+expand_mode = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PageScroll/Page/FieldsAndBars/Margin/Column" unique_id=48123411]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ScrollContainer" unique_id=297268572]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Row1" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ScrollContainer/Rows" unique_id=369878312]
+layout_mode = 2
+text = "ScrollContainer, row 1"
+
+[node name="Row2" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ScrollContainer/Rows" unique_id=288727376]
+layout_mode = 2
+text = "ScrollContainer, row 2"
+
+[node name="Row3" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ScrollContainer/Rows" unique_id=1765578014]
+layout_mode = 2
+text = "ScrollContainer, row 3"
+
+[node name="Row4" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ScrollContainer/Rows" unique_id=708631276]
+layout_mode = 2
+text = "ScrollContainer, row 4"
+
+[node name="Row5" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ScrollContainer/Rows" unique_id=305435094]
+layout_mode = 2
+text = "ScrollContainer, row 5"
+
+[node name="Row6" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ScrollContainer/Rows" unique_id=216614188]
+layout_mode = 2
+text = "ScrollContainer, row 6"
+
+[node name="Row7" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ScrollContainer/Rows" unique_id=946151595]
+layout_mode = 2
+text = "ScrollContainer, row 7"
+
+[node name="Row8" type="Label" parent="PageScroll/Page/FieldsAndBars/Margin/Column/ScrollContainer/Rows" unique_id=1602313545]
+layout_mode = 2
+text = "ScrollContainer, row 8"
+
+[node name="ButtonStrip" type="PanelContainer" parent="PageScroll/Page" unique_id=1648864270]
+layout_mode = 2
+theme_type_variation = &"ButtonStrip"
+
+[node name="Row" type="HBoxContainer" parent="PageScroll/Page/ButtonStrip" unique_id=1408264532]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 2
+
+[node name="Name" type="Label" parent="PageScroll/Page/ButtonStrip/Row" unique_id=1280651320]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SignLabel"
+text = "ButtonStrip"
+
+[node name="Leave" type="Button" parent="PageScroll/Page/ButtonStrip/Row" unique_id=1865892525]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"SecondaryButton"
+text = "Leave"
+icon = ExtResource("2_4ccck")
+
+[node name="Share" type="Button" parent="PageScroll/Page/ButtonStrip/Row" unique_id=900562398]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Share"
+icon = ExtResource("1_p1d4p")
