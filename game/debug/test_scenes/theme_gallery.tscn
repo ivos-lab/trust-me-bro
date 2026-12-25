@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://vfkix2uskwae"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_share.svg" id="1_p1d4p"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_leave.svg" id="2_4ccck"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_close.svg" id="3_5b8nm"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_citizen.svg" id="4_j8iur"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/icon_peddler.svg" id="5_t4o43"]
+[ext_resource type="Texture2D" uid="uid://cdswx4a55jodk" path="res://assets/textures/ui/icon_share.svg" id="1_p1d4p"]
+[ext_resource type="Texture2D" uid="uid://b6uvb7ojeyed2" path="res://assets/textures/ui/icon_leave.svg" id="2_4ccck"]
+[ext_resource type="Texture2D" uid="uid://dpxma0npbwkpt" path="res://assets/textures/ui/icon_close.svg" id="3_5b8nm"]
+[ext_resource type="Texture2D" uid="uid://ten63cqbfppo" path="res://assets/textures/ui/icon_citizen.svg" id="4_j8iur"]
+[ext_resource type="Texture2D" uid="uid://bu4qvjkcvt0kf" path="res://assets/textures/ui/icon_peddler.svg" id="5_t4o43"]
 
 [node name="ThemeGallery" type="Control" unique_id=540831977]
 layout_mode = 3

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://7u3gsjo1xqlh"]
 
 [ext_resource type="Texture2D" uid="uid://p4hvg7m4hvnr" path="res://assets/textures/ui/theme/blue_red_bar_peddler.svg" id="1_dtjmf"]
 [ext_resource type="FontFile" uid="uid://3l5qu776ns3y" path="res://assets/fonts/lilita_one_regular.ttf" id="1_xeoym"]
