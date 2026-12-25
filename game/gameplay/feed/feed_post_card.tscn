@@ -88,6 +88,8 @@ _data = {
 &"landed": SubResource("Animation_wm0wg")
 }
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flat"]
+
 [node name="FeedPostCard" type="PanelContainer" unique_id=308142568]
 offset_right = 456.0
 offset_bottom = 240.0
@@ -220,6 +222,12 @@ theme_override_colors/font_color = Color(0.14509805, 0.3882353, 0.92156863, 1)
 theme_override_colors/font_pressed_color = Color(0.11764706, 0.2509804, 0.6862745, 1)
 theme_override_colors/font_hover_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
 theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_flat")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_flat")
 text = "Comments (2)"
 flat = true
 
