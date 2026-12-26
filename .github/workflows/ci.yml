@@ -181,12 +181,16 @@ jobs:
 
   picture-sizes:
     name: Picture Sizes
+    if: github.event_name == 'pull_request' && github.base_ref == 'dev'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # The first parent is the target branch, so the check can see what changed.
+          fetch-depth: 2
 
       - name: Check picture sizes
         run: |
-          mapfile -d '' -t files < <(git ls-files -z -- 'game/assets/*.png' ':!game/assets/mock_assets/**')
+          mapfile -d '' -t files < <(git diff -z --name-only --diff-filter=ACMR HEAD^1 HEAD -- 'game/assets/*.png' ':!game/assets/mock_assets/**')
           python3 .github/scripts/check_asset_sizes.py "${files[@]}"

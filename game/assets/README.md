@@ -66,7 +66,7 @@ Our players use cheap phones, and a picture's memory is what fills them up. A pi
 
 The 50 MB and 2 MB are starting points. Change them here once we have measured a real phone.
 
-The **Picture Sizes** check on a pull request fails a PNG over 2048 px. It warns about heavy files and exact copies, and lists the memory each folder needs. It cannot see layers to flatten, empty space, mirrored copies or the size on screen, so look for those yourself.
+The **Picture Sizes** check looks at the pictures a pull request adds or changes. It fails a PNG over 2048 px, warns about heavy files and exact copies among them, and lists the memory they need. It cannot see layers to flatten, empty space, mirrored copies or the size on screen, so look for those yourself.
 
 ## Import settings
 
