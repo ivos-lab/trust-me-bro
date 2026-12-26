@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://d2i1j1rcb0ygv" path="res://assets/textures/ui/loading_screen/ripples.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://be3pby6hhrguu" path="res://assets/textures/ui/loading_screen/ripple_guide.png" id="9"]
 [ext_resource type="Script" uid="uid://cvmcom2bu3hmw" path="res://ui/menus/loading_screen/loading_tips.gd" id="10"]
-[ext_resource type="Texture2D" uid="uid://f185likj4qyv" path="res://assets/textures/ui/loading_screen/placeholder_logo.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://dfy8a71w625im" path="res://assets/textures/ui/loading_screen/logo_cream.svg" id="11"]
 [ext_resource type="FontFile" uid="uid://3l5qu776ns3y" path="res://assets/fonts/lilita_one_regular.ttf" id="12"]
 
 [sub_resource type="ShaderMaterial" id="water"]
