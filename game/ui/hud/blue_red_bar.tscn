@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cjbn36kngaoi8"]
+
+[ext_resource type="Script" uid="uid://cpivdn50qronq" path="res://ui/hud/blue_red_bar.gd" id="1_bar"]
+[ext_resource type="Texture2D" uid="uid://ten63cqbfppo" path="res://assets/textures/ui/icons/icon_citizen.svg" id="2_citizen"]
+[ext_resource type="Texture2D" uid="uid://bu4qvjkcvt0kf" path="res://assets/textures/ui/icons/icon_peddler.svg" id="3_peddler"]
+
+[node name="BlueRedBar" type="MarginContainer"]
+custom_minimum_size = Vector2(620, 0)
+offset_right = 620.0
+offset_bottom = 72.0
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 14
+script = ExtResource("1_bar")
+
+[node name="Bar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"BlueRedBar"
+value = 50.0
+show_percentage = false
+
+[node name="Citizens" type="Label" parent="Bar"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_right = 208.0
+grow_vertical = 2
+theme_type_variation = &"SignLabel"
+theme_override_font_sizes/font_size = 24
+text = "Citizens"
+vertical_alignment = 1
+
+[node name="CitizensIcon" type="TextureRect" parent="Bar"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 36.0
+offset_bottom = 36.0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_citizen")
+expand_mode = 1
+
+[node name="Peddler" type="Label" parent="Bar"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -208.0
+offset_right = -48.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_type_variation = &"SignLabel"
+theme_override_font_sizes/font_size = 24
+text = "Peddler"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PeddlerIcon" type="TextureRect" parent="Bar"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 36.0
+offset_bottom = 36.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_peddler")
+expand_mode = 1

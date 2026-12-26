@@ -126,6 +126,9 @@ func test_setup_with_invalid_role_keeps_role_reveal_hidden() -> void:
 
 
 func _assert_hud_contains_no_role_text(root: Node) -> void:
+	# The bar names both sides on every phone, so its words say nothing about this player.
+	if root is BlueRedBar:
+		return
 	for child: Node in root.get_children():
 		if child is Label:
 			var label: Label = child
