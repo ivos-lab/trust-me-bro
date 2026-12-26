@@ -11,6 +11,14 @@
 [ext_resource type="Texture2D" uid="uid://vni5efn8empd" path="res://assets/textures/ui/icons/placeholder_icon_tear.svg" id="9_tear"]
 [ext_resource type="Texture2D" uid="uid://dc4ht2vhxp0p2" path="res://assets/textures/ui/icons/placeholder_icon_check_again.svg" id="10_again"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_record_guide"]
+bg_color = Color(0.172549, 0.435294, 0.745098, 0.18)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.278431, 0.541176, 0.941176, 0.9)
+
 [node name="WorkstationShell" type="Control" unique_id=1308187416]
 layout_mode = 3
 anchors_preset = 15
@@ -31,6 +39,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Backdrop" type="ColorRect" parent="Screen" unique_id=2134300627]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,6 +47,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.117647, 0.090196, 0.188235, 0.72)
+
+[node name="BackdropTexture" type="TextureRect" parent="Screen" unique_id=1840319201]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
 
 [node name="VerdictRailBacking" type="PanelContainer" parent="Screen" unique_id=2128818968]
 layout_mode = 1
@@ -65,19 +87,6 @@ offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="RecordSlot" parent="Screen/SafeFrame" unique_id=709480485 instance=ExtResource("4_slot")]
-unique_name_in_owner = true
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_right = 1094.0
-offset_bottom = 720.0
-grow_horizontal = 1
-grow_vertical = 1
-pivot_offset = Vector2(1113, 62)
-size_flags_horizontal = 3
 
 [node name="PlaceName" type="PanelContainer" parent="Screen/SafeFrame" unique_id=1871066640]
 custom_minimum_size = Vector2(240, 72)
@@ -124,23 +133,18 @@ theme_type_variation = &"HudButton"
 icon = ExtResource("5_close")
 icon_alignment = 1
 
-[node name="ReadingArea" type="HBoxContainer" parent="Screen/SafeFrame" unique_id=1476433035]
+[node name="PostDrawer" type="Control" parent="Screen/SafeFrame" unique_id=421691140]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 0)
 layout_mode = 0
 offset_left = 20.0
 offset_top = 120.0
-offset_right = 1080.0
+offset_right = 380.0
 offset_bottom = 704.0
-mouse_filter = 2
-theme_override_constants/separation = 16
-
-[node name="PostDrawer" type="Control" parent="Screen/SafeFrame/ReadingArea" unique_id=421691140]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(112, 0)
-layout_mode = 2
 mouse_filter = 2
 script = ExtResource("2_drawer")
 
-[node name="PostDrawerTab" type="Button" parent="Screen/SafeFrame/ReadingArea/PostDrawer" unique_id=207354250]
+[node name="PostDrawerTab" type="Button" parent="Screen/SafeFrame/PostDrawer" unique_id=207354250]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(112, 180)
 layout_mode = 1
@@ -157,7 +161,7 @@ theme_override_font_sizes/font_size = 28
 text = "Post
 →"
 
-[node name="PostDrawerPanel" type="PanelContainer" parent="Screen/SafeFrame/ReadingArea/PostDrawer" unique_id=1457022696]
+[node name="PostDrawerPanel" type="PanelContainer" parent="Screen/SafeFrame/PostDrawer" unique_id=1457022696]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -168,28 +172,28 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"PostCard"
 
-[node name="DrawerColumn" type="VBoxContainer" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel" unique_id=701954637]
+[node name="DrawerColumn" type="VBoxContainer" parent="Screen/SafeFrame/PostDrawer/PostDrawerPanel" unique_id=701954637]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="DrawerPostSource" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1142511176]
+[node name="DrawerPostSource" type="Label" parent="Screen/SafeFrame/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1142511176]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PaperLabel"
 autowrap_mode = 3
 
-[node name="DrawerPostedAt" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1045814591]
+[node name="DrawerPostedAt" type="Label" parent="Screen/SafeFrame/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1045814591]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PaperNoteLabel"
 autowrap_mode = 3
 
-[node name="DrawerBodyScroll" type="ScrollContainer" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=282285661]
+[node name="DrawerBodyScroll" type="ScrollContainer" parent="Screen/SafeFrame/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=282285661]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="DrawerPostText" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn/DrawerBodyScroll" unique_id=1204368006]
+[node name="DrawerPostText" type="Label" parent="Screen/SafeFrame/PostDrawer/PostDrawerPanel/DrawerColumn/DrawerBodyScroll" unique_id=1204368006]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -197,13 +201,13 @@ size_flags_vertical = 1
 theme_type_variation = &"PaperLabel"
 autowrap_mode = 3
 
-[node name="DrawerCounts" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1475849010]
+[node name="DrawerCounts" type="Label" parent="Screen/SafeFrame/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1475849010]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PaperNoteLabel"
 autowrap_mode = 3
 
-[node name="HidePostButton" type="Button" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=2053719792]
+[node name="HidePostButton" type="Button" parent="Screen/SafeFrame/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=2053719792]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
@@ -211,6 +215,40 @@ focus_mode = 0
 theme_type_variation = &"PanelButton"
 theme_override_font_sizes/font_size = 32
 text = "‹  Hide post"
+
+[node name="RecordSlot" parent="Screen/SafeFrame" unique_id=709480485 instance=ExtResource("4_slot")]
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 396.0
+offset_top = 120.0
+offset_right = 1080.0
+offset_bottom = 704.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="RecordAreaGuide" type="Panel" parent="Screen/SafeFrame" unique_id=1746293810]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 396.0
+offset_top = 120.0
+offset_right = 1080.0
+offset_bottom = 704.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_record_guide")
+
+[node name="GuideLabel" type="Label" parent="Screen/SafeFrame/RecordAreaGuide" unique_id=1746293811]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 420.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.627451, 0.784314, 1, 0.95)
+theme_override_font_sizes/font_size = 22
+text = "Record area (684 × 584)"
 
 [node name="ActionLayer" type="Control" parent="Screen/SafeFrame" unique_id=1384415871]
 unique_name_in_owner = true

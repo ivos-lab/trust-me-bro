@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://gameplay/workstations/record_slot.gd" id="1_record_slot"]
 
 [node name="RecordSlot" type="Control"]
+clip_contents = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,6 +16,7 @@ script = ExtResource("1_record_slot")
 [node name="RecordMount" type="Control" parent="."]
 unique_name_in_owner = true
 visible = false
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,7 +37,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="EmptyCard" type="PanelContainer" parent="EmptyState"]
-custom_minimum_size = Vector2(620, 260)
+custom_minimum_size = Vector2(580, 260)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"LightPanel"
@@ -70,7 +72,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="TornCard" type="PanelContainer" parent="TornState"]
-custom_minimum_size = Vector2(640, 280)
+custom_minimum_size = Vector2(580, 280)
 layout_mode = 2
 mouse_filter = 2
 

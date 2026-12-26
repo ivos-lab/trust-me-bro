@@ -31,6 +31,7 @@ func before_test() -> void:
 func test_starts_closed_with_blocking_screen_hidden() -> void:
 	assert_bool(_shell.is_screen_open()).is_false()
 	assert_bool(_shell.get_node("%Screen").visible).is_false()
+	assert_bool(_shell.get_node("%RecordAreaGuide").visible).is_false()
 	assert_bool(_shell.get_node("%BrownoutOverlay").visible).is_false()
 	assert_bool(_shell.get_node("%NoticeToast").visible).is_false()
 
@@ -64,16 +65,14 @@ func test_verdict_buttons_share_identical_style_and_emit_verdicts() -> void:
 
 func test_post_drawer_toggles_width_and_clears_stale_post() -> void:
 	var drawer: PostDrawer = _shell.get_node("%PostDrawer")
+	var slot: RecordSlot = _shell.get_node("%RecordSlot")
 	var tab: Button = _shell.get_node("%PostDrawerTab")
 	var hide_button: Button = _shell.get_node("%HidePostButton")
 	var post := FeedPost.new(&"post_001", "Pulo News", "Classes suspended.", "2h ago", 42, 0.0, 9)
 
 	_shell.open("Farm")
 	_shell.show_post(post)
-	assert_bool(drawer.is_open()).is_false()
-	assert_float(drawer.custom_minimum_size.x).is_equal(PostDrawer.CLOSED_WIDTH_PX)
-
-	tab.pressed.emit()
+	var slot_rect_open := slot.get_rect()
 	assert_bool(drawer.is_open()).is_true()
 	assert_float(drawer.custom_minimum_size.x).is_equal(PostDrawer.OPEN_WIDTH_PX)
 	assert_str(drawer.get_node("%DrawerPostSource").text).is_equal("Pulo News")
@@ -82,10 +81,29 @@ func test_post_drawer_toggles_width_and_clears_stale_post() -> void:
 	hide_button.pressed.emit()
 	assert_bool(drawer.is_open()).is_false()
 	assert_float(drawer.custom_minimum_size.x).is_equal(PostDrawer.CLOSED_WIDTH_PX)
+	assert_object(slot.get_rect()).is_equal(slot_rect_open)
+
+	tab.pressed.emit()
+	assert_bool(drawer.is_open()).is_true()
+	assert_float(drawer.custom_minimum_size.x).is_equal(PostDrawer.OPEN_WIDTH_PX)
+	assert_object(slot.get_rect()).is_equal(slot_rect_open)
 
 	_shell.close()
+	assert_bool(drawer.is_open()).is_false()
 	assert_str(drawer.get_node("%DrawerPostSource").text).is_empty()
 	assert_str(drawer.get_node("%DrawerPostText").text).is_empty()
+
+
+func test_set_backdrop_shows_texture_and_clears_on_close() -> void:
+	var texture := ImageTexture.create_from_image(Image.create(4, 4, false, Image.FORMAT_RGBA8))
+	_shell.open("Farm", null, texture)
+
+	assert_bool(_shell.get_node("%BackdropTexture").visible).is_true()
+	assert_bool(_shell.get_node("%Backdrop").visible).is_false()
+
+	_shell.close()
+	assert_bool(_shell.get_node("%BackdropTexture").visible).is_false()
+	assert_bool(_shell.get_node("%Backdrop").visible).is_true()
 
 
 func test_show_nothing_disables_verdicts_and_hides_tear() -> void:

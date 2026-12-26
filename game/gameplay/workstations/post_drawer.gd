@@ -6,9 +6,9 @@ extends Control
 ## Reads only public FeedPost fields (source, posted_at, text, likes, shares).
 ## Never receives comments, segment, or host-only factuality.
 
-# Matches Band D v2 / 1f widths so RecordSlot reflows cleanly beside the open drawer.
+# Open by default so the carried post sits beside RecordSlot without covering it.
 const CLOSED_WIDTH_PX := 112.0
-const OPEN_WIDTH_PX := 404.0
+const OPEN_WIDTH_PX := 360.0
 
 @onready var _tab_button: Button = %PostDrawerTab
 @onready var _panel: PanelContainer = %PostDrawerPanel
@@ -33,6 +33,7 @@ func show_post(post: FeedPost) -> void:
 	_posted_at_label.text = post.posted_at
 	_text_label.text = post.text
 	_counts_label.text = "%d likes · %d shares" % [post.likes, post.shares]
+	set_open(true)
 
 
 func clear() -> void:

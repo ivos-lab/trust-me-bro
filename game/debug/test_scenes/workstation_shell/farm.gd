@@ -10,6 +10,9 @@ const RECORD_VIEW_SCENE := preload(
 const FARM_ICON := preload(
 	"res://assets/textures/workstations/farm/placeholder_farm_icon.svg"
 )
+const FARM_BACKDROP := preload(
+	"res://assets/textures/workstations/farm/placeholder_farm_backdrop.svg"
+)
 
 var _post_id: StringName
 
@@ -35,7 +38,7 @@ func open_activity(_post_label: String) -> void:
 func show_investigation(investigation_dict: Dictionary) -> void:
 	_farm_minigame.visible = false
 	_post_id = investigation_dict["post_id"]
-	_shell.open(resource.display_name, FARM_ICON)
+	_shell.open(resource.display_name, FARM_ICON, FARM_BACKDROP)
 	_shell.show_post(_find_post(_post_id))
 
 	var phase: WorkstationInvestigation.Phase = investigation_dict["phase"]

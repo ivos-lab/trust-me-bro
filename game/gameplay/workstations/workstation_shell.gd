@@ -24,6 +24,8 @@ const STAMP_BY_VERDICT: Dictionary[VerdictState.Verdict, String] = {
 
 @export var correct_undecided_message := "Correct! There isn't enough evidence to know."
 @export var wrong_message := "Not quite. You can't change your answer."
+## Shows the blue editor placement box at runtime when testing layouts.
+@export var show_record_guide := false
 
 var _current_workstation_id: StringName
 var _tears_left := 2
@@ -31,11 +33,14 @@ var _is_brownout := false
 var _notice_tween: Tween
 
 @onready var _screen: Control = %Screen
+@onready var _backdrop: ColorRect = %Backdrop
+@onready var _backdrop_texture: TextureRect = %BackdropTexture
 @onready var _place_icon: TextureRect = %PlaceIcon
 @onready var _place_name_label: Label = %PlaceNameLabel
 @onready var _close_button: Button = %CloseButton
 @onready var _post_drawer: PostDrawer = %PostDrawer
 @onready var _record_slot: RecordSlot = %RecordSlot
+@onready var _record_area_guide: Control = %RecordAreaGuide
 @onready var _action_layer: Control = %ActionLayer
 @onready var _tear_button: Button = %TearButton
 @onready var _check_again_button: Button = %CheckAgainButton
@@ -56,18 +61,29 @@ func _ready() -> void:
 	_tear_button.pressed.connect(_on_tear_pressed)
 	_check_again_button.pressed.connect(check_again_pressed.emit)
 	_screen.visible = false
+	_record_area_guide.visible = show_record_guide
 	_brownout_overlay.visible = false
 	_result_card.visible = false
 	_notice_toast.visible = false
 
 
-func open(place_name: String, icon: Texture2D = null) -> void:
+func open(
+	place_name: String, icon: Texture2D = null, backdrop: Texture2D = null
+) -> void:
 	_screen.visible = true
 	_place_name_label.text = place_name
 	_place_icon.texture = icon
 	_place_icon.visible = icon != null
+	set_backdrop(backdrop)
 	_result_card.visible = false
 	_update_brownout_ui()
+
+
+## Shows a full-bleed workstation background behind Close, PlaceName, PostDrawer, and RecordSlot.
+func set_backdrop(texture: Texture2D) -> void:
+	_backdrop_texture.texture = texture
+	_backdrop_texture.visible = texture != null
+	_backdrop.visible = texture == null
 
 
 func show_post(post: FeedPost) -> void:
@@ -170,8 +186,10 @@ func set_tears_left(count: int) -> void:
 
 func close() -> void:
 	_screen.visible = false
+	_record_area_guide.visible = show_record_guide
 	_brownout_overlay.visible = false
 	_result_card.visible = false
+	set_backdrop(null)
 	_post_drawer.clear()
 	_record_slot.clear()
 	_is_brownout = false

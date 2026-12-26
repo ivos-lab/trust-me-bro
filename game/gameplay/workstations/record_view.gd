@@ -5,6 +5,8 @@ extends Control
 ##
 ## Each workstation builds its own scene extending this (for example, a corkboard notice or a
 ## talking carabao speech bubble) and renders only public fields from to_public_dict().
+## Keep the root transparent, size content inside the fixed 684 x 584 RecordSlot (leaving ~96 px
+## at the bottom for Tear · N), and pass the 1600 x 720 backdrop via WorkstationShell.open().
 
 
 ## Renders one public record dictionary inside this workstation's view.

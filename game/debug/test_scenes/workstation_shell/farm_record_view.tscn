@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://btqauxtel0hqs"]
 
 [ext_resource type="Script" uid="uid://b1mg3uls2br1k" path="res://debug/test_scenes/workstation_shell/farm_record_view.gd" id="1_mggjp"]
-[ext_resource type="Texture2D" path="res://assets/textures/workstations/farm/placeholder_farm_backdrop.svg" id="2_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/textures/workstations/farm/placeholder_farm_carabao_talking.svg" id="3_carabao"]
 
 [node name="FarmRecordView" type="Control" unique_id=1671743377]
@@ -14,18 +13,6 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_mggjp")
 
-[node name="Backdrop" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("2_backdrop")
-expand_mode = 1
-stretch_mode = 6
-
 [node name="ContentMargin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -34,20 +21,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 24
+theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 96
 
 [node name="Row" type="HBoxContainer" parent="ContentMargin"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="Carabao" type="TextureRect" parent="ContentMargin/Row"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(300, 300)
+custom_minimum_size = Vector2(220, 220)
 layout_mode = 2
 size_flags_vertical = 8
 mouse_filter = 2
@@ -56,7 +43,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="SpeechBubble" type="PanelContainer" parent="ContentMargin/Row"]
-custom_minimum_size = Vector2(560, 320)
+custom_minimum_size = Vector2(320, 340)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -68,12 +55,12 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="SpeechTail" type="Polygon2D" parent="ContentMargin/Row/SpeechBubble/TailAnchor"]
-position = Vector2(-28, 168)
+position = Vector2(-28, 178)
 color = Color(0.168627, 0.101961, 0.341176, 1)
 polygon = PackedVector2Array(-26, 20, 10, -8, 10, 36)
 
 [node name="SpeechTailInner" type="Polygon2D" parent="ContentMargin/Row/SpeechBubble/TailAnchor"]
-position = Vector2(-24, 168)
+position = Vector2(-24, 178)
 color = Color(1, 1, 1, 1)
 polygon = PackedVector2Array(-20, 18, 12, -3, 12, 31)
 
@@ -92,6 +79,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"PaperLabel"
+theme_override_font_sizes/font_size = 28
 text = "Mang Kiko · Carabao"
 autowrap_mode = 3
 
@@ -118,5 +106,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_type_variation = &"PostLabel"
+theme_override_font_sizes/font_size = 32
 text = "\"I stood by the gate this morning. Classes are still on schedule tomorrow.\""
 autowrap_mode = 3
