@@ -11,19 +11,25 @@ const ACTION_DOWN := &"down"
 const SPEED_PX_PER_SEC := 300.0
 # Higher follows the network position faster; lower looks smoother.
 const CATCH_UP_SPEED_PER_SEC := 10.0
+# The tail puts the body this far off-center in the art.
+# The sprite shifts, never the collision shape.
+const BODY_OFFSET_PX := 18.0
 
-var is_local := false
+var is_local: bool = false
 var target_position := Vector2.ZERO
+var display_name: String = ""
 var _last_direction := "right"
 
 @onready var _character_sprite: AnimatedSprite2D = $Character
 @onready var _camera: Camera2D = $Camera2D
+@onready var _name_label: Label = $NameLabel
 
 
 func _ready() -> void:
 	target_position = position
 	# Only this phone's own character keeps its camera on.
 	_camera.enabled = is_local
+	_name_label.text = display_name
 
 
 func _physics_process(delta: float) -> void:
@@ -46,14 +52,17 @@ func _process_movement() -> void:
 func _play_animation(direction: Vector2) -> void:
 	if direction.x > 0:
 		_last_direction = "right"
-		_character_sprite.play("walk_right")
+		_character_sprite.play("walk")
 	elif direction.x < 0:
 		_last_direction = "left"
-		_character_sprite.play("walk_left")
+		_character_sprite.play("walk")
 	elif direction.y > 0 or direction.y < 0:
-		_character_sprite.play("walk_" + _last_direction)
+		_character_sprite.play("walk")
 	else:
-		_character_sprite.play("idle_" + _last_direction)
+		_character_sprite.play("idle")
+
+	_character_sprite.flip_h = _last_direction == "left"
+	_character_sprite.position.x = -BODY_OFFSET_PX if _last_direction == "right" else BODY_OFFSET_PX
 
 
 func _follow_target(delta: float) -> void:
