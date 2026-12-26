@@ -1,0 +1,472 @@
+[gd_scene format=3 uid="uid://ch3y58i3kryyy"]
+
+[ext_resource type="Script" uid="uid://bncnymdqlte6u" path="res://gameplay/workstations/workstation_shell.gd" id="1_shell"]
+[ext_resource type="Script" uid="uid://bsuw7obgemaxj" path="res://gameplay/workstations/post_drawer.gd" id="2_drawer"]
+[ext_resource type="Script" uid="uid://sp4nutdcqdq2" path="res://gameplay/workstations/verdict_bar.gd" id="3_verdict"]
+[ext_resource type="PackedScene" path="res://gameplay/workstations/record_slot.tscn" id="4_slot"]
+[ext_resource type="Texture2D" uid="uid://dpxma0npbwkpt" path="res://assets/textures/ui/icons/icon_close.svg" id="5_close"]
+[ext_resource type="Texture2D" uid="uid://cdswx4a55jodk" path="res://assets/textures/ui/icons/icon_share.svg" id="6_share"]
+[ext_resource type="Texture2D" uid="uid://dw7jy0kbdvyq2" path="res://assets/textures/ui/icons/placeholder_icon_report.svg" id="7_report"]
+[ext_resource type="Texture2D" uid="uid://c26pfrbq6imb7" path="res://assets/textures/ui/icons/placeholder_icon_undecided.svg" id="8_undecided"]
+[ext_resource type="Texture2D" uid="uid://vni5efn8empd" path="res://assets/textures/ui/icons/placeholder_icon_tear.svg" id="9_tear"]
+[ext_resource type="Texture2D" uid="uid://dc4ht2vhxp0p2" path="res://assets/textures/ui/icons/placeholder_icon_check_again.svg" id="10_again"]
+
+[node name="WorkstationShell" type="Control" unique_id=1308187416]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_shell")
+
+[node name="Screen" type="Control" parent="." unique_id=1972518494]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Screen" unique_id=2134300627]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.117647, 0.090196, 0.188235, 0.72)
+
+[node name="BottomStripBacking" type="PanelContainer" parent="Screen" unique_id=2128818968]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -172.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"ButtonStrip"
+
+[node name="SafeFrame" type="Control" parent="Screen" unique_id=1062424878]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlaceName" type="PanelContainer" parent="Screen/SafeFrame" unique_id=1871066640]
+custom_minimum_size = Vector2(240, 72)
+layout_mode = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 320.0
+offset_bottom = 90.0
+mouse_filter = 2
+theme_type_variation = &"PlaceSign"
+
+[node name="Row" type="HBoxContainer" parent="Screen/SafeFrame/PlaceName" unique_id=1454482974]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="PlaceIcon" type="TextureRect" parent="Screen/SafeFrame/PlaceName/Row" unique_id=1135547948]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlaceNameLabel" type="Label" parent="Screen/SafeFrame/PlaceName/Row" unique_id=1591448765]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "Place Name"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Screen/SafeFrame" unique_id=327137293]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 0
+offset_left = 1160.0
+offset_top = 12.0
+offset_right = 1256.0
+offset_bottom = 108.0
+focus_mode = 0
+theme_type_variation = &"HudButton"
+icon = ExtResource("5_close")
+icon_alignment = 1
+
+[node name="ReadingArea" type="HBoxContainer" parent="Screen/SafeFrame" unique_id=1476433035]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 106.0
+offset_right = 1260.0
+offset_bottom = 538.0
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="PostDrawer" type="Control" parent="Screen/SafeFrame/ReadingArea" unique_id=421691140]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_drawer")
+
+[node name="PostDrawerTab" type="Button" parent="Screen/SafeFrame/ReadingArea/PostDrawer" unique_id=207354250]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 180)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -90.0
+offset_right = 112.0
+offset_bottom = 90.0
+grow_vertical = 2
+focus_mode = 0
+theme_type_variation = &"HudButton"
+theme_override_font_sizes/font_size = 28
+text = "Post
+→"
+
+[node name="PostDrawerPanel" type="PanelContainer" parent="Screen/SafeFrame/ReadingArea/PostDrawer" unique_id=1457022696]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"PostCard"
+
+[node name="DrawerColumn" type="VBoxContainer" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel" unique_id=701954637]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DrawerKicker" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1229676089]
+layout_mode = 2
+theme_type_variation = &"PaperNoteLabel"
+text = "CARRIED POST"
+
+[node name="DrawerPostSource" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1142511176]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperLabel"
+autowrap_mode = 3
+
+[node name="DrawerPostedAt" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1045814591]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperNoteLabel"
+autowrap_mode = 3
+
+[node name="DrawerBodyScroll" type="ScrollContainer" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=282285661]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="DrawerPostText" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn/DrawerBodyScroll" unique_id=1204368006]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_type_variation = &"PaperLabel"
+autowrap_mode = 3
+
+[node name="DrawerCounts" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1475849010]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperNoteLabel"
+autowrap_mode = 3
+
+[node name="HidePostButton" type="Button" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=2053719792]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PanelButton"
+theme_override_font_sizes/font_size = 36
+text = "‹  Hide post"
+
+[node name="RecordSlot" parent="Screen/SafeFrame/ReadingArea" unique_id=709480485 instance=ExtResource("4_slot")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BottomBar" type="Control" parent="Screen/SafeFrame" unique_id=1384415871]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 556.0
+offset_right = 1256.0
+offset_bottom = 708.0
+mouse_filter = 2
+
+[node name="TearColumn" type="VBoxContainer" parent="Screen/SafeFrame/BottomBar" unique_id=2022417738]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -72.0
+offset_right = 168.0
+offset_bottom = 72.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TearLabel" type="Label" parent="Screen/SafeFrame/BottomBar/TearColumn" unique_id=1459374892]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Tear · 2"
+horizontal_alignment = 1
+
+[node name="TearButton" type="Button" parent="Screen/SafeFrame/BottomBar/TearColumn" unique_id=201440122]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_type_variation = &"IconButton"
+icon = ExtResource("9_tear")
+icon_alignment = 1
+
+[node name="CheckAgainButton" type="Button" parent="Screen/SafeFrame/BottomBar/TearColumn" unique_id=1443474044]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_type_variation = &"IconButton"
+icon = ExtResource("10_again")
+icon_alignment = 1
+
+[node name="VerdictBar" type="HBoxContainer" parent="Screen/SafeFrame/BottomBar" unique_id=205922507]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -416.0
+offset_top = -72.0
+offset_bottom = 72.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 2
+script = ExtResource("3_verdict")
+
+[node name="ShareColumn" type="VBoxContainer" parent="Screen/SafeFrame/BottomBar/VerdictBar" unique_id=524152462]
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ShareLabel" type="Label" parent="Screen/SafeFrame/BottomBar/VerdictBar/ShareColumn" unique_id=847769858]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Share"
+horizontal_alignment = 1
+
+[node name="ShareButton" type="Button" parent="Screen/SafeFrame/BottomBar/VerdictBar/ShareColumn" unique_id=277789144]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_type_variation = &"IconButton"
+icon = ExtResource("6_share")
+icon_alignment = 1
+
+[node name="ReportColumn" type="VBoxContainer" parent="Screen/SafeFrame/BottomBar/VerdictBar" unique_id=2073477351]
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ReportLabel" type="Label" parent="Screen/SafeFrame/BottomBar/VerdictBar/ReportColumn" unique_id=1167662771]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Report"
+horizontal_alignment = 1
+
+[node name="ReportButton" type="Button" parent="Screen/SafeFrame/BottomBar/VerdictBar/ReportColumn" unique_id=231310253]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_type_variation = &"IconButton"
+icon = ExtResource("7_report")
+icon_alignment = 1
+
+[node name="UndecidedColumn" type="VBoxContainer" parent="Screen/SafeFrame/BottomBar/VerdictBar" unique_id=1667004166]
+custom_minimum_size = Vector2(152, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="UndecidedLabel" type="Label" parent="Screen/SafeFrame/BottomBar/VerdictBar/UndecidedColumn" unique_id=1964829317]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Undecided"
+horizontal_alignment = 1
+
+[node name="UndecidedButton" type="Button" parent="Screen/SafeFrame/BottomBar/VerdictBar/UndecidedColumn" unique_id=898844602]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_type_variation = &"IconButton"
+icon = ExtResource("8_undecided")
+icon_alignment = 1
+
+[node name="ResultCard" type="CenterContainer" parent="Screen/SafeFrame" unique_id=712513412]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 260.0
+offset_top = 190.0
+offset_right = 1020.0
+offset_bottom = 510.0
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Screen/SafeFrame/ResultCard" unique_id=1758676926]
+custom_minimum_size = Vector2(680, 260)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Screen/SafeFrame/ResultCard/Card" unique_id=98936203]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ResultStampLabel" type="Label" parent="Screen/SafeFrame/ResultCard/Card/Content" unique_id=1828697628]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 56
+text = "SHARED"
+horizontal_alignment = 1
+
+[node name="ResultMessageLabel" type="Label" parent="Screen/SafeFrame/ResultCard/Card/Content" unique_id=1868298870]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Correct!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BrownoutOverlay" type="Control" parent="Screen" unique_id=211187214]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Screen/BrownoutOverlay" unique_id=201180663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.105882354, 0.0627451, 0.2, 0.86)
+
+[node name="BrownoutCenter" type="CenterContainer" parent="Screen/BrownoutOverlay" unique_id=1646002290]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BrownoutCard" type="PanelContainer" parent="Screen/BrownoutOverlay/BrownoutCenter" unique_id=22688300]
+custom_minimum_size = Vector2(680, 360)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Screen/BrownoutOverlay/BrownoutCenter/BrownoutCard" unique_id=1174533670]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BrownoutKicker" type="Label" parent="Screen/BrownoutOverlay/BrownoutCenter/BrownoutCard/Content" unique_id=1054902193]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "WORKSTATION CLOSED  —  POWER OUT"
+horizontal_alignment = 1
+
+[node name="BrownoutTitle" type="Label" parent="Screen/BrownoutOverlay/BrownoutCenter/BrownoutCard/Content" unique_id=1549849893]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 52
+text = "Closed by brownout"
+horizontal_alignment = 1
+
+[node name="BrownoutBody" type="Label" parent="Screen/BrownoutOverlay/BrownoutCenter/BrownoutCard/Content" unique_id=2021001613]
+layout_mode = 2
+text = "Find the power box that is down and flip it back up."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BackToTownButton" type="Button" parent="Screen/BrownoutOverlay/BrownoutCenter/BrownoutCard/Content" unique_id=1020366112]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Back to Town"
+
+[node name="NoticeToast" type="PanelContainer" parent="." unique_id=786224169]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 18.0
+offset_right = 280.0
+offset_bottom = 90.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"HudBox"
+
+[node name="NoticeLabel" type="Label" parent="NoticeToast" unique_id=622764704]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

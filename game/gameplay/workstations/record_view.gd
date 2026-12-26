@@ -1,0 +1,11 @@
+@abstract class_name RecordView
+extends Control
+
+## Base control for a workstation's own record presentation.
+##
+## Each workstation builds its own scene extending this (for example, a corkboard notice or a
+## talking carabao speech bubble) and renders only public fields from to_public_dict().
+
+
+## Renders one public record dictionary inside this workstation's view.
+@abstract func show_record(record: Dictionary) -> void

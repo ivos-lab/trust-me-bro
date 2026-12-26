@@ -1,0 +1,207 @@
+class_name WorkstationShell
+extends Control
+
+## Shared floating overlay chrome for any workstation scene (single-record mode).
+##
+## Emits player taps upward as signals and exposes methods for the workstation to switch
+## states. Keeps NoticeToast outside Screen so refusal notices still show when closed.
+
+signal close_pressed
+signal verdict_pressed(verdict: VerdictState.Verdict)
+signal tear_pressed(workstation_id: StringName)
+signal check_again_pressed
+
+# Matches lost_and_found.gd so refusal toasts feel consistent across workstations.
+const NOTICE_SEC := 2.5
+const NOTICE_FADE_SEC := 0.2
+const CORRECT_MESSAGE := "Correct!"
+const CORRECT_UNDECIDED_MESSAGE := "Correct! There isn't enough evidence to know."
+const WRONG_MESSAGE := "Not quite. You can't change your answer."
+const VOTED_OUT_MESSAGE := "You're voted out, so this doesn't count."
+const STAMP_BY_VERDICT: Dictionary[VerdictState.Verdict, String] = {
+	VerdictState.Verdict.SHARE: "SHARED",
+	VerdictState.Verdict.REPORT: "REPORTED",
+	VerdictState.Verdict.UNDECIDED: "UNDECIDED",
+}
+
+var _current_workstation_id: StringName
+var _tears_left := 2
+var _is_brownout := false
+var _notice_tween: Tween
+
+@onready var _screen: Control = %Screen
+@onready var _place_icon: TextureRect = %PlaceIcon
+@onready var _place_name_label: Label = %PlaceNameLabel
+@onready var _close_button: Button = %CloseButton
+@onready var _post_drawer: PostDrawer = %PostDrawer
+@onready var _record_slot: RecordSlot = %RecordSlot
+@onready var _bottom_bar: Control = %BottomBar
+@onready var _tear_button: Button = %TearButton
+@onready var _check_again_button: Button = %CheckAgainButton
+@onready var _tear_label: Label = %TearLabel
+@onready var _verdict_bar: VerdictBar = %VerdictBar
+@onready var _result_card: Control = %ResultCard
+@onready var _result_stamp_label: Label = %ResultStampLabel
+@onready var _result_message_label: Label = %ResultMessageLabel
+@onready var _brownout_overlay: Control = %BrownoutOverlay
+@onready var _back_to_town_button: Button = %BackToTownButton
+@onready var _notice_toast: PanelContainer = %NoticeToast
+@onready var _notice_label: Label = %NoticeLabel
+
+
+func _ready() -> void:
+	_close_button.pressed.connect(close_pressed.emit)
+	_back_to_town_button.pressed.connect(close_pressed.emit)
+	_verdict_bar.verdict_pressed.connect(verdict_pressed.emit)
+	_tear_button.pressed.connect(_on_tear_pressed)
+	_check_again_button.pressed.connect(check_again_pressed.emit)
+	_screen.visible = false
+	_brownout_overlay.visible = false
+	_result_card.visible = false
+	_notice_toast.visible = false
+
+
+func open(place_name: String, icon: Texture2D = null) -> void:
+	_screen.visible = true
+	_place_name_label.text = place_name
+	_place_icon.texture = icon
+	_place_icon.visible = icon != null
+	_result_card.visible = false
+	_update_brownout_ui()
+
+
+func show_post(post: FeedPost) -> void:
+	_post_drawer.show_post(post)
+
+
+func show_record(workstation_id: StringName, view: Control) -> void:
+	_current_workstation_id = workstation_id
+	_screen.visible = true
+	_post_drawer.visible = true
+	_bottom_bar.visible = true
+	_result_card.visible = false
+	_record_slot.show_record(view)
+	_verdict_bar.set_enabled(true)
+	_show_tear_action()
+	_update_brownout_ui()
+
+
+func show_nothing() -> void:
+	_screen.visible = true
+	_post_drawer.visible = true
+	_bottom_bar.visible = true
+	_result_card.visible = false
+	_record_slot.show_nothing()
+	_verdict_bar.set_enabled(false)
+	_hide_tear_action()
+	_update_brownout_ui()
+
+
+func show_torn(
+	workstation_id: StringName,
+	message: String = "",
+	can_check_again: bool = true
+) -> void:
+	_current_workstation_id = workstation_id
+	_screen.visible = true
+	_post_drawer.visible = true
+	_bottom_bar.visible = true
+	_result_card.visible = false
+	_record_slot.show_torn(message)
+	# Verdicts stay active after tearing (Band D v2 Screen 5).
+	_verdict_bar.set_enabled(true)
+	if can_check_again:
+		_tear_button.visible = false
+		_check_again_button.visible = true
+		_tear_label.visible = true
+		_tear_label.text = "Check again"
+	else:
+		_hide_tear_action()
+	_update_brownout_ui()
+
+
+func show_verdict_result(
+	verdict: VerdictState.Verdict,
+	is_correct: bool,
+	is_voted_out: bool
+) -> void:
+	_screen.visible = true
+	_bottom_bar.visible = false
+	_result_card.visible = true
+	_result_stamp_label.text = STAMP_BY_VERDICT[verdict]
+	var message := WRONG_MESSAGE
+	if is_correct:
+		var is_undecided := verdict == VerdictState.Verdict.UNDECIDED
+		message = CORRECT_UNDECIDED_MESSAGE if is_undecided else CORRECT_MESSAGE
+	_result_message_label.text = (
+		"%s\n%s" % [message, VOTED_OUT_MESSAGE] if is_voted_out else message
+	)
+
+
+func show_tear_feedback(message: String) -> void:
+	_record_slot.set_torn_message(message)
+
+
+func show_brownout(is_closed: bool) -> void:
+	_is_brownout = is_closed
+	if is_closed:
+		_screen.visible = true
+	_update_brownout_ui()
+
+
+func show_notice(message: String, auto_hide: bool = true) -> void:
+	_notice_label.text = message
+	_notice_toast.visible = true
+	_notice_toast.modulate.a = 1.0
+	if _notice_tween != null:
+		_notice_tween.kill()
+	if not auto_hide:
+		return
+	_notice_tween = create_tween()
+	_notice_tween.tween_interval(NOTICE_SEC)
+	_notice_tween.tween_property(_notice_toast, ^"modulate:a", 0.0, NOTICE_FADE_SEC)
+	_notice_tween.tween_callback(_notice_toast.hide)
+
+
+func set_tears_left(count: int) -> void:
+	_tears_left = maxi(count, 0)
+	if _tear_button.visible:
+		_tear_button.disabled = _tears_left <= 0
+		_tear_label.text = "Tear · %d" % _tears_left
+
+
+func close() -> void:
+	_screen.visible = false
+	_brownout_overlay.visible = false
+	_result_card.visible = false
+	_post_drawer.clear()
+	_record_slot.clear()
+	_is_brownout = false
+
+
+func is_screen_open() -> bool:
+	return _screen.visible
+
+
+func _on_tear_pressed() -> void:
+	tear_pressed.emit(_current_workstation_id)
+
+
+func _show_tear_action() -> void:
+	_tear_button.visible = true
+	_check_again_button.visible = false
+	_tear_button.disabled = _tears_left <= 0
+	_tear_label.visible = true
+	_tear_label.text = "Tear · %d" % _tears_left
+
+
+func _hide_tear_action() -> void:
+	_tear_button.visible = false
+	_check_again_button.visible = false
+	_tear_label.visible = false
+
+
+func _update_brownout_ui() -> void:
+	_brownout_overlay.visible = _is_brownout
+	# Hide Close during brownout so Back to Town is the single clear exit.
+	_close_button.visible = not _is_brownout
