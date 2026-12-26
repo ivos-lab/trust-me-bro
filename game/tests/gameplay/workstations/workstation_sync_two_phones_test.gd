@@ -25,6 +25,7 @@ var _port: int
 func before_test() -> void:
 	var post := PostResource.new()
 	post.id = POST_ID
+	post.factuality = PostResource.Factuality.FALSE
 	_state = WorkstationState.new([post])
 	var pisonet := _create_resource(&"pisonet", WorkstationResource.PowerBehavior.BATTERY_POWERED)
 	_state.register_workstation(PISONET_EAST, pisonet)
@@ -68,18 +69,18 @@ func test_finished_record_reaches_only_the_player_who_checked() -> void:
 	assert_int(_host.at(PISONET_EAST).shown_count).is_equal(0)
 
 
-func test_saved_verdict_reaches_only_the_player_who_gave_it() -> void:
+func test_verdict_result_reaches_only_the_player_who_gave_it() -> void:
 	await _reveal_record(_host, PISONET_EAST)
 	await _reveal_record(_guest, PISONET_EAST)
 
 	_guest.at(PISONET_EAST).give_verdict(VerdictState.Verdict.REPORT)
-	await _wait_until(func() -> bool: return _guest.at(PISONET_EAST).saved_verdicts.size() == 1)
+	await _wait_until(func() -> bool: return _guest.at(PISONET_EAST).verdict_results.size() == 1)
 	await _settle()
 
-	assert_array(_guest.at(PISONET_EAST).saved_verdicts).contains_exactly(
-		[VerdictState.Verdict.REPORT]
+	assert_array(_guest.at(PISONET_EAST).verdict_results).is_equal(
+		[[VerdictState.Verdict.REPORT, true, false]]
 	)
-	assert_array(_host.at(PISONET_EAST).saved_verdicts).is_empty()
+	assert_array(_host.at(PISONET_EAST).verdict_results).is_empty()
 
 
 func test_double_tap_on_a_verdict_sends_only_the_first() -> void:
@@ -87,11 +88,11 @@ func test_double_tap_on_a_verdict_sends_only_the_first() -> void:
 
 	_guest.at(PISONET_EAST).give_verdict(VerdictState.Verdict.REPORT)
 	_guest.at(PISONET_EAST).give_verdict(VerdictState.Verdict.SHARE)
-	await _wait_until(func() -> bool: return _guest.at(PISONET_EAST).saved_verdicts.size() == 1)
+	await _wait_until(func() -> bool: return _guest.at(PISONET_EAST).verdict_results.size() == 1)
 	await _settle()
 
-	assert_array(_guest.at(PISONET_EAST).saved_verdicts).contains_exactly(
-		[VerdictState.Verdict.REPORT]
+	assert_array(_guest.at(PISONET_EAST).verdict_results).is_equal(
+		[[VerdictState.Verdict.REPORT, true, false]]
 	)
 	assert_int(_guest.at(PISONET_EAST).closed_count).is_equal(0)
 
@@ -119,7 +120,7 @@ func test_verdict_sent_after_close_counts_but_does_not_reopen_the_workstation() 
 
 	assert_array(closed_post_ids).contains_exactly([POST_ID])
 	assert_int(_guest.at(PISONET_EAST).closed_count).is_equal(1)
-	assert_array(_guest.at(PISONET_EAST).saved_verdicts).is_empty()
+	assert_array(_guest.at(PISONET_EAST).verdict_results).is_empty()
 	assert_bool(_state.get_verdict_state().is_post_closed(GUEST_PLAYER, POST_ID)).is_true()
 
 
@@ -134,7 +135,7 @@ func test_verdict_sent_as_a_meeting_starts_does_not_block_the_next_check() -> vo
 	await _wait_until(func() -> bool: return _guest.at(PISONET_EAST).shown_count == 2)
 
 	assert_int(_guest.at(PISONET_EAST).shown_count).is_equal(2)
-	assert_array(_guest.at(PISONET_EAST).saved_verdicts).is_empty()
+	assert_array(_guest.at(PISONET_EAST).verdict_results).is_empty()
 
 
 func test_losing_the_host_ends_the_wait() -> void:
@@ -337,7 +338,8 @@ class TestWorkstation:
 	var closed_count: int = 0
 	var shown_count: int = 0
 	var shown_investigation: Dictionary = {}
-	var saved_verdicts: Array[VerdictState.Verdict] = []
+	# Each one is [verdict, is_correct, is_voted_out].
+	var verdict_results: Array[Array] = []
 
 	func open_activity(_post_label: String) -> void:
 		opened_count += 1
@@ -346,8 +348,10 @@ class TestWorkstation:
 		shown_count += 1
 		shown_investigation = investigation_dict
 
-	func show_verdict_saved(verdict: VerdictState.Verdict) -> void:
-		saved_verdicts.append(verdict)
+	func show_verdict_result(
+		verdict: VerdictState.Verdict, is_correct: bool, is_voted_out: bool
+	) -> void:
+		verdict_results.append([verdict, is_correct, is_voted_out])
 
 	func close_activity() -> void:
 		closed_count += 1

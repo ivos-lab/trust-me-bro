@@ -78,10 +78,36 @@ func test_give_verdict_shows_the_answer_and_closes_the_post() -> void:
 	_east.give_verdict(VerdictState.Verdict.REPORT)
 
 	assert_that(_east.get_shown_state()).is_equal(LostAndFound.STATE_ANSWERED)
-	assert_str(_get_message(_east)).contains("Correct")
+	assert_str(_get_message(_east)).is_equal(LostAndFound.CORRECT_MESSAGE)
 	_east.cancel_check()
 	_east.request_check(POST_WITH_RECORDS)
 	assert_bool(_east.is_open()).is_false()
+
+
+func test_give_verdict_wrong_does_not_say_the_right_answer() -> void:
+	_check(_east, POST_WITH_RECORDS)
+
+	_east.give_verdict(VerdictState.Verdict.SHARE)
+
+	assert_str(_get_message(_east)).is_equal(LostAndFound.WRONG_MESSAGE)
+
+
+func test_give_verdict_undecided_without_enough_evidence_is_correct() -> void:
+	_check(_east, POST_WITH_ONE_RECORD)
+
+	_east.give_verdict(VerdictState.Verdict.UNDECIDED)
+
+	assert_str(_get_message(_east)).is_equal(LostAndFound.CORRECT_UNDECIDED_MESSAGE)
+
+
+func test_give_verdict_voted_out_shows_the_result_and_that_it_does_not_count() -> void:
+	_press("VotedOutButton")
+	_check(_east, POST_WITH_RECORDS)
+
+	_east.give_verdict(VerdictState.Verdict.REPORT)
+
+	assert_str(_get_message(_east)).contains(LostAndFound.CORRECT_MESSAGE)
+	assert_str(_get_message(_east)).contains(LostAndFound.VOTED_OUT_MESSAGE)
 
 
 func test_request_tear_planted_fake_says_it_was_fake() -> void:
