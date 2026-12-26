@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WorkstationResource" format=3 uid="uid://br2bgxcf4i5ds"]
+
+[ext_resource type="Script" uid="uid://djat5m65pwupc" path="res://gameplay/workstations/workstation_resource.gd" id="1_50dpc"]
+
+[resource]
+script = ExtResource("1_50dpc")
+workstation_id = &"farm"
+display_name = "Farm"
+metadata/_custom_type_script = "uid://djat5m65pwupc"

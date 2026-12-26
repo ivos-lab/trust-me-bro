@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://btqauxtel0hqs"]
+
+[ext_resource type="Script" uid="uid://b1mg3uls2br1k" path="res://debug/test_scenes/workstation_shell/farm_record_view.gd" id="1_mggjp"]
+[ext_resource type="Texture2D" path="res://assets/textures/workstations/farm/placeholder_farm_backdrop.svg" id="2_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/textures/workstations/farm/placeholder_farm_carabao_talking.svg" id="3_carabao"]
+
+[node name="FarmRecordView" type="Control" unique_id=1671743377]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_mggjp")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_backdrop")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ContentMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Row" type="HBoxContainer" parent="ContentMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Carabao" type="TextureRect" parent="ContentMargin/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("3_carabao")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpeechBubble" type="PanelContainer" parent="ContentMargin/Row"]
+custom_minimum_size = Vector2(560, 320)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"WhiteCard"
+
+[node name="TailAnchor" type="Control" parent="ContentMargin/Row/SpeechBubble"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SpeechTail" type="Polygon2D" parent="ContentMargin/Row/SpeechBubble/TailAnchor"]
+position = Vector2(-28, 168)
+color = Color(0.168627, 0.101961, 0.341176, 1)
+polygon = PackedVector2Array(-26, 20, 10, -8, 10, 36)
+
+[node name="SpeechTailInner" type="Polygon2D" parent="ContentMargin/Row/SpeechBubble/TailAnchor"]
+position = Vector2(-24, 168)
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-20, 18, 12, -3, 12, 31)
+
+[node name="Column" type="VBoxContainer" parent="ContentMargin/Row/SpeechBubble"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="ContentMargin/Row/SpeechBubble/Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="SpeakerLabel" type="Label" parent="ContentMargin/Row/SpeechBubble/Column/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PaperLabel"
+text = "Mang Kiko · Carabao"
+autowrap_mode = 3
+
+[node name="AccountTagPanel" type="PanelContainer" parent="ContentMargin/Row/SpeechBubble/Column/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"NameTag"
+
+[node name="AccountTag" type="Label" parent="ContentMargin/Row/SpeechBubble/Column/HeaderRow/AccountTagPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperNoteLabel"
+text = "Eyewitness"
+
+[node name="BodyScroll" type="ScrollContainer" parent="ContentMargin/Row/SpeechBubble/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BodyLabel" type="Label" parent="ContentMargin/Row/SpeechBubble/Column/BodyScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_type_variation = &"PostLabel"
+text = "\"I stood by the gate this morning. Classes are still on schedule tomorrow.\""
+autowrap_mode = 3
