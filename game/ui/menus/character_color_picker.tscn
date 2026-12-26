@@ -3,37 +3,39 @@
 [ext_resource type="Script" uid="uid://dqjtesurol58o" path="res://ui/menus/character_color_picker.gd" id="1_j0kas"]
 [ext_resource type="PackedScene" uid="uid://ss8m2a4s3qaa" path="res://ui/widgets/color_swatch_button.tscn" id="2_xp80f"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_title"]
+content_margin_left = 10.0
+
 [node name="CharacterColorPicker" type="PanelContainer" unique_id=1104246972]
 custom_minimum_size = Vector2(180, 0)
 size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_panel")
 script = ExtResource("1_j0kas")
 
 [node name="Padding" type="MarginContainer" parent="." unique_id=1510924831]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
 
 [node name="Box" type="VBoxContainer" parent="Padding" unique_id=1642091182]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 0
 
 [node name="TitleLabel" type="Label" parent="Padding/Box" unique_id=1314514664]
 custom_minimum_size = Vector2(148, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Character Color"
-horizontal_alignment = 1
+theme_type_variation = &"NoteLabel"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_title")
+text = "Character color"
 autowrap_mode = 3
 
 [node name="ColorButtons" type="GridContainer" parent="Padding/Box" unique_id=228666486]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 12
-columns = 2
+theme_override_constants/h_separation = 28
+theme_override_constants/v_separation = 4
+columns = 3
 
 [node name="RedButton" parent="Padding/Box/ColorButtons" unique_id=2119869008 instance=ExtResource("2_xp80f")]
 layout_mode = 2
