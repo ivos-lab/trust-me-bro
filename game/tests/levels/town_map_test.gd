@@ -22,6 +22,20 @@ const PLACES: Dictionary[String, Vector2] = {
 	"Meeting Place": Vector2(3540, 2300),
 	"Blue house gate": Vector2(5750, 2700),
 }
+# Each walk-in building's side wall picture, and the collision shape of the same wall.
+const SIDE_WALLS: Dictionary[String, String] = {
+	"HealthCenter/HealthCenterSideWallLeft": "HealthCenter/WallLeft",
+	"HealthCenter/HealthCenterSideWallRight": "HealthCenter/WallRight",
+	"HealthCenter/HealthCenterSideWallMiddle": "HealthCenter/WallMiddleBack",
+	"PisonetA/PisonetASideWallLeft": "PisonetA/WallLeft",
+	"PisonetA/PisonetASideWallRight": "PisonetA/WallRight",
+	"PisonetB/PisonetBSideWallLeft": "PisonetB/WallLeft",
+	"PisonetB/PisonetBSideWallRight": "PisonetB/WallRight",
+	"RadioBooth/RadioBoothSideWallLeft": "RadioBooth/WallLeft",
+	"RadioBooth/RadioBoothSideWallRight": "RadioBooth/WallRight",
+	"Supermarket/SupermarketSideWallLeft": "Supermarket/WallLeft",
+	"Supermarket/SupermarketSideWallRight": "Supermarket/WallRight",
+}
 
 
 func test_start_points_are_clear_of_every_shape() -> void:
@@ -53,6 +67,21 @@ func test_players_cannot_leave_the_map() -> void:
 		if not TownMap.CAMERA_LIMITS.has_point(cell * STEP_PX):
 			fail("A player can reach %s, outside the map" % (cell * STEP_PX))
 			return
+
+
+# A character's tail is wider than its body, so it reaches over a wall that sorts behind it.
+func test_side_walls_draw_over_a_character_standing_beside_them() -> void:
+	var town_map := await _create_town_map()
+
+	for wall: String in SIDE_WALLS:
+		var picture: Sprite2D = town_map.get_node("Objects/%s" % wall)
+		var body_shape: CollisionShape2D = town_map.get_node("Collision/%s" % SIDE_WALLS[wall])
+		var wall_bottom := body_shape.global_position.y + body_shape.shape.get_rect().end.y
+		(
+			assert_float(picture.global_position.y)
+			. override_failure_message("%s sorts behind a character beside it" % wall)
+			. is_greater_equal(wall_bottom)
+		)
 
 
 func _create_town_map() -> TownMap:

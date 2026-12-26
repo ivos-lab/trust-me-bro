@@ -87,9 +87,6 @@ size = Vector2(977, 28)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_498x28"]
 size = Vector2(498, 28)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_54x506"]
-size = Vector2(54, 506)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48x672"]
 size = Vector2(48, 672)
 
@@ -119,12 +116,6 @@ size = Vector2(205, 644)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_873x28"]
 size = Vector2(873, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_60x889"]
-size = Vector2(60, 889)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_56x889"]
-size = Vector2(56, 889)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_231x28"]
 size = Vector2(231, 28)
@@ -168,9 +159,6 @@ size = Vector2(483, 30)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_698x28"]
 size = Vector2(698, 28)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_28x438"]
-size = Vector2(28, 438)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_402x28"]
 size = Vector2(402, 28)
 
@@ -188,12 +176,6 @@ size = Vector2(122, 164)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_965x28"]
 size = Vector2(965, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_52x1047"]
-size = Vector2(52, 1047)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_53x1047"]
-size = Vector2(53, 1047)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_483x28"]
 size = Vector2(483, 28)
@@ -227,6 +209,30 @@ size = Vector2(130, 53)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_128x67"]
 size = Vector2(128, 67)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_114x506"]
+size = Vector2(114, 506)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_120x889"]
+size = Vector2(120, 889)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_124x889"]
+size = Vector2(124, 889)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_117x889"]
+size = Vector2(117, 889)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_90x889"]
+size = Vector2(90, 889)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_152x438"]
+size = Vector2(152, 438)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_126x1047"]
+size = Vector2(126, 1047)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_117x1047"]
+size = Vector2(117, 1047)
 
 [node name="TownMap" type="Node2D" unique_id=622332853]
 script = ExtResource("60_tmap")
@@ -361,6 +367,30 @@ texture = ExtResource("16_d8ifn")
 centered = false
 offset = Vector2(0, -187)
 
+[node name="HealthCenterSideWallLeft" type="Sprite2D" parent="Objects/HealthCenter" unique_id=1320000001]
+position = Vector2(2777, 1277)
+texture = ExtResource("14_44v40")
+centered = false
+offset = Vector2(0, -664)
+region_enabled = true
+region_rect = Rect2(2, 20, 55, 437)
+
+[node name="HealthCenterSideWallRight" type="Sprite2D" parent="Objects/HealthCenter" unique_id=1320000002]
+position = Vector2(4160, 1277)
+texture = ExtResource("15_rb0gw")
+centered = false
+offset = Vector2(0, -803)
+region_enabled = true
+region_rect = Rect2(440, 20, 92, 576)
+
+[node name="HealthCenterSideWallMiddle" type="Sprite2D" parent="Objects/HealthCenter" unique_id=1320000003]
+position = Vector2(3722, 895)
+texture = ExtResource("15_rb0gw")
+centered = false
+offset = Vector2(0, -421)
+region_enabled = true
+region_rect = Rect2(2, 20, 57, 421)
+
 [node name="HealthCenterFront" type="Sprite2D" parent="Objects/HealthCenter" unique_id=1064230052]
 position = Vector2(2774, 1277)
 texture = ExtResource("17_r6hn5")
@@ -387,6 +417,22 @@ position = Vector2(1078, 1967)
 texture = ExtResource("20_e8pd2")
 centered = false
 offset = Vector2(0, -137)
+
+[node name="PisonetASideWallLeft" type="Sprite2D" parent="Objects/PisonetA" unique_id=1320000004]
+position = Vector2(830, 2682)
+texture = ExtResource("18_mypew")
+centered = false
+offset = Vector2(0, -1138)
+region_enabled = true
+region_rect = Rect2(0, 20, 58, 786)
+
+[node name="PisonetASideWallRight" type="Sprite2D" parent="Objects/PisonetA" unique_id=1320000005]
+position = Vector2(1649, 2682)
+texture = ExtResource("18_mypew")
+centered = false
+offset = Vector2(0, -1138)
+region_enabled = true
+region_rect = Rect2(819, 20, 54, 786)
 
 [node name="PisonetAFront" type="Sprite2D" parent="Objects/PisonetA" unique_id=1166023652]
 position = Vector2(830, 2682)
@@ -450,6 +496,22 @@ position = Vector2(4496, 527)
 texture = ExtResource("30_tnrc4")
 centered = false
 offset = Vector2(0, -137)
+
+[node name="PisonetBSideWallLeft" type="Sprite2D" parent="Objects/PisonetB" unique_id=1320000006]
+position = Vector2(4360, 1242)
+texture = ExtResource("28_2nhke")
+centered = false
+offset = Vector2(0, -1138)
+region_enabled = true
+region_rect = Rect2(0, 20, 60, 786)
+
+[node name="PisonetBSideWallRight" type="Sprite2D" parent="Objects/PisonetB" unique_id=1320000007]
+position = Vector2(5179, 1242)
+texture = ExtResource("28_2nhke")
+centered = false
+offset = Vector2(0, -1138)
+region_enabled = true
+region_rect = Rect2(819, 20, 54, 786)
 
 [node name="PisonetBFront" type="Sprite2D" parent="Objects/PisonetB" unique_id=1765637568]
 position = Vector2(4360, 1242)
@@ -553,6 +615,22 @@ texture = ExtResource("45_x42vt")
 centered = false
 offset = Vector2(0, -87)
 
+[node name="RadioBoothSideWallLeft" type="Sprite2D" parent="Objects/RadioBooth" unique_id=1320000008]
+position = Vector2(2127, 2716)
+texture = ExtResource("42_v4eny")
+centered = false
+offset = Vector2(0, -600)
+region_enabled = true
+region_rect = Rect2(2, 20, 27, 400)
+
+[node name="RadioBoothSideWallRight" type="Sprite2D" parent="Objects/RadioBooth" unique_id=1320000009]
+position = Vector2(2794, 2716)
+texture = ExtResource("42_v4eny")
+centered = false
+offset = Vector2(0, -600)
+region_enabled = true
+region_rect = Rect2(669, 20, 28, 400)
+
 [node name="RadioBoothFront" type="Sprite2D" parent="Objects/RadioBooth" unique_id=1569853318]
 position = Vector2(2125, 2716)
 texture = ExtResource("46_y6ymy")
@@ -618,6 +696,22 @@ position = Vector2(4949, 2242)
 texture = ExtResource("55_j77u2")
 centered = false
 offset = Vector2(0, -495)
+
+[node name="SupermarketSideWallLeft" type="Sprite2D" parent="Objects/Supermarket" unique_id=1320000010]
+position = Vector2(4288, 2688)
+texture = ExtResource("51_82oyf")
+centered = false
+offset = Vector2(0, -1279)
+region_enabled = true
+region_rect = Rect2(0, 20, 52, 942)
+
+[node name="SupermarketSideWallRight" type="Sprite2D" parent="Objects/Supermarket" unique_id=1320000011]
+position = Vector2(5193, 2688)
+texture = ExtResource("51_82oyf")
+centered = false
+offset = Vector2(0, -1279)
+region_enabled = true
+region_rect = Rect2(905, 20, 60, 942)
 
 [node name="SupermarketFront" type="Sprite2D" parent="Objects/Supermarket" unique_id=1362842700]
 position = Vector2(4288, 2688)
@@ -738,8 +832,8 @@ position = Vector2(4004, 591)
 shape = SubResource("RectangleShape2D_498x28")
 
 [node name="WallLeft" type="CollisionShape2D" parent="Collision/HealthCenter" unique_id=1310000018]
-position = Vector2(2805, 1024)
-shape = SubResource("RectangleShape2D_54x506")
+position = Vector2(2809, 1024)
+shape = SubResource("RectangleShape2D_114x506")
 
 [node name="WallRight" type="CollisionShape2D" parent="Collision/HealthCenter" unique_id=1310000019]
 position = Vector2(4229, 941)
@@ -785,11 +879,11 @@ shape = SubResource("RectangleShape2D_873x28")
 
 [node name="WallLeft" type="CollisionShape2D" parent="Collision/PisonetA" unique_id=1310000030]
 position = Vector2(860, 2237.5)
-shape = SubResource("RectangleShape2D_60x889")
+shape = SubResource("RectangleShape2D_120x889")
 
 [node name="WallRight" type="CollisionShape2D" parent="Collision/PisonetA" unique_id=1310000031]
 position = Vector2(1675, 2237.5)
-shape = SubResource("RectangleShape2D_56x889")
+shape = SubResource("RectangleShape2D_124x889")
 
 [node name="WallFrontLeft" type="CollisionShape2D" parent="Collision/PisonetA" unique_id=1310000032]
 position = Vector2(1005.5, 2668)
@@ -818,12 +912,12 @@ position = Vector2(4796.5, 339)
 shape = SubResource("RectangleShape2D_873x28")
 
 [node name="WallLeft" type="CollisionShape2D" parent="Collision/PisonetB" unique_id=1310000039]
-position = Vector2(4390, 797.5)
-shape = SubResource("RectangleShape2D_60x889")
+position = Vector2(4391.5, 797.5)
+shape = SubResource("RectangleShape2D_117x889")
 
 [node name="WallRight" type="CollisionShape2D" parent="Collision/PisonetB" unique_id=1310000040]
-position = Vector2(5205, 797.5)
-shape = SubResource("RectangleShape2D_56x889")
+position = Vector2(5222, 797.5)
+shape = SubResource("RectangleShape2D_90x889")
 
 [node name="WallFrontLeft" type="CollisionShape2D" parent="Collision/PisonetB" unique_id=1310000041]
 position = Vector2(4535.5, 1228)
@@ -882,11 +976,11 @@ shape = SubResource("RectangleShape2D_698x28")
 
 [node name="WallLeft" type="CollisionShape2D" parent="Collision/RadioBooth" unique_id=1310000057]
 position = Vector2(2139, 2497)
-shape = SubResource("RectangleShape2D_28x438")
+shape = SubResource("RectangleShape2D_152x438")
 
 [node name="WallRight" type="CollisionShape2D" parent="Collision/RadioBooth" unique_id=1310000058]
 position = Vector2(2809, 2497)
-shape = SubResource("RectangleShape2D_28x438")
+shape = SubResource("RectangleShape2D_152x438")
 
 [node name="WallFrontLeft" type="CollisionShape2D" parent="Collision/RadioBooth" unique_id=1310000059]
 position = Vector2(2354, 2702)
@@ -925,11 +1019,11 @@ shape = SubResource("RectangleShape2D_965x28")
 
 [node name="WallLeft" type="CollisionShape2D" parent="Collision/Supermarket" unique_id=1310000069]
 position = Vector2(4314, 2164.5)
-shape = SubResource("RectangleShape2D_52x1047")
+shape = SubResource("RectangleShape2D_126x1047")
 
 [node name="WallRight" type="CollisionShape2D" parent="Collision/Supermarket" unique_id=1310000070]
 position = Vector2(5226.5, 2164.5)
-shape = SubResource("RectangleShape2D_53x1047")
+shape = SubResource("RectangleShape2D_117x1047")
 
 [node name="WallFrontLeft" type="CollisionShape2D" parent="Collision/Supermarket" unique_id=1310000071]
 position = Vector2(4581.5, 2674)
