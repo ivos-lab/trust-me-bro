@@ -1,10 +1,22 @@
 [gd_scene format=3 uid="uid://jw7mgvoocpix"]
 
-[ext_resource type="Script" path="res://gameplay/workstations/supermarket/arrange_groceries/arrange_groceries_minigame.gd" id="1"]
-[ext_resource type="PackedScene" path="res://gameplay/workstations/supermarket/arrange_groceries/arrange_fridge.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://gameplay/workstations/supermarket/arrange_groceries/arrange_fruit_section.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://gameplay/workstations/supermarket/arrange_groceries/arrange_shelf.tscn" id="4"]
-[ext_resource type="Texture2D" path="res://assets/mock_assets/supermarket/button_close.svg" id="5"]
+[ext_resource type="Script" uid="uid://bkhvj6vbgenm4" path="res://gameplay/workstations/supermarket/arrange_groceries/arrange_groceries_minigame.gd" id="minigame"]
+[ext_resource type="Script" uid="uid://s8l5xt3sk1hn" path="res://gameplay/workstations/supermarket/grocery_item.gd" id="grocery_item"]
+[ext_resource type="PackedScene" uid="uid://csmih8gvyy6rq" path="res://gameplay/workstations/supermarket/arrange_groceries/grocery_slot.tscn" id="grocery_slot"]
+[ext_resource type="Texture2D" uid="uid://dpxma0npbwkpt" path="res://assets/textures/ui/icons/icon_close.svg" id="icon_close"]
+[ext_resource type="Texture2D" uid="uid://bsfw543uyu4k3" path="res://assets/textures/workstations/supermarket/arrange_groceries_background.png" id="arrange_groceries_background"]
+[ext_resource type="Texture2D" uid="uid://du5twekme8t6u" path="res://assets/textures/workstations/supermarket/box_closed.png" id="box_closed"]
+[ext_resource type="Texture2D" uid="uid://blajg4kyafiqr" path="res://assets/textures/workstations/supermarket/box_open.png" id="box_open"]
+[ext_resource type="Texture2D" uid="uid://sx1vr518em3t" path="res://assets/textures/workstations/supermarket/shelf_left.png" id="shelf_left"]
+[ext_resource type="Texture2D" uid="uid://wmoaef252soh" path="res://assets/textures/workstations/supermarket/shelf_right.png" id="shelf_right"]
+[ext_resource type="Texture2D" uid="uid://bd5u7ka4mxxea" path="res://assets/textures/workstations/supermarket/box_bread.png" id="box_bread"]
+[ext_resource type="Texture2D" uid="uid://cqlcu28x8ucqi" path="res://assets/textures/workstations/supermarket/shelf_bread.png" id="shelf_bread"]
+[ext_resource type="Texture2D" uid="uid://dcjyhp17qpa67" path="res://assets/textures/workstations/supermarket/box_crackers.png" id="box_crackers"]
+[ext_resource type="Texture2D" uid="uid://b414pbtlbko8f" path="res://assets/textures/workstations/supermarket/shelf_crackers.png" id="shelf_crackers"]
+[ext_resource type="Texture2D" uid="uid://cru885u7no2j5" path="res://assets/textures/workstations/supermarket/box_ham.png" id="box_ham"]
+[ext_resource type="Texture2D" uid="uid://gsqwsnh7h2ie" path="res://assets/textures/workstations/supermarket/shelf_ham.png" id="shelf_ham"]
+[ext_resource type="Texture2D" uid="uid://cfbbhvao1dfp5" path="res://assets/textures/workstations/supermarket/box_soap.png" id="box_soap"]
+[ext_resource type="Texture2D" uid="uid://bj25xrhnin7me" path="res://assets/textures/workstations/supermarket/shelf_soap.png" id="shelf_soap"]
 
 [node name="ArrangeGroceriesMinigame" type="Control" unique_id=878153218]
 layout_mode = 3
@@ -13,34 +25,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1")
+script = ExtResource("minigame")
 
 [node name="Wall" type="ColorRect" parent="." unique_id=954225232]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.247059, 0.294118, 0.329412, 1)
+color = Color(0.992157, 0.933333, 0.729412, 1)
 
-[node name="Counter" type="ColorRect" parent="." unique_id=1807787623]
-layout_mode = 0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 104.0
-mouse_filter = 2
-color = Color(0.8, 0.847059, 0.870588, 1)
-
-[node name="CounterEdge" type="ColorRect" parent="." unique_id=403648936]
-layout_mode = 0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -24.0
-mouse_filter = 2
-color = Color(0.592157, 0.694118, 0.74902, 1)
-
-[node name="Sections" type="Control" parent="." unique_id=1173397736]
-unique_name_in_owner = true
+[node name="Stage" type="Control" parent="." unique_id=1173397736]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -52,51 +45,181 @@ offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
-[node name="ArrangeFridge" parent="Sections" unique_id=1065084880 instance=ExtResource("2")]
+[node name="Background" type="TextureRect" parent="Stage" unique_id=710407919]
 layout_mode = 0
+offset_left = -160.0
+offset_top = 0.0
+offset_right = 1440.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("arrange_groceries_background")
+expand_mode = 1
 
-[node name="ArrangeFruitSection" parent="Sections" unique_id=2097650060 instance=ExtResource("3")]
-visible = false
+[node name="ShelfLeft" type="TextureRect" parent="Stage" unique_id=710415838]
 layout_mode = 0
+offset_left = 80.0
+offset_top = 97.0
+offset_right = 380.0
+offset_bottom = 847.0
+mouse_filter = 2
+texture = ExtResource("shelf_left")
+expand_mode = 1
 
-[node name="ArrangeShelf" parent="Sections" unique_id=199504832 instance=ExtResource("4")]
-visible = false
+[node name="ShelfRight" type="TextureRect" parent="Stage" unique_id=710423757]
 layout_mode = 0
+offset_left = 920.0
+offset_top = 97.0
+offset_right = 1220.0
+offset_bottom = 847.0
+mouse_filter = 2
+texture = ExtResource("shelf_right")
+expand_mode = 1
 
-[node name="CloseButton" type="TextureButton" parent="." unique_id=937429914]
+[node name="BoxClosed" type="TextureButton" parent="Stage" unique_id=710431676]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 24.0
-offset_top = 8.0
-offset_right = 120.0
-offset_bottom = 104.0
+offset_left = 380.0
+offset_top = 175.0
+offset_right = 920.0
+offset_bottom = 680.0
 focus_mode = 0
-texture_normal = ExtResource("5")
+texture_normal = ExtResource("box_closed")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="PromptLabel" type="Label" parent="." unique_id=1185876505]
+[node name="BoxOpen" type="TextureRect" parent="Stage" unique_id=710439595]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
-offset_left = 144.0
-offset_top = 16.0
-offset_right = 1044.0
-offset_bottom = 96.0
-theme_override_font_sizes/font_size = 44
-text = "Arrange the fridge"
-vertical_alignment = 1
+offset_left = 380.0
+offset_top = 175.0
+offset_right = 920.0
+offset_bottom = 680.0
+pivot_offset = Vector2(270, 252.5)
+mouse_filter = 2
+texture = ExtResource("box_open")
+expand_mode = 1
 
-[node name="ProgressLabel" type="Label" parent="." unique_id=769921763]
+[node name="Slots" type="Control" parent="Stage" unique_id=710447514]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="BreadSlot" parent="Stage/Slots" unique_id=710455433 node_paths=PackedStringArray("expected_item") instance=ExtResource("grocery_slot")]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 463.0
+offset_right = 237.0
+offset_bottom = 683.0
+expected_item = NodePath("../../Items/Bread")
+shelf_texture = ExtResource("shelf_bread")
+
+[node name="CrackersSlot" parent="Stage/Slots" unique_id=710463352 node_paths=PackedStringArray("expected_item") instance=ExtResource("grocery_slot")]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 471.5
+offset_right = 388.0
+offset_bottom = 691.5
+expected_item = NodePath("../../Items/Crackers")
+shelf_texture = ExtResource("shelf_crackers")
+
+[node name="HamSlot" parent="Stage/Slots" unique_id=710471271 node_paths=PackedStringArray("expected_item") instance=ExtResource("grocery_slot")]
+layout_mode = 0
+offset_left = 922.5
+offset_top = 96.0
+offset_right = 1072.5
+offset_bottom = 346.0
+expected_item = NodePath("../../Items/Ham")
+shelf_texture = ExtResource("shelf_ham")
+
+[node name="SoapSlot" parent="Stage/Slots" unique_id=710479190 node_paths=PackedStringArray("expected_item") instance=ExtResource("grocery_slot")]
+layout_mode = 0
+offset_left = 1053.5
+offset_top = 433.5
+offset_right = 1213.5
+offset_bottom = 653.5
+expected_item = NodePath("../../Items/Soap")
+shelf_texture = ExtResource("shelf_soap")
+
+[node name="Items" type="Control" parent="Stage" unique_id=710487109]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Bread" type="TextureRect" parent="Stage/Items" unique_id=710495028]
+layout_mode = 0
+offset_left = 472.0
+offset_top = 247.0
+offset_right = 622.0
+offset_bottom = 437.0
+rotation = -0.069813
+pivot_offset = Vector2(75, 95)
+texture = ExtResource("box_bread")
+expand_mode = 1
+script = ExtResource("grocery_item")
+
+[node name="Crackers" type="TextureRect" parent="Stage/Items" unique_id=710502947]
+layout_mode = 0
+offset_left = 648.0
+offset_top = 249.0
+offset_right = 798.0
+offset_bottom = 439.0
+rotation = 0.069813
+pivot_offset = Vector2(75, 95)
+texture = ExtResource("box_crackers")
+expand_mode = 1
+script = ExtResource("grocery_item")
+
+[node name="Ham" type="TextureRect" parent="Stage/Items" unique_id=710510866]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 387.0
+offset_right = 630.0
+offset_bottom = 577.0
+rotation = 0.052360
+pivot_offset = Vector2(75, 95)
+texture = ExtResource("box_ham")
+expand_mode = 1
+script = ExtResource("grocery_item")
+
+[node name="Soap" type="TextureRect" parent="Stage/Items" unique_id=710518785]
+layout_mode = 0
+offset_left = 646.0
+offset_top = 393.0
+offset_right = 796.0
+offset_bottom = 583.0
+rotation = -0.052360
+pivot_offset = Vector2(75, 95)
+texture = ExtResource("box_soap")
+expand_mode = 1
+script = ExtResource("grocery_item")
+
+[node name="CloseButton" type="Button" parent="Stage" unique_id=937429914]
 unique_name_in_owner = true
 layout_mode = 0
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -200.0
-offset_top = 16.0
-offset_right = -40.0
-offset_bottom = 96.0
+offset_left = 1160.0
+offset_top = 6.0
+offset_right = 1256.0
+offset_bottom = 102.0
+focus_mode = 0
+theme_type_variation = &"IconButton"
+icon = ExtResource("icon_close")
+icon_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="Stage" unique_id=1185876505]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 32.0
+offset_top = 12.0
+offset_right = 1130.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_type_variation = &"NameLabel"
 theme_override_font_sizes/font_size = 44
-theme_override_colors/font_color = Color(0.482353, 0.819608, 0.247059, 1)
-text = "1/3"
-horizontal_alignment = 2
+text = "Tap the box to open it"
 vertical_alignment = 1

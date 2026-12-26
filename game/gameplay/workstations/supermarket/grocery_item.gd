@@ -20,7 +20,7 @@ const PACKED_SCALE := 0.75
 # Lifts the item over the front of the bag until it drops in.
 const HELD_Z_INDEX := 1
 const PLACE_SEC := 0.25
-# Small enough to sit on a shelf. GrocerySlot draws its outline at the same scale.
+# Close to the size of the shelf picture that takes the item's place in a GrocerySlot.
 const PLACED_SCALE := 0.6
 
 var _is_dragging := false
