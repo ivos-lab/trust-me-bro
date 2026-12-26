@@ -9,7 +9,7 @@ signal character_position_changed(position: Vector2)
 # TEMP: debug meeting toggle; replace with the call-a-meeting flow.
 signal debug_meeting_requested
 
-const CHARACTER_SCENE := preload("res://gameplay/player/character.tscn")
+const CHARACTER_SCENE := preload("res://gameplay/character/character.tscn")
 
 var match_state: MatchState = null
 var _should_show_role_reveal := false
@@ -203,6 +203,7 @@ func _spawn_match_players() -> void:
 		character_instance.name = player.id
 		character_instance.position = _town_map.get_start_position(index)
 		character_instance.is_local = is_mine
+		character_instance.display_name = player.display_name
 		if is_mine:
 			_local_character = character_instance
 

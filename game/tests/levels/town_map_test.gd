@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 
 const TOWN_MAP_SCENE := preload("res://levels/town_map/town_map.tscn")
-const CHARACTER_SCENE := preload("res://gameplay/player/character.tscn")
+const CHARACTER_SCENE := preload("res://gameplay/character/character.tscn")
 # Smaller than the thinnest wall, so the search cannot step over one.
 const STEP_PX := 20
 const DIRECTIONS: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
