@@ -35,6 +35,20 @@ func test_mark_seen_twice_keeps_it_seen() -> void:
 	assert_bool(record_state.has_seen(ANA, POST_1, RECORD_A)).is_true()
 
 
+func test_count_checked_workstations_counts_each_workstation_once_for_that_player_and_post(
+) -> void:
+	var record_state := WorkstationRecordState.new()
+
+	record_state.mark_workstation_checked(ANA, POST_1, PISONET)
+	record_state.mark_workstation_checked(ANA, POST_1, PISONET)
+	record_state.mark_workstation_checked(ANA, POST_1, PRINT_SHOP)
+	record_state.mark_workstation_checked(ANA, POST_2, PISONET)
+
+	assert_int(record_state.count_checked_workstations(ANA, POST_1)).is_equal(2)
+	assert_int(record_state.count_checked_workstations(ANA, POST_2)).is_equal(1)
+	assert_int(record_state.count_checked_workstations(BEN, POST_1)).is_equal(0)
+
+
 func test_mark_seen_leaves_other_players_posts_and_records_unseen() -> void:
 	var record_state := WorkstationRecordState.new()
 
