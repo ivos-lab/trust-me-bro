@@ -8,6 +8,5 @@ extends Control
 ## Keep the root transparent, size content inside the fixed 684 x 584 RecordSlot (leaving ~96 px
 ## at the bottom for Tear · N), and pass the 1600 x 720 backdrop via WorkstationShell.open().
 
-
 ## Renders one public record dictionary inside this workstation's view.
 @abstract func show_record(record: Dictionary) -> void

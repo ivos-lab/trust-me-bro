@@ -56,11 +56,16 @@ func test_verdict_buttons_share_identical_style_and_emit_verdicts() -> void:
 		assert_str(String(button.theme_type_variation)).is_equal(String(first_variation))
 		button.pressed.emit()
 
-	assert_array(_verdicts).contains_exactly([
-		VerdictState.Verdict.SHARE,
-		VerdictState.Verdict.REPORT,
-		VerdictState.Verdict.UNDECIDED,
-	])
+	(
+		assert_array(_verdicts)
+		. contains_exactly(
+			[
+				VerdictState.Verdict.SHARE,
+				VerdictState.Verdict.REPORT,
+				VerdictState.Verdict.UNDECIDED,
+			]
+		)
+	)
 
 
 func test_post_drawer_toggles_width_and_clears_stale_post() -> void:

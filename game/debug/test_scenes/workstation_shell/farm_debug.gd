@@ -65,7 +65,7 @@ func _seed_sample_data() -> void:
 	_genuine_record.speaker_name = "Mang Kiko · Carabao"
 	_genuine_record.account_kind = "Eyewitness"
 	_genuine_record.body = (
-		"\"I walked past the school gate at 6 AM. Classes are still on schedule tomorrow.\""
+		'"I walked past the school gate at 6 AM. ' + 'Classes are still on schedule tomorrow."'
 	)
 	_genuine_record.related_post_ids = [&"post_001"]
 
@@ -76,7 +76,7 @@ func _seed_sample_data() -> void:
 	_fake_record.speaker_name = "Mang Kiko · Carabao"
 	_fake_record.account_kind = "Eyewitness"
 	_fake_record.body = (
-		"\"My cousin's neighbor heard someone on a tricycle say classes are cancelled.\""
+		"\"My cousin's neighbor heard someone on a tricycle " + 'say classes are cancelled."'
 	)
 	_fake_record.related_post_ids = [&"post_001"]
 
@@ -92,11 +92,16 @@ func _show_sample_record(record: FarmRecordResource) -> void:
 	_is_brownout = false
 	_shell.show_brownout(false)
 	_shell.set_tears_left(2)
-	_farm.show_investigation({
-		"post_id": _sample_post.id,
-		"phase": WorkstationInvestigation.Phase.RECORD_REVEALED,
-		"record": record.to_public_dict(),
-	})
+	(
+		_farm
+		. show_investigation(
+			{
+				"post_id": _sample_post.id,
+				"phase": WorkstationInvestigation.Phase.RECORD_REVEALED,
+				"record": record.to_public_dict(),
+			}
+		)
+	)
 
 
 func _on_minigame_pressed() -> void:
@@ -112,11 +117,16 @@ func _on_activity_finished() -> void:
 func _show_phase(phase: WorkstationInvestigation.Phase) -> void:
 	_is_brownout = false
 	_shell.show_brownout(false)
-	_farm.show_investigation({
-		"post_id": _sample_post.id,
-		"phase": phase,
-		"record": {},
-	})
+	(
+		_farm
+		. show_investigation(
+			{
+				"post_id": _sample_post.id,
+				"phase": phase,
+				"record": {},
+			}
+		)
+	)
 
 
 func _on_torn_fake_pressed() -> void:

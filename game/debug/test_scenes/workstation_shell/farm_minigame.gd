@@ -1,7 +1,6 @@
 class_name FarmMinigame
 extends Control
 
-
 signal completed
 signal closed
 
@@ -40,6 +39,7 @@ var _finish_tween: Tween
 	%Bucket3: %Cow3,
 }
 
+
 func _ready() -> void:
 	_wheat_home = _wheat.position
 	_close_button.pressed.connect(closed.emit)
@@ -48,6 +48,7 @@ func _ready() -> void:
 	for cow: TextureRect in _cow_by_bucket.values():
 		cow.offset_transform_enabled = true
 		cow.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+
 
 func start() -> void:
 	_stop_tweens()
@@ -81,6 +82,7 @@ func _on_wheat_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _is_dragging:
 		_wheat.global_position = event.global_position + _drag_offset
 
+
 func _try_drop_wheat() -> void:
 	var drop_point := _wheat.get_global_rect().get_center()
 	for bucket: TextureRect in _cow_by_bucket:
@@ -91,6 +93,7 @@ func _try_drop_wheat() -> void:
 			return
 
 	_snap_wheat_home()
+
 
 func _feed_cow(bucket: TextureRect) -> void:
 	_filled[bucket] = true
@@ -109,10 +112,13 @@ func _feed_cow(bucket: TextureRect) -> void:
 
 
 func _update_prompt() -> void:
-	_prompt_label.text = "Feed the cows! %d/%d" % [
-		_filled.size(),
-		_cow_by_bucket.size(),
-	]
+	_prompt_label.text = (
+		"Feed the cows! %d/%d"
+		% [
+			_filled.size(),
+			_cow_by_bucket.size(),
+		]
+	)
 
 
 func _bounce_cow(cow: TextureRect) -> void:

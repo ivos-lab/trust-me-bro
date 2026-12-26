@@ -8,10 +8,11 @@ const CARABAO_TALKING := preload(
 	"res://assets/textures/workstations/farm/placeholder_farm_carabao_talking.svg"
 )
 
-@onready var _carabao : TextureRect = %Carabao
+@onready var _carabao: TextureRect = %Carabao
 @onready var _speaker_label: Label = %SpeakerLabel
 @onready var _account_tag: Label = %AccountTag
 @onready var _body_label: Label = %BodyLabel
+
 
 func show_record(record: Dictionary) -> void:
 	_speaker_label.text = record.get("speaker_name", "Farm Carabao")

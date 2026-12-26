@@ -67,9 +67,7 @@ func _ready() -> void:
 	_notice_toast.visible = false
 
 
-func open(
-	place_name: String, icon: Texture2D = null, backdrop: Texture2D = null
-) -> void:
+func open(place_name: String, icon: Texture2D = null, backdrop: Texture2D = null) -> void:
 	_screen.visible = true
 	_place_name_label.text = place_name
 	_place_icon.texture = icon
@@ -114,9 +112,7 @@ func show_nothing() -> void:
 
 
 func show_torn(
-	workstation_id: StringName,
-	message: String = "",
-	can_check_again: bool = true
+	workstation_id: StringName, message: String = "", can_check_again: bool = true
 ) -> void:
 	_current_workstation_id = workstation_id
 	_screen.visible = true
@@ -135,9 +131,7 @@ func show_torn(
 
 
 func show_verdict_result(
-	verdict: VerdictState.Verdict,
-	is_correct: bool,
-	is_voted_out: bool
+	verdict: VerdictState.Verdict, is_correct: bool, is_voted_out: bool
 ) -> void:
 	_screen.visible = true
 	_action_layer.visible = false

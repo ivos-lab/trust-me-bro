@@ -1,15 +1,11 @@
 class_name Farm
 extends Workstation
 
-
-
 const RECORD_VIEW_SCENE := preload(
 	"res://debug/test_scenes/workstation_shell/farm_record_view.tscn"
 )
 
-const FARM_ICON := preload(
-	"res://assets/textures/workstations/farm/placeholder_farm_icon.svg"
-)
+const FARM_ICON := preload("res://assets/textures/workstations/farm/placeholder_farm_icon.svg")
 const FARM_BACKDROP := preload(
 	"res://assets/textures/workstations/farm/placeholder_farm_backdrop.svg"
 )
@@ -18,6 +14,7 @@ var _post_id: StringName
 
 @onready var _shell: WorkstationShell = %WorkstationShell
 @onready var _farm_minigame: FarmMinigame = %FarmMinigame
+
 
 func _ready() -> void:
 	_shell.close_pressed.connect(cancel_check)
@@ -81,6 +78,7 @@ func show_tear_feedback(message: String) -> void:
 
 func _on_tear_pressed() -> void:
 	request_tear()
+
 
 func _on_check_again_pressed() -> void:
 	request_check(_post_id)
