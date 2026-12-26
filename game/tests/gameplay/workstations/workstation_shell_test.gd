@@ -162,5 +162,5 @@ func test_verdict_result_shows_neutral_stamp_and_private_message() -> void:
 	assert_bool(_shell.get_node("%ResultCard").visible).is_true()
 	assert_str(_shell.get_node("%ResultStampLabel").text).is_equal("UNDECIDED")
 	assert_str(_shell.get_node("%ResultMessageLabel").text).is_equal(
-		"%s\n%s" % [WorkstationShell.CORRECT_UNDECIDED_MESSAGE, WorkstationShell.VOTED_OUT_MESSAGE]
+		"%s\n%s" % [_shell.correct_undecided_message, WorkstationShell.VOTED_OUT_MESSAGE]
 	)

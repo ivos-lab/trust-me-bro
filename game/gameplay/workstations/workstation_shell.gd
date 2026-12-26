@@ -15,14 +15,15 @@ signal check_again_pressed
 const NOTICE_SEC := 2.5
 const NOTICE_FADE_SEC := 0.2
 const CORRECT_MESSAGE := "Correct!"
-const CORRECT_UNDECIDED_MESSAGE := "Correct! There isn't enough evidence to know."
-const WRONG_MESSAGE := "Not quite. You can't change your answer."
 const VOTED_OUT_MESSAGE := "You're voted out, so this doesn't count."
 const STAMP_BY_VERDICT: Dictionary[VerdictState.Verdict, String] = {
 	VerdictState.Verdict.SHARE: "SHARED",
 	VerdictState.Verdict.REPORT: "REPORTED",
 	VerdictState.Verdict.UNDECIDED: "UNDECIDED",
 }
+
+@export var correct_undecided_message := "Correct! There isn't enough evidence to know."
+@export var wrong_message := "Not quite. You can't change your answer."
 
 var _current_workstation_id: StringName
 var _tears_left := 2
@@ -129,10 +130,10 @@ func show_verdict_result(
 	_bottom_bar.visible = false
 	_result_card.visible = true
 	_result_stamp_label.text = STAMP_BY_VERDICT[verdict]
-	var message := WRONG_MESSAGE
+	var message := wrong_message
 	if is_correct:
 		var is_undecided := verdict == VerdictState.Verdict.UNDECIDED
-		message = CORRECT_UNDECIDED_MESSAGE if is_undecided else CORRECT_MESSAGE
+		message = correct_undecided_message if is_undecided else CORRECT_MESSAGE
 	_result_message_label.text = (
 		"%s\n%s" % [message, VOTED_OUT_MESSAGE] if is_voted_out else message
 	)
