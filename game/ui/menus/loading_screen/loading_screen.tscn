@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://d1mwu6ki4vcw5"]
+
+[ext_resource type="Script" uid="uid://dmtah1srb4nkn" path="res://ui/menus/loading_screen/loading_screen.gd" id="1"]
+[ext_resource type="Shader" uid="uid://ccd5nxh4fpwms" path="res://ui/menus/loading_screen/water.gdshader" id="2"]
+[ext_resource type="Shader" uid="uid://di8e2xx1klm2e" path="res://ui/menus/loading_screen/ripples.gdshader" id="3"]
+[ext_resource type="Texture2D" uid="uid://cisxd1jfjly8p" path="res://assets/textures/ui/loading_screen/water_base.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://bs58sdd1fbxn6" path="res://assets/textures/ui/loading_screen/water_foam.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bttdrivnnkef7" path="res://assets/textures/ui/loading_screen/water_grain.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://qtkscnw0haew" path="res://assets/textures/ui/loading_screen/lizard_body.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://d2i1j1rcb0ygv" path="res://assets/textures/ui/loading_screen/ripples.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://be3pby6hhrguu" path="res://assets/textures/ui/loading_screen/ripple_guide.png" id="9"]
+[ext_resource type="Script" uid="uid://cvmcom2bu3hmw" path="res://ui/menus/loading_screen/loading_tips.gd" id="10"]
+[ext_resource type="Texture2D" uid="uid://dfy8a71w625im" path="res://assets/textures/ui/loading_screen/logo_cream.svg" id="11"]
+[ext_resource type="FontFile" uid="uid://3l5qu776ns3y" path="res://assets/fonts/lilita_one_regular.ttf" id="12"]
+
+[sub_resource type="ShaderMaterial" id="water"]
+shader = ExtResource("2")
+shader_parameter/foam = ExtResource("5")
+shader_parameter/grain = ExtResource("6")
+shader_parameter/heading = 1.0
+shader_parameter/ribbon_color = Color(0.49, 0.769, 0.878, 1)
+shader_parameter/sway = 1.0
+shader_parameter/breathe = 1.0
+shader_parameter/lizard = Vector2(1610, 750)
+
+[sub_resource type="ShaderMaterial" id="shadow"]
+shader = ExtResource("3")
+shader_parameter/drawings = ExtResource("8")
+shader_parameter/body = ExtResource("7")
+shader_parameter/tint = Color(0, 0.439, 0.557, 0.5)
+shader_parameter/is_shadow = true
+shader_parameter/body_frame = 0
+shader_parameter/clock = 0.0
+shader_parameter/drawings_per_second = 4.0
+
+[sub_resource type="ShaderMaterial" id="ripples"]
+shader = ExtResource("3")
+shader_parameter/drawings = ExtResource("8")
+shader_parameter/tint = Color(0.545, 0.851, 0.973, 1)
+shader_parameter/is_shadow = false
+shader_parameter/body_frame = 0
+shader_parameter/clock = 0.0
+shader_parameter/drawings_per_second = 4.0
+
+[node name="LoadingScreen" type="Control" unique_id=1498452892]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Art" type="Node2D" parent="." unique_id=2100286538]
+unique_name_in_owner = true
+
+[node name="Water" type="Sprite2D" parent="Art" unique_id=557110023]
+unique_name_in_owner = true
+texture_repeat = 3
+material = SubResource("water")
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+centered = false
+
+[node name="Shadow" type="Sprite2D" parent="Art" unique_id=433749774]
+unique_name_in_owner = true
+material = SubResource("shadow")
+position = Vector2(1173, 495)
+scale = Vector2(5, 4.984)
+texture = ExtResource("9")
+centered = false
+
+[node name="Ripples" type="Sprite2D" parent="Art" unique_id=1788960920]
+unique_name_in_owner = true
+material = SubResource("ripples")
+position = Vector2(1131, 301)
+scale = Vector2(5, 4.984)
+texture = ExtResource("9")
+centered = false
+
+[node name="Lizard" type="Sprite2D" parent="Art" unique_id=1483167543]
+unique_name_in_owner = true
+position = Vector2(1345, 605)
+texture = ExtResource("7")
+centered = false
+hframes = 8
+vframes = 8
+
+[node name="Logo" type="TextureRect" parent="." unique_id=1589542462]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -186.0
+offset_top = 36.0
+offset_right = -64.0
+offset_bottom = 105.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("11")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="Control" parent="." unique_id=896664636]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LoadingLabel" type="RichTextLabel" parent="Words" unique_id=819471471]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -123.0
+offset_right = 364.0
+offset_bottom = -83.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("12")
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "[wave amp=25 freq=4]Loading...[/wave]"
+scroll_active = false
+
+[node name="TipLabel" type="Label" parent="Words" unique_id=1390274615]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -77.0
+offset_right = 864.0
+offset_bottom = -49.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Check a post before you give a verdict. A guess proves nothing."
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("10")
