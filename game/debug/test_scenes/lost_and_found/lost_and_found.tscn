@@ -1,0 +1,1247 @@
+[gd_scene format=3 uid="uid://ble775jhd337l"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found.gd" id="1_a1blm"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/station.svg" id="2_3bgrf"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/station_no_power.svg" id="3_nh0l3"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/arrow_down.svg" id="4_ijo12"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/backdrop.svg" id="5_2np2g"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/post_card.svg" id="6_m4oxj"]
+[ext_resource type="PackedScene" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_card.tscn" id="7_b0r8j"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/record_empty.svg" id="8_oj6op"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/record_torn_left.svg" id="9_60ue1"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/record_torn_right.svg" id="10_f7hdy"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_share.svg" id="11_3vxrb"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_share_pressed.svg" id="12_r3crd"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/icon_share.svg" id="13_j8iku"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_report.svg" id="14_wsytb"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_report_pressed.svg" id="15_ptvn7"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/icon_report.svg" id="16_myp5s"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_undecided.svg" id="17_4drwb"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_undecided_pressed.svg" id="18_8cbdi"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/icon_undecided.svg" id="19_06qdi"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_tear.svg" id="20_nhm23"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_tear_pressed.svg" id="21_786ty"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/icon_tear.svg" id="22_hk0mx"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/icon_lost_and_found.svg" id="23_3lgv2"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_close.svg" id="24_qhiup"]
+[ext_resource type="PackedScene" path="res://debug/test_scenes/lost_and_found/lost_and_found_minigame.tscn" id="25_m47xb"]
+[ext_resource type="PackedScene" path="res://gameplay/workstations/post_list.tscn" id="26_q5fbs"]
+
+[sub_resource type="Theme" id="Theme_7ek70"]
+default_font_size = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kohts"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.92)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.153, 0.188, 0.353, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvgnc"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.16, 0.14, 0.2, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vngt1"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.153, 0.188, 0.353, 1)
+border_color = Color(0.16, 0.14, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rxow3"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16, 0.14, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="Animation" id="Animation_au7og"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DarkPicture:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TapHint:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TapHint:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cfd0v"]
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DarkPicture:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.18, 0.3, 0.42, 0.6),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0.4),
+"update": 0,
+"values": [0.0, 1.0, 0.0, 1.0, 0.2, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TapHint:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_xk5iu"]
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DarkPicture:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TapHint:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TapHint:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(-2, -2, 0.4),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 14), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_spdl0"]
+_data = {
+&"RESET": SubResource("Animation_au7og"),
+&"power_out": SubResource("Animation_cfd0v"),
+&"powered": SubResource("Animation_xk5iu")
+}
+
+[sub_resource type="Animation" id="Animation_jpr43"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ui/Screen:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ui/Screen/Minigame:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ui/Screen/Stage/PostCard:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ui/Screen/Stage/PostCard/Stamp:offset_transform_scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Ui/Screen/Stage/PostCard/Stamp:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Ui/Screen/Stage/RecordCard:offset_transform_position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Ui/Screen/Stage/RecordCard:offset_transform_rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Ui/Screen/Stage/EmptyTray:offset_transform_position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Ui/Screen/Stage/EmptyTray:offset_transform_rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Ui/Screen/Stage/TornRecord/TornLeft:offset_transform_position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Ui/Screen/Stage/TornRecord/TornLeft:offset_transform_rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Ui/Screen/Stage/TornRecord/TornRight:offset_transform_position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Ui/Screen/Stage/TornRecord/TornRight:offset_transform_rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Ui/Screen/Stage/MessageLabel:modulate:a")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [1.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Ui/Screen/Stage/VerdictBar:offset_transform_position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Ui/Screen/Stage/TearButton:offset_transform_position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Ui/Screen/Stage/CheckAgainButton:offset_transform_scale")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_75pq4"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ui/Screen/Stage/PostCard/Stamp:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(2.5, -2, 0.4),
+"update": 0,
+"values": [Vector2(2.4, 2.4), Vector2(0.94, 0.94), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ui/Screen/Stage/PostCard/Stamp:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(0.4, 0.4),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ui/Screen/Stage/PostCard:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.25, 0.35),
+"transitions": PackedFloat32Array(0.4, 0.4, -2, 0.4),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 8), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ui/Screen/Stage/MessageLabel:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(0.4, 0.4, 0.4),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_vg3bt"]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ui/Screen:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.4, 0.4),
+"update": 0,
+"values": [0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_cg0lo"]
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ui/Screen/Minigame:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(0.3, 0.4),
+"update": 0,
+"values": [Vector2(0, 720), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dt08a"]
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ui/Screen/Stage/PostCard:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(0.3, 0.4),
+"update": 0,
+"values": [Vector2(-560, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ui/Screen/Stage/EmptyTray:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.4),
+"transitions": PackedFloat32Array(0.4, 0.3, 0.4),
+"update": 0,
+"values": [Vector2(0, 660), Vector2(0, 660), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ui/Screen/Stage/EmptyTray:offset_transform_rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(0.4, -2, -2, -2, -2, 0.4),
+"update": 0,
+"values": [0.0, 0.0, 0.035, -0.025, 0.012, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ui/Screen/Stage/MessageLabel:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.7),
+"transitions": PackedFloat32Array(0.4, 0.4, 0.4),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_ou3ff"]
+length = 0.85
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ui/Screen/Stage/PostCard:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(0.3, 0.4),
+"update": 0,
+"values": [Vector2(-560, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ui/Screen/Stage/RecordCard:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.45, 0.6),
+"transitions": PackedFloat32Array(0.4, 0.3, -2, 0.4),
+"update": 0,
+"values": [Vector2(0, 660), Vector2(0, 660), Vector2(0, -16), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ui/Screen/Stage/RecordCard:offset_transform_rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.45, 0.6),
+"transitions": PackedFloat32Array(0.4, 0.3, -2, 0.4),
+"update": 0,
+"values": [0.12, 0.12, -0.015, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ui/Screen/Stage/MessageLabel:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.7),
+"transitions": PackedFloat32Array(0.4, 0.4, 0.4),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Ui/Screen/Stage/VerdictBar:offset_transform_position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.75),
+"transitions": PackedFloat32Array(0.4, 0.3, 0.4),
+"update": 0,
+"values": [Vector2(0, 200), Vector2(0, 200), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Ui/Screen/Stage/TearButton:offset_transform_position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.85),
+"transitions": PackedFloat32Array(0.4, 0.3, 0.4),
+"update": 0,
+"values": [Vector2(0, 200), Vector2(0, 200), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_25235"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ui/Screen/Stage/TornRecord/TornLeft:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.18, 0.65),
+"transitions": PackedFloat32Array(-2, -2, -2, 0.3, 0.4),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(8, 0), Vector2(-6, 0), Vector2(0, 0), Vector2(-12, 10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ui/Screen/Stage/TornRecord/TornRight:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12, 0.18, 0.65),
+"transitions": PackedFloat32Array(-2, -2, -2, 0.3, 0.4),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(8, 0), Vector2(-6, 0), Vector2(0, 0), Vector2(12, 10)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ui/Screen/Stage/TornRecord/TornLeft:offset_transform_rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.65),
+"transitions": PackedFloat32Array(0.4, 0.3, 0.4),
+"update": 0,
+"values": [0.0, 0.0, -0.05]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ui/Screen/Stage/TornRecord/TornRight:offset_transform_rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.65),
+"transitions": PackedFloat32Array(0.4, 0.3, 0.4),
+"update": 0,
+"values": [0.0, 0.0, 0.05]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Ui/Screen/Stage/MessageLabel:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.7),
+"transitions": PackedFloat32Array(0.4, 0.4, 0.4),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Ui/Screen/Stage/CheckAgainButton:offset_transform_scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.9, 1),
+"transitions": PackedFloat32Array(0.4, 0.3, -2, 0.4),
+"update": 0,
+"values": [Vector2(0.01, 0.01), Vector2(0.01, 0.01), Vector2(1.08, 1.08), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rt4na"]
+_data = {
+&"RESET": SubResource("Animation_jpr43"),
+&"answered": SubResource("Animation_75pq4"),
+&"closed": SubResource("Animation_vg3bt"),
+&"minigame": SubResource("Animation_cg0lo"),
+&"nothing": SubResource("Animation_dt08a"),
+&"record": SubResource("Animation_ou3ff"),
+&"torn": SubResource("Animation_25235")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_egi4i"]
+animation = &"answered"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h3ipb"]
+animation = &"closed"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ul3co"]
+animation = &"minigame"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ontqn"]
+animation = &"nothing"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_co4tp"]
+animation = &"record"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1wxjv"]
+animation = &"torn"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rdyr0"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ipcrg"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3fijj"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_no3hk"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ikhpj"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ymjfb"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mfhue"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3g545"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3ju48"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_blsea"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j8k3e"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kpl63"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_haasw"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bxxrn"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6imei"]
+xfade_time = 0.15
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bn47c"]
+states/End/position = Vector2(1400, 100)
+states/answered/node = SubResource("AnimationNodeAnimation_egi4i")
+states/answered/position = Vector2(1160, 20)
+states/closed/node = SubResource("AnimationNodeAnimation_h3ipb")
+states/closed/position = Vector2(400, 100)
+states/minigame/node = SubResource("AnimationNodeAnimation_ul3co")
+states/minigame/position = Vector2(640, 100)
+states/nothing/node = SubResource("AnimationNodeAnimation_ontqn")
+states/nothing/position = Vector2(900, 200)
+states/record/node = SubResource("AnimationNodeAnimation_co4tp")
+states/record/position = Vector2(900, 20)
+states/torn/node = SubResource("AnimationNodeAnimation_1wxjv")
+states/torn/position = Vector2(1160, 200)
+transitions = ["Start", "closed", SubResource("AnimationNodeStateMachineTransition_rdyr0"), "closed", "minigame", SubResource("AnimationNodeStateMachineTransition_ipcrg"), "closed", "record", SubResource("AnimationNodeStateMachineTransition_3fijj"), "closed", "nothing", SubResource("AnimationNodeStateMachineTransition_no3hk"), "minigame", "record", SubResource("AnimationNodeStateMachineTransition_ikhpj"), "minigame", "nothing", SubResource("AnimationNodeStateMachineTransition_ymjfb"), "nothing", "minigame", SubResource("AnimationNodeStateMachineTransition_mfhue"), "record", "torn", SubResource("AnimationNodeStateMachineTransition_3g545"), "record", "answered", SubResource("AnimationNodeStateMachineTransition_3ju48"), "torn", "minigame", SubResource("AnimationNodeStateMachineTransition_blsea"), "minigame", "closed", SubResource("AnimationNodeStateMachineTransition_j8k3e"), "record", "closed", SubResource("AnimationNodeStateMachineTransition_kpl63"), "nothing", "closed", SubResource("AnimationNodeStateMachineTransition_haasw"), "torn", "closed", SubResource("AnimationNodeStateMachineTransition_bxxrn"), "answered", "closed", SubResource("AnimationNodeStateMachineTransition_6imei")]
+
+[node name="LostAndFound" type="Node2D" unique_id=369641256]
+script = ExtResource("1_a1blm")
+
+[node name="UseButton" type="TextureButton" parent="." unique_id=989499157]
+unique_name_in_owner = true
+offset_left = -96.0
+offset_top = -88.0
+offset_right = 96.0
+offset_bottom = 88.0
+focus_mode = 0
+texture_normal = ExtResource("2_3bgrf")
+
+[node name="DarkPicture" type="TextureRect" parent="." unique_id=828586738]
+modulate = Color(1, 1, 1, 0)
+offset_left = -96.0
+offset_top = -88.0
+offset_right = 96.0
+offset_bottom = 88.0
+mouse_filter = 2
+texture = ExtResource("3_nh0l3")
+expand_mode = 1
+
+[node name="TapHint" type="TextureRect" parent="." unique_id=1461945884]
+offset_left = -22.0
+offset_top = -168.0
+offset_right = 22.0
+offset_bottom = -100.0
+offset_transform_enabled = true
+mouse_filter = 2
+texture = ExtResource("4_ijo12")
+expand_mode = 1
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=869724663]
+
+[node name="Screen" type="Control" parent="Ui" unique_id=659179178]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("Theme_7ek70")
+
+[node name="Backdrop" type="TextureRect" parent="Ui/Screen" unique_id=1891020956]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("5_2np2g")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Stage" type="Control" parent="Ui/Screen" unique_id=1197910959]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="PostCard" type="TextureRect" parent="Ui/Screen/Stage" unique_id=505131220]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 50.0
+offset_top = 132.0
+offset_right = 500.0
+offset_bottom = 411.0
+offset_transform_enabled = true
+mouse_filter = 2
+texture = ExtResource("6_m4oxj")
+expand_mode = 1
+
+[node name="SourceLabel" type="Label" parent="Ui/Screen/Stage/PostCard" unique_id=841312150]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 98.0
+offset_top = 20.0
+offset_right = 434.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.153, 0.188, 0.353, 1)
+text = "Source"
+
+[node name="PostedAtLabel" type="Label" parent="Ui/Screen/Stage/PostCard" unique_id=2113222973]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 98.0
+offset_top = 54.0
+offset_right = 434.0
+offset_bottom = 82.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+text = "Time"
+
+[node name="PostTextLabel" type="Label" parent="Ui/Screen/Stage/PostCard" unique_id=1373056645]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 92.0
+offset_right = 428.0
+offset_bottom = 222.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+text = "Text"
+autowrap_mode = 3
+
+[node name="CountsLabel" type="Label" parent="Ui/Screen/Stage/PostCard" unique_id=411819809]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 226.0
+offset_right = 428.0
+offset_bottom = 254.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+text = "0 likes"
+
+[node name="Stamp" type="PanelContainer" parent="Ui/Screen/Stage/PostCard" unique_id=798657967]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 105.0
+offset_top = 105.0
+offset_right = 345.0
+offset_bottom = 175.0
+rotation = -0.14
+offset_transform_enabled = true
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kohts")
+
+[node name="StampLabel" type="Label" parent="Ui/Screen/Stage/PostCard/Stamp" unique_id=1987828891]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.153, 0.188, 0.353, 1)
+text = "UNDECIDED"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="Ui/Screen/Stage" unique_id=1529530852]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 54.0
+offset_top = 428.0
+offset_right = 500.0
+offset_bottom = 558.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 3
+
+[node name="RecordCard" parent="Ui/Screen/Stage" unique_id=1174334949 instance=ExtResource("7_b0r8j")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 560.0
+offset_top = 100.0
+offset_right = 1200.0
+offset_bottom = 548.0
+offset_transform_enabled = true
+
+[node name="EmptyTray" type="TextureRect" parent="Ui/Screen/Stage" unique_id=1056115535]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 560.0
+offset_top = 100.0
+offset_right = 1200.0
+offset_bottom = 548.0
+offset_transform_enabled = true
+mouse_filter = 2
+texture = ExtResource("8_oj6op")
+expand_mode = 1
+
+[node name="NothingLabel" type="Label" parent="Ui/Screen/Stage/EmptyTray" unique_id=1250215478]
+layout_mode = 0
+offset_top = 260.0
+offset_right = 640.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Nothing here"
+horizontal_alignment = 1
+
+[node name="TornRecord" type="Control" parent="Ui/Screen/Stage" unique_id=166409919]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 560.0
+offset_top = 100.0
+offset_right = 1200.0
+offset_bottom = 548.0
+mouse_filter = 2
+
+[node name="TornLeft" type="TextureRect" parent="Ui/Screen/Stage/TornRecord" unique_id=156434173]
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 448.0
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0.5, 1)
+mouse_filter = 2
+texture = ExtResource("9_60ue1")
+expand_mode = 1
+
+[node name="TornRight" type="TextureRect" parent="Ui/Screen/Stage/TornRecord" unique_id=730919293]
+layout_mode = 0
+offset_left = 280.0
+offset_right = 640.0
+offset_bottom = 448.0
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0.5, 1)
+mouse_filter = 2
+texture = ExtResource("10_f7hdy")
+expand_mode = 1
+
+[node name="VerdictBar" type="Control" parent="Ui/Screen/Stage" unique_id=194827882]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 50.0
+offset_top = 588.0
+offset_right = 825.0
+offset_bottom = 690.0
+offset_transform_enabled = true
+mouse_filter = 2
+
+[node name="ShareButton" type="TextureButton" parent="Ui/Screen/Stage/VerdictBar" unique_id=245957958]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 245.0
+offset_bottom = 102.0
+offset_transform_enabled = true
+focus_mode = 0
+texture_normal = ExtResource("11_3vxrb")
+texture_pressed = ExtResource("12_r3crd")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Icon" type="TextureRect" parent="Ui/Screen/Stage/VerdictBar/ShareButton" unique_id=844281288]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 66.0
+offset_bottom = 70.0
+mouse_filter = 2
+texture = ExtResource("13_j8iku")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Ui/Screen/Stage/VerdictBar/ShareButton" unique_id=421393696]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 16.0
+offset_right = 234.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Share"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReportButton" type="TextureButton" parent="Ui/Screen/Stage/VerdictBar" unique_id=1600532587]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 265.0
+offset_right = 510.0
+offset_bottom = 102.0
+offset_transform_enabled = true
+focus_mode = 0
+texture_normal = ExtResource("14_wsytb")
+texture_pressed = ExtResource("15_ptvn7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Icon" type="TextureRect" parent="Ui/Screen/Stage/VerdictBar/ReportButton" unique_id=168796487]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 66.0
+offset_bottom = 70.0
+mouse_filter = 2
+texture = ExtResource("16_myp5s")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Ui/Screen/Stage/VerdictBar/ReportButton" unique_id=211423038]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 16.0
+offset_right = 234.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Report"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UndecidedButton" type="TextureButton" parent="Ui/Screen/Stage/VerdictBar" unique_id=888375493]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 530.0
+offset_right = 775.0
+offset_bottom = 102.0
+offset_transform_enabled = true
+focus_mode = 0
+texture_normal = ExtResource("17_4drwb")
+texture_pressed = ExtResource("18_8cbdi")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Icon" type="TextureRect" parent="Ui/Screen/Stage/VerdictBar/UndecidedButton" unique_id=1073735287]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 66.0
+offset_bottom = 70.0
+mouse_filter = 2
+texture = ExtResource("19_06qdi")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Ui/Screen/Stage/VerdictBar/UndecidedButton" unique_id=1401250751]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 16.0
+offset_right = 234.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Undecided"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TearButton" type="TextureButton" parent="Ui/Screen/Stage" unique_id=198455661]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 955.0
+offset_top = 588.0
+offset_right = 1200.0
+offset_bottom = 690.0
+offset_transform_enabled = true
+focus_mode = 0
+texture_normal = ExtResource("20_nhm23")
+texture_pressed = ExtResource("21_786ty")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Icon" type="TextureRect" parent="Ui/Screen/Stage/TearButton" unique_id=937889858]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 66.0
+offset_bottom = 70.0
+mouse_filter = 2
+texture = ExtResource("22_hk0mx")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Ui/Screen/Stage/TearButton" unique_id=1958776572]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 16.0
+offset_right = 234.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Tear"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CheckAgainButton" type="TextureButton" parent="Ui/Screen/Stage" unique_id=1970990089]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 757.0
+offset_top = 588.0
+offset_right = 1002.0
+offset_bottom = 690.0
+offset_transform_enabled = true
+focus_mode = 0
+texture_normal = ExtResource("11_3vxrb")
+texture_pressed = ExtResource("12_r3crd")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Icon" type="TextureRect" parent="Ui/Screen/Stage/CheckAgainButton" unique_id=545412559]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 66.0
+offset_bottom = 70.0
+mouse_filter = 2
+texture = ExtResource("23_3lgv2")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Ui/Screen/Stage/CheckAgainButton" unique_id=653371142]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 16.0
+offset_right = 234.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Check again"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="TextureButton" parent="Ui/Screen" unique_id=1773216515]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 120.0
+offset_bottom = 120.0
+focus_mode = 0
+texture_normal = ExtResource("24_qhiup")
+
+[node name="Minigame" parent="Ui/Screen" unique_id=1727671641 instance=ExtResource("25_m47xb")]
+unique_name_in_owner = true
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="MinigamePost" type="PanelContainer" parent="Ui/Screen/Minigame" unique_id=670998235]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = 248.0
+offset_right = 480.0
+offset_bottom = 342.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xvgnc")
+
+[node name="MinigamePostLabel" type="Label" parent="Ui/Screen/Minigame/MinigamePost" unique_id=381713763]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.16, 0.14, 0.2, 1)
+text = "Post"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PostList" parent="Ui" unique_id=1899090727 instance=ExtResource("26_q5fbs")]
+unique_name_in_owner = true
+visible = false
+theme = SubResource("Theme_7ek70")
+theme_override_styles/panel = SubResource("StyleBoxFlat_vngt1")
+
+[node name="Notice" type="PanelContainer" parent="Ui" unique_id=1285952671]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 32.0
+offset_right = 320.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rxow3")
+
+[node name="NoticeLabel" type="Label" parent="Ui/Notice" unique_id=2067330957]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StationAnimation" type="AnimationPlayer" parent="." unique_id=123469985]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_spdl0")
+
+[node name="ScreenAnimation" type="AnimationPlayer" parent="." unique_id=615041085]
+libraries/ = SubResource("AnimationLibrary_rt4na")
+
+[node name="ScreenTree" type="AnimationTree" parent="." unique_id=1998274963]
+unique_name_in_owner = true
+active = false
+tree_root = SubResource("AnimationNodeStateMachine_bn47c")
+anim_player = NodePath("../ScreenAnimation")

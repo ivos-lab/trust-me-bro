@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LostAndFoundRecordResource" format=3 uid="uid://cqb21epb5nw1p"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_resource.gd" id="1_jg0kw"]
+
+[resource]
+script = ExtResource("1_jg0kw")
+item_name = "Black speaker with a school sticker"
+found_at = "Covered court, under the stage"
+logged_at = "June 20, 8:40 AM"
+id = &"lost_and_found_001"
+workstation_id = &"lost_and_found"
+title = "Speaker turned in"
+body = "The school janitor brought it in. The dance club claimed it the same day."
+related_post_ids = Array[StringName]([&"post_017"])
+segment = 1

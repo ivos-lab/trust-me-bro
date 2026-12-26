@@ -143,7 +143,7 @@ func test_load_situation_returns_isolated_duplicates() -> void:
 	assert_str(String(second.posts[0].id)).is_equal("post_001")
 
 
-func test_to_safe_post_has_shares_and_comments_but_no_factuality() -> void:
+func test_to_safe_post_has_shares_and_comments_but_no_host_only_fields() -> void:
 	var post: PostResource = _create_situation().posts[0]
 	post.id = &"post_042"
 	post.factuality = PostResource.Factuality.FALSE
@@ -156,7 +156,7 @@ func test_to_safe_post_has_shares_and_comments_but_no_factuality() -> void:
 	assert_dict(safe_post["comments"][0]).is_equal(
 		{"commenter": "@commenter_0", "text": "Comment 0"}
 	)
-	assert_dict(safe_post).not_contains_keys(["factuality"])
+	assert_dict(safe_post).not_contains_keys(["factuality", "segment"])
 
 
 func _find_cached_situation_by_claim(claim: String) -> SituationResource:
