@@ -91,8 +91,10 @@ static func fold_in(whole: Control, pieces: Array[Control] = []) -> Tween:
 
 
 ## Fold. The whole part leaves at once, faster than it came, and ends hidden.
+## Its buttons ignore taps while it leaves, so a double tap runs an action once.
 static func fold_out(whole: Control) -> Tween:
 	var tween := _start_move(whole, PIVOT_BOTTOM).set_parallel()
+	whole.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 	_add_fold_steps(tween, whole, FOLD_OUT_STEPS, 0)
 	tween.chain().tween_interval(FOLD_STEP_SEC)
 	tween.chain().tween_callback(_hide_part.bind(whole))
@@ -149,4 +151,5 @@ static func _set_pose(part: Control, pose_scale: Vector2, tilt_degrees: float) -
 
 static func _hide_part(part: Control) -> void:
 	part.hide()
+	part.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
 	_set_pose(part, Vector2.ONE, 0.0)
