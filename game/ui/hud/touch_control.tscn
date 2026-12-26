@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dt02eokbfrdyj"]
 
 [node name="TouchControl" type="CanvasLayer" unique_id=743746597]
+layer = 11
 
 [node name="TouchLayout" type="Control" parent="." unique_id=713391836]
 layout_mode = 3
@@ -21,8 +22,8 @@ offset_top = -324.0
 offset_right = 324.0
 offset_bottom = -24.0
 grow_vertical = 0
-joystick_size = 200.0
-tip_size = 82.0
+joystick_size = 126.0
+tip_size = 67.0
 action_left = &"left"
 action_right = &"right"
 action_up = &"up"

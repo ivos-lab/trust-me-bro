@@ -9,7 +9,7 @@ signal character_position_changed(position: Vector2)
 # TEMP: debug meeting toggle; replace with the call-a-meeting flow.
 signal debug_meeting_requested
 
-const CHARACTER_SCENE := preload("res://gameplay/player/character.tscn")
+const CHARACTER_SCENE := preload("res://gameplay/character/character.tscn")
 # Spreads characters in a row so they don't all spawn on the same spot.
 const CHARACTER_SPACING_PX := 150.0
 
@@ -203,6 +203,7 @@ func _spawn_match_players() -> void:
 		character_instance.name = player.id
 		character_instance.position = Vector2(_players.get_child_count() * CHARACTER_SPACING_PX, 0)
 		character_instance.is_local = is_mine
+		character_instance.display_name = player.display_name
 		if is_mine:
 			_local_character = character_instance
 

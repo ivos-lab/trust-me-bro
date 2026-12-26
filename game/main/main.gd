@@ -13,6 +13,8 @@ enum Screen {
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
 const LOADING_SCENE := preload("res://ui/menus/loading_screen/loading_screen.tscn")
+# Loaded only when the lobby opens, so its large art does not stay in memory during the match.
+const LOBBY_SCENE_PATH := "res://gameplay/lobby/lobby_map.tscn"
 # Optional debug-only resource loaded dynamically so game/debug/ can be excluded on export.
 const DEV_SETTINGS_PATH := "res://debug/tools/dev_settings.tres"
 const PROP_SKIP_PROFILE_SAVE := &"skip_profile_save"
@@ -23,6 +25,7 @@ var _profile_path := ProfileStore.DEFAULT_PATH
 var _match_state: MatchState = null
 var _match_scene: Match = null
 var _loading_screen: LoadingScreen = null
+var _lobby_map: LobbyMap = null
 
 @onready var _ui_layer: CanvasLayer = $UILayer
 @onready var _main_menu: MainMenu = $UILayer/MainMenu
@@ -195,6 +198,15 @@ func _on_lobby_entered(state: LobbyState) -> void:
 			_match_scene.refresh_roster()
 			_show_screen(Screen.MATCH)
 		return
+	if state != null and state.status == LobbyState.Status.LOBBY:
+		_teardown_lobby_map()
+		_lobby_map = (load(LOBBY_SCENE_PATH) as PackedScene).instantiate()
+		_lobby_map.lobby_state = state
+		_lobby_map.local_player_id = NetworkManager.local_player_id
+		add_child(_lobby_map)
+		_lobby_map.spawn_lobby_players()
+		_lobby_map.character_position_changed.connect(NetworkManager.send_character_position)
+		NetworkManager.character_moved.connect(_lobby_map.move_character)
 	_show_screen(Screen.LOBBY)
 
 
@@ -204,6 +216,11 @@ func _on_lobby_updated(state: LobbyState) -> void:
 		_match_state.lobby = state
 		if _match_scene != null:
 			_match_scene.refresh_roster()
+	if _lobby_map == null:
+		return
+	_lobby_map.lobby_state = state
+	_lobby_map.spawn_lobby_players()
+	_lobby_map.remove_missing_players()
 
 
 func _on_join_failed(message: String) -> void:
@@ -216,6 +233,7 @@ func _on_join_failed(message: String) -> void:
 func _on_match_started(state: LobbyState, local_role: RoleRules.Role) -> void:
 	_open_loading_screen()
 	_teardown_match_scene()
+	_teardown_lobby_map()
 	_match_state = MatchState.new(state, NetworkManager.local_player_id, local_role)
 	_match_scene = MATCH_SCENE.instantiate()
 	_match_scene.leave_requested.connect(NetworkManager.leave_lobby)
@@ -252,8 +270,10 @@ func _on_match_end_return() -> void:
 func _on_lobby_closed(reason: String) -> void:
 	_close_loading_screen()
 	_teardown_match_scene()
+	_teardown_lobby_map()
 	_match_state = null
 	_show_screen(Screen.MAIN_MENU)
+
 	if not reason.is_empty():
 		_main_menu.show_message(reason)
 	else:
@@ -269,3 +289,9 @@ func _teardown_match_scene() -> void:
 		if old_match.get_parent() == self:
 			remove_child(old_match)
 		old_match.queue_free()
+
+
+func _teardown_lobby_map() -> void:
+	if _lobby_map != null:
+		_lobby_map.queue_free()
+		_lobby_map = null
