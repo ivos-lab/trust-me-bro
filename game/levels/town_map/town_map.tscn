@@ -1,13 +1,6 @@
 [gd_scene format=3 uid="uid://ckff85aj6747g"]
 
-[ext_resource type="Texture2D" uid="uid://chi82p4xve1n1" path="res://assets/textures/town_map/ground/ground_row1_col1.png" id="1_8ekyr"]
-[ext_resource type="Texture2D" uid="uid://bkljy1f6s80ie" path="res://assets/textures/town_map/ground/ground_row1_col2.png" id="2_ex31n"]
-[ext_resource type="Texture2D" uid="uid://cxnf4ychcu5jf" path="res://assets/textures/town_map/ground/ground_row1_col3.png" id="3_ep01a"]
-[ext_resource type="Texture2D" uid="uid://cx4w42g0ooloa" path="res://assets/textures/town_map/ground/ground_row1_col4.png" id="4_vak8w"]
-[ext_resource type="Texture2D" uid="uid://d4n0y7tmhk1ji" path="res://assets/textures/town_map/ground/ground_row2_col1.png" id="5_8dhm6"]
-[ext_resource type="Texture2D" uid="uid://c37x5xww3r7dh" path="res://assets/textures/town_map/ground/ground_row2_col2.png" id="6_gylw8"]
-[ext_resource type="Texture2D" uid="uid://cpr2knlb4c0ih" path="res://assets/textures/town_map/ground/ground_row2_col3.png" id="7_ondpf"]
-[ext_resource type="Texture2D" uid="uid://88103m6d7771" path="res://assets/textures/town_map/ground/ground_row2_col4.png" id="8_1e6xd"]
+[ext_resource type="Script" uid="uid://dey1jd54y21ia" path="res://levels/town_map/ground_piece.gd" id="61_grnd"]
 [ext_resource type="Texture2D" uid="uid://buphf5dsrpf0x" path="res://assets/textures/town_map/other/court/court_stage.png" id="9_5k1ci"]
 [ext_resource type="Texture2D" uid="uid://dv12gywrbxqf1" path="res://assets/textures/town_map/other/court/court_hoop_left.png" id="10_ftr04"]
 [ext_resource type="Texture2D" uid="uid://clxsjetai7iq2" path="res://assets/textures/town_map/other/court/court_hoop_right.png" id="11_dd7de"]
@@ -243,59 +236,67 @@ z_index = -1
 
 [node name="GroundRow1Col1" type="Sprite2D" parent="Ground" unique_id=1815096566]
 position = Vector2(-1, -1)
-texture = ExtResource("1_8ekyr")
 centered = false
 region_enabled = true
 region_rect = Rect2(1, 1, 1762, 1586)
+script = ExtResource("61_grnd")
+picture_path = "uid://chi82p4xve1n1"
 
 [node name="GroundRow1Col2" type="Sprite2D" parent="Ground" unique_id=2089544067]
 position = Vector2(1759, -1)
-texture = ExtResource("2_ex31n")
 centered = false
 region_enabled = true
 region_rect = Rect2(1, 1, 1762, 1586)
+script = ExtResource("61_grnd")
+picture_path = "uid://bkljy1f6s80ie"
 
 [node name="GroundRow1Col3" type="Sprite2D" parent="Ground" unique_id=1190444680]
 position = Vector2(3519, -1)
-texture = ExtResource("3_ep01a")
 centered = false
 region_enabled = true
 region_rect = Rect2(1, 1, 1762, 1586)
+script = ExtResource("61_grnd")
+picture_path = "uid://cxnf4ychcu5jf"
 
 [node name="GroundRow1Col4" type="Sprite2D" parent="Ground" unique_id=2026058511]
 position = Vector2(5279, -1)
-texture = ExtResource("4_vak8w")
 centered = false
 region_enabled = true
 region_rect = Rect2(1, 1, 1762, 1586)
+script = ExtResource("61_grnd")
+picture_path = "uid://cx4w42g0ooloa"
 
 [node name="GroundRow2Col1" type="Sprite2D" parent="Ground" unique_id=607507678]
 position = Vector2(-1, 1583)
-texture = ExtResource("5_8dhm6")
 centered = false
 region_enabled = true
 region_rect = Rect2(1, 1, 1762, 1586)
+script = ExtResource("61_grnd")
+picture_path = "uid://d4n0y7tmhk1ji"
 
 [node name="GroundRow2Col2" type="Sprite2D" parent="Ground" unique_id=1339377613]
 position = Vector2(1759, 1583)
-texture = ExtResource("6_gylw8")
 centered = false
 region_enabled = true
 region_rect = Rect2(1, 1, 1762, 1586)
+script = ExtResource("61_grnd")
+picture_path = "uid://c37x5xww3r7dh"
 
 [node name="GroundRow2Col3" type="Sprite2D" parent="Ground" unique_id=1749538891]
 position = Vector2(3519, 1583)
-texture = ExtResource("7_ondpf")
 centered = false
 region_enabled = true
 region_rect = Rect2(1, 1, 1762, 1586)
+script = ExtResource("61_grnd")
+picture_path = "uid://cpr2knlb4c0ih"
 
 [node name="GroundRow2Col4" type="Sprite2D" parent="Ground" unique_id=657968124]
 position = Vector2(5279, 1583)
-texture = ExtResource("8_1e6xd")
 centered = false
 region_enabled = true
 region_rect = Rect2(1, 1, 1762, 1586)
+script = ExtResource("61_grnd")
+picture_path = "uid://88103m6d7771"
 
 [node name="Objects" type="Node2D" parent="." unique_id=727128165]
 y_sort_enabled = true
