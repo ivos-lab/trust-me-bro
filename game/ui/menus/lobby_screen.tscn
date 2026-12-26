@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cy27vhdlfdij6" path="res://ui/menus/lobby_screen.gd" id="1_3omac"]
 [ext_resource type="PackedScene" uid="uid://dkm1f1wvir3b" path="res://ui/menus/character_color_picker.tscn" id="2_s4shg"]
-[ext_resource type="Texture2D" uid="uid://b6uvb7ojeyed2" path="res://assets/textures/ui/icons/icon_leave.svg" id="3_leave"]
+[ext_resource type="Texture2D" uid="uid://dik0djk1mbykk" path="res://assets/textures/ui/icons/icon_leave_left.svg" id="3_leave"]
 [ext_resource type="Texture2D" uid="uid://di8ry5k8t7cg3" path="res://assets/textures/ui/icons/icon_copy.svg" id="4_copy"]
 
 [node name="LobbyScreen" type="Control" unique_id=1412971906]
@@ -37,8 +37,12 @@ layout_mode = 2
 theme_override_constants/separation = 28
 
 [node name="LeaveLobbyButton" type="Button" parent="Margin/Columns/RootBox/TopBar" unique_id=1868943925]
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 theme_type_variation = &"SecondaryButton"
+theme_override_constants/h_separation = 10
+theme_override_constants/icon_max_width = 28
+theme_override_font_sizes/font_size = 32
 text = "Leave"
 icon = ExtResource("3_leave")
 

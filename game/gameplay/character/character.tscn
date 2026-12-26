@@ -172,9 +172,10 @@ script = ExtResource("1_wvk08")
 [node name="NameLabel" type="Label" parent="." unique_id=1405166749]
 custom_minimum_size = Vector2(140, 0)
 offset_left = -87.0
-offset_top = -266.0
+offset_top = -194.0
 offset_right = 88.0
-offset_bottom = -178.0
+offset_bottom = -148.0
+grow_vertical = 0
 text = "Name Test"
 horizontal_alignment = 1
 vertical_alignment = 2
