@@ -8,7 +8,7 @@ extends Button
 
 signal color_picked(color_id: StringName)
 
-# Desaturates taken swatches so unavailable colors read clearly as grayed out on dark panels.
+# Desaturates taken swatches so unavailable colors read clearly as grayed out.
 const DISABLED_SWATCH_DESATURATION := 0.85
 # Dims taken swatches while keeping the grid cell visible against the picker panel.
 const DISABLED_SWATCH_ALPHA := 0.35
@@ -22,6 +22,7 @@ const DISABLED_SWATCH_ALPHA := 0.35
 var _is_selected := false
 
 @onready var _selection_ring: Panel = $SelectionRing
+@onready var _taken_mark: TextureRect = $TakenMark
 @onready var _swatch: ColorRect = $SwatchPadding/Swatch
 
 
@@ -35,6 +36,7 @@ func set_selection_state(is_selected: bool, is_disabled: bool) -> void:
 	_is_selected = is_selected
 	disabled = is_disabled
 	_selection_ring.visible = is_selected
+	_taken_mark.visible = is_disabled and not is_selected
 	_apply_color()
 
 

@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cn24j2vdxwqqj"]
+
+[ext_resource type="Texture2D" uid="uid://bcrucpbxy2t3b" path="res://assets/textures/lobby/hull_waves_sheet.png" id="1_ay8b0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxwom"]
+atlas = ExtResource("1_ay8b0")
+region = Rect2(0, 0, 800, 262)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obbr1"]
+atlas = ExtResource("1_ay8b0")
+region = Rect2(800, 0, 800, 262)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fb65a"]
+atlas = ExtResource("1_ay8b0")
+region = Rect2(0, 262, 800, 262)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufo85"]
+atlas = ExtResource("1_ay8b0")
+region = Rect2(800, 262, 800, 262)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0gvk"]
+atlas = ExtResource("1_ay8b0")
+region = Rect2(0, 524, 800, 262)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x41gn"]
+atlas = ExtResource("1_ay8b0")
+region = Rect2(800, 524, 800, 262)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxwom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obbr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb65a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ufo85")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0gvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x41gn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]

@@ -1,26 +1,28 @@
 class_name LobbyScreen
 extends Control
 
-## Lobby screen showing the lobby code, player seats, color picker, and start button.
+## Lobby screen with a phone showing the host, lobby code, and color picker, plus the start button.
 
 signal leave_requested
 signal start_match_requested
 signal color_selected(color_id: StringName)
 
-# Long enough to notice "Copied!" feedback without leaving the button stuck.
+# Long enough to notice the check mark without leaving the button stuck.
 const COPY_FEEDBACK_SEC := 1.5
+const COPY_ICON: Texture2D = preload("res://assets/textures/ui/icons/icon_copy.svg")
+const COPIED_ICON: Texture2D = preload("res://assets/textures/ui/icons/icon_copied.svg")
 
 var _current_code := ""
 var _copy_reset_sec := 0.0
 
-@onready var _leave_lobby_button: Button = $Margin/RootBox/TopBar/LeaveLobbyButton
-@onready var _lobby_code_label: Label = $Margin/RootBox/TopBar/CodeRow/LobbyCodeLabel
-@onready var _copy_code_button: Button = $Margin/RootBox/TopBar/CodeRow/CopyCodeButton
-@onready var _player_count_label: Label = $Margin/RootBox/TopBar/PlayerCountLabel
-@onready var _player_grid: GridContainer = $Margin/RootBox/ContentRow/PlayerGrid
-@onready var _color_picker: CharacterColorPicker = $Margin/RootBox/ContentRow/CharacterColorPicker
-@onready var _status_hint_label: Label = $Margin/RootBox/BottomBar/StatusHintLabel
-@onready var _start_match_button: Button = $Margin/RootBox/BottomBar/StartMatchButton
+@onready var _leave_lobby_button: Button = $Margin/Columns/RootBox/TopBar/LeaveLobbyButton
+@onready var _host_name_label: Label = %HostNameLabel
+@onready var _lobby_code_label: Label = %LobbyCodeLabel
+@onready var _copy_code_button: Button = %CopyCodeButton
+@onready var _player_count_label: Label = %PlayerCountLabel
+@onready var _color_picker: CharacterColorPicker = %CharacterColorPicker
+@onready var _status_hint_label: Label = %StatusHintLabel
+@onready var _start_match_button: Button = %StartMatchButton
 
 
 func _ready() -> void:
@@ -45,58 +47,39 @@ func update_lobby(state: LobbyState, local_player_id: StringName) -> void:
 		_current_code = state.lobby_code
 		_reset_copy_button()
 
-	_lobby_code_label.text = "Lobby Code: %s" % state.lobby_code
+	var host: PlayerInfo = state.find_player(state.host_id)
+	_host_name_label.text = host.display_name if host != null else "-"
+	_lobby_code_label.text = state.lobby_code
 	_player_count_label.text = "Players: %d / %d" % [state.players.size(), state.max_players]
 
 	var is_local_host: bool = state.host_id == local_player_id
 	var can_start: bool = LobbyRules.can_start_match(state, local_player_id)
 
-	_update_player_seats(state, local_player_id)
 	_color_picker.update_from_lobby(state, local_player_id)
 
 	_start_match_button.visible = is_local_host
 	_start_match_button.disabled = not can_start
 
 	if not is_local_host:
-		_status_hint_label.text = "Waiting for host to start..."
+		_status_hint_label.text = "Waiting for host..."
 	elif can_start:
 		_status_hint_label.text = "Ready to start"
 	else:
 		var needed: int = maxi(0, state.min_players - state.players.size())
 		var suffix := "player" if needed == 1 else "players"
-		_status_hint_label.text = (
-			"Need %d more %s to start (%d-%d)"
-			% [needed, suffix, state.min_players, state.max_players]
-		)
-
-
-# Updates Seat1-Seat6 PlayerSeatCard nodes in place to avoid a 1-frame queue_free() layout jump.
-func _update_player_seats(state: LobbyState, local_player_id: StringName) -> void:
-	var seats: Array[Node] = _player_grid.get_children()
-	for i: int in range(seats.size()):
-		if not (seats[i] is PlayerSeatCard):
-			continue
-		var seat: PlayerSeatCard = seats[i]
-		seat.visible = i < state.max_players
-		if not seat.visible:
-			continue
-
-		if i < state.players.size():
-			seat.set_player(state.players[i], local_player_id)
-		else:
-			seat.set_empty()
+		_status_hint_label.text = "Need %d more %s" % [needed, suffix]
 
 
 func _on_copy_pressed() -> void:
 	if _current_code.is_empty():
 		return
 	DisplayServer.clipboard_set(_current_code)
-	_copy_code_button.text = "Copied!"
+	_copy_code_button.icon = COPIED_ICON
 	_copy_reset_sec = COPY_FEEDBACK_SEC
 	set_process(true)
 
 
 func _reset_copy_button() -> void:
 	_copy_reset_sec = 0.0
-	_copy_code_button.text = "Copy"
+	_copy_code_button.icon = COPY_ICON
 	set_process(false)

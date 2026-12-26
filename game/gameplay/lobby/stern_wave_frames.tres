@@ -1,0 +1,81 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cgcwgvcvtjxsb"]
+
+[ext_resource type="Texture2D" uid="uid://2r0g7gxgl152" path="res://assets/textures/lobby/stern_wave_sheet.png" id="1_egy48"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyxlj"]
+atlas = ExtResource("1_egy48")
+region = Rect2(0, 0, 360, 412)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bga0x"]
+atlas = ExtResource("1_egy48")
+region = Rect2(360, 0, 360, 412)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_son5r"]
+atlas = ExtResource("1_egy48")
+region = Rect2(720, 0, 360, 412)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrt6y"]
+atlas = ExtResource("1_egy48")
+region = Rect2(1080, 0, 360, 412)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qj8hj"]
+atlas = ExtResource("1_egy48")
+region = Rect2(1440, 0, 360, 412)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nky2s"]
+atlas = ExtResource("1_egy48")
+region = Rect2(0, 412, 360, 412)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coedw"]
+atlas = ExtResource("1_egy48")
+region = Rect2(360, 412, 360, 412)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xunxb"]
+atlas = ExtResource("1_egy48")
+region = Rect2(720, 412, 360, 412)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0d2i"]
+atlas = ExtResource("1_egy48")
+region = Rect2(1080, 412, 360, 412)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vns62"]
+atlas = ExtResource("1_egy48")
+region = Rect2(1440, 412, 360, 412)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyxlj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bga0x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_son5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrt6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qj8hj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nky2s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coedw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xunxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0d2i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vns62")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
