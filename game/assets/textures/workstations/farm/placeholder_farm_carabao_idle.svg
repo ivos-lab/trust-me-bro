@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <!-- Flat ground shadow (Ink 40%) -->
+  <ellipse cx="206" cy="364" rx="126" ry="18" fill="#2B1A57" fill-opacity="0.4"/>
+
+  <!-- Wide curved carabao horns (behind ears/head) -->
+  <polygon points="142,148 92,130 56,92 66,64 84,84 114,110 156,122" fill="#AFB19C"/>
+  <polygon points="142,148 96,124 66,90 72,72 86,88 118,112 152,126" fill="#DDE3DC"/>
+  <polygon points="258,148 308,130 344,92 334,64 316,84 286,110 244,122" fill="#AFB19C"/>
+  <polygon points="258,148 304,124 334,90 328,72 314,88 282,112 248,126" fill="#DDE3DC"/>
+
+  <!-- Ears -->
+  <polygon points="134,158 92,164 102,190 142,182" fill="#54606A"/>
+  <polygon points="128,166 102,170 108,182 134,178" fill="#7C8A93"/>
+  <polygon points="266,158 308,164 298,190 258,182" fill="#445058"/>
+
+  <!-- Chunky shoulders & body -->
+  <polygon points="116,248 284,248 304,358 96,358" fill="#5E6B73"/>
+  <polygon points="116,248 202,248 192,358 96,358" fill="#6F7D86"/>
+  <polygon points="222,248 284,248 304,358 240,358" fill="#445058"/>
+  <!-- Neck scarf / bell collar accent (warm mustard from town palette) -->
+  <polygon points="124,252 276,252 268,284 132,284" fill="#AD6640"/>
+  <polygon points="124,252 204,252 200,276 128,276" fill="#C47B52"/>
+  <circle cx="200" cy="292" r="14" fill="#CBAA10"/>
+  <circle cx="196" cy="288" r="5" fill="#FBC93F"/>
+
+  <!-- Head -->
+  <polygon points="134,132 266,132 278,218 256,264 144,264 122,218" fill="#5E6B73"/>
+  <polygon points="134,132 202,132 202,264 144,264 122,218" fill="#7C8A93"/>
+  <!-- Soft forehead tuft -->
+  <polygon points="178,128 196,108 208,124 222,110 228,134" fill="#445058"/>
+
+  <!-- Friendly eyes -->
+  <circle cx="164" cy="186" r="11" fill="#2B1A57"/>
+  <circle cx="160" cy="182" r="4" fill="#FFF8E8"/>
+  <circle cx="236" cy="186" r="11" fill="#2B1A57"/>
+  <circle cx="232" cy="182" r="4" fill="#FFF8E8"/>
+
+  <!-- Broad snout (idle closed smile) -->
+  <polygon points="148,212 252,212 264,250 242,272 158,272 136,250" fill="#445058"/>
+  <polygon points="148,212 204,212 204,262 148,262 136,246" fill="#54606A"/>
+  <!-- Nostrils -->
+  <ellipse cx="176" cy="236" rx="10" ry="7" fill="#2B1A57"/>
+  <ellipse cx="224" cy="236" rx="10" ry="7" fill="#2B1A57"/>
+  <!-- Calm closed mouth -->
+  <path d="M174,258 Q200,266 226,258" fill="none" stroke="#2B1A57" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Small grass tuft in front -->
+  <polygon points="94,364 102,340 110,364 118,346 124,364" fill="#9BAA40"/>
+</svg>

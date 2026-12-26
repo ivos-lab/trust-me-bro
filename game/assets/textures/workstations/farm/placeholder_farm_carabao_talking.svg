@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <!-- Flat ground shadow (Ink 40%) -->
+  <ellipse cx="206" cy="364" rx="126" ry="18" fill="#2B1A57" fill-opacity="0.4"/>
+
+  <!-- Wide curved carabao horns (behind ears/head) -->
+  <polygon points="142,144 90,124 54,84 64,56 82,76 112,104 156,118" fill="#AFB19C"/>
+  <polygon points="142,144 94,118 64,82 70,64 84,80 116,106 152,122" fill="#DDE3DC"/>
+  <polygon points="258,144 310,124 346,84 336,56 318,76 288,104 244,118" fill="#AFB19C"/>
+  <polygon points="258,144 306,118 336,82 330,64 316,80 284,106 248,122" fill="#DDE3DC"/>
+
+  <!-- Perked ears (talking pose) -->
+  <polygon points="134,152 88,148 96,178 140,176" fill="#54606A"/>
+  <polygon points="128,158 98,156 104,170 132,172" fill="#7C8A93"/>
+  <polygon points="266,152 312,148 304,178 260,176" fill="#445058"/>
+
+  <!-- Chunky shoulders & body -->
+  <polygon points="116,248 284,248 304,358 96,358" fill="#5E6B73"/>
+  <polygon points="116,248 202,248 192,358 96,358" fill="#6F7D86"/>
+  <polygon points="222,248 284,248 304,358 240,358" fill="#445058"/>
+  <!-- Neck scarf / bell collar -->
+  <polygon points="124,252 276,252 268,284 132,284" fill="#AD6640"/>
+  <polygon points="124,252 204,252 200,276 128,276" fill="#C47B52"/>
+  <circle cx="206" cy="290" r="14" fill="#CBAA10"/>
+  <circle cx="202" cy="286" r="5" fill="#FBC93F"/>
+
+  <!-- Head tilted slightly up -->
+  <polygon points="134,126 266,126 278,214 256,262 144,262 122,214" fill="#5E6B73"/>
+  <polygon points="134,126 202,126 202,262 144,262 122,214" fill="#7C8A93"/>
+  <!-- Soft forehead tuft -->
+  <polygon points="178,122 196,102 208,118 222,104 228,128" fill="#445058"/>
+
+  <!-- Raised brows + friendly eyes -->
+  <rect x="148" y="160" width="28" height="7" rx="3" fill="#2B1A57" transform="rotate(-8 162 164)"/>
+  <rect x="224" y="160" width="28" height="7" rx="3" fill="#2B1A57" transform="rotate(8 238 164)"/>
+  <circle cx="164" cy="182" r="12" fill="#2B1A57"/>
+  <circle cx="160" cy="178" r="4" fill="#FFF8E8"/>
+  <circle cx="236" cy="182" r="12" fill="#2B1A57"/>
+  <circle cx="232" cy="178" r="4" fill="#FFF8E8"/>
+
+  <!-- Broad snout (talking open mouth) -->
+  <polygon points="148,208 252,208 264,248 244,274 156,274 136,248" fill="#445058"/>
+  <polygon points="148,208 204,208 204,260 148,260 136,244" fill="#54606A"/>
+  <!-- Nostrils -->
+  <ellipse cx="176" cy="230" rx="10" ry="7" fill="#2B1A57"/>
+  <ellipse cx="224" cy="230" rx="10" ry="7" fill="#2B1A57"/>
+  <!-- Open talking mouth -->
+  <ellipse cx="200" cy="256" rx="22" ry="13" fill="#2B1A57"/>
+  <ellipse cx="200" cy="262" rx="13" ry="6" fill="#C0392E"/>
+
+  <!-- Small grass tuft in front -->
+  <polygon points="94,364 102,340 110,364 118,346 124,364" fill="#9BAA40"/>
+</svg>

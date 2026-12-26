@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720">
+  <!-- Sky (flat daylight bands, upper-left sun glow) -->
+  <rect x="0" y="0" width="1600" height="720" fill="#DDE3DC"/>
+  <rect x="0" y="0" width="1600" height="230" fill="#C9D7D8"/>
+  <circle cx="240" cy="118" r="78" fill="#FFF8E8"/>
+  <circle cx="240" cy="118" r="56" fill="#FBC93F" fill-opacity="0.35"/>
+
+  <!-- Soft flat clouds -->
+  <polygon points="410,126 575,122 590,104 548,92 520,76 472,82 448,100 415,108" fill="#FFF8E8"/>
+  <polygon points="980,148 1190,144 1205,122 1152,110 1110,92 1052,98 1020,120 985,128" fill="#FFF8E8"/>
+  <polygon points="1310,94 1465,92 1478,76 1432,68 1400,56 1354,62 1326,78" fill="#FFF8E8"/>
+
+  <!-- Distant hills (calm, zero outlines) -->
+  <polygon points="0,330 220,255 460,285 740,220 1040,265 1330,210 1600,260 1600,460 0,460" fill="#7FA0A8"/>
+  <polygon points="0,365 280,305 560,340 880,295 1210,330 1480,288 1600,315 1600,500 0,500" fill="#547D90"/>
+
+  <!-- Sunlit rolling rice paddies -->
+  <polygon points="0,390 420,368 880,382 1280,360 1600,380 1600,720 0,720" fill="#9BAA40"/>
+  <polygon points="0,445 380,425 760,448 1180,420 1600,440 1600,520 0,520" fill="#869635"/>
+  <polygon points="0,492 480,478 960,496 1420,476 1600,488 1600,560 0,560" fill="#AFB44D"/>
+
+  <!-- Small nipa hut / farm shed on far right (quiet background detail) -->
+  <polygon points="1240,398 1396,396 1396,464 1240,464" fill="#AD6640"/>
+  <polygon points="1332,396 1396,396 1396,464 1332,464" fill="#8C4F30"/>
+  <polygon points="1212,402 1320,322 1424,400" fill="#3D4E6E"/>
+  <polygon points="1320,322 1424,400 1320,400" fill="#2F3D57"/>
+  <rect x="1282" y="422" width="38" height="42" fill="#3D4E6E"/>
+  <rect x="1346" y="418" width="26" height="22" fill="#FBC93F" fill-opacity="0.55"/>
+
+  <!-- Warm dirt farm path / standing pad -->
+  <polygon points="0,560 520,545 1080,552 1600,540 1600,720 0,720" fill="#786E55"/>
+  <polygon points="0,560 520,545 1080,552 1600,540 1600,602 0,608" fill="#8C8065"/>
+
+  <!-- Low bamboo fence (gives farm identity without crowding center) -->
+  <g fill="#CBAA10">
+    <rect x="40" y="486" width="16" height="84"/>
+    <rect x="180" y="482" width="16" height="86"/>
+    <rect x="320" y="480" width="16" height="84"/>
+    <rect x="1080" y="478" width="16" height="86"/>
+    <rect x="1220" y="480" width="16" height="84"/>
+    <rect x="1360" y="482" width="16" height="84"/>
+    <rect x="1500" y="484" width="16" height="82"/>
+    <rect x="0" y="502" width="410" height="10"/>
+    <rect x="0" y="534" width="410" height="10"/>
+    <rect x="1040" y="500" width="560" height="10"/>
+    <rect x="1040" y="532" width="560" height="10"/>
+  </g>
+  <g fill="#9F8610">
+    <rect x="48" y="486" width="8" height="84"/>
+    <rect x="188" y="482" width="8" height="86"/>
+    <rect x="328" y="480" width="8" height="84"/>
+    <rect x="1088" y="478" width="8" height="86"/>
+    <rect x="1228" y="480" width="8" height="84"/>
+    <rect x="1368" y="482" width="8" height="84"/>
+    <rect x="1508" y="484" width="8" height="82"/>
+  </g>
+
+  <!-- Simple tufted foreground grass blades -->
+  <polygon points="82,636 92,608 102,636 112,616 120,636" fill="#9BAA40"/>
+  <polygon points="1418,648 1428,618 1438,648 1448,626 1456,648" fill="#9BAA40"/>
+  <polygon points="620,664 628,642 636,664" fill="#869635"/>
+</svg>
