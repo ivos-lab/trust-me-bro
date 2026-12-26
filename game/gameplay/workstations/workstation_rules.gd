@@ -17,10 +17,7 @@ static func validate_check(
 	if state.get_verdict_state().is_post_closed(player_id, post_id):
 		return CheckRefusal.new(CheckRefusal.Reason.POST_CLOSED)
 
-	var brownout_state: BrownoutState = state.get_brownout_state()
-	var workstation: WorkstationResource = state.get_workstation_resource(physical_id)
-
-	if brownout_state.is_active() and workstation.requires_power():
+	if is_unpowered(state, state.get_workstation_resource(physical_id)):
 		return CheckRefusal.new(CheckRefusal.Reason.WORKSTATION_UNPOWERED)
 
 	return null
@@ -89,25 +86,38 @@ static func pick_record(
 	return record
 
 
+## Returns null when the player may tear the record they are viewing.
+static func validate_tear(
+	state: WorkstationState, player_id: StringName, role: RoleRules.Role, is_voted_out: bool
+) -> TearRefusal:
+	if not can_tear(role, is_voted_out):
+		return TearRefusal.new(TearRefusal.Reason.NOT_ALLOWED)
+
+	var investigation := state.get_investigation(player_id)
+	if investigation == null or investigation.record == null:
+		return TearRefusal.new(TearRefusal.Reason.NO_RECORD)
+
+	if is_unpowered(state, state.get_workstation_by_shared_id(investigation.workstation_id)):
+		return TearRefusal.new(TearRefusal.Reason.WORKSTATION_UNPOWERED)
+
+	return null
+
+
 static func tear_record(
 	state: WorkstationState, player_id: StringName, role: RoleRules.Role, is_voted_out: bool
-) -> bool:
-	if not can_tear(role, is_voted_out):
-		return false
+) -> TearRefusal:
+	var refusal := validate_tear(state, player_id, role, is_voted_out)
+	if refusal != null:
+		return refusal
 
 	var is_viewing_fake := state.is_viewing_fake(player_id)
-	var investigation := state.get_investigation(player_id)
-	if investigation == null:
-		return false
-	var post_id := investigation.post.id
-
-	if not state.tear_record(player_id):
-		return false
+	var post_id := state.get_investigation(player_id).post.id
+	state.tear_record(player_id)
 
 	if role == RoleRules.Role.PEDDLER and is_viewing_fake:
 		state.get_record_state().block_planting(post_id)
 
-	return true
+	return null
 
 
 static func has_available_record(
@@ -175,6 +185,17 @@ static func can_tear(role: RoleRules.Role, is_voted_out: bool) -> bool:
 	return RoleRules.is_valid_assigned_role(role) and not is_voted_out
 
 
+# --- Power Rules ---
+
+
+static func is_unpowered(state: WorkstationState, workstation: WorkstationResource) -> bool:
+	return (
+		state.get_brownout_state().is_active()
+		and workstation != null
+		and workstation.requires_power()
+	)
+
+
 # --- Minigame Rules ---
 
 
@@ -230,40 +251,33 @@ static func cancel_unpowered_minigames(state: WorkstationState) -> Array[StringN
 # --- Verdict Rules ---
 
 
-static func can_give_verdict(state: WorkstationState, player_id: StringName) -> bool:
+## Returns null when the player may give a verdict on the post they are checking.
+static func validate_verdict(state: WorkstationState, player_id: StringName) -> VerdictRefusal:
 	var investigation: WorkstationInvestigation = state.get_investigation(player_id)
 
 	if investigation == null or not investigation.can_give_verdict():
-		return false
+		return VerdictRefusal.new(VerdictRefusal.Reason.NO_RECORD)
 
 	if state.get_verdict_state().is_post_closed(player_id, investigation.post.id):
-		return false
+		return VerdictRefusal.new(VerdictRefusal.Reason.POST_CLOSED)
 
-	var workstation: WorkstationResource = state.get_workstation_by_shared_id(
-		investigation.workstation_id
-	)
-
+	# A record from a workstation that isn't in this match doesn't count.
+	var workstation := state.get_workstation_by_shared_id(investigation.workstation_id)
 	if workstation == null:
-		return false
+		return VerdictRefusal.new(VerdictRefusal.Reason.NO_RECORD)
 
-	if workstation.requires_power() and state.get_brownout_state().is_active():
-		return false
+	if is_unpowered(state, workstation):
+		return VerdictRefusal.new(VerdictRefusal.Reason.WORKSTATION_UNPOWERED)
 
-	return true
+	return null
 
 
-static func accept_verdict(state: WorkstationState, player_id: StringName) -> bool:
-	if not can_give_verdict(state, player_id):
-		return false
+static func accept_verdict(state: WorkstationState, player_id: StringName) -> VerdictRefusal:
+	var refusal := validate_verdict(state, player_id)
+	if refusal != null:
+		return refusal
 
-	var investigation: WorkstationInvestigation = state.get_investigation(player_id)
-	if investigation == null:
-		return false
-
-	var post_id: StringName = investigation.post.id
-	var verdict_state: VerdictState = state.get_verdict_state()
-
-	verdict_state.close_post(player_id, post_id)
+	var post_id: StringName = state.get_investigation(player_id).post.id
+	state.get_verdict_state().close_post(player_id, post_id)
 	state.end_activity_check(player_id)
-
-	return true
+	return null

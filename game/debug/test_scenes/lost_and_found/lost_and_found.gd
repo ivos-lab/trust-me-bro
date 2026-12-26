@@ -23,6 +23,7 @@ const MESSAGE_BY_STATE: Dictionary[StringName, String] = {
 	STATE_RECORD: "Compare the record with the post. What do you think?",
 	STATE_NOTHING: "Nothing here about this post. Try another workstation.",
 	STATE_TORN: "This record was torn. Check again to look for another one.",
+	STATE_ANSWERED: "Verdict saved. You can't change it anymore.",
 }
 const STAMP_BY_VERDICT: Dictionary[VerdictState.Verdict, String] = {
 	VerdictState.Verdict.SHARE: "SHARED",
@@ -104,6 +105,11 @@ func show_investigation(investigation_dict: Dictionary) -> void:
 	_show_state(STATE_BY_PHASE[phase])
 
 
+func show_verdict_saved(verdict: VerdictState.Verdict) -> void:
+	_stamp_label.text = STAMP_BY_VERDICT[verdict]
+	_show_state(STATE_ANSWERED)
+
+
 func close_activity() -> void:
 	if not is_open():
 		return
@@ -135,10 +141,9 @@ func show_power(is_power_out: bool) -> void:
 	_update_controls()
 
 
-## The verdict system calls this on the phone of the player who gave the verdict.
-func show_verdict_feedback(verdict: VerdictState.Verdict, message: String) -> void:
-	_stamp_label.text = STAMP_BY_VERDICT[verdict]
-	_show_state(STATE_ANSWERED)
+## The verdict system calls this on the phone of the player who gave the verdict, after
+## show_verdict_saved().
+func show_verdict_feedback(message: String) -> void:
 	_show_message(message)
 
 
@@ -204,7 +209,7 @@ func _show_post(post: FeedPost) -> void:
 
 func _on_use_pressed() -> void:
 	if _is_power_out:
-		show_refusal(CheckRefusal.MESSAGES[CheckRefusal.Reason.WORKSTATION_UNPOWERED])
+		show_refusal(WorkstationRefusal.UNPOWERED_MESSAGE)
 	else:
 		open_post_list()
 

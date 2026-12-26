@@ -17,6 +17,16 @@ func is_post_closed(player_id: StringName, post_id: StringName) -> bool:
 	return _closed_post_keys.has(post_key)
 
 
+## Returns the closed posts for the next host.
+func to_backup() -> Array:
+	return _closed_post_keys.keys()
+
+
+func restore_backup(closed_post_keys: Array) -> void:
+	for post_key: String in closed_post_keys:
+		_closed_post_keys[post_key] = true
+
+
 ## Create a Post Key from a player ID and post ID.
 func _create_post_key(player_id: StringName, post_id: StringName) -> StringName:
 	return &"%s:%s" % [player_id, post_id]
