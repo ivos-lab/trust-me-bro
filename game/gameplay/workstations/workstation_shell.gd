@@ -36,10 +36,9 @@ var _notice_tween: Tween
 @onready var _close_button: Button = %CloseButton
 @onready var _post_drawer: PostDrawer = %PostDrawer
 @onready var _record_slot: RecordSlot = %RecordSlot
-@onready var _bottom_bar: Control = %BottomBar
+@onready var _action_layer: Control = %ActionLayer
 @onready var _tear_button: Button = %TearButton
 @onready var _check_again_button: Button = %CheckAgainButton
-@onready var _tear_label: Label = %TearLabel
 @onready var _verdict_bar: VerdictBar = %VerdictBar
 @onready var _result_card: Control = %ResultCard
 @onready var _result_stamp_label: Label = %ResultStampLabel
@@ -79,7 +78,7 @@ func show_record(workstation_id: StringName, view: Control) -> void:
 	_current_workstation_id = workstation_id
 	_screen.visible = true
 	_post_drawer.visible = true
-	_bottom_bar.visible = true
+	_action_layer.visible = true
 	_result_card.visible = false
 	_record_slot.show_record(view)
 	_verdict_bar.set_enabled(true)
@@ -90,7 +89,7 @@ func show_record(workstation_id: StringName, view: Control) -> void:
 func show_nothing() -> void:
 	_screen.visible = true
 	_post_drawer.visible = true
-	_bottom_bar.visible = true
+	_action_layer.visible = true
 	_result_card.visible = false
 	_record_slot.show_nothing()
 	_verdict_bar.set_enabled(false)
@@ -106,7 +105,7 @@ func show_torn(
 	_current_workstation_id = workstation_id
 	_screen.visible = true
 	_post_drawer.visible = true
-	_bottom_bar.visible = true
+	_action_layer.visible = true
 	_result_card.visible = false
 	_record_slot.show_torn(message)
 	# Verdicts stay active after tearing (Band D v2 Screen 5).
@@ -114,8 +113,6 @@ func show_torn(
 	if can_check_again:
 		_tear_button.visible = false
 		_check_again_button.visible = true
-		_tear_label.visible = true
-		_tear_label.text = "Check again"
 	else:
 		_hide_tear_action()
 	_update_brownout_ui()
@@ -127,7 +124,7 @@ func show_verdict_result(
 	is_voted_out: bool
 ) -> void:
 	_screen.visible = true
-	_bottom_bar.visible = false
+	_action_layer.visible = false
 	_result_card.visible = true
 	_result_stamp_label.text = STAMP_BY_VERDICT[verdict]
 	var message := wrong_message
@@ -168,7 +165,7 @@ func set_tears_left(count: int) -> void:
 	_tears_left = maxi(count, 0)
 	if _tear_button.visible:
 		_tear_button.disabled = _tears_left <= 0
-		_tear_label.text = "Tear · %d" % _tears_left
+		_tear_button.text = "Tear · %d" % _tears_left
 
 
 func close() -> void:
@@ -192,14 +189,12 @@ func _show_tear_action() -> void:
 	_tear_button.visible = true
 	_check_again_button.visible = false
 	_tear_button.disabled = _tears_left <= 0
-	_tear_label.visible = true
-	_tear_label.text = "Tear · %d" % _tears_left
+	_tear_button.text = "Tear · %d" % _tears_left
 
 
 func _hide_tear_action() -> void:
 	_tear_button.visible = false
 	_check_again_button.visible = false
-	_tear_label.visible = false
 
 
 func _update_brownout_ui() -> void:

@@ -1,7 +1,7 @@
 class_name VerdictBar
-extends HBoxContainer
+extends BoxContainer
 
-## Row of identical verdict buttons (Share, Report, Undecided) with zero colour cues.
+## Identical verdict buttons (Share, Report, Undecided) with zero colour cues.
 
 signal verdict_pressed(verdict: VerdictState.Verdict)
 

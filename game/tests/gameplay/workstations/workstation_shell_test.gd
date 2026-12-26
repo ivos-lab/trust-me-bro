@@ -124,13 +124,13 @@ func test_tear_emits_current_workstation_and_disables_at_zero() -> void:
 	_shell.show_record(&"farm", Control.new())
 
 	var tear_button: Button = _shell.get_node("%TearButton")
-	assert_str(_shell.get_node("%TearLabel").text).is_equal("Tear · 1")
+	assert_str(tear_button.text).is_equal("Tear · 1")
 	tear_button.pressed.emit()
 	assert_array(_torn_ids).contains_exactly([&"farm"])
 
 	_shell.set_tears_left(0)
 	assert_bool(tear_button.disabled).is_true()
-	assert_str(_shell.get_node("%TearLabel").text).is_equal("Tear · 0")
+	assert_str(tear_button.text).is_equal("Tear · 0")
 
 
 func test_brownout_shows_overlay_and_hides_close_button() -> void:
@@ -158,7 +158,7 @@ func test_notice_toast_shows_even_when_screen_is_closed() -> void:
 func test_verdict_result_shows_neutral_stamp_and_private_message() -> void:
 	_shell.show_verdict_result(VerdictState.Verdict.UNDECIDED, true, true)
 
-	assert_bool(_shell.get_node("%BottomBar").visible).is_false()
+	assert_bool(_shell.get_node("%ActionLayer").visible).is_false()
 	assert_bool(_shell.get_node("%ResultCard").visible).is_true()
 	assert_str(_shell.get_node("%ResultStampLabel").text).is_equal("UNDECIDED")
 	assert_str(_shell.get_node("%ResultMessageLabel").text).is_equal(

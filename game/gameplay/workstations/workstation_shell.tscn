@@ -23,7 +23,6 @@ script = ExtResource("1_shell")
 
 [node name="Screen" type="Control" parent="." unique_id=1972518494]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,13 +39,13 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.117647, 0.090196, 0.188235, 0.72)
 
-[node name="BottomStripBacking" type="PanelContainer" parent="Screen" unique_id=2128818968]
+[node name="VerdictRailBacking" type="PanelContainer" parent="Screen" unique_id=2128818968]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = -1
+anchor_left = 0.5
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -184.0
+offset_left = 456.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -67,12 +66,25 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="RecordSlot" parent="Screen/SafeFrame" unique_id=709480485 instance=ExtResource("4_slot")]
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1094.0
+offset_bottom = 720.0
+grow_horizontal = 1
+grow_vertical = 1
+pivot_offset = Vector2(1113, 62)
+size_flags_horizontal = 3
+
 [node name="PlaceName" type="PanelContainer" parent="Screen/SafeFrame" unique_id=1871066640]
 custom_minimum_size = Vector2(240, 72)
 layout_mode = 0
-offset_left = 24.0
+offset_left = 132.0
 offset_top = 18.0
-offset_right = 320.0
+offset_right = 428.0
 offset_bottom = 90.0
 mouse_filter = 2
 theme_type_variation = &"PlaceSign"
@@ -103,9 +115,9 @@ vertical_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 0
-offset_left = 1160.0
+offset_left = 20.0
 offset_top = 12.0
-offset_right = 1256.0
+offset_right = 116.0
 offset_bottom = 108.0
 focus_mode = 0
 theme_type_variation = &"HudButton"
@@ -115,9 +127,9 @@ icon_alignment = 1
 [node name="ReadingArea" type="HBoxContainer" parent="Screen/SafeFrame" unique_id=1476433035]
 layout_mode = 0
 offset_left = 20.0
-offset_top = 106.0
-offset_right = 1260.0
-offset_bottom = 528.0
+offset_top = 120.0
+offset_right = 1080.0
+offset_bottom = 704.0
 mouse_filter = 2
 theme_override_constants/separation = 16
 
@@ -160,11 +172,6 @@ theme_type_variation = &"PostCard"
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="DrawerKicker" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1229676089]
-layout_mode = 2
-theme_type_variation = &"PaperNoteLabel"
-text = "CARRIED POST"
-
 [node name="DrawerPostSource" type="Label" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=1142511176]
 unique_name_in_owner = true
 layout_mode = 2
@@ -198,100 +205,44 @@ autowrap_mode = 3
 
 [node name="HidePostButton" type="Button" parent="Screen/SafeFrame/ReadingArea/PostDrawer/PostDrawerPanel/DrawerColumn" unique_id=2053719792]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 96)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"PanelButton"
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 text = "‹  Hide post"
 
-[node name="RecordSlot" parent="Screen/SafeFrame/ReadingArea" unique_id=709480485 instance=ExtResource("4_slot")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="BottomBar" type="Control" parent="Screen/SafeFrame" unique_id=1384415871]
+[node name="ActionLayer" type="Control" parent="Screen/SafeFrame" unique_id=1384415871]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 24.0
-offset_top = 544.0
-offset_right = 1256.0
-offset_bottom = 696.0
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="TearColumn" type="VBoxContainer" parent="Screen/SafeFrame/BottomBar" unique_id=2022417738]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -72.0
-offset_right = 168.0
-offset_bottom = 72.0
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-alignment = 1
-
-[node name="TearLabel" type="Label" parent="Screen/SafeFrame/BottomBar/TearColumn" unique_id=1459374892]
+[node name="VerdictBar" type="BoxContainer" parent="Screen/SafeFrame/ActionLayer" unique_id=153855119]
 unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"NoteLabel"
-text = "Tear · 2"
-horizontal_alignment = 1
-
-[node name="TearButton" type="Button" parent="Screen/SafeFrame/BottomBar/TearColumn" unique_id=201440122]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 96)
-layout_mode = 2
-size_flags_horizontal = 4
-focus_mode = 0
-theme_type_variation = &"IconButton"
-icon = ExtResource("9_tear")
-icon_alignment = 1
-
-[node name="CheckAgainButton" type="Button" parent="Screen/SafeFrame/BottomBar/TearColumn" unique_id=1443474044]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(96, 96)
-layout_mode = 2
-size_flags_horizontal = 4
-focus_mode = 0
-theme_type_variation = &"IconButton"
-icon = ExtResource("10_again")
-icon_alignment = 1
-
-[node name="VerdictBar" type="HBoxContainer" parent="Screen/SafeFrame/BottomBar" unique_id=205922507]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 6
+layout_mode = 0
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -416.0
-offset_top = -72.0
-offset_bottom = 72.0
-grow_horizontal = 0
-grow_vertical = 2
+offset_left = -168.0
+offset_top = -216.0
+offset_right = -16.0
+offset_bottom = 216.0
 mouse_filter = 2
-theme_override_constants/separation = 20
-alignment = 2
+theme_override_constants/separation = 12
+vertical = true
 script = ExtResource("3_verdict")
 
-[node name="ShareColumn" type="VBoxContainer" parent="Screen/SafeFrame/BottomBar/VerdictBar" unique_id=524152462]
+[node name="ShareColumn" type="VBoxContainer" parent="Screen/SafeFrame/ActionLayer/VerdictBar" unique_id=524152462]
 custom_minimum_size = Vector2(104, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 0
 alignment = 1
 
-[node name="ShareLabel" type="Label" parent="Screen/SafeFrame/BottomBar/VerdictBar/ShareColumn" unique_id=847769858]
-layout_mode = 2
-theme_type_variation = &"NoteLabel"
-text = "Share"
-horizontal_alignment = 1
-
-[node name="ShareButton" type="Button" parent="Screen/SafeFrame/BottomBar/VerdictBar/ShareColumn" unique_id=277789144]
+[node name="ShareButton" type="Button" parent="Screen/SafeFrame/ActionLayer/VerdictBar/ShareColumn" unique_id=277789144]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
@@ -301,20 +252,20 @@ theme_type_variation = &"IconButton"
 icon = ExtResource("6_share")
 icon_alignment = 1
 
-[node name="ReportColumn" type="VBoxContainer" parent="Screen/SafeFrame/BottomBar/VerdictBar" unique_id=2073477351]
+[node name="ShareLabel" type="Label" parent="Screen/SafeFrame/ActionLayer/VerdictBar/ShareColumn" unique_id=847769858]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Share"
+horizontal_alignment = 1
+
+[node name="ReportColumn" type="VBoxContainer" parent="Screen/SafeFrame/ActionLayer/VerdictBar" unique_id=2073477351]
 custom_minimum_size = Vector2(104, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 0
 alignment = 1
 
-[node name="ReportLabel" type="Label" parent="Screen/SafeFrame/BottomBar/VerdictBar/ReportColumn" unique_id=1167662771]
-layout_mode = 2
-theme_type_variation = &"NoteLabel"
-text = "Report"
-horizontal_alignment = 1
-
-[node name="ReportButton" type="Button" parent="Screen/SafeFrame/BottomBar/VerdictBar/ReportColumn" unique_id=231310253]
+[node name="ReportButton" type="Button" parent="Screen/SafeFrame/ActionLayer/VerdictBar/ReportColumn" unique_id=231310253]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
@@ -324,20 +275,20 @@ theme_type_variation = &"IconButton"
 icon = ExtResource("7_report")
 icon_alignment = 1
 
-[node name="UndecidedColumn" type="VBoxContainer" parent="Screen/SafeFrame/BottomBar/VerdictBar" unique_id=1667004166]
+[node name="ReportLabel" type="Label" parent="Screen/SafeFrame/ActionLayer/VerdictBar/ReportColumn" unique_id=1167662771]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Report"
+horizontal_alignment = 1
+
+[node name="UndecidedColumn" type="VBoxContainer" parent="Screen/SafeFrame/ActionLayer/VerdictBar" unique_id=1667004166]
 custom_minimum_size = Vector2(152, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 0
 alignment = 1
 
-[node name="UndecidedLabel" type="Label" parent="Screen/SafeFrame/BottomBar/VerdictBar/UndecidedColumn" unique_id=1964829317]
-layout_mode = 2
-theme_type_variation = &"NoteLabel"
-text = "Undecided"
-horizontal_alignment = 1
-
-[node name="UndecidedButton" type="Button" parent="Screen/SafeFrame/BottomBar/VerdictBar/UndecidedColumn" unique_id=898844602]
+[node name="UndecidedButton" type="Button" parent="Screen/SafeFrame/ActionLayer/VerdictBar/UndecidedColumn" unique_id=898844602]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
@@ -346,6 +297,50 @@ focus_mode = 0
 theme_type_variation = &"IconButton"
 icon = ExtResource("8_undecided")
 icon_alignment = 1
+
+[node name="UndecidedLabel" type="Label" parent="Screen/SafeFrame/ActionLayer/VerdictBar/UndecidedColumn" unique_id=1964829317]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Undecided"
+horizontal_alignment = 1
+
+[node name="TearColumn" type="VBoxContainer" parent="Screen/SafeFrame/ActionLayer" unique_id=2022417738]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -472.0
+offset_top = -128.0
+offset_right = -216.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TearButton" type="Button" parent="Screen/SafeFrame/ActionLayer/TearColumn" unique_id=201440122]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"IconButton"
+theme_override_font_sizes/font_size = 32
+text = "Tear · 2"
+icon = ExtResource("9_tear")
+
+[node name="CheckAgainButton" type="Button" parent="Screen/SafeFrame/ActionLayer/TearColumn" unique_id=1443474044]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"IconButton"
+theme_override_font_sizes/font_size = 28
+text = "Check again"
+icon = ExtResource("10_again")
 
 [node name="ResultCard" type="CenterContainer" parent="Screen/SafeFrame" unique_id=712513412]
 unique_name_in_owner = true
@@ -450,14 +445,14 @@ text = "Back to Town"
 [node name="NoticeToast" type="PanelContainer" parent="." unique_id=786224169]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(560, 0)
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -280.0
+offset_left = -200.0
 offset_top = 18.0
-offset_right = 280.0
+offset_right = 200.0
 offset_bottom = 90.0
 grow_horizontal = 2
 mouse_filter = 2
