@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Soft contact shadow under draggable wheat bundle -->
+  <ellipse cx="82" cy="136" rx="44" ry="10" fill="#2B1A57" fill-opacity="0.28"/>
+
+  <!-- Fanned golden stalk tails (lower left, warm toasted contrast) -->
+  <polygon points="74,84 18,120 26,134 84,96" fill="#B58A0A"/>
+  <polygon points="82,90 36,138 50,145 92,99" fill="#9A7408"/>
+  <polygon points="68,78 14,102 18,116 78,89" fill="#D4A414"/>
+
+  <!-- Main fanned wheat heads (upper right, lit from upper left) -->
+  <polygon points="78,74 112,14 130,26 94,84" fill="#FBC93F"/>
+  <polygon points="84,80 132,30 146,44 98,92" fill="#E6B01E"/>
+  <polygon points="90,86 146,52 152,68 98,98" fill="#B58A0A"/>
+  <polygon points="72,70 92,14 110,20 88,78" fill="#FFE07A"/>
+
+  <!-- Crisp individual grain lobes along heads -->
+  <ellipse cx="102" cy="38" rx="11" ry="6.5" transform="rotate(-55 102 38)" fill="#FFF2B8"/>
+  <ellipse cx="120" cy="46" rx="11" ry="6.5" transform="rotate(-40 120 46)" fill="#FFE07A"/>
+  <ellipse cx="130" cy="64" rx="11" ry="6.5" transform="rotate(-22 130 64)" fill="#FBC93F"/>
+
+  <!-- Warm clay twine tie around waist -->
+  <polygon points="64,66 96,98 86,109 54,77" fill="#9E5736"/>
+  <polygon points="64,66 84,86 74,97 54,77" fill="#C4744C"/>
+  <!-- Cute little knot & bow tail -->
+  <polygon points="76,92 64,116 74,120 85,96" fill="#7D4126"/>
+  <polygon points="82,92 106,104 102,113 78,100" fill="#9E5736"/>
+</svg>

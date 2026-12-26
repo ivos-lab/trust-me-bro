@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!-- Shoulders & chest peeking cleanly above stall curb -->
+  <polygon points="64,218 256,218 272,300 48,300" fill="#2E3A54"/>
+  <polygon points="64,218 164,218 156,300 48,300" fill="#3D4E6E"/>
+  <!-- Crisp cream chest blaze -->
+  <polygon points="116,222 204,222 192,300 128,300" fill="#FFF8E8"/>
+
+  <!-- Floppy dairy cow ears with soft inner ear colour -->
+  <polygon points="90,108 30,100 18,124 38,148 94,144" fill="#2E3A54"/>
+  <polygon points="82,118 42,112 36,126 48,139 84,136" fill="#C9988E"/>
+  <polygon points="230,108 290,100 302,124 282,148 226,144" fill="#263047"/>
+  <polygon points="238,118 278,112 284,126 272,139 236,136" fill="#B58278"/>
+
+  <!-- Orange ear tags (matching photo's iconic Holstein ear tags) -->
+  <polygon points="48,136 66,136 74,162 42,162" fill="#E08238"/>
+  <polygon points="48,136 58,136 58,162 42,162" fill="#F29E52"/>
+  <circle cx="57" cy="143" r="3" fill="#2B1A57"/>
+  <polygon points="254,136 272,136 278,162 246,162" fill="#C96B29"/>
+  <polygon points="254,136 263,136 263,162 246,162" fill="#E08238"/>
+  <circle cx="263" cy="143" r="3" fill="#2B1A57"/>
+
+  <!-- Head base (Holstein dark coat) -->
+  <polygon points="94,76 226,76 238,168 214,244 106,244 82,168" fill="#2E3A54"/>
+  <polygon points="94,76 160,76 160,244 106,244 82,168" fill="#3D4E6E"/>
+
+  <!-- Bold white forehead & face blaze -->
+  <polygon points="116,76 204,76 196,138 180,196 140,196 124,138" fill="#FFF8E8"/>
+  <polygon points="160,76 204,76 196,138 180,196 160,196" fill="#EFE8D4"/>
+
+  <!-- Fluffy hair tuft on top of head -->
+  <polygon points="122,78 134,54 152,66 164,48 178,66 192,56 198,80" fill="#F2ECE0"/>
+  <polygon points="160,52 178,66 192,56 198,80 160,80" fill="#D8CFBA"/>
+
+  <!-- Expectant round eyes looking down toward bucket -->
+  <ellipse cx="116" cy="150" rx="15" ry="16" fill="#FFF8E8"/>
+  <ellipse cx="204" cy="150" rx="15" ry="16" fill="#FFF8E8"/>
+  <circle cx="116" cy="155" r="9.5" fill="#2B1A57"/>
+  <circle cx="113" cy="151" r="3.5" fill="#FFF8E8"/>
+  <circle cx="204" cy="155" r="9.5" fill="#2B1A57"/>
+  <circle cx="201" cy="151" r="3.5" fill="#FFF8E8"/>
+
+  <!-- Subtle raised hungry eyebrows -->
+  <path d="M100,128 Q116,120 132,126" fill="none" stroke="#FFF8E8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M188,126 Q204,120 220,128" fill="none" stroke="#FFF8E8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.85"/>
+
+  <!-- Broad soft muzzle -->
+  <polygon points="106,194 214,194 226,236 202,266 118,266 94,236" fill="#D59A8F"/>
+  <polygon points="106,194 162,194 162,266 118,266 94,236" fill="#E8B5AA"/>
+  <!-- Nostrils -->
+  <ellipse cx="136" cy="222" rx="9" ry="7" fill="#2B1A57"/>
+  <ellipse cx="184" cy="222" rx="9" ry="7" fill="#2B1A57"/>
+  <!-- Small expectant mouth -->
+  <ellipse cx="160" cy="246" rx="14" ry="7" fill="#6E3B46"/>
+</svg>
