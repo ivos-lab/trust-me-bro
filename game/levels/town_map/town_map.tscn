@@ -234,6 +234,15 @@ size = Vector2(126, 1047)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_117x1047"]
 size = Vector2(117, 1047)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80x700"]
+size = Vector2(80, 700)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_165x53"]
+size = Vector2(165, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_182x30"]
+size = Vector2(182, 30)
+
 [node name="TownMap" type="Node2D" unique_id=622332853]
 script = ExtResource("60_tmap")
 
@@ -815,6 +824,17 @@ shape = SubResource("RectangleShape2D_707x297")
 position = Vector2(1125, 1202)
 shape = SubResource("RectangleShape2D_360x30")
 
+[node name="PorchLeft" type="CollisionShape2D" parent="Collision/BarangayHall" unique_id=1310000086]
+position = Vector2(862.5, 1213.5)
+shape = SubResource("RectangleShape2D_165x53")
+
+[node name="PorchRight" type="CollisionShape2D" parent="Collision/BarangayHall" unique_id=1310000088]
+position = Vector2(1396, 1202)
+shape = SubResource("RectangleShape2D_182x30")
+
+[node name="BehindBuilding" type="CollisionPolygon2D" parent="Collision/BarangayHall" unique_id=1310000087]
+polygon = PackedVector2Array(780, 487, 1133, 395, 1502, 497, 1502, 890, 780, 890)
+
 [node name="BlueHouse" type="StaticBody2D" parent="Collision" unique_id=1310000013]
 
 [node name="Building" type="CollisionShape2D" parent="Collision/BlueHouse" unique_id=1310000014]
@@ -854,6 +874,10 @@ shape = SubResource("RectangleShape2D_73x28")
 [node name="WallFrontRight" type="CollisionShape2D" parent="Collision/HealthCenter" unique_id=1310000023]
 position = Vector2(3697.5, 1263)
 shape = SubResource("RectangleShape2D_1015x28")
+
+[node name="AlleyRight" type="CollisionShape2D" parent="Collision/HealthCenter" unique_id=1310000085]
+position = Vector2(4293, 927)
+shape = SubResource("RectangleShape2D_80x700")
 
 [node name="ChairsLeft" type="CollisionShape2D" parent="Collision/HealthCenter" unique_id=1310000024]
 position = Vector2(3050, 785.5)
