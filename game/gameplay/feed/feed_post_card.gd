@@ -87,6 +87,12 @@ func play_landed_feedback() -> void:
 		_card_anim.play(&"landed")
 
 
+## Moves a control into the card's button row, such as a workstation's Check button.
+func add_action(action: Control) -> void:
+	action.reparent(_action_row, false)
+	_action_row.visible = true
+
+
 func toggle_comments() -> void:
 	if _post == null or _post.comments.is_empty():
 		return

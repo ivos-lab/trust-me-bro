@@ -1,10 +1,48 @@
 [gd_scene format=3 uid="uid://billcj3w2aqde"]
 
 [ext_resource type="Script" path="res://gameplay/workstations/post_list_item.gd" id="1_post_list_item"]
+[ext_resource type="PackedScene" uid="uid://b3tq51bxdkw0x" path="res://gameplay/feed/feed_post_card.tscn" id="2_card"]
 
-[node name="PostListItem" type="Button"]
-custom_minimum_size = Vector2(0, 56)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_check"]
+bg_color = Color(0.14509805, 0.3882353, 0.92156863, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_check_pressed"]
+bg_color = Color(0.11764706, 0.2509804, 0.6862745, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="PostListItem" type="VBoxContainer"]
 size_flags_horizontal = 3
-alignment = 0
-autowrap_mode = 3
 script = ExtResource("1_post_list_item")
+
+[node name="Card" parent="." instance=ExtResource("2_card")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SavedLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
+theme_override_font_sizes/font_size = 13
+text = "Saved"
+
+[node name="CheckButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_check")
+theme_override_styles/hover = SubResource("StyleBoxFlat_check")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_check_pressed")
+text = "Check"
