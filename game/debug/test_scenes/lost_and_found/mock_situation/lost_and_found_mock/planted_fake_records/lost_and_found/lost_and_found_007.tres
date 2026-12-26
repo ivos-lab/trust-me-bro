@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LostAndFoundRecordResource" format=3 uid="uid://cv1v58fywiemc"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_resource.gd" id="1_nrfin"]
+
+[resource]
+script = ExtResource("1_nrfin")
+item_name = "Gold ring"
+found_at = "Public market, fish section"
+logged_at = "June 19, 9:30 PM"
+id = &"lost_and_found_007"
+workstation_id = &"lost_and_found"
+title = "Ring from the market"
+body = "The finder asked us to hide the ring from its owner."
+related_post_ids = Array[StringName]([&"post_063"])
+segment = 0

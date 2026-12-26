@@ -1,0 +1,287 @@
+[gd_scene format=3 uid="uid://x1hillvofqt3"]
+
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/backdrop.svg" id="1_kclem"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/cabinet.svg" id="2_0pg1m"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/folder_blue.svg" id="3_4ystu"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/folder_green.svg" id="4_mohmx"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/folder_purple.svg" id="5_0f53d"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/folder_yellow.svg" id="6_mhhxb"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/folder_red.svg" id="7_158yg"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/drawer_front.svg" id="8_fhusm"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/hand_grab.svg" id="9_0du1t"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/arrow_down.svg" id="10_pnfpn"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/target_card.svg" id="11_aq4xx"]
+[ext_resource type="Texture2D" path="res://assets/mock_assets/lost_and_found/button_close.svg" id="12_1murd"]
+[ext_resource type="Script" uid="uid://dyegqk4xmjj8w" path="res://debug/test_scenes/lost_and_found/lost_and_found_minigame.gd" id="13_script"]
+
+[sub_resource type="Animation" id="Animation_kclem"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stage/DrawerFront/HandHint:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 0,
+"values": [Vector2(307, 97)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stage/DrawerFront/ArrowHint:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 0,
+"values": [Vector2(527, 67)]
+}
+
+[sub_resource type="Animation" id="Animation_0pg1m"]
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stage/DrawerFront/HandHint:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(307, 97), Vector2(307, 121), Vector2(307, 97)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stage/DrawerFront/ArrowHint:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(527, 67), Vector2(527, 91), Vector2(527, 67)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ystu"]
+_data = {
+&"RESET": SubResource("Animation_kclem"),
+&"hint_loop": SubResource("Animation_0pg1m")
+}
+
+[node name="LostAndFoundMinigame" type="Control" unique_id=1727671641]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("13_script")
+
+[node name="Backdrop" type="TextureRect" parent="." unique_id=1709314210]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("1_kclem")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Stage" type="Control" parent="." unique_id=1618903979]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Cabinet" type="TextureRect" parent="Stage" unique_id=948359610]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 90.0
+offset_right = 976.0
+offset_bottom = 554.0
+mouse_filter = 2
+texture = ExtResource("2_0pg1m")
+expand_mode = 1
+
+[node name="Folders" type="Control" parent="Stage" unique_id=1606394046]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 355.0
+offset_top = 270.0
+offset_right = 926.0
+offset_bottom = 382.0
+mouse_filter = 2
+
+[node name="FolderBlue" type="TextureButton" parent="Stage/Folders" unique_id=651571121]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 111.0
+offset_bottom = 112.0
+focus_mode = 0
+texture_normal = ExtResource("3_4ystu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="FolderGreen" type="TextureButton" parent="Stage/Folders" unique_id=365120926]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 115.0
+offset_right = 226.0
+offset_bottom = 112.0
+focus_mode = 0
+texture_normal = ExtResource("4_mohmx")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="FolderPurple" type="TextureButton" parent="Stage/Folders" unique_id=1979994446]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 230.0
+offset_right = 341.0
+offset_bottom = 112.0
+focus_mode = 0
+texture_normal = ExtResource("5_0f53d")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="FolderYellow" type="TextureButton" parent="Stage/Folders" unique_id=1341195477]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 345.0
+offset_right = 456.0
+offset_bottom = 112.0
+focus_mode = 0
+texture_normal = ExtResource("6_mhhxb")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="FolderRed" type="TextureButton" parent="Stage/Folders" unique_id=1295773057]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 460.0
+offset_right = 571.0
+offset_bottom = 112.0
+focus_mode = 0
+texture_normal = ExtResource("7_158yg")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DrawerFront" type="TextureRect" parent="Stage" unique_id=746806842]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 323.0
+offset_top = 253.0
+offset_right = 957.0
+offset_bottom = 427.0
+mouse_filter = 0
+texture = ExtResource("8_fhusm")
+expand_mode = 1
+
+[node name="HandHint" type="TextureRect" parent="Stage/DrawerFront" unique_id=1552658925]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 307.0
+offset_top = 97.0
+offset_right = 455.0
+offset_bottom = 245.0
+mouse_filter = 2
+texture = ExtResource("9_0du1t")
+expand_mode = 1
+
+[node name="ArrowHint" type="TextureRect" parent="Stage/DrawerFront" unique_id=665265699]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 527.0
+offset_top = 67.0
+offset_right = 599.0
+offset_bottom = 179.0
+mouse_filter = 2
+texture = ExtResource("10_pnfpn")
+expand_mode = 1
+
+[node name="TargetCard" type="TextureRect" parent="Stage" unique_id=346609091]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1010.0
+offset_top = 146.0
+offset_right = 1254.0
+offset_bottom = 462.0
+mouse_filter = 2
+texture = ExtResource("11_aq4xx")
+expand_mode = 1
+
+[node name="FindLabel" type="Label" parent="Stage/TargetCard" unique_id=1381382462]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 16.0
+offset_right = 232.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.15294118, 0.1882353, 0.3529412, 1)
+text = "Find this"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TargetFolder" type="TextureRect" parent="Stage/TargetCard" unique_id=462069963]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 72.0
+offset_right = 196.0
+offset_bottom = 222.0
+mouse_filter = 2
+texture = ExtResource("4_mohmx")
+expand_mode = 1
+
+[node name="TargetName" type="Label" parent="Stage/TargetCard" unique_id=1760858520]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 240.0
+offset_right = 232.0
+offset_bottom = 288.0
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.15294118, 0.1882353, 0.3529412, 1)
+text = "GREEN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="TextureButton" parent="." unique_id=350651819]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 120.0
+offset_bottom = 120.0
+focus_mode = 0
+texture_normal = ExtResource("12_1murd")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1492915654]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 140.0
+offset_top = 40.0
+offset_right = 560.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 44
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Pull!"
+vertical_alignment = 1
+
+[node name="HintAnimation" type="AnimationPlayer" parent="." unique_id=693172953]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_4ystu")
+autoplay = &"hint_loop"
