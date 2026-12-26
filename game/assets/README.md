@@ -74,7 +74,7 @@ Select the file in Godot, change the settings in the Import dock, then press **R
 
 | Asset | Setting |
 |---|---|
-| Images | Compress mode **Lossless**. If the town runs a phone out of memory, try **VRAM Compressed** with **High Quality** on the ground pieces first, and compare them on that phone. |
+| Images | Compress mode **Lossless**. Godot's VRAM Compressed mode is for 3D. |
 | Images the game shows much smaller than the file | Turn on **Mipmaps > Generate**, and set the node's texture filter to **Linear Mipmap**. |
 | Other images | Mipmaps off. The node keeps the project's texture filter, which is **Linear**. |
 | SVG | Raise **SVG > Scale** until the imported picture is at least as big as the game shows it. Godot turns an SVG into pixels when it imports it, so a small one looks soft. |
