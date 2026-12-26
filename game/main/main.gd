@@ -12,6 +12,7 @@ enum Screen {
 }
 
 const MATCH_SCENE := preload("res://gameplay/match/match.tscn")
+const LOADING_SCENE := preload("res://ui/menus/loading_screen/loading_screen.tscn")
 # Optional debug-only resource loaded dynamically so game/debug/ can be excluded on export.
 const DEV_SETTINGS_PATH := "res://debug/tools/dev_settings.tres"
 const PROP_SKIP_PROFILE_SAVE := &"skip_profile_save"
@@ -21,7 +22,9 @@ var _profile: PlayerProfile = null
 var _profile_path := ProfileStore.DEFAULT_PATH
 var _match_state: MatchState = null
 var _match_scene: Match = null
+var _loading_screen: LoadingScreen = null
 
+@onready var _ui_layer: CanvasLayer = $UILayer
 @onready var _main_menu: MainMenu = $UILayer/MainMenu
 @onready var _display_name_modal: DisplayNameModal = %DisplayNameModal
 @onready var _play_hub: PlayHub = $UILayer/PlayHub
@@ -131,6 +134,29 @@ func _save_display_name(display_name: String) -> bool:
 	return true
 
 
+# --- Loading Screen ---
+
+
+# Covers whatever screen is showing until it closes, so it never changes the current screen.
+func _open_loading_screen() -> void:
+	_close_loading_screen()
+	_loading_screen = LOADING_SCENE.instantiate()
+	_loading_screen.next_scene = MATCH_SCENE.resource_path
+	_loading_screen.change_scene_when_ready = false
+	_loading_screen.scene_ready.connect(_on_loading_screen_scene_ready)
+	_ui_layer.add_child(_loading_screen)
+
+
+func _close_loading_screen() -> void:
+	if _loading_screen != null:
+		_loading_screen.queue_free()
+		_loading_screen = null
+
+
+func _on_loading_screen_scene_ready(_scene: PackedScene) -> void:
+	_close_loading_screen()
+
+
 # --- Menu Handlers ---
 
 
@@ -188,6 +214,7 @@ func _on_join_failed(message: String) -> void:
 
 
 func _on_match_started(state: LobbyState, local_role: RoleRules.Role) -> void:
+	_open_loading_screen()
 	_teardown_match_scene()
 	_match_state = MatchState.new(state, NetworkManager.local_player_id, local_role)
 	_match_scene = MATCH_SCENE.instantiate()
@@ -210,6 +237,7 @@ func _on_match_time_changed(seconds: int, paused: bool) -> void:
 
 func _on_match_ended(reason: StringName) -> void:
 	# Transport owns closing the peer after flushing notify_match_ended to clients.
+	_close_loading_screen()
 	_teardown_match_scene()
 	_match_state = null
 	_match_end_screen.show_result(reason)
@@ -222,6 +250,7 @@ func _on_match_end_return() -> void:
 
 
 func _on_lobby_closed(reason: String) -> void:
+	_close_loading_screen()
 	_teardown_match_scene()
 	_match_state = null
 	_show_screen(Screen.MAIN_MENU)
