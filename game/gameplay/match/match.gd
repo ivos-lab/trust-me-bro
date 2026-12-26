@@ -12,7 +12,7 @@ signal debug_meeting_requested
 # TEMP: gives debug builds a workstation and mock records; replace with the level's workstations
 # and the situation's records once they exist. Loaded by path so exports can leave out game/debug/.
 const DEBUG_LEVEL_PATH := "res://debug/test_scenes/lost_and_found/lost_and_found_match.tscn"
-const CHARACTER_SCENE := preload("res://gameplay/player/character.tscn")
+const CHARACTER_SCENE := preload("res://gameplay/character/character.tscn")
 # Spreads characters in a row so they don't all spawn on the same spot.
 const CHARACTER_SPACING_PX := 150.0
 const BACKUP_WORKSTATIONS := "workstations"
@@ -274,6 +274,7 @@ func _spawn_match_players() -> void:
 		character_instance.name = player.id
 		character_instance.position = Vector2(_players.get_child_count() * CHARACTER_SPACING_PX, 0)
 		character_instance.is_local = is_mine
+		character_instance.display_name = player.display_name
 		if is_mine:
 			_local_character = character_instance
 
