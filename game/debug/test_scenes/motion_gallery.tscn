@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://bmjnvtb6a2p8o"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/motion_gallery.gd" id="1_l4li5"]
+
+[node name="MotionGallery" type="Control" unique_id=804678442]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_l4li5")
+
+[node name="Background" type="ColorRect" parent="." unique_id=165849228]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.32941177, 0.49019608, 0.5647059, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1619550890]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Parts" type="GridContainer" parent="Margin" unique_id=1272118289]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="ButtonPart" type="VBoxContainer" parent="Margin/Parts" unique_id=1101097605]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Stage" type="CenterContainer" parent="Margin/Parts/ButtonPart" unique_id=1613339789]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SampleButton" type="Button" parent="Margin/Parts/ButtonPart/Stage" unique_id=1235009578]
+layout_mode = 2
+text = "Button"
+
+[node name="PanelPart" type="VBoxContainer" parent="Margin/Parts" unique_id=1601242389]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Stage" type="CenterContainer" parent="Margin/Parts/PanelPart" unique_id=194277384]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="PanelContainer" parent="Margin/Parts/PanelPart/Stage" unique_id=1880201985]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Margin/Parts/PanelPart/Stage/Panel" unique_id=1580120268]
+layout_mode = 2
+
+[node name="PanelTitle" type="Label" parent="Margin/Parts/PanelPart/Stage/Panel/Column" unique_id=1401010693]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "Title"
+horizontal_alignment = 1
+
+[node name="Row" type="HBoxContainer" parent="Margin/Parts/PanelPart/Stage/Panel/Column" unique_id=1624427034]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PanelButton1" type="Button" parent="Margin/Parts/PanelPart/Stage/Panel/Column/Row" unique_id=373864891]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"PanelButton"
+text = "1"
+
+[node name="PanelButton2" type="Button" parent="Margin/Parts/PanelPart/Stage/Panel/Column/Row" unique_id=301737789]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"PanelButton"
+text = "2"
+
+[node name="PlayPanel" type="Button" parent="Margin/Parts/PanelPart" unique_id=971382415]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"SecondaryButton"
+text = "Panel"
+
+[node name="CardPart" type="VBoxContainer" parent="Margin/Parts" unique_id=479771761]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Stage" type="CenterContainer" parent="Margin/Parts/CardPart" unique_id=1035507091]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Card" type="PanelContainer" parent="Margin/Parts/CardPart/Stage" unique_id=255260589]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 196)
+layout_mode = 2
+theme_type_variation = &"WhiteCard"
+
+[node name="PlayCard" type="Button" parent="Margin/Parts/CardPart" unique_id=2146806654]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"SecondaryButton"
+text = "Card"
+
+[node name="TurningCardPart" type="VBoxContainer" parent="Margin/Parts" unique_id=1669341234]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Stage" type="CenterContainer" parent="Margin/Parts/TurningCardPart" unique_id=376003819]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TurningCard" type="Control" parent="Margin/Parts/TurningCardPart/Stage" unique_id=465413852]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 196)
+layout_mode = 2
+
+[node name="CardBack" type="PanelContainer" parent="Margin/Parts/TurningCardPart/Stage/TurningCard" unique_id=1053699270]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CardFront" type="PanelContainer" parent="Margin/Parts/TurningCardPart/Stage/TurningCard" unique_id=1081475020]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_type_variation = &"WhiteCard"
+
+[node name="PlayTurn" type="Button" parent="Margin/Parts/TurningCardPart" unique_id=281687428]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"SecondaryButton"
+text = "Turn over"
+
+[node name="WordPart" type="VBoxContainer" parent="Margin/Parts" unique_id=1691383093]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Stage" type="CenterContainer" parent="Margin/Parts/WordPart" unique_id=1885932447]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Word" type="PanelContainer" parent="Margin/Parts/WordPart/Stage" unique_id=380845696]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Letters" type="HBoxContainer" parent="Margin/Parts/WordPart/Stage/Word" unique_id=2040896455]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Letter1" type="Label" parent="Margin/Parts/WordPart/Stage/Word/Letters" unique_id=308465296]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "W"
+horizontal_alignment = 1
+
+[node name="Letter2" type="Label" parent="Margin/Parts/WordPart/Stage/Word/Letters" unique_id=714025877]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "O"
+horizontal_alignment = 1
+
+[node name="Letter3" type="Label" parent="Margin/Parts/WordPart/Stage/Word/Letters" unique_id=1657923564]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "R"
+horizontal_alignment = 1
+
+[node name="Letter4" type="Label" parent="Margin/Parts/WordPart/Stage/Word/Letters" unique_id=1931531692]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "D"
+horizontal_alignment = 1
+
+[node name="Letter5" type="Label" parent="Margin/Parts/WordPart/Stage/Word/Letters" unique_id=974374346]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "!"
+horizontal_alignment = 1
+
+[node name="PlayWord" type="Button" parent="Margin/Parts/WordPart" unique_id=675893426]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"SecondaryButton"
+text = "Word"
+
+[node name="ScreenPart" type="VBoxContainer" parent="Margin/Parts" unique_id=1232842195]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Stage" type="CenterContainer" parent="Margin/Parts/ScreenPart" unique_id=868206165]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScreenNumber" type="Label" parent="Margin/Parts/ScreenPart/Stage" unique_id=63085042]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "1"
+horizontal_alignment = 1
+
+[node name="PlayScreen" type="Button" parent="Margin/Parts/ScreenPart" unique_id=1926931776]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"SecondaryButton"
+text = "Screen"
+
+[node name="Cover" type="ColorRect" parent="." unique_id=1289192266]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.32156864, 0.21176471, 0.6509804, 1)
