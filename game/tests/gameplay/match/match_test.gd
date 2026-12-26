@@ -104,6 +104,17 @@ func test_local_camera_stops_at_map_edges() -> void:
 	assert_int(camera.limit_bottom).is_equal(3168)
 
 
+func test_handover_sends_the_last_host_backup() -> void:
+	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
+	add_child(match_scene)
+	var host_backup: HostBackupSync = match_scene.get_node("%HostBackupSync")
+
+	assert_bool(NetworkManager.handover_starting.is_connected(host_backup.flush_now)).is_true()
+
+	remove_child(match_scene)
+	assert_bool(NetworkManager.handover_starting.is_connected(host_backup.flush_now)).is_false()
+
+
 func test_role_reveal_locks_local_controls_until_continue() -> void:
 	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
 	match_scene.setup(_create_match_state(RoleRules.Role.CITIZEN))

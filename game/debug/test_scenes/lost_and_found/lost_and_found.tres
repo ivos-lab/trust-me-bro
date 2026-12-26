@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WorkstationResource" format=3 uid="uid://dhx0rxiblv1ni"]
+
+[ext_resource type="Script" path="res://gameplay/workstations/workstation_resource.gd" id="1_7gw5a"]
+
+[resource]
+script = ExtResource("1_7gw5a")
+workstation_id = &"lost_and_found"
+display_name = "Lost and Found"
+power_behavior = 1

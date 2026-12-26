@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LostAndFoundRecordResource" format=3 uid="uid://ckigtryd8fphc"]
+
+[ext_resource type="Script" path="res://debug/test_scenes/lost_and_found/lost_and_found_record_resource.gd" id="1_e8mlw"]
+
+[resource]
+script = ExtResource("1_e8mlw")
+item_name = "Speaker case with nothing inside"
+found_at = "Back gate of the school"
+logged_at = "June 19, 11:50 PM"
+id = &"lost_and_found_002"
+workstation_id = &"lost_and_found"
+title = "Empty speaker case"
+body = "A guard saw a stranger run off with the speaker."
+related_post_ids = Array[StringName]([&"post_017"])
+segment = 1
