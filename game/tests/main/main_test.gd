@@ -6,6 +6,15 @@ const HOST_NAME := "Host"
 const PLAYER_ID_FORMAT := "player_%d"
 const PLAYER_NAME_FORMAT := "Player %d"
 const FIXED_SEED := 42
+const TEST_PROFILE_PATH := "user://main_test_profile.cfg"
+# Covers UiMotion.fold_out() (0.25 s) plus frame headroom in headless tests.
+const FOLD_OUT_TIMEOUT_MSEC := 1000
+
+
+func after_test() -> void:
+	for path: String in [TEST_PROFILE_PATH, TEST_PROFILE_PATH + ProfileStore.BAK_SUFFIX]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 func test_match_started_instantiates_match_immediately_with_role_reveal() -> void:
@@ -139,6 +148,92 @@ func test_back_to_back_match_started_keeps_exact_match_node_name() -> void:
 	await get_tree().process_frame
 
 	assert_bool(is_instance_valid(first_match)).is_false()
+
+
+func test_display_name_modal_locks_duplicate_submit_and_syncs_main_menu() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+	main._profile_path = TEST_PROFILE_PATH
+	var main_menu: MainMenu = main.get_node("UILayer/MainMenu")
+	var profile_bar: Control = main_menu.get_node("%ProfileBar")
+	var lizard_corner: Control = main_menu.get_node("%LizardCorner")
+	var logo: Control = main_menu.get_node("%Logo")
+	main_menu.prepare_for_first_launch()
+	main._set_name_modal_open(true)
+	assert_bool(profile_bar.visible).is_false()
+	assert_bool(lizard_corner.visible).is_false()
+	var modal: DisplayNameModal = main.get_node("%DisplayNameModal")
+	var submitted: Array[String] = []
+	modal.display_name_submitted.connect(func(value: String) -> void: submitted.append(value))
+	(modal.get_node("%DisplayNameInput") as LineEdit).text = "  Nova  "
+	(modal.get_node("%ContinueButton") as Button).pressed.emit()
+	(modal.get_node("%ContinueButton") as Button).pressed.emit()
+	assert_bool(modal.visible).is_true()
+	await await_signal_on(modal, "display_name_submitted", ["Nova"], FOLD_OUT_TIMEOUT_MSEC)
+	var lizard_sprite: AnimatedSprite2D = main_menu.get_node("%LizardSprite")
+	assert_int(submitted.size()).is_equal(1)
+	assert_bool(modal.visible).is_false()
+	assert_bool(profile_bar.visible).is_true()
+	assert_bool(lizard_corner.visible).is_true()
+	assert_str((main_menu.get_node("%EditNameButton") as Button).text).is_equal("Nova")
+	assert_str(String(lizard_sprite.animation)).is_equal("walk")
+	assert_vector(logo.offset_transform_scale).is_equal(Vector2.ONE)
+	assert_int(main_menu.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_INHERITED)
+
+
+func test_main_menu_entrance_return_edit_swap_and_cleanup_on_hide() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+	main._profile_path = TEST_PROFILE_PATH
+	var main_menu: MainMenu = main.get_node("UILayer/MainMenu")
+	var lizard_corner: Control = main_menu.get_node("%LizardCorner")
+	var lizard_sprite: AnimatedSprite2D = main_menu.get_node("%LizardSprite")
+	var profile_bar: Control = main_menu.get_node("%ProfileBar")
+	var utility_row: Control = main_menu.get_node("%UtilityRow")
+	var edit_button: Button = main_menu.get_node("%EditNameButton")
+	main_menu.play_entrance()
+	assert_bool(lizard_corner.visible).is_true()
+	assert_str(String(lizard_sprite.animation)).is_equal("walk")
+	assert_float(lizard_corner.offset_transform_position.x).is_less(0.0)
+	assert_float(profile_bar.modulate.a).is_equal(0.0)
+	assert_float(utility_row.modulate.a).is_equal(0.0)
+	main_menu.set_display_name("Player 1")
+	edit_button.pressed.emit()
+	assert_bool(edit_button.visible).is_false()
+	(main_menu.get_node("%DisplayNameInput") as LineEdit).text = "  Ada  "
+	(main_menu.get_node("%SaveNameButton") as Button).pressed.emit()
+	assert_bool(edit_button.visible).is_true()
+	assert_str(edit_button.text).is_equal("Ada")
+	var status_note: PanelContainer = main_menu.get_node("%StatusNote")
+	main_menu.show_message("Host left")
+	main._on_local_requested("Ada")
+	assert_bool(status_note.visible).is_false()
+	main._on_play_hub_back()
+	assert_bool(main_menu.visible).is_true()
+	assert_bool(profile_bar.visible).is_true()
+	assert_bool(lizard_corner.visible).is_true()
+	assert_str(String(lizard_sprite.animation)).is_equal("idle")
+	assert_vector(lizard_corner.offset_transform_position).is_equal(Vector2.ZERO)
+	assert_float(profile_bar.modulate.a).is_equal(1.0)
+	assert_int(profile_bar.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_INHERITED)
+	main_menu.play_entrance()
+	main_menu.show_message("Host left")
+	main_menu.clear_message()
+	edit_button.pressed.emit()
+	main_menu.visible = false
+	assert_bool(edit_button.visible).is_true()
+	assert_bool(status_note.visible).is_false()
+	assert_bool(main_menu._status_tween.is_valid()).is_false()
+	assert_bool(main_menu._top_corners_tween.is_valid()).is_false()
+	assert_bool(main_menu._lizard_walk_tween.is_valid()).is_false()
+	assert_str(String(lizard_sprite.animation)).is_equal("idle")
+	assert_vector(lizard_corner.offset_transform_position).is_equal(Vector2.ZERO)
+	assert_float(profile_bar.modulate.a).is_equal(1.0)
+	assert_float(utility_row.modulate.a).is_equal(1.0)
+	assert_int(status_note.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_INHERITED)
+	main_menu.show_message("Rejoin failed")
+	assert_bool(status_note.visible).is_true()
+	assert_str((main_menu.get_node("%StatusLabel") as Label).text).is_equal("Rejoin failed")
 
 
 func _count_match_children(main: Main) -> int:
