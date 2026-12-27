@@ -66,7 +66,7 @@ offset_left = 48.0
 offset_right = 208.0
 grow_vertical = 2
 theme_type_variation = &"SignLabel"
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 28
 text = "Citizens"
 vertical_alignment = 1
 
@@ -105,7 +105,7 @@ offset_right = -48.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_type_variation = &"SignLabel"
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 28
 text = "Peddler"
 horizontal_alignment = 2
 vertical_alignment = 1
