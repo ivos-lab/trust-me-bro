@@ -18,6 +18,8 @@ var _has_failed := false
 func _ready() -> void:
 	# Runs after the camera has moved, so a piece checks the view that is about to be drawn.
 	process_priority = 1
+	if picture_path.is_empty():
+		push_warning("Ground piece has no picture path: " + name)
 
 
 func _process(_delta: float) -> void:
@@ -27,7 +29,10 @@ func _process(_delta: float) -> void:
 
 	if not view.grow(RELEASE_DISTANCE_PX).intersects(area):
 		_release()
-	elif view.grow(LOAD_DISTANCE_PX).intersects(area):
+		if _is_loading and _is_load_finished():
+			_drop_load()
+		return
+	if view.grow(LOAD_DISTANCE_PX).intersects(area):
 		_start_loading()
 
 	# A piece already on screen waits for its picture. A short pause is better than blank ground.
@@ -38,11 +43,11 @@ func _process(_delta: float) -> void:
 # Godot keeps a requested picture until someone collects it, so collect it before leaving.
 func _exit_tree() -> void:
 	if _is_loading:
-		_finish_loading()
+		_drop_load()
 
 
 func _start_loading() -> void:
-	if texture != null or _is_loading or _has_failed:
+	if picture_path.is_empty() or texture != null or _is_loading or _has_failed:
 		return
 	ResourceLoader.load_threaded_request(picture_path)
 	_is_loading = true
@@ -60,6 +65,12 @@ func _finish_loading() -> void:
 	if texture == null:
 		_has_failed = true
 		push_error("Ground piece could not load " + picture_path)
+
+
+# Collects a picture that is no longer needed, without showing it or reporting a failed load.
+func _drop_load() -> void:
+	_is_loading = false
+	ResourceLoader.load_threaded_get(picture_path)
 
 
 # A failed piece may try again the next time the player comes near.

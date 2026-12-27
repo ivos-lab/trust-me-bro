@@ -78,12 +78,29 @@ func test_a_load_that_is_no_longer_needed_is_dropped() -> void:
 	_camera.position.x = LOADS_AT_X + 10.0
 	await _wait_frames(1)
 	assert_bool(piece._is_loading).is_true()
+	var shown_pictures := _record_shown_pictures(piece)
 	_camera.position.x = RELEASES_AT_X - 10.0
 	await _wait_until_idle(piece)
 	await _wait_frames(3)
 
+	assert_array(shown_pictures).is_empty()
 	assert_object(piece.texture).is_null()
 	assert_bool(ResourceLoader.has_cached(_get_picture_path("GroundRow1Col3"))).is_false()
+
+
+func test_a_piece_still_loads_when_the_player_turns_back_during_the_load() -> void:
+	await _open_map(PIECE_MIDDLE)
+	var piece: GroundPiece = _ground.get_node("GroundRow1Col3")
+
+	_camera.position.x = LOADS_AT_X + 10.0
+	await _wait_frames(1)
+	assert_bool(piece._is_loading).is_true()
+	_camera.position.x = RELEASES_AT_X - 10.0
+	await _wait_frames(1)
+	_camera.position.x = LOADS_AT_X + 10.0
+	await _wait_for_picture("GroundRow1Col3")
+
+	assert_object(piece.texture).is_not_null()
 
 
 func test_closing_the_map_during_a_load_leaves_nothing_in_memory() -> void:
@@ -95,7 +112,10 @@ func test_closing_the_map_during_a_load_leaves_nothing_in_memory() -> void:
 	_camera.position.x = LOADS_AT_X + 10.0
 	await _wait_frames(1)
 	assert_bool(piece._is_loading).is_true()
+	var shown_pictures := _record_shown_pictures(piece)
 	town_map.get_parent().remove_child(town_map)
+	assert_array(shown_pictures).is_empty()
+	assert_bool(piece._is_loading).is_false()
 	town_map.free()
 	await _wait_frames(3)
 
@@ -119,6 +139,34 @@ func test_a_piece_that_cannot_load_reports_it_and_stays_empty() -> void:
 	assert_object(piece.texture).is_null()
 
 
+func test_a_failed_load_is_not_reported_when_the_map_closes() -> void:
+	var piece: GroundPiece = auto_free(GroundPiece.new())
+	piece.picture_path = "res://missing_ground.png"
+	add_child(piece)
+	piece.set_process(false)
+	piece._start_loading()
+
+	remove_child(piece)
+
+	assert_bool(piece._is_loading).is_false()
+	assert_bool(piece._has_failed).is_false()
+
+
+func test_a_piece_without_a_picture_path_warns_once_and_never_loads() -> void:
+	var piece: GroundPiece = auto_free(GroundPiece.new())
+	piece.name = "Forgotten"
+	piece.region_rect = Rect2(0, 0, 100, 100)
+
+	var show_piece := func() -> void:
+		add_child(piece)
+		await _wait_frames(1)
+	await assert_error(show_piece).is_push_warning("Ground piece has no picture path: Forgotten")
+	await assert_error(func() -> void: await _wait_frames(3)).is_success()
+
+	assert_bool(piece._is_loading).is_false()
+	assert_bool(piece._has_failed).is_false()
+
+
 func _open_map(camera_position: Vector2, view_size: Vector2i = VIEW_SIZE) -> void:
 	var viewport: SubViewport = auto_free(SubViewport.new())
 	viewport.size = view_size
@@ -130,6 +178,17 @@ func _open_map(camera_position: Vector2, view_size: Vector2i = VIEW_SIZE) -> voi
 	viewport.add_child(_camera)
 	add_child(viewport)
 	await _wait_frames(3)
+
+
+# Fills up each time the piece is given a picture, even one that it drops a frame later.
+func _record_shown_pictures(piece: GroundPiece) -> Array[Texture2D]:
+	var shown_pictures: Array[Texture2D] = []
+	piece.texture_changed.connect(
+		func() -> void:
+			if piece.texture != null:
+				shown_pictures.append(piece.texture)
+	)
+	return shown_pictures
 
 
 func _find_loaded_pieces() -> Array[String]:
