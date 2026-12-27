@@ -12,7 +12,8 @@ Godot reference: [Using the theme editor](https://docs.godotengine.org/en/stable
 ui/
 ├── hud/            HUD scene, script, and local resources
 ├── menus/          Menu scenes and scripts
-└── themes/         Shared Theme resources, such as a `.tres` file
+├── themes/         Shared Theme resources, such as a `.tres` file
+└── ui_motion.gd    Shared moves for buttons, cards, panels and screen changes
 ```
 
 A theme used by one screen may instead stay beside that screen or be embedded in its scene.
