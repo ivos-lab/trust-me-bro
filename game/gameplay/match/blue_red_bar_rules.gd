@@ -22,6 +22,9 @@ const CROSS_CHECK_WORKSTATION_COUNT := 2
 static func get_verdict_points(
 	verdict: VerdictState.Verdict, is_correct: bool, workstations_checked: int
 ) -> int:
+	# No check, no points: a guess never moves the bar.
+	if workstations_checked <= 0:
+		return 0
 	if not is_correct:
 		return WRONG_VERDICT_POINTS
 	if verdict == VerdictState.Verdict.UNDECIDED:
