@@ -50,7 +50,7 @@ func _ready() -> void:
 	_feed_sync.feed_reset.connect(_on_feed_reset)
 	_workstations.setup(_feed_sync)
 	_workstations.verdict_counted.connect(_blue_red_bar_sync.score_verdict)
-	_blue_red_bar_sync.bar_changed.connect(_blue_red_bar.move_to)
+	_blue_red_bar_sync.bar_changed.connect(_blue_red_bar.show_blue_percent)
 	_add_debug_level()
 	NetworkManager.became_host.connect(_on_became_host)
 	NetworkManager.lobby_joined.connect(_on_lobby_joined)

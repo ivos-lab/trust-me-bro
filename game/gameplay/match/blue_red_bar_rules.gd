@@ -4,8 +4,8 @@ class_name BlueRedBarRules
 ##
 ## The bar is one number from 0 to 100: how much of it is blue. The rest is red.
 
-const START_BLUE_SHARE := 50
-const MAX_BLUE_SHARE := 100
+const START_BLUE_PERCENT := 50
+const MAX_BLUE_PERCENT := 100
 
 # TEMP: placeholder points; replace with the values from playtests. Keep this order: a
 # cross-check earns the most, then one workstation, then a correct Undecided.
@@ -34,5 +34,5 @@ static func get_verdict_points(
 	return ONE_WORKSTATION_POINTS
 
 
-static func add_points(blue_share: int, points: int) -> int:
-	return clampi(blue_share + points, 0, MAX_BLUE_SHARE)
+static func add_points(blue_percent: int, points: int) -> int:
+	return clampi(blue_percent + points, 0, MAX_BLUE_PERCENT)

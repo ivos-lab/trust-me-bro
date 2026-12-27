@@ -34,9 +34,9 @@ func mark_workstation_checked(
 
 ## Returns how many different workstations showed this player a record about this post.
 func count_checked_workstations(player_id: StringName, post_id: StringName) -> int:
-	var key_start := _create_checked_workstation_key(player_id, post_id, &"")
+	var key_prefix := _create_checked_workstation_key(player_id, post_id, &"")
 	var checked_keys := _checked_workstation_keys.keys().filter(
-		func(checked_key: String) -> bool: return checked_key.begins_with(key_start)
+		func(checked_key: String) -> bool: return checked_key.begins_with(key_prefix)
 	)
 	return checked_keys.size()
 

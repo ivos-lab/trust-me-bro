@@ -58,7 +58,7 @@ theme_type_variation = &"BlueRedBar"
 value = 50.0
 show_percentage = false
 
-[node name="Citizens" type="Label" parent="Bar"]
+[node name="CitizensLabel" type="Label" parent="Bar"]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -94,7 +94,7 @@ vframes = 4
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_burst")
 
-[node name="Peddler" type="Label" parent="Bar"]
+[node name="PeddlerLabel" type="Label" parent="Bar"]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0

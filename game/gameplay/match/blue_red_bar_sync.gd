@@ -7,9 +7,9 @@ extends Node
 ## the bar itself, never whose verdict moved it. Every phone has the bar, so a new host goes on
 ## from its own copy and the host backup leaves it out.
 
-signal bar_changed(blue_share: int)
+signal bar_changed(blue_percent: int)
 
-var blue_share := BlueRedBarRules.START_BLUE_SHARE
+var blue_percent := BlueRedBarRules.START_BLUE_PERCENT
 
 
 func _ready() -> void:
@@ -26,10 +26,10 @@ func score_verdict(
 	verdict: VerdictState.Verdict, is_correct: bool, workstations_checked: int
 ) -> void:
 	var points := BlueRedBarRules.get_verdict_points(verdict, is_correct, workstations_checked)
-	_set_blue_share(BlueRedBarRules.add_points(blue_share, points))
+	_set_blue_percent(BlueRedBarRules.add_points(blue_percent, points))
 	for peer_id: int in NetworkManager.get_admitted_peer_ids():
 		if peer_id > 1:
-			sync_bar.rpc_id(peer_id, blue_share)
+			sync_bar.rpc_id(peer_id, blue_percent)
 
 
 ## Sends the bar to a phone that rejoined.
@@ -39,20 +39,20 @@ func request_bar() -> void:
 		return
 	var sender := multiplayer.get_remote_sender_id()
 	if sender in NetworkManager.get_admitted_peer_ids():
-		sync_bar.rpc_id(sender, blue_share)
+		sync_bar.rpc_id(sender, blue_percent)
 
 
 # Reliable, because a lost update leaves a phone wrong until the next verdict.
 @rpc("authority", "call_remote", "reliable")
-func sync_bar(new_blue_share: int) -> void:
-	_set_blue_share(new_blue_share)
+func sync_bar(new_blue_percent: int) -> void:
+	_set_blue_percent(new_blue_percent)
 
 
-func _set_blue_share(new_blue_share: int) -> void:
-	if new_blue_share == blue_share:
+func _set_blue_percent(new_blue_percent: int) -> void:
+	if new_blue_percent == blue_percent:
 		return
-	blue_share = new_blue_share
-	bar_changed.emit(blue_share)
+	blue_percent = new_blue_percent
+	bar_changed.emit(blue_percent)
 
 
 func _on_lobby_joined(lobby: LobbyState) -> void:

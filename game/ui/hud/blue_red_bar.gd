@@ -9,7 +9,7 @@ const MOVE_SEC := 0.4
 # The lizard crouches first, so the bar moves as it leaps.
 const CROUCH_SEC := 0.1
 
-var _blue_share := BlueRedBarRules.START_BLUE_SHARE
+var _blue_percent := BlueRedBarRules.START_BLUE_PERCENT
 var _move_tween: Tween
 
 @onready var _bar: ProgressBar = %Bar
@@ -17,14 +17,14 @@ var _move_tween: Tween
 @onready var _peddler_burst: AnimationPlayer = %PeddlerBurst
 
 
-## Blue share goes from 0 to 100, as BlueRedBarRules counts it.
-func move_to(blue_share: int) -> void:
-	var burst := _citizens_burst if blue_share > _blue_share else _peddler_burst
-	_blue_share = blue_share
+## 0 is all red and 100 is all blue, as BlueRedBarRules counts it.
+func show_blue_percent(blue_percent: int) -> void:
+	var burst := _citizens_burst if blue_percent > _blue_percent else _peddler_burst
+	_blue_percent = blue_percent
 	burst.stop()
 	burst.play(&"burst")
 	if _move_tween != null:
 		_move_tween.kill()
 	_move_tween = create_tween()
 	_move_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	_move_tween.tween_property(_bar, "value", blue_share, MOVE_SEC).set_delay(CROUCH_SEC)
+	_move_tween.tween_property(_bar, "value", blue_percent, MOVE_SEC).set_delay(CROUCH_SEC)

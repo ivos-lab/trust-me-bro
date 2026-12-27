@@ -106,7 +106,7 @@ func test_post_leaves_the_list_when_the_host_says_it_is_closed() -> void:
 func test_counted_verdict_says_how_many_workstations_were_checked() -> void:
 	var print_shop := _add_level_with_workstation(_match_workstations, &"print_shop")
 	_records.append(_create_record(&"print_shop_001", &"print_shop"))
-	var counted: Array[Array] = _record_counted_verdicts()
+	var counted: Array[Array] = _collect_counted_verdicts()
 	_start_host()
 	_set_role(RoleRules.Role.CITIZEN)
 	_finish_check()
@@ -122,7 +122,7 @@ func test_counted_verdict_says_how_many_workstations_were_checked() -> void:
 func test_fake_record_counts_as_a_checked_workstation() -> void:
 	var print_shop := _add_level_with_workstation(_match_workstations, &"print_shop")
 	_records.append(_create_record(&"print_shop_001", &"print_shop"))
-	var counted: Array[Array] = _record_counted_verdicts()
+	var counted: Array[Array] = _collect_counted_verdicts()
 	_start_host()
 	_set_role(RoleRules.Role.CITIZEN)
 	_match_workstations._state.get_record_state().plant_fake(
@@ -140,7 +140,7 @@ func test_fake_record_counts_as_a_checked_workstation() -> void:
 
 func test_nothing_here_is_not_a_checked_workstation() -> void:
 	var print_shop := _add_level_with_workstation(_match_workstations, &"print_shop")
-	var counted: Array[Array] = _record_counted_verdicts()
+	var counted: Array[Array] = _collect_counted_verdicts()
 	_start_host()
 	_set_role(RoleRules.Role.CITIZEN)
 	_land_post(_posts[0])
@@ -154,7 +154,7 @@ func test_nothing_here_is_not_a_checked_workstation() -> void:
 
 
 func test_peddler_verdict_is_not_counted() -> void:
-	var counted: Array[Array] = _record_counted_verdicts()
+	var counted: Array[Array] = _collect_counted_verdicts()
 	_start_host()
 	_set_role(RoleRules.Role.PEDDLER)
 	_finish_check()
@@ -260,7 +260,7 @@ func _set_role(role: RoleRules.Role) -> void:
 	sync._find_role = func(_player_id: StringName) -> RoleRules.Role: return role
 
 
-func _record_counted_verdicts() -> Array[Array]:
+func _collect_counted_verdicts() -> Array[Array]:
 	var counted: Array[Array] = []
 	_match_workstations.verdict_counted.connect(
 		func(verdict: VerdictState.Verdict, is_correct: bool, workstations_checked: int) -> void:
