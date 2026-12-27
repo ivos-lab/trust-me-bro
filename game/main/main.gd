@@ -74,9 +74,11 @@ func _ready() -> void:
 		NetworkManager.local_display_name = saved_check.value
 		_main_menu.set_display_name(saved_check.value)
 		_set_name_modal_open(false)
+		_main_menu.play_entrance()
 	else:
 		_profile.display_name = ""
 		_main_menu.set_display_name("")
+		_main_menu.prepare_for_first_launch()
 		_set_name_modal_open(true)
 
 
@@ -166,6 +168,7 @@ func _on_loading_screen_scene_ready(_scene: PackedScene) -> void:
 func _on_display_name_modal_submitted(display_name: String) -> void:
 	_set_name_modal_open(false)
 	_save_display_name(display_name)
+	_main_menu.play_first_launch_welcome()
 
 
 func _on_display_name_changed(display_name: String) -> void:
@@ -178,12 +181,14 @@ func _on_local_requested(display_name: String) -> void:
 	NetworkManager.local_display_name = display_name
 	_play_hub.prepare(display_name)
 	_show_screen(Screen.PLAY_HUB)
+	_main_menu.clear_message()
 
 
 func _on_play_hub_back() -> void:
 	NetworkManager.leave_lobby()
 	_main_menu.clear_message()
 	_show_screen(Screen.MAIN_MENU)
+	_main_menu.resume_idle()
 
 
 # --- Network Handlers ---
@@ -265,6 +270,7 @@ func _on_match_ended(reason: StringName) -> void:
 func _on_match_end_return() -> void:
 	_main_menu.clear_message()
 	_show_screen(Screen.MAIN_MENU)
+	_main_menu.resume_idle()
 
 
 func _on_lobby_closed(reason: String) -> void:
@@ -272,12 +278,12 @@ func _on_lobby_closed(reason: String) -> void:
 	_teardown_match_scene()
 	_teardown_lobby_map()
 	_match_state = null
+	if reason.is_empty():
+		_main_menu.clear_message()
 	_show_screen(Screen.MAIN_MENU)
-
+	_main_menu.resume_idle()
 	if not reason.is_empty():
 		_main_menu.show_message(reason)
-	else:
-		_main_menu.clear_message()
 
 
 func _teardown_match_scene() -> void:

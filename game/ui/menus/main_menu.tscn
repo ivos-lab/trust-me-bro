@@ -1,8 +1,28 @@
 [gd_scene format=3 uid="uid://ddmixs1fpfuhx"]
 
 [ext_resource type="Script" uid="uid://dgbd7cptgg0lo" path="res://ui/menus/main_menu.gd" id="1_5oih7"]
-[ext_resource type="Texture2D" uid="uid://8vj7sgr8w6p0" path="res://assets/textures/ui/icons/icon_edit.svg" id="2_edit"]
-[ext_resource type="Texture2D" uid="uid://cxbw3jc38lyql" path="res://assets/textures/ui/icons/icon_check.svg" id="3_check"]
+[ext_resource type="Theme" uid="uid://7u3gsjo1xqlh" path="res://ui/themes/game_theme.tres" id="2_theme"]
+[ext_resource type="Shader" uid="uid://dua4hjy2boyh1" path="res://ui/menus/title_pattern.gdshader" id="3_shader"]
+[ext_resource type="Texture2D" uid="uid://cxign2xi88m2g" path="res://assets/textures/ui/main_menu/title_pattern.svg" id="4_pattern"]
+[ext_resource type="Texture2D" uid="uid://kugsdewm6ehg" path="res://assets/textures/ui/main_menu/logo_title.svg" id="5_logo"]
+[ext_resource type="SpriteFrames" uid="uid://pak1mniul7ol" path="res://ui/menus/lizard_menu_frames.tres" id="6_lizard"]
+[ext_resource type="Texture2D" uid="uid://8vj7sgr8w6p0" path="res://assets/textures/ui/icons/icon_edit.svg" id="7_edit"]
+[ext_resource type="Texture2D" uid="uid://cxbw3jc38lyql" path="res://assets/textures/ui/icons/icon_check.svg" id="8_check"]
+[ext_resource type="Texture2D" uid="uid://lq46tmlbx8g5" path="res://assets/textures/ui/icons/icon_help.svg" id="9_help"]
+[ext_resource type="Texture2D" uid="uid://buga6wbm704sd" path="res://assets/textures/ui/icons/icon_settings.svg" id="10_settings"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_backdrop"]
+shader = ExtResource("3_shader")
+shader_parameter/pattern_texture = ExtResource("4_pattern")
+shader_parameter/tile_size_px = Vector2(320, 320)
+shader_parameter/far_scale = 0.68
+shader_parameter/far_alpha = 0.15
+shader_parameter/far_drift_px_per_sec = Vector2(5.6, -4.2)
+shader_parameter/far_phase_uv = Vector2(0.37, 0.61)
+shader_parameter/near_alpha = 0.34
+shader_parameter/near_drift_px_per_sec = Vector2(12, -9)
+shader_parameter/vignette_color = Color(0.22, 0.137, 0.478, 1)
+shader_parameter/vignette_strength = 0.22
 
 [node name="MainMenu" type="Control" unique_id=1554015020]
 layout_mode = 3
@@ -11,97 +31,199 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 script = ExtResource("1_5oih7")
 
-[node name="Margin" type="MarginContainer" parent="." unique_id=1242541805]
-layout_mode = 0
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1242541805]
+material = SubResource("ShaderMaterial_backdrop")
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.31764707, 0.16078432, 0.70980394, 1)
 
-[node name="RootBox" type="VBoxContainer" parent="Margin" unique_id=1277163518]
+[node name="SafeFrame" type="Control" parent="." unique_id=1277163518]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_right = 640.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LizardCorner" type="Control" parent="SafeFrame" unique_id=160392863]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -248.0
+offset_right = 268.0
+offset_bottom = -24.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="LizardShadow" type="Polygon2D" parent="SafeFrame/LizardCorner" unique_id=160392864]
+position = Vector2(102, 191)
+color = Color(0.16862746, 0.101960786, 0.34117648, 0.4)
+polygon = PackedVector2Array(66, 0, 60.98, 4.21, 46.67, 7.78, 25.26, 10.16, 0, 11, -25.26, 10.16, -46.67, 7.78, -60.98, 4.21, -66, 0, -60.98, -4.21, -46.67, -7.78, -25.26, -10.16, 0, -11, 25.26, -10.16, 46.67, -7.78, 60.98, -4.21)
+
+[node name="LizardSprite" type="AnimatedSprite2D" parent="SafeFrame/LizardCorner" unique_id=160392865]
+unique_name_in_owner = true
+texture_filter = 4
+position = Vector2(112, 112)
+scale = Vector2(0.875, 0.875)
+sprite_frames = ExtResource("6_lizard")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HeroBox" type="VBoxContainer" parent="SafeFrame" unique_id=2081498031]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="TopSpacer" type="Control" parent="SafeFrame/HeroBox" unique_id=196039384]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
-theme_override_constants/separation = 16
+mouse_filter = 2
 
-[node name="ProfileBar" type="PanelContainer" parent="Margin/RootBox" unique_id=1041212368]
+[node name="Logo" type="TextureRect" parent="SafeFrame/HeroBox" unique_id=196039385]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 258)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("5_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ModeButtons" type="HBoxContainer" parent="SafeFrame/HeroBox" unique_id=360454544]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 4
+theme_override_constants/separation = 28
 
-[node name="ProfileRow" type="HBoxContainer" parent="Margin/RootBox/ProfileBar" unique_id=160392863]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="DisplayNameInput" type="LineEdit" parent="Margin/RootBox/ProfileBar/ProfileRow" unique_id=1700742845]
+[node name="LocalButton" type="Button" parent="SafeFrame/HeroBox/ModeButtons" unique_id=1105370793]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(210, 48)
+custom_minimum_size = Vector2(290, 96)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-placeholder_text = "Display name"
+text = "Local"
+
+[node name="OnlineButton" type="Button" parent="SafeFrame/HeroBox/ModeButtons" unique_id=1312920885]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 96)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+disabled = true
+text = "Online"
+
+[node name="StatusSlot" type="CenterContainer" parent="SafeFrame/HeroBox" unique_id=669531211]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StatusNote" type="PanelContainer" parent="SafeFrame/HeroBox/StatusSlot" unique_id=669531212]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_type_variation = &"HudNote"
+
+[node name="StatusLabel" type="Label" parent="SafeFrame/HeroBox/StatusSlot/StatusNote" unique_id=669531213]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Status message"
+horizontal_alignment = 1
+
+[node name="TopMargin" type="MarginContainer" parent="SafeFrame" unique_id=1041212366]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 36
+
+[node name="TopBar" type="HBoxContainer" parent="SafeFrame/TopMargin" unique_id=1041212367]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ProfileBar" type="HBoxContainer" parent="SafeFrame/TopMargin/TopBar" unique_id=1041212368]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="EditNameButton" type="Button" parent="SafeFrame/TopMargin/TopBar/ProfileBar" unique_id=1726489101]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 102)
+layout_mode = 2
+tooltip_text = "Edit display name"
+theme_type_variation = &"HudButton"
+text = "Player 1"
+icon = ExtResource("7_edit")
+icon_alignment = 2
+
+[node name="DisplayNameInput" type="LineEdit" parent="SafeFrame/TopMargin/TopBar/ProfileBar" unique_id=1700742845]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 102)
+layout_mode = 2
+placeholder_text = "Your name"
 max_length = 16
 editable = false
 selecting_enabled = false
 
-[node name="EditNameButton" type="Button" parent="Margin/RootBox/ProfileBar/ProfileRow" unique_id=1726489101]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 96)
-layout_mode = 2
-theme_type_variation = &"IconButton"
-tooltip_text = "Edit display name"
-icon = ExtResource("2_edit")
-icon_alignment = 1
-
-[node name="SaveNameButton" type="Button" parent="Margin/RootBox/ProfileBar/ProfileRow" unique_id=1726489102]
+[node name="SaveNameButton" type="Button" parent="SafeFrame/TopMargin/TopBar/ProfileBar" unique_id=1726489102]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(96, 96)
+custom_minimum_size = Vector2(102, 102)
 layout_mode = 2
-focus_mode = 0
 tooltip_text = "Save display name"
-icon = ExtResource("3_check")
+focus_mode = 0
+icon = ExtResource("8_check")
 icon_alignment = 1
 
-[node name="CenterBox" type="VBoxContainer" parent="Margin/RootBox" unique_id=2081498031]
-custom_minimum_size = Vector2(520, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme_override_constants/separation = 24
-alignment = 1
-
-[node name="TitleLabel" type="Label" parent="Margin/RootBox/CenterBox" unique_id=196039385]
-layout_mode = 2
-theme_override_font_sizes/font_size = 56
-text = "Trust Me Bro"
-horizontal_alignment = 1
-
-[node name="ModeButtons" type="HBoxContainer" parent="Margin/RootBox/CenterBox" unique_id=360454544]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="LocalButton" type="Button" parent="Margin/RootBox/CenterBox/ModeButtons" unique_id=1105370793]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 68)
+[node name="Spacer" type="Control" parent="SafeFrame/TopMargin/TopBar" unique_id=1726489103]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 24
-text = "Local"
+mouse_filter = 2
 
-[node name="OnlineButton" type="Button" parent="Margin/RootBox/CenterBox/ModeButtons" unique_id=1312920885]
-custom_minimum_size = Vector2(0, 68)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 24
-disabled = true
-text = "Online"
-
-[node name="StatusLabel" type="Label" parent="Margin/RootBox/CenterBox" unique_id=669531213]
+[node name="UtilityRow" type="HBoxContainer" parent="SafeFrame/TopMargin/TopBar" unique_id=1726489104]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
-horizontal_alignment = 1
-autowrap_mode = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="HowToPlayButton" type="Button" parent="SafeFrame/TopMargin/TopBar/UtilityRow" unique_id=1726489105]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 102)
+layout_mode = 2
+tooltip_text = "How to Play"
+theme_type_variation = &"IconButton"
+icon = ExtResource("9_help")
+icon_alignment = 1
+
+[node name="SettingsButton" type="Button" parent="SafeFrame/TopMargin/TopBar/UtilityRow" unique_id=1726489106]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 102)
+layout_mode = 2
+tooltip_text = "Settings"
+theme_type_variation = &"IconButton"
+icon = ExtResource("10_settings")
+icon_alignment = 1
