@@ -1,13 +1,9 @@
 [gd_scene format=3 uid="uid://dky0tpxk1bwd"]
 
 [ext_resource type="Script" uid="uid://b70ho0s8jw4r1" path="res://ui/menus/role_reveal.gd" id="1_msg3m"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_msg3m"]
-bg_color = Color(0.18, 0.18, 0.18, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+[ext_resource type="Theme" uid="uid://7u3gsjo1xqlh" path="res://ui/themes/game_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://ten63cqbfppo" path="res://assets/textures/ui/icons/icon_citizen.svg" id="3_cit"]
+[ext_resource type="Texture2D" uid="uid://bu4qvjkcvt0kf" path="res://assets/textures/ui/icons/icon_peddler.svg" id="4_ped"]
 
 [node name="RoleReveal" type="Control" unique_id=1867328928]
 layout_mode = 3
@@ -16,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 script = ExtResource("1_msg3m")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=712489135]
@@ -28,59 +25,155 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.45)
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=620017976]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 32
+theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_bottom = 24
 
 [node name="Center" type="CenterContainer" parent="Margin" unique_id=124687832]
 layout_mode = 2
 
-[node name="Card" type="PanelContainer" parent="Margin/Center" unique_id=1879839947]
-custom_minimum_size = Vector2(480, 0)
+[node name="RoleCard" type="PanelContainer" parent="Margin/Center" unique_id=1879839947]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(740, 560)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_msg3m")
 
-[node name="CardPadding" type="MarginContainer" parent="Margin/Center/Card" unique_id=906619223]
+[node name="Stage" type="Control" parent="Margin/Center/RoleCard" unique_id=906619223]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 28
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 28
 
-[node name="CardBox" type="VBoxContainer" parent="Margin/Center/Card/CardPadding" unique_id=508587629]
-layout_mode = 2
-theme_override_constants/separation = 20
+[node name="SuspenseView" type="VBoxContainer" parent="Margin/Center/RoleCard/Stage" unique_id=1942103455]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
 
-[node name="HeaderLabel" type="Label" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=1715400715]
+[node name="SuspenseTag" type="PanelContainer" parent="Margin/Center/RoleCard/Stage/SuspenseView" unique_id=1083947261]
+custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+size_flags_horizontal = 4
+theme_type_variation = &"HudNote"
+
+[node name="SuspenseTagLabel" type="Label" parent="Margin/Center/RoleCard/Stage/SuspenseView/SuspenseTag" unique_id=1498273615]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
 text = "Your Role"
 horizontal_alignment = 1
 
-[node name="RoleTitleLabel" type="Label" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=1682900251]
+[node name="SuspenseBox" type="PanelContainer" parent="Margin/Center/RoleCard/Stage/SuspenseView" unique_id=1048392011]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 44
-text = "Citizen"
-horizontal_alignment = 1
-
-[node name="RoleDescriptionLabel" type="Label" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=1239808593]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Check posts at workstations, give verdicts, and find the Peddler."
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="ContinueButton" type="Button" parent="Margin/Center/Card/CardPadding/CardBox" unique_id=34251277]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(240, 62)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 22
-text = "Continue"
+theme_type_variation = &"HudBox"
+
+[node name="FaceOffRow" type="HBoxContainer" parent="Margin/Center/RoleCard/Stage/SuspenseView/SuspenseBox" unique_id=1182934012]
+layout_mode = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="CitizenPreview" type="TextureRect" parent="Margin/Center/RoleCard/Stage/SuspenseView/SuspenseBox/FaceOffRow" unique_id=1293847101]
+custom_minimum_size = Vector2(168, 168)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_cit")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MysteryLabel" type="Label" parent="Margin/Center/RoleCard/Stage/SuspenseView/SuspenseBox/FaceOffRow" unique_id=1293847102]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PeddlerPreview" type="TextureRect" parent="Margin/Center/RoleCard/Stage/SuspenseView/SuspenseBox/FaceOffRow" unique_id=1293847103]
+custom_minimum_size = Vector2(168, 168)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_ped")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RevealedView" type="VBoxContainer" parent="Margin/Center/RoleCard/Stage" unique_id=508587629]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RevealedTag" type="PanelContainer" parent="Margin/Center/RoleCard/Stage/RevealedView" unique_id=1642081923]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"HudNote"
+
+[node name="RevealedTagLabel" type="Label" parent="Margin/Center/RoleCard/Stage/RevealedView/RevealedTag" unique_id=1642081924]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Your Role"
+horizontal_alignment = 1
+
+[node name="RoleHeaderRow" type="HBoxContainer" parent="Margin/Center/RoleCard/Stage/RevealedView" unique_id=1120983412]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RoleIcon" type="TextureRect" parent="Margin/Center/RoleCard/Stage/RevealedView/RoleHeaderRow" unique_id=1784329104]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(136, 136)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_cit")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RoleTitleLabel" type="Label" parent="Margin/Center/RoleCard/Stage/RevealedView/RoleHeaderRow" unique_id=1682900251]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Citizen"
+vertical_alignment = 1
+
+[node name="MissionCard" type="PanelContainer" parent="Margin/Center/RoleCard/Stage/RevealedView" unique_id=1953827461]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PostCard"
+
+[node name="RoleDescriptionLabel" type="Label" parent="Margin/Center/RoleCard/Stage/RevealedView/MissionCard" unique_id=1239808593]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(540, 72)
+layout_mode = 2
+theme_type_variation = &"PaperLabel"
+text = "Check posts at workstations, give verdicts, and find the Peddler."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContinueButton" type="Button" parent="Margin/Center/RoleCard/Stage/RevealedView" unique_id=34251277]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PanelButton"
+text = "Got It"
