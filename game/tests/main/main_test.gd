@@ -26,6 +26,24 @@ func test_match_started_instantiates_match_immediately_with_role_reveal() -> voi
 	assert_bool(lobby_screen.visible).is_false()
 
 
+func test_loading_screen_ready_replays_role_reveal_from_suspense_view() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+
+	main._on_match_started(_create_in_match_lobby(), RoleRules.Role.PEDDLER)
+	var match_node: Match = main.get_node("Match")
+	var role_reveal: RoleReveal = match_node.get_node("%RoleReveal")
+	var suspense_view: VBoxContainer = role_reveal.get_node("%SuspenseView")
+	var revealed_view: VBoxContainer = role_reveal.get_node("%RevealedView")
+	suspense_view.visible = false
+	revealed_view.visible = true
+
+	main._on_loading_screen_scene_ready(Main.MATCH_SCENE)
+
+	assert_bool(suspense_view.visible).is_true()
+	assert_bool(revealed_view.visible).is_false()
+
+
 func test_match_started_frees_the_lobby_scene_from_memory() -> void:
 	var main: Main = auto_free(MAIN_SCENE.instantiate())
 	add_child(main)
