@@ -118,6 +118,26 @@ func test_counted_verdict_says_how_many_workstations_were_checked() -> void:
 	assert_array(counted).contains_exactly([[VerdictState.Verdict.SHARE, true, 2]])
 
 
+# A smaller gain would tell the player that one record was fake.
+func test_fake_record_counts_as_a_checked_workstation() -> void:
+	var print_shop := _add_level_with_workstation(_match_workstations, &"print_shop")
+	_records.append(_create_record(&"print_shop_001", &"print_shop"))
+	var counted: Array[Array] = _record_counted_verdicts()
+	_start_host()
+	_set_role(RoleRules.Role.CITIZEN)
+	_match_workstations._state.get_record_state().plant_fake(
+		WORKSTATION_ID, LANDED_POST_ID, _fake_records[0]
+	)
+	_finish_check()
+	assert_that(_workstation.shown_investigation["record"]["id"]).is_equal(FAKE_ID)
+	print_shop.request_check(LANDED_POST_ID)
+	print_shop.finish_activity()
+
+	print_shop.give_verdict(VerdictState.Verdict.SHARE)
+
+	assert_array(counted).contains_exactly([[VerdictState.Verdict.SHARE, true, 2]])
+
+
 func test_nothing_here_is_not_a_checked_workstation() -> void:
 	var print_shop := _add_level_with_workstation(_match_workstations, &"print_shop")
 	var counted: Array[Array] = _record_counted_verdicts()
