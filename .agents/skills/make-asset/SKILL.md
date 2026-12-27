@@ -57,7 +57,7 @@ Split a mixed asset into parts first: words in Godot, frames in SVG, lizards and
 | Icons, frames, and anything else with an exact size or several states | **SVG** |
 
 - **Size decides a lot.** An image tool gives a fixed number of pixels in a few shapes, and editing one part can change the rest. An SVG exports at any size, and you can change one shape or colour alone. If the person has no image tool, finish the guide as an SVG in the same look.
-- **Motion:** if a piece only slides, shakes, turns, grows or fades, make one still picture and move it in Godot. Draw frames only when its shape changes.
+- **Motion:** if a piece only slides, shakes, turns, grows or fades, make one still picture and move it in Godot. Draw frames only when its shape changes, within the loop limit in `game/assets/README.md`.
 - Switch to SVG if an image tool gets the size, count or alignment wrong twice.
 - Switch to the image tool if an SVG needs a third round to stop looking stiff.
 
@@ -96,7 +96,7 @@ Put the asset on its real screen at its real size, beside its two matches, and l
 3. Side by side with the town map and its two matches, does it have the same flatness and light? More shading than the map is a no.
 4. Can you tell what it is in one second at phone size?
 5. Is it free of painted words, and of any hint about a role?
-6. Does the file meet the size and format in `README.md`?
+6. Does the file meet the size and format in `README.md`, and every rule under "Keep it light" there? Work out the memory and say the number.
 7. For a record: can you read the place name and what it says first, alone and beside a second record? Does a fake one look the same apart from its clue?
 
 Fix every no.
