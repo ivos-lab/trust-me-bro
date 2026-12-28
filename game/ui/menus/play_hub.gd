@@ -112,7 +112,12 @@ func _on_code_submitted(_text: String) -> void:
 
 
 func _on_code_changed(new_text: String) -> void:
-	if not _is_busy and not new_text.strip_edges().is_empty():
+	var upper := new_text.to_upper()
+	if upper != new_text:
+		var caret := _lobby_code_input.caret_column
+		_lobby_code_input.text = upper
+		_lobby_code_input.caret_column = mini(caret, upper.length())
+	if not _is_busy and not upper.strip_edges().is_empty():
 		_clear_status()
 
 

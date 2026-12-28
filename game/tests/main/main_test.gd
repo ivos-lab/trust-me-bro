@@ -267,6 +267,11 @@ func test_play_hub_entrance_validation_busy_lock_and_hide_cleanup() -> void:
 	assert_bool(join_button.disabled).is_false()
 	assert_int(join_codes.size()).is_equal(0)
 
+	code_input.text = "k7m2p"
+	code_input.caret_column = 3
+	code_input.text_changed.emit(code_input.text)
+	assert_str(code_input.text).is_equal("K7M2P")
+	assert_int(code_input.caret_column).is_equal(3)
 	code_input.text = "  k7m2p  "
 	join_button.pressed.emit()
 	join_button.pressed.emit()
