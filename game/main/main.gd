@@ -179,8 +179,9 @@ func _on_local_requested(display_name: String) -> void:
 	if _profile.display_name != display_name:
 		_save_display_name(display_name)
 	NetworkManager.local_display_name = display_name
-	_play_hub.prepare(display_name)
+	_play_hub.prepare()
 	_show_screen(Screen.PLAY_HUB)
+	_play_hub.play_entrance()
 	_main_menu.clear_message()
 
 
