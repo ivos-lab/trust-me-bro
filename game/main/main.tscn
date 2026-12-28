@@ -28,3 +28,16 @@ visible = false
 [node name="MatchEndScreen" parent="UILayer" unique_id=170855024 instance=ExtResource("6_endsc")]
 unique_name_in_owner = true
 visible = false
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=198234202]
+layer = 20
+
+[node name="ScreenCover" type="ColorRect" parent="TransitionLayer" unique_id=198234201]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.32156864, 0.21176471, 0.6509804, 1)
