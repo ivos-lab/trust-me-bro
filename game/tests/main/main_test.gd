@@ -236,6 +236,71 @@ func test_main_menu_entrance_return_edit_swap_and_cleanup_on_hide() -> void:
 	assert_str((main_menu.get_node("%StatusLabel") as Label).text).is_equal("Rejoin failed")
 
 
+func test_play_hub_entrance_validation_busy_lock_and_hide_cleanup() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+	main._profile_path = TEST_PROFILE_PATH
+	var play_hub: PlayHub = main.get_node("UILayer/PlayHub")
+	play_hub.join_lobby_requested.disconnect(NetworkManager.join_lobby)
+	var join_codes: Array[String] = []
+	play_hub.join_lobby_requested.connect(func(code: String) -> void: join_codes.append(code))
+
+	var top_bar: Control = play_hub.get_node("%TopBar")
+	var panels_row: Control = play_hub.get_node("%PanelsRow")
+	var host_panel: Control = play_hub.get_node("%HostPanel")
+	var join_panel: Control = play_hub.get_node("%JoinPanel")
+	var create_button: Button = play_hub.get_node("%CreateLobbyButton")
+	var join_button: Button = play_hub.get_node("%JoinLobbyButton")
+	var code_input: LineEdit = play_hub.get_node("%LobbyCodeInput")
+	var status_note: PanelContainer = play_hub.get_node("%StatusNote")
+	var status_label: Label = play_hub.get_node("%StatusLabel")
+
+	main._on_local_requested("Ada")
+	assert_bool(play_hub.visible).is_true()
+	assert_float(top_bar.modulate.a).is_equal(0.0)
+	assert_int(top_bar.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_DISABLED)
+	assert_int(panels_row.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_DISABLED)
+
+	join_button.pressed.emit()
+	assert_bool(status_note.visible).is_true()
+	assert_bool(create_button.disabled).is_false()
+	assert_bool(join_button.disabled).is_false()
+	assert_int(join_codes.size()).is_equal(0)
+
+	code_input.text = "  k7m2p  "
+	join_button.pressed.emit()
+	join_button.pressed.emit()
+	assert_int(join_codes.size()).is_equal(1)
+	assert_str(join_codes[0]).is_equal("K7M2P")
+	assert_bool(create_button.disabled).is_true()
+	assert_bool(join_button.disabled).is_true()
+	assert_bool(code_input.editable).is_false()
+	assert_str(join_button.text).is_equal("Connecting...")
+
+	play_hub.show_error("Lobby not found")
+	assert_bool(create_button.disabled).is_false()
+	assert_bool(join_button.disabled).is_false()
+	assert_bool(code_input.editable).is_true()
+	assert_str(join_button.text).is_equal("Join Lobby")
+	assert_bool(status_note.visible).is_true()
+	assert_str(status_label.text).is_equal("Lobby not found")
+
+	play_hub.play_entrance()
+	code_input.text_changed.emit("K7M2P")
+	play_hub.visible = false
+	assert_bool(status_note.visible).is_false()
+	assert_bool(play_hub._entrance_tween.is_valid()).is_false()
+	assert_bool(play_hub._top_bar_tween.is_valid()).is_false()
+	assert_bool(play_hub._status_tween.is_valid()).is_false()
+	assert_vector(host_panel.offset_transform_scale).is_equal(Vector2.ONE)
+	assert_vector(join_panel.offset_transform_scale).is_equal(Vector2.ONE)
+	assert_float(top_bar.modulate.a).is_equal(1.0)
+	assert_vector(top_bar.offset_transform_position).is_equal(Vector2.ZERO)
+	assert_int(top_bar.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_INHERITED)
+	assert_int(panels_row.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_INHERITED)
+	assert_int(status_note.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_INHERITED)
+
+
 func _count_match_children(main: Main) -> int:
 	var count := 0
 	for child: Node in main.get_children():
