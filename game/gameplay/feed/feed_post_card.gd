@@ -3,11 +3,21 @@ extends PanelContainer
 
 ## Single social-media post card displayed inside the match feed phone.
 
+signal carry_action_pressed(post_id: StringName)
+
+enum CarryMode {
+	NONE,
+	AVAILABLE,
+	CARRIED,
+	ANSWERED,
+}
+
 const COMMENT_ITEM_SCENE := preload("res://gameplay/feed/feed_comment_item.tscn")
 
 var _post: FeedPost = null
 var _comments_expanded := false
 var _comments_built := false
+var _carry_mode: CarryMode = CarryMode.NONE
 
 @onready var _avatar_label: Label = %AvatarLabel
 @onready var _source_label: Label = %SourceLabel
@@ -18,6 +28,9 @@ var _comments_built := false
 @onready var _shares_label: Label = %SharesLabel
 @onready var _comments_toggle_button: Button = %CommentsToggleButton
 @onready var _action_row: HBoxContainer = %ActionRow
+@onready var _carry_row: HBoxContainer = %CarryRow
+@onready var _carry_status_label: Label = %CarryStatusLabel
+@onready var _carry_button: Button = %CarryButton
 @onready var _comments_section: VBoxContainer = %CommentsSection
 @onready var _card_anim: AnimationPlayer = %CardAnim
 
@@ -62,8 +75,10 @@ func _ready() -> void:
 	_action_row.visible = false
 	_new_pill.visible = false
 	_comments_toggle_button.pressed.connect(toggle_comments)
+	_carry_button.pressed.connect(_on_carry_button_pressed)
 	_clear_comment_items()
 	_apply_post()
+	_apply_carry_mode()
 
 
 func set_post(post: FeedPost) -> void:
@@ -89,8 +104,23 @@ func play_landed_feedback() -> void:
 
 ## Moves a control into the card's button row, such as a workstation's Check button.
 func add_action(action: Control) -> void:
-	action.reparent(_action_row, false)
+	if action == null:
+		return
+	if action.get_parent() == null:
+		_action_row.add_child(action)
+	else:
+		action.reparent(_action_row, false)
 	_action_row.visible = true
+
+
+func set_carry_mode(mode: CarryMode) -> void:
+	_carry_mode = mode
+	if is_node_ready():
+		_apply_carry_mode()
+
+
+func get_carry_mode() -> CarryMode:
+	return _carry_mode
 
 
 func toggle_comments() -> void:
@@ -153,3 +183,33 @@ func _clear_comment_items() -> void:
 		_comments_section.remove_child(child)
 		child.free()
 	_comments_built = false
+
+
+func _apply_carry_mode() -> void:
+	match _carry_mode:
+		CarryMode.NONE:
+			_carry_row.visible = false
+		CarryMode.AVAILABLE:
+			_carry_row.visible = true
+			_carry_status_label.visible = false
+			_carry_status_label.text = ""
+			_carry_button.disabled = false
+			_carry_button.text = "Carry"
+		CarryMode.CARRIED:
+			_carry_row.visible = true
+			_carry_status_label.visible = true
+			_carry_status_label.text = "Carrying"
+			_carry_button.disabled = false
+			_carry_button.text = "Drop"
+		CarryMode.ANSWERED:
+			_carry_row.visible = true
+			_carry_status_label.visible = true
+			_carry_status_label.text = "Answered"
+			_carry_button.disabled = true
+			_carry_button.text = "Answered"
+
+
+func _on_carry_button_pressed() -> void:
+	if _post == null or _carry_mode == CarryMode.ANSWERED:
+		return
+	carry_action_pressed.emit(get_post_id())

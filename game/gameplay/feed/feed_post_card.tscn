@@ -90,6 +90,50 @@ _data = {
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flat"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carry_normal"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.14509805, 0.3882353, 0.92156863, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carry_pressed"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11764706, 0.2509804, 0.6862745, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carry_hover"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_carry_disabled"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.8862745, 0.9098039, 0.9411765, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="FeedPostCard" type="PanelContainer" unique_id=308142568]
 offset_right = 456.0
 offset_bottom = 240.0
@@ -237,6 +281,40 @@ visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
+
+[node name="CarryRow" type="HBoxContainer" parent="Padding/ContentBox" unique_id=1542908311]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="CarryStatusLabel" type="Label" parent="Padding/ContentBox/CarryRow" unique_id=1542908312]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.2784314, 0.33333334, 0.4117647, 1)
+theme_override_font_sizes/font_size = 13
+text = "Carrying"
+vertical_alignment = 1
+
+[node name="CarryButton" type="Button" parent="Padding/ContentBox/CarryRow" unique_id=1542908313]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.39215687, 0.45490196, 0.54509807, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_carry_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_carry_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_carry_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_carry_disabled")
+text = "Carry"
 
 [node name="CommentsSection" type="VBoxContainer" parent="Padding/ContentBox" unique_id=1079030223]
 unique_name_in_owner = true
