@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dpsiex8kbjj2r"]
 
 [ext_resource type="Script" uid="uid://dw7nr83ij1xk4" path="res://gameplay/match/match.gd" id="1_mg30v"]
+[ext_resource type="Script" uid="uid://behpipcpv6q1m" path="res://gameplay/match/blue_red_bar_sync.gd" id="1_brsyn"]
+[ext_resource type="PackedScene" uid="uid://cjbn36kngaoi8" path="res://ui/hud/blue_red_bar.tscn" id="1_brbar"]
 [ext_resource type="PackedScene" uid="uid://c748tm4se7ddh" path="res://ui/widgets/player_seat_card.tscn" id="2_6v3fu"]
 [ext_resource type="PackedScene" uid="uid://dt02eokbfrdyj" path="res://ui/hud/touch_control.tscn" id="3_4jm0m"]
 [ext_resource type="PackedScene" uid="uid://dky0tpxk1bwd" path="res://ui/menus/role_reveal.tscn" id="3_rrevl"]
@@ -34,6 +36,10 @@ script = ExtResource("6_mwork")
 unique_name_in_owner = true
 script = ExtResource("7_wsync")
 
+[node name="BlueRedBarSync" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_brsyn")
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=976919392]
 
 [node name="Root" type="Control" parent="HUD" unique_id=1118516807]
@@ -51,7 +57,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 32
+theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 48
 theme_override_constants/margin_bottom = 32
 
@@ -60,11 +66,9 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 20
 
-[node name="MatchTitleLabel" type="Label" parent="HUD/Root/Margin/RootBox" unique_id=250000519]
+[node name="BlueRedBar" parent="HUD/Root/Margin/RootBox" instance=ExtResource("1_brbar")]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Match In Progress"
-horizontal_alignment = 1
 
 [node name="MatchLobbyCodeLabel" type="Label" parent="HUD/Root/Margin/RootBox" unique_id=1266662737]
 layout_mode = 2
