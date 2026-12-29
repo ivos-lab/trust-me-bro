@@ -1,8 +1,5 @@
 class_name FarmMinigame
-extends Control
-
-signal completed
-signal closed
+extends WorkstationMinigame
 
 const COW_HUNGRY := preload(
 	"res://assets/textures/workstations/farm/placeholder_farm_cow_hungry.svg"
@@ -31,7 +28,6 @@ var _wheat_tween: Tween
 var _finish_tween: Tween
 
 @onready var _prompt_label: Label = %PromptLabel
-@onready var _close_button: Button = %CloseButton
 @onready var _wheat: TextureRect = %Wheat
 @onready var _cow_by_bucket: Dictionary[TextureRect, TextureRect] = {
 	%Bucket1: %Cow1,
@@ -42,7 +38,6 @@ var _finish_tween: Tween
 
 func _ready() -> void:
 	_wheat_home = _wheat.position
-	_close_button.pressed.connect(closed.emit)
 	_wheat.gui_input.connect(_on_wheat_input)
 
 	for cow: TextureRect in _cow_by_bucket.values():
@@ -64,6 +59,12 @@ func start() -> void:
 		cow.offset_transform_scale = Vector2.ONE
 
 	_update_prompt()
+
+
+func stop() -> void:
+	_stop_tweens()
+	_is_dragging = false
+	_is_done = true
 
 
 func _on_wheat_input(event: InputEvent) -> void:

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://drnmfk7yo633m" path="res://debug/test_scenes/workstation_shell/farm.gd" id="1_d75cs"]
 [ext_resource type="Resource" uid="uid://br2bgxcf4i5ds" path="res://debug/test_scenes/workstation_shell/farm.tres" id="2_qyulp"]
 [ext_resource type="PackedScene" uid="uid://ch3y58i3kryyy" path="res://gameplay/workstations/workstation_shell.tscn" id="3_d75cs"]
-[ext_resource type="PackedScene" uid="uid://bswmp18qi85hr" path="res://debug/test_scenes/workstation_shell/farm_minigame.tscn" id="4_6mxp5"]
+[ext_resource type="PackedScene" uid="uid://bsmugu6b05xmh" path="res://gameplay/workstations/minigame_screen.tscn" id="4_6mxp5"]
 [ext_resource type="PackedScene" uid="uid://c847204yxe8ab" path="res://gameplay/workstations/post_list.tscn" id="4_qyulp"]
 
 [node name="Farm" type="Node2D" unique_id=1010768516]
@@ -17,9 +17,8 @@ layer = 2
 [node name="WorkstationShell" parent="UI" unique_id=1308187416 instance=ExtResource("3_d75cs")]
 unique_name_in_owner = true
 
-[node name="FarmMinigame" parent="UI" unique_id=1495155480 instance=ExtResource("4_6mxp5")]
+[node name="MinigameScreen" parent="UI" unique_id=808785256 instance=ExtResource("4_6mxp5")]
 unique_name_in_owner = true
-visible = false
 
 [node name="PostList" parent="UI" unique_id=56544244 instance=ExtResource("4_qyulp")]
 unique_name_in_owner = true

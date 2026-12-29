@@ -11,6 +11,7 @@ var _genuine_record: FarmRecordResource
 var _fake_record: FarmRecordResource
 
 @onready var _farm: Farm = %Farm
+@onready var _post_list: PostList = _farm.get_node("%PostList")
 @onready var _shell: WorkstationShell = _farm.get_node("%WorkstationShell")
 @onready var _post_list_button: Button = %PostListButton
 @onready var _record_button: Button = %RecordButton
@@ -27,6 +28,7 @@ var _fake_record: FarmRecordResource
 
 func _ready() -> void:
 	_seed_sample_data()
+	_post_list.animate_exit = true
 	_farm.set_post_options([_sample_post.to_post_option(true)])
 	_post_list_button.pressed.connect(_on_post_list_pressed)
 	_record_button.pressed.connect(_show_sample_record.bind(_genuine_record))
@@ -44,7 +46,7 @@ func _ready() -> void:
 	_farm.tear_requested.connect(_on_tear_requested)
 	_farm.activity_finished.connect(_on_activity_finished)
 	_minigame_button.pressed.connect(_on_minigame_pressed)
-	_show_sample_record(_genuine_record)
+	_on_post_list_pressed()
 
 
 func _seed_sample_data() -> void:
@@ -89,6 +91,7 @@ func _on_post_list_pressed() -> void:
 
 
 func _show_sample_record(record: FarmRecordResource) -> void:
+	_post_list.close()
 	_is_brownout = false
 	_shell.show_brownout(false)
 	_shell.set_tears_left(2)
@@ -105,16 +108,22 @@ func _show_sample_record(record: FarmRecordResource) -> void:
 
 
 func _on_minigame_pressed() -> void:
+	_post_list.close()
+	_start_minigame()
+
+
+func _start_minigame() -> void:
 	_is_brownout = false
 	_shell.show_brownout(false)
 	_farm.open_activity(_sample_post.text)
 
 
-func _on_activity_finished() -> void:
+func _on_activity_finished(_physical_id: StringName) -> void:
 	_show_sample_record(_genuine_record)
 
 
 func _show_phase(phase: WorkstationInvestigation.Phase) -> void:
+	_post_list.close()
 	_is_brownout = false
 	_shell.show_brownout(false)
 	(
@@ -141,12 +150,14 @@ func _on_torn_real_pressed() -> void:
 
 
 func _on_brownout_pressed() -> void:
+	_post_list.close()
 	_is_brownout = not _is_brownout
 	# Calls shell directly because Farm itself stays open during brownouts.
 	_shell.show_brownout(_is_brownout)
 
 
 func _on_verdict_pressed() -> void:
+	_post_list.close()
 	_is_brownout = false
 	_shell.show_brownout(false)
 	_farm.show_verdict_result(VerdictState.Verdict.REPORT, true, false)
@@ -157,13 +168,18 @@ func _on_refusal_pressed() -> void:
 
 
 func _on_close_pressed() -> void:
+	_post_list.close()
 	_is_brownout = false
 	_shell.show_brownout(false)
 	_farm.close_activity()
 
 
 func _on_check_requested(_physical_id: StringName, _post_id: StringName) -> void:
-	_show_sample_record(_genuine_record)
+	# Check again after a tear stays in the current investigation.
+	if _shell.is_screen_open():
+		_show_sample_record(_genuine_record)
+	else:
+		_start_minigame()
 
 
 func _on_check_cancelled(_physical_id: StringName) -> void:

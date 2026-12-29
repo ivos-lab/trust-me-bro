@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c4j1o0604flml" path="res://debug/test_scenes/workstation_shell/farm_minigame.gd" id="1_rwae6"]
 [ext_resource type="Texture2D" uid="uid://bbncbx6fdmm3i" path="res://assets/textures/workstations/farm/placeholder_farm_barn_backdrop.svg" id="2_jenn6"]
-[ext_resource type="Texture2D" uid="uid://dpxma0npbwkpt" path="res://assets/textures/ui/icons/icon_close.svg" id="3_albpa"]
 [ext_resource type="Texture2D" uid="uid://d3ee4aqhwtnw2" path="res://assets/textures/workstations/farm/placeholder_farm_cow_hungry.svg" id="3_nhwd5"]
 [ext_resource type="Texture2D" uid="uid://dsu8vt0rrlenb" path="res://assets/textures/workstations/farm/placeholder_farm_bucket_empty.svg" id="5_bng2q"]
 [ext_resource type="Texture2D" uid="uid://5emjydgdkst3" path="res://assets/textures/workstations/farm/placeholder_farm_wheat.svg" id="6_vlwlb"]
@@ -53,18 +52,6 @@ offset_right = 443.0
 offset_bottom = 76.0
 theme_type_variation = &"SignLabel"
 text = "Feed some cows..."
-
-[node name="CloseButton" type="Button" parent="SafeFrame" unique_id=1755481812]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(96, 96)
-layout_mode = 0
-offset_left = 20.0
-offset_top = 12.0
-offset_right = 116.0
-offset_bottom = 108.0
-focus_mode = 0
-theme_type_variation = &"HudButton"
-icon = ExtResource("3_albpa")
 
 [node name="Cows" type="HBoxContainer" parent="SafeFrame" unique_id=1796455715]
 layout_mode = 1
