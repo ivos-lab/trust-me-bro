@@ -10,7 +10,6 @@ var _carried_post: FeedPost = null
 
 @onready var _compact_card: PanelContainer = %CompactCard
 @onready var _compact_button: BaseButton = %CompactButton
-@onready var _compact_source_label: Label = %CompactSourceLabel
 @onready var _compact_text_label: Label = %CompactTextLabel
 @onready var _expanded_overlay: Control = %ExpandedOverlay
 @onready var _expanded_backdrop: ColorRect = %ExpandedBackdrop
@@ -99,14 +98,12 @@ func _refresh_view() -> void:
 	_compact_card.visible = has_post
 	if not has_post:
 		_expanded_overlay.visible = false
-		_compact_source_label.text = ""
 		_compact_text_label.text = ""
 		_expanded_source_label.text = ""
 		_expanded_posted_at_label.text = ""
 		_expanded_body_label.text = ""
 		_expanded_counts_label.text = ""
 		return
-	_compact_source_label.text = _carried_post.source
 	_compact_text_label.text = _carried_post.text
 	_expanded_source_label.text = _carried_post.source
 	_expanded_posted_at_label.text = _carried_post.posted_at

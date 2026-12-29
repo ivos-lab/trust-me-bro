@@ -17,40 +17,24 @@ script = ExtResource("2_script")
 
 [node name="CompactCard" type="PanelContainer" parent="." unique_id=353661334]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(298, 114)
 layout_mode = 0
-offset_left = 20.0
+offset_left = 16.0
 offset_top = 20.0
-offset_right = 316.0
-offset_bottom = 180.0
-theme_type_variation = &"PostCard"
+offset_right = 314.0
+offset_bottom = 134.0
+theme_type_variation = &"NameTag"
 
-[node name="CompactBox" type="VBoxContainer" parent="CompactCard" unique_id=1086535427]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 2
-
-[node name="CompactTagLabel" type="Label" parent="CompactCard/CompactBox" unique_id=1693155708]
+[node name="CompactTextLabel" type="Label" parent="CompactCard" unique_id=920750230]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 96)
 layout_mode = 2
-theme_type_variation = &"PaperNoteLabel"
-text = "CARRYING"
-
-[node name="CompactSourceLabel" type="Label" parent="CompactCard/CompactBox" unique_id=953220127]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"NameLabel"
-text = "Mirasol News"
-clip_text = true
-text_overrun_behavior = 3
-
-[node name="CompactTextLabel" type="Label" parent="CompactCard/CompactBox" unique_id=920750230]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(1, 80)
-layout_mode = 2
-theme_type_variation = &"PaperNoteLabel"
+size_flags_vertical = 1
+theme_type_variation = &"PaperLabel"
 text = "Clinic cases doubled this week. Check the official bulletin before sharing."
+vertical_alignment = 1
 autowrap_mode = 3
-text_overrun_behavior = 3
+text_overrun_behavior = 4
 max_lines_visible = 2
 
 [node name="CompactButton" type="TextureButton" parent="CompactCard" unique_id=401987904]
