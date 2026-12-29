@@ -18,7 +18,9 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
 [node name="Column" type="VBoxContainer" parent="Margin"]
+custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/separation = 12
 
 [node name="TitleLabel" type="Label" parent="Margin/Column"]

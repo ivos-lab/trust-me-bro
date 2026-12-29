@@ -1,8 +1,9 @@
 @tool
 class_name CharacterColors
 
-# Single source of truth for playable character color IDs and placeholder swatches.
-# shortcut: placeholder 6-color palette; replace with the six final colors from [A-9] once the group picks them.
+## Single source of truth for playable character color IDs and placeholder swatches.
+
+# TEMP: placeholder 6-color palette; replace with the six final colors once picked.
 
 const COLOR_RED := &"red"
 const COLOR_BLUE := &"blue"

@@ -137,8 +137,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -151,29 +149,19 @@ jobs:
       - name: Test custom convention script
         run: python3 -m unittest discover -s .github/scripts -p "test_*.py" -v
 
-      - name: Check changed GDScript files
-        # shortcut: checks changed .gd files only until IV-186 aligns existing scripts; switch to all of game/ once IV-186 merges
+      - name: Check all GDScript files
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            RANGE="${{ github.event.pull_request.base.sha }}...HEAD"
-          elif [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
-            RANGE="${{ github.event.before }}...${{ github.sha }}"
-          else
-            echo "No commit range for ${{ github.event_name }}; skipping changed-file GDScript checks."
-            exit 0
-          fi
-
-          diff_output="$(git diff --name-only --diff-filter=ACMR "$RANGE" -- 'game/*.gd' 'game/**/*.gd' ':!game/addons/**')"
+          file_list="$(git ls-files -- 'game/*.gd' 'game/**/*.gd' ':!game/addons/**')"
           files=()
-          if [ -n "$diff_output" ]; then
-            mapfile -t files <<< "$diff_output"
+          if [ -n "$file_list" ]; then
+            mapfile -t files <<< "$file_list"
           fi
           if [ "${#files[@]}" -eq 0 ]; then
-            echo "No changed .gd files to check."
+            echo "No .gd files to check."
             exit 0
           fi
 
-          printf 'Checking %d changed .gd file(s):\n' "${#files[@]}"
+          printf 'Checking %d .gd file(s):\n' "${#files[@]}"
           printf '  %s\n' "${files[@]}"
 
           status=0
@@ -190,3 +178,21 @@ jobs:
           echo "::endgroup::"
 
           exit "$status"
+
+  picture-sizes:
+    name: Picture Sizes
+    if: github.event_name == 'pull_request' && github.base_ref == 'dev'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # The first parent is the target branch, so the check can see what changed.
+          fetch-depth: 2
+
+      - name: Check picture sizes
+        run: |
+          # A file, not a pipe, so the step fails when git diff fails.
+          git diff -z --name-only --diff-filter=ACMR HEAD^1 HEAD -- 'game/assets/*.png' ':!game/assets/mock_assets/**' > "$RUNNER_TEMP/pictures"
+          mapfile -d '' -t files < "$RUNNER_TEMP/pictures"
+          python3 .github/scripts/check_asset_sizes.py "${files[@]}"

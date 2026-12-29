@@ -1,95 +1,223 @@
+# gdlint: disable=max-public-methods
+# One place holds the whole state of one match; what players may do is in WorkstationRules.
 class_name WorkstationState
 
-## Tracks active workstation checks and computes results for one match.
+## Tracks each player's active workstation check for one match.
 ##
 ## Host only, one per match, never sent to a phone. Each player has at most one active check;
 ## starting a new one replaces the old one. A result goes only to the player who ran the check,
 ## and no player's check limits another's: anyone can check any post at any time.
 
-var _active_check_by_player_id: Dictionary[StringName, _ActiveCheck] = {}
-var _check_by_workstation_id: Dictionary[StringName, WorkstationCheck] = {}
+var _investigation_by_player: Dictionary[StringName, WorkstationInvestigation] = {}
 var _post_by_id: Dictionary[StringName, PostResource] = {}
+var _workstation_by_physical_id: Dictionary[StringName, WorkstationResource] = {}
+
+# States
+var _brownout_state: BrownoutState = BrownoutState.new()
+var _record_state: WorkstationRecordState = WorkstationRecordState.new()
+var _verdict_state: VerdictState = VerdictState.new()
+
+# --- Instantiation ---
 
 
-func _init(p_checks: Array[WorkstationCheck] = [], p_posts: Array[PostResource] = []) -> void:
-	for check: WorkstationCheck in p_checks:
-		register_check(check)
-	for post: PostResource in p_posts:
+func _init(posts: Array[PostResource] = []) -> void:
+	for post: PostResource in posts:
 		register_post(post)
 
 
-func register_check(p_check: WorkstationCheck) -> void:
-	_check_by_workstation_id[p_check.workstation_id] = p_check
+func register_post(post: PostResource) -> void:
+	_post_by_id[post.id] = post
 
-func register_post(p_post: PostResource) -> void:
-	_post_by_id[p_post.id] = p_post
 
-func start_activity_check(p_player_id: StringName, p_workstation_id: StringName, p_post_id: StringName) -> CheckRefusal:
-	# Do a lookup for the post
-	var post: PostResource = get_post(p_post_id)
+func register_workstation(
+	physical_id: StringName, workstation_resource: WorkstationResource
+) -> bool:
+	if physical_id == &"" or physical_id in _workstation_by_physical_id:
+		return false
 
-	# Stop if the post does not exist
-	if post == null:
-		return CheckRefusal.new(CheckRefusal.Reason.POST_MISSING)
+	if workstation_resource == null or workstation_resource.workstation_id == &"":
+		return false
 
-	# Stop if the workstation does not exist in the _check_by_workstation_id dictionary
-	if not _check_by_workstation_id.has(p_workstation_id):
-		return CheckRefusal.new(CheckRefusal.Reason.WORKSTATION_UNKNOWN)
+	_workstation_by_physical_id[physical_id] = workstation_resource
+	return true
 
-	# Create a new active check for the player
-	_active_check_by_player_id[p_player_id] = _ActiveCheck.new(p_workstation_id, post)
+
+# --- Minigame ---
+
+
+func complete_minigame(player_id: StringName, found_record: WorkstationRecordResource) -> bool:
+	var investigation := get_investigation(player_id)
+
+	if investigation == null:
+		return false
+
+	return investigation.complete_minigame(found_record)
+
+
+func cancel_minigame(player_id: StringName) -> bool:
+	var investigation := get_investigation(player_id)
+	if investigation == null:
+		return false
+
+	if investigation.current_phase != WorkstationInvestigation.Phase.MINIGAME:
+		return false
+
+	_investigation_by_player.erase(player_id)
+	return true
+
+
+func cancel_all_minigames() -> Array[StringName]:
+	var cancelled_player_ids: Array[StringName] = []
+	for player_id: StringName in get_investigating_player_ids():
+		if cancel_minigame(player_id):
+			cancelled_player_ids.append(player_id)
+	return cancelled_player_ids
+
+
+# --- Investigations ---
+
+
+## Saves without checking. Call WorkstationRules.start_activity_check() instead.
+func start_investigation(
+	player_id: StringName, workstation_id: StringName, post_resource: PostResource
+) -> void:
+	_investigation_by_player[player_id] = WorkstationInvestigation.new(
+		workstation_id, post_resource
+	)
+
+
+func tear_record(player_id: StringName) -> bool:
+	var investigation := get_investigation(player_id)
+	if investigation == null:
+		return false
+
+	var torn_record := investigation.record
+	var was_fake := is_viewing_fake(player_id)
+
+	if not investigation.tear_record():
+		return false
+
+	if was_fake:
+		_record_state.remove_fake(investigation.workstation_id, investigation.post.id)
+	else:
+		_record_state.mark_torn(torn_record.id)
+
+	for other: WorkstationInvestigation in _investigation_by_player.values():
+		if other.record != torn_record:
+			continue
+
+		var is_same_place: bool = (
+			other.workstation_id == investigation.workstation_id
+			and other.post.id == investigation.post.id
+		)
+
+		if not was_fake or is_same_place:
+			other.tear_record()
+
+	return true
+
+
+func is_viewing_fake(player_id: StringName) -> bool:
+	var investigation := get_investigation(player_id)
+	if investigation == null or investigation.record == null:
+		return false
+
+	return (
+		_record_state.get_active_fake(investigation.workstation_id, investigation.post.id)
+		== investigation.record
+	)
+
+
+func end_activity_check(player_id: StringName) -> void:
+	_investigation_by_player.erase(player_id)
+
+
+# --- Host handover ---
+
+
+## Returns everything the next host needs, as IDs only. Unfinished minigames are left out,
+## because a handover stops them.
+func to_backup() -> Dictionary:
+	var investigation_by_player: Dictionary = {}
+	for player_id: StringName in _investigation_by_player:
+		var investigation := _investigation_by_player[player_id]
+		if investigation.current_phase != WorkstationInvestigation.Phase.MINIGAME:
+			investigation_by_player[player_id] = investigation.to_backup()
+	return {
+		"investigation_by_player": investigation_by_player,
+		"records": _record_state.to_backup(),
+		"closed_post_keys": _verdict_state.to_backup(),
+		"brownout": _brownout_state.to_backup(),
+	}
+
+
+## New host only. Call after registering the posts, so the investigations can find theirs.
+## find_record takes a record id and returns that record, or null when the situation has none.
+func restore_backup(backup: Dictionary, find_record: Callable) -> void:
+	_record_state.restore_backup(backup.get("records", {}), find_record)
+	_verdict_state.restore_backup(backup.get("closed_post_keys", []))
+	_brownout_state.restore_backup(backup.get("brownout", {}))
+
+	var investigation_by_player: Dictionary = backup.get("investigation_by_player", {})
+	for player_id: StringName in investigation_by_player:
+		var investigation_backup: Dictionary = investigation_by_player[player_id]
+		var record_id: StringName = investigation_backup["record_id"]
+		# Only a revealed record has an ID; the other results have no record to look up.
+		var record: WorkstationRecordResource = (
+			find_record.call(record_id) if record_id != &"" else null
+		)
+		var investigation := WorkstationInvestigation.from_backup(
+			investigation_backup, get_post(investigation_backup["post_id"]), record
+		)
+		if investigation != null:
+			_investigation_by_player[player_id] = investigation
+
+
+# --- Utilities ---
+
+
+func get_workstation_resource(physical_id: StringName) -> WorkstationResource:
+	return _workstation_by_physical_id.get(physical_id, null)
+
+
+func get_post_label(post_id: StringName) -> String:
+	var post: PostResource = get_post(post_id)
+	return '%s: "%s"' % [post.source, post.text] if post != null else ""
+
+
+func get_post(post_id: StringName) -> PostResource:
+	return _post_by_id.get(post_id, null)
+
+
+func get_workstation_id_used_by(player_id: StringName) -> StringName:
+	var investigation: WorkstationInvestigation = get_investigation(player_id)
+	return investigation.workstation_id if investigation != null else &""
+
+
+func get_investigation(player_id: StringName) -> WorkstationInvestigation:
+	return _investigation_by_player.get(player_id, null)
+
+
+func get_brownout_state() -> BrownoutState:
+	return _brownout_state
+
+
+func get_record_state() -> WorkstationRecordState:
+	return _record_state
+
+
+func get_investigating_player_ids() -> Array[StringName]:
+	return _investigation_by_player.keys()
+
+
+## Finds a workstation by its shared ID, such as "pisonet".
+func get_workstation_by_shared_id(workstation_id: StringName) -> WorkstationResource:
+	for workstation: WorkstationResource in _workstation_by_physical_id.values():
+		if workstation.workstation_id == workstation_id:
+			return workstation
+
 	return null
 
 
-func complete_activity_check(p_player_id: StringName, p_now: float) -> WorkstationResult:
-
-	# Stop if the player does not have an active check for this workstation
-	var active: _ActiveCheck = _active_check_by_player_id.get(p_player_id, null)
-	if active == null:
-		return null
-
-	# Remove the active check for the player
-	end_activity_check(p_player_id)
-
-	# Compute the result of the check, return early if the check is not found
-	var check: WorkstationCheck = _check_by_workstation_id.get(active.workstation_id, null)
-	if check == null:
-		return null
-
-	# Compute the result of the check
-	var result: WorkstationResult = check._compute_result(active.post, p_now)
-	if result == null:
-		return null
-
-	result.segment = active.post.segment
-	return result
-
-
-func end_activity_check(p_player_id: StringName) -> void:
-	_active_check_by_player_id.erase(p_player_id)
-
-
-func get_post_id_checked_by(p_player_id: StringName) -> StringName:
-	var active: _ActiveCheck = _active_check_by_player_id.get(p_player_id, null)
-	return active.post.id if active != null else &""
-
-
-func get_post_label(p_post_id: StringName) -> String:
-	var post: PostResource = get_post(p_post_id)
-	return '%s: "%s"' % [post.source, post.text] if post != null else ""
-
-func get_post(p_post_id: StringName) -> PostResource:
-	return _post_by_id.get(p_post_id, null)
-
-func get_workstation_id_used_by(p_player_id: StringName) -> StringName:
-	var active: _ActiveCheck = _active_check_by_player_id.get(p_player_id, null)
-	return active.workstation_id if active != null else &""
-
-
-class _ActiveCheck:
-	var workstation_id: StringName
-	var post: PostResource
-
-	func _init(p_workstation_id: StringName, p_post: PostResource) -> void:
-		workstation_id = p_workstation_id
-		post = p_post
+func get_verdict_state() -> VerdictState:
+	return _verdict_state

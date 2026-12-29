@@ -56,7 +56,9 @@ func _update_keyboard_margin() -> void:
 	var bottom_margin_px := _base_bottom_margin_px
 	if keyboard_height_px > 0:
 		var window_height_px := maxi(1, DisplayServer.window_get_size().y)
-		var keyboard_ui_px := int(ceilf(float(keyboard_height_px) * get_viewport_rect().size.y / float(window_height_px)))
+		var keyboard_ui_px := int(
+			ceilf(float(keyboard_height_px) * get_viewport_rect().size.y / float(window_height_px))
+		)
 		bottom_margin_px += keyboard_ui_px
 	_margin.add_theme_constant_override("margin_bottom", bottom_margin_px)
 

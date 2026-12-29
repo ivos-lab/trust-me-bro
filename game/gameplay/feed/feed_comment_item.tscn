@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://w2clla06c7ue"]
+
+[ext_resource type="Script" uid="uid://br4xpv3dfyemi" path="res://gameplay/feed/feed_comment_item.gd" id="1_l7g5j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ov562"]
+bg_color = Color(0.94509804, 0.95686275, 0.9764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8666667, 0.8901961, 0.9254902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="FeedCommentItem" type="PanelContainer" unique_id=1266093910]
+offset_right = 416.0
+offset_bottom = 56.0
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_ov562")
+script = ExtResource("1_l7g5j")
+
+[node name="Padding" type="MarginContainer" parent="." unique_id=1267215377]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="CommentBox" type="VBoxContainer" parent="Padding" unique_id=871494201]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="CommenterLabel" type="Label" parent="Padding/CommentBox" unique_id=2053200127]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11372549, 0.37254903, 0.654902, 1)
+theme_override_font_sizes/font_size = 14
+text = "@karaoke_kim"
+
+[node name="CommentTextLabel" type="Label" parent="Padding/CommentBox" unique_id=979947964]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.13333334, 0.16470589, 0.21176471, 1)
+theme_override_font_sizes/font_size = 15
+text = "They should agree already."
+autowrap_mode = 3
