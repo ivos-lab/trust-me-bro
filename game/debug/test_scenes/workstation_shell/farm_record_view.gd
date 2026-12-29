@@ -92,12 +92,18 @@ func _spawn_poof_at(global_center: Vector2) -> void:
 		var puff := _make_circle_polygon(radii[index])
 		puff.position = puffs[index] * 0.45
 		puff_root.add_child(puff)
-		puff_tween.tween_property(
-			puff, ^"position", puffs[index] * 1.45, POOF_STEP_SEC * 4.0
-		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		puff_tween.tween_property(
-			puff, ^"scale", Vector2.ZERO, POOF_STEP_SEC * 4.0
-		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		(
+			puff_tween
+			. tween_property(puff, ^"position", puffs[index] * 1.45, POOF_STEP_SEC * 4.0)
+			. set_trans(Tween.TRANS_QUAD)
+			. set_ease(Tween.EASE_OUT)
+		)
+		(
+			puff_tween
+			. tween_property(puff, ^"scale", Vector2.ZERO, POOF_STEP_SEC * 4.0)
+			. set_trans(Tween.TRANS_QUAD)
+			. set_ease(Tween.EASE_IN)
+		)
 	puff_tween.chain().tween_callback(puff_root.queue_free)
 
 
@@ -113,12 +119,7 @@ func _make_circle_polygon(radius: float) -> Polygon2D:
 	return polygon
 
 
-func _set_pose(
-	control: Control,
-	offset: Vector2,
-	pose_scale: Vector2,
-	tilt_degrees: float
-) -> void:
+func _set_pose(control: Control, offset: Vector2, pose_scale: Vector2, tilt_degrees: float) -> void:
 	control.offset_transform_position = offset
 	control.offset_transform_scale = pose_scale
 	control.offset_transform_rotation = deg_to_rad(tilt_degrees)

@@ -46,9 +46,7 @@ func show_torn(message: String = "", title: String = DEFAULT_TORN_TITLE) -> void
 		var custom_tween: Tween = (
 			_mounted_view.play_tear_animation() if _mounted_view is RecordView else null
 		)
-		_tear_tween = (
-			custom_tween if custom_tween != null else UiMotion.fold_out(_record_mount)
-		)
+		_tear_tween = (custom_tween if custom_tween != null else UiMotion.fold_out(_record_mount))
 		_tear_tween.finished.connect(_reveal_torn)
 	elif _tear_tween == null and not _torn_state.visible:
 		_empty_state.hide()

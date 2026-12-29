@@ -5,9 +5,7 @@ const RECORD_VIEW_SCENE := preload(
 	"res://debug/test_scenes/workstation_shell/farm_record_view.tscn"
 )
 
-const FARM_MINIGAME_SCENE := preload(
-	"res://debug/test_scenes/workstation_shell/farm_minigame.tscn"
-)
+const FARM_MINIGAME_SCENE := preload("res://debug/test_scenes/workstation_shell/farm_minigame.tscn")
 const FARM_ICON := preload("res://assets/textures/workstations/farm/placeholder_farm_icon.svg")
 
 const FARM_BACKDROP := preload(

@@ -114,7 +114,8 @@ func _on_activity_completed() -> void:
 	_completed_count += 1
 
 
-class FakeMinigame extends WorkstationMinigame:
+class FakeMinigame:
+	extends WorkstationMinigame
 	var start_calls := 0
 	var stop_calls := 0
 

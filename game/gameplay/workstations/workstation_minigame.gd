@@ -10,10 +10,8 @@ extends Control
 @warning_ignore("unused_signal")
 signal completed
 
-
 ## Resets the minigame for a fresh attempt and enables player input.
 @abstract func start() -> void
-
 
 ## Cancels pending tweens/timers, clears active gestures, and blocks input.
 ## Must be safe to call before completion, during animations, or multiple times.
