@@ -127,8 +127,7 @@ func show_torn(
 	_action_layer.visible = true
 	_result_card.visible = false
 	_record_slot.show_torn(message)
-	# Verdicts stay active after tearing (Band D v2 Screen 5).
-	_verdict_bar.set_enabled(true)
+	_verdict_bar.set_enabled(false)
 	if can_check_again:
 		_tear_button.visible = false
 		_check_again_button.visible = true
@@ -158,11 +157,12 @@ func show_tear_feedback(message: String) -> void:
 	_record_slot.set_torn_message(message)
 
 
+## Power changes only affect a screen the player is still using.
 func show_brownout(is_closed: bool) -> void:
-	if is_closed:
-		_enter_screen()
-		if not _is_brownout:
-			UiMotion.fold_in(_brownout_card)
+	if not is_screen_open():
+		return
+	if is_closed and not _is_brownout:
+		UiMotion.fold_in(_brownout_card)
 	_is_brownout = is_closed
 	_update_brownout_ui()
 

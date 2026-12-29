@@ -46,6 +46,19 @@ func test_close_button_and_back_to_town_emit_close_pressed() -> void:
 	assert_int(_close_count).is_equal(2)
 
 
+func test_close_button_fits_top_right_of_safe_frame() -> void:
+	var frame: Control = _shell.get_node("%SafeFrame")
+	var close_button: Button = _shell.get_node("%CloseButton")
+	var post_drawer: PostDrawer = _shell.get_node("%PostDrawer")
+
+	_shell.open("Farm")
+
+	var close_rect := close_button.get_rect()
+	assert_bool(Rect2(Vector2.ZERO, frame.size).encloses(close_rect)).is_true()
+	assert_float(close_rect.get_center().x).is_greater(frame.size.x / 2.0)
+	assert_float(close_rect.end.y).is_less(post_drawer.position.y)
+
+
 func test_verdict_buttons_share_identical_style_and_emit_verdicts() -> void:
 	var verdict_bar: VerdictBar = _shell.get_node("%VerdictBar")
 	var buttons := verdict_bar.get_buttons()
@@ -122,14 +135,14 @@ func test_show_nothing_disables_verdicts_and_hides_tear() -> void:
 	assert_bool(_shell.get_node("%RecordSlot").get_node("%EmptyState").visible).is_true()
 
 
-func test_show_torn_keeps_verdicts_active_and_swaps_check_again() -> void:
+func test_show_torn_disables_verdicts_and_swaps_check_again() -> void:
 	var slot: RecordSlot = _shell.get_node("%RecordSlot")
 	_shell.show_record(&"farm", Control.new())
 	_shell.show_torn(&"farm", "", true)
 
 	var verdict_bar: VerdictBar = _shell.get_node("%VerdictBar")
 	for button: Button in verdict_bar.get_buttons():
-		assert_bool(button.disabled).is_false()
+		assert_bool(button.disabled).is_true()
 	assert_bool(_shell.get_node("%TearButton").visible).is_false()
 	assert_bool(_shell.get_node("%CheckAgainButton").visible).is_true()
 	assert_str(slot.get_node("%TornTitleLabel").text).is_equal(RecordSlot.DEFAULT_TORN_TITLE)
@@ -140,6 +153,17 @@ func test_show_torn_keeps_verdicts_active_and_swaps_check_again() -> void:
 	_shell.show_torn(&"farm", "Private feedback.", false)
 	assert_bool(_shell.get_node("%CheckAgainButton").visible).is_false()
 	assert_str(slot.get_node("%TornMessageLabel").text).is_equal("Private feedback.")
+
+
+func test_show_record_after_tear_reenables_verdicts() -> void:
+	_shell.show_record(&"farm", Control.new())
+	_shell.show_torn(&"farm")
+
+	_shell.show_record(&"farm", Control.new())
+
+	var verdict_bar: VerdictBar = _shell.get_node("%VerdictBar")
+	for button: Button in verdict_bar.get_buttons():
+		assert_bool(button.disabled).is_false()
 
 
 func test_tear_emits_current_workstation_and_disables_at_zero() -> void:
@@ -154,6 +178,27 @@ func test_tear_emits_current_workstation_and_disables_at_zero() -> void:
 	_shell.set_tears_left(0)
 	assert_bool(tear_button.disabled).is_true()
 	assert_str(tear_button.text).is_equal("Tear · 0")
+
+
+func test_brownout_while_closed_keeps_workstation_hidden() -> void:
+	var screen: Control = _shell.get_node("%Screen")
+	var brownout_overlay: Control = _shell.get_node("%BrownoutOverlay")
+
+	_shell.show_brownout(true)
+
+	assert_bool(screen.visible).is_false()
+	assert_bool(brownout_overlay.visible).is_false()
+
+
+func test_brownout_during_exit_does_not_reopen_workstation() -> void:
+	var brownout_overlay: Control = _shell.get_node("%BrownoutOverlay")
+	_shell.open("Farm")
+	_shell.close_animated()
+
+	_shell.show_brownout(true)
+
+	assert_bool(_shell.is_screen_open()).is_false()
+	assert_bool(brownout_overlay.visible).is_false()
 
 
 func test_brownout_shows_overlay_and_hides_close_button() -> void:

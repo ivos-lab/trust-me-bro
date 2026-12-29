@@ -21,7 +21,7 @@ var _post_id: StringName
 func _ready() -> void:
 	_shell.close_pressed.connect(cancel_check)
 	_shell.verdict_pressed.connect(give_verdict)
-	_shell.tear_pressed.connect(_on_tear_pressed)
+	_shell.tear_pressed.connect(request_tear.unbind(1))
 	_shell.check_again_pressed.connect(_on_check_again_pressed)
 
 	_minigame_screen.close_pressed.connect(cancel_check)
@@ -77,10 +77,6 @@ func show_power(_is_power_out: bool) -> void:
 
 func show_tear_feedback(message: String) -> void:
 	_shell.show_tear_feedback(message)
-
-
-func _on_tear_pressed() -> void:
-	request_tear()
 
 
 func _on_check_again_pressed() -> void:
