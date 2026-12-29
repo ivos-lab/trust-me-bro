@@ -19,6 +19,8 @@ var is_local: bool = false
 var target_position := Vector2.ZERO
 var display_name: String = ""
 var _last_direction := "right"
+# Empty until a level sets it, and then the camera keeps the limits from its scene.
+var _camera_limits := Rect2i()
 
 @onready var _character_sprite: AnimatedSprite2D = $Character
 @onready var _camera: Camera2D = $Camera2D
@@ -30,6 +32,8 @@ func _ready() -> void:
 	# Only this phone's own character keeps its camera on.
 	_camera.enabled = is_local
 	_name_label.text = display_name
+	if _camera_limits.has_area():
+		_apply_camera_limits()
 
 
 func _physics_process(delta: float) -> void:
@@ -37,6 +41,20 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_follow_target(delta)
 	_play_remote_animation()
+
+
+# The camera stops at these edges, so the player never sees past the level.
+func set_camera_limits(limits: Rect2i) -> void:
+	_camera_limits = limits
+	if is_node_ready():
+		_apply_camera_limits()
+
+
+func _apply_camera_limits() -> void:
+	_camera.limit_left = _camera_limits.position.x
+	_camera.limit_top = _camera_limits.position.y
+	_camera.limit_right = _camera_limits.end.x
+	_camera.limit_bottom = _camera_limits.end.y
 
 
 func _process_movement() -> void:
