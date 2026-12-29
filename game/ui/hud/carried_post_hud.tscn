@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://db55d3phquufk"]
+
+[ext_resource type="Theme" uid="uid://7u3gsjo1xqlh" path="res://ui/themes/game_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://dv55775e6xl3v" path="res://ui/hud/carried_post_hud.gd" id="2_script"]
+
+[node name="CarriedPostHud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="TopLeftSlot" type="VBoxContainer" parent="."]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 364.0
+offset_bottom = 208.0
+mouse_filter = 2
+
+[node name="EmptyButton" type="Button" parent="TopLeftSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"HudButton"
+disabled = true
+text = "Waiting for posts..."
+autowrap_mode = 3
+
+[node name="CompactButton" type="Button" parent="TopLeftSlot"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(340, 184)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+theme_type_variation = &"HudButton"
+
+[node name="CompactMargin" type="MarginContainer" parent="TopLeftSlot/CompactButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="CompactBox" type="VBoxContainer" parent="TopLeftSlot/CompactButton/CompactMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="CompactTagLabel" type="Label" parent="TopLeftSlot/CompactButton/CompactMargin/CompactBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Carrying"
+
+[node name="CompactSourceLabel" type="Label" parent="TopLeftSlot/CompactButton/CompactMargin/CompactBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SignLabel"
+text = "Mirasol News"
+text_overrun_behavior = 3
+
+[node name="CompactTextLabel" type="Label" parent="TopLeftSlot/CompactButton/CompactMargin/CompactBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Clinic cases doubled this week. Check the official bulletin before sharing."
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="ExpandedOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExpandedBackdrop" type="ColorRect" parent="ExpandedOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="CenterContainer" type="CenterContainer" parent="ExpandedOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ExpandedCard" type="PanelContainer" parent="ExpandedOverlay/CenterContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_type_variation = &"PostCard"
+
+[node name="CardMargin" type="MarginContainer" parent="ExpandedOverlay/CenterContainer/ExpandedCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="CardBox" type="VBoxContainer" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ExpandedSourceLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+text = "Mirasol News"
+autowrap_mode = 3
+
+[node name="ExpandedPostedAtLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperNoteLabel"
+text = "3 hours ago"
+
+[node name="ExpandedBodyLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_type_variation = &"PaperLabel"
+text = "Clinic cases doubled this week. Check the official bulletin before sharing."
+autowrap_mode = 3
+
+[node name="ExpandedCountsLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperNoteLabel"
+text = "120 likes · 45 shares"
+
+[node name="ActionRow" type="HBoxContainer" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="DropButton" type="Button" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"HudButton"
+text = "Drop"
+
+[node name="SwitchButton" type="Button" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"HudButton"
+text = "Switch in Feed"
+
+[node name="CollapseButton" type="Button" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"HudButton"
+text = "Close"
