@@ -1,11 +1,14 @@
 class_name UiMotion
 
-## The two ways every button, card and panel moves: Dart and Fold.
+## Shared motion for buttons, cards, panels and drawers.
 ## A move changes only how a part is drawn. Its place in a container and its tap area stay the same.
 ## The speeds here match "Motion" in assets/STYLE.md, so change both together.
 
 # Fold moves in steps, like paper stop motion.
 const FOLD_STEP_SEC := 1.0 / 12.0
+# Fraction of the distance from the left edge, with a small overshoot on arrival.
+const SLIDE_IN_STEPS: Array[float] = [0.0, 0.42, 0.83, 1.03, 0.99, 1.0]
+const SLIDE_OUT_STEPS: Array[float] = [1.0, 0.73, 0.3, 0.0]
 # One step each: x is the height of the part, y is its tilt in degrees.
 const FOLD_IN_STEPS: Array[Vector2] = [
 	Vector2(0.07, -5.0),
@@ -101,6 +104,23 @@ static func fold_out(whole: Control) -> Tween:
 	return tween
 
 
+## Drawers keep their full height and slide on the same beat as Fold.
+static func slide_in_left(panel: Control) -> Tween:
+	var tween := _start_move(panel, PIVOT_MIDDLE).set_parallel()
+	panel.show()
+	_add_slide_steps(tween, panel, SLIDE_IN_STEPS)
+	return tween
+
+
+static func slide_out_left(panel: Control) -> Tween:
+	var tween := _start_move(panel, PIVOT_MIDDLE).set_parallel()
+	panel.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+	_add_slide_steps(tween, panel, SLIDE_OUT_STEPS)
+	tween.chain().tween_callback(_hide_part.bind(panel))
+	tween.chain().tween_callback(panel.set.bind(&"offset_transform_position", Vector2.ZERO))
+	return tween
+
+
 ## Fold. The cover fills the screen, calls show_next_screen behind it, then folds away.
 static func change_screen(cover: Control, show_next_screen: Callable) -> Tween:
 	var tween := _start_move(cover, PIVOT_BOTTOM).set_parallel()
@@ -133,6 +153,15 @@ static func _start_move(part: Control, pivot_ratio: Vector2) -> Tween:
 static func _prepare_part(part: Control, pivot_ratio: Vector2) -> void:
 	part.offset_transform_enabled = true
 	part.offset_transform_pivot_ratio = pivot_ratio
+
+
+static func _add_slide_steps(tween: Tween, panel: Control, steps: Array[float]) -> void:
+	var travel := panel.get_global_rect().end.x
+	panel.offset_transform_position = Vector2.LEFT * travel * (1.0 - steps[0])
+	for index: int in range(1, steps.size()):
+		var offset := Vector2.LEFT * travel * (1.0 - steps[index])
+		var move := panel.set.bind(&"offset_transform_position", offset)
+		tween.tween_callback(move).set_delay(index * FOLD_STEP_SEC)
 
 
 static func _add_fold_steps(

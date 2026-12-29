@@ -31,8 +31,13 @@ var _current_workstation_id: StringName
 var _tears_left := 2
 var _is_brownout := false
 var _notice_tween: Tween
+var _exit_tween: Tween
 
 @onready var _screen: Control = %Screen
+@onready var _frame: Control = %SafeFrame
+@onready var _place_name: Control = %PlaceName
+@onready var _result_panel: Control = %Card
+@onready var _brownout_card: Control = %BrownoutCard
 @onready var _backdrop: ColorRect = %Backdrop
 @onready var _backdrop_texture: TextureRect = %BackdropTexture
 @onready var _place_icon: TextureRect = %PlaceIcon
@@ -55,6 +60,8 @@ var _notice_tween: Tween
 
 
 func _ready() -> void:
+	for button: Button in [_close_button, _back_to_town_button, _tear_button, _check_again_button]:
+		button.button_down.connect(UiMotion.press_button.bind(button))
 	_close_button.pressed.connect(close_pressed.emit)
 	_back_to_town_button.pressed.connect(close_pressed.emit)
 	_verdict_bar.verdict_pressed.connect(verdict_pressed.emit)
@@ -68,7 +75,7 @@ func _ready() -> void:
 
 
 func open(place_name: String, icon: Texture2D = null, backdrop: Texture2D = null) -> void:
-	_screen.visible = true
+	_enter_screen()
 	_place_name_label.text = place_name
 	_place_icon.texture = icon
 	_place_icon.visible = icon != null
@@ -90,7 +97,7 @@ func show_post(post: FeedPost) -> void:
 
 func show_record(workstation_id: StringName, view: Control) -> void:
 	_current_workstation_id = workstation_id
-	_screen.visible = true
+	_enter_screen()
 	_post_drawer.visible = true
 	_action_layer.visible = true
 	_result_card.visible = false
@@ -101,7 +108,7 @@ func show_record(workstation_id: StringName, view: Control) -> void:
 
 
 func show_nothing() -> void:
-	_screen.visible = true
+	_enter_screen()
 	_post_drawer.visible = true
 	_action_layer.visible = true
 	_result_card.visible = false
@@ -115,7 +122,7 @@ func show_torn(
 	workstation_id: StringName, message: String = "", can_check_again: bool = true
 ) -> void:
 	_current_workstation_id = workstation_id
-	_screen.visible = true
+	_enter_screen()
 	_post_drawer.visible = true
 	_action_layer.visible = true
 	_result_card.visible = false
@@ -133,9 +140,10 @@ func show_torn(
 func show_verdict_result(
 	verdict: VerdictState.Verdict, is_correct: bool, is_voted_out: bool
 ) -> void:
-	_screen.visible = true
+	_enter_screen()
 	_action_layer.visible = false
 	_result_card.visible = true
+	UiMotion.fold_in(_result_panel)
 	_result_stamp_label.text = STAMP_BY_VERDICT[verdict]
 	var message := wrong_message
 	if is_correct:
@@ -151,9 +159,11 @@ func show_tear_feedback(message: String) -> void:
 
 
 func show_brownout(is_closed: bool) -> void:
-	_is_brownout = is_closed
 	if is_closed:
-		_screen.visible = true
+		_enter_screen()
+		if not _is_brownout:
+			UiMotion.fold_in(_brownout_card)
+	_is_brownout = is_closed
 	_update_brownout_ui()
 
 
@@ -178,7 +188,39 @@ func set_tears_left(count: int) -> void:
 		_tear_button.text = "Tear · %d" % _tears_left
 
 
+## Screen stays in front of town and absorbs taps until the panels have left.
+func close_animated() -> void:
+	if not is_screen_open():
+		return
+	_brownout_overlay.hide()
+	_exit_tween = UiMotion.fold_out(_frame)
+	_exit_tween.finished.connect(_clear_screen)
+
+
+## Forced changes such as starting a minigame need the screen gone immediately.
 func close() -> void:
+	if _exit_tween != null:
+		_exit_tween.custom_step(UiMotion.FINISH_SEC)
+	else:
+		_clear_screen()
+
+
+func is_screen_open() -> bool:
+	return _screen.visible and _exit_tween == null
+
+
+func _enter_screen() -> void:
+	if is_screen_open():
+		return
+	if _exit_tween != null:
+		close()
+	_screen.show()
+	_frame.show()
+	UiMotion.fold_in(_place_name, [_record_slot, _action_layer])
+
+
+func _clear_screen() -> void:
+	_exit_tween = null
 	_screen.visible = false
 	_record_area_guide.visible = show_record_guide
 	_brownout_overlay.visible = false
@@ -187,10 +229,6 @@ func close() -> void:
 	_post_drawer.clear()
 	_record_slot.clear()
 	_is_brownout = false
-
-
-func is_screen_open() -> bool:
-	return _screen.visible
 
 
 func _on_tear_pressed() -> void:

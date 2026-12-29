@@ -10,3 +10,9 @@ extends Control
 
 ## Renders one public record dictionary inside this workstation's view.
 @abstract func show_record(record: Dictionary) -> void
+
+
+## Optional exit animation played when this record is torn.
+## Return a Tween so RecordSlot waits before showing the torn card, or null for the default fold.
+func play_tear_animation() -> Tween:
+	return null

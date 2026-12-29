@@ -95,13 +95,14 @@ You may make these lighter or darker, and you may pick a colour from your own bu
 
 ## Motion
 
-Parts move in two ways. **Dart** is a gecko: quick, still, then one small tilt. **Fold** is a pop-up book: up from the bottom edge, in steps.
+**Dart** is a gecko: quick, still, then one small tilt. **Fold** is a pop-up book: up from the bottom edge, in steps. The carried post slides from the left to match its drawer tab, keeping Fold's stepped timing.
 
 | Part | Move | Speed | In `UiMotion` |
 |---|---|---|---|
 | Button | Dart | 0.2 s. Shrinks to 86%, then tilts once | `press_button()` |
 | Card turning over | Dart | 0.86 s. The side changes at 0.25 s | `turn_card_over()` |
 | Panel, card, word | Fold | In 0.42 s, out 0.25 s | `fold_in()`, `fold_out()` |
+| Post drawer | Slide from and back to the left | In 0.42 s, out 0.25 s | `slide_in_left()`, `slide_out_left()` |
 | Screen change | Fold | 0.75 s. The next screen shows at 0.33 s, behind a full cover | `change_screen()` |
 
 - Call the shared script, `game/ui/ui_motion.gd`, instead of building a move for one screen. To see every move, run `game/debug/test_scenes/motion_gallery.tscn`.

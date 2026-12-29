@@ -43,6 +43,19 @@ func test_check_button_picks_its_post_and_closes_the_list() -> void:
 	assert_bool(_list.visible).is_false()
 
 
+func test_reopening_during_fold_keeps_new_posts_and_ignores_double_tap() -> void:
+	_list.animate_exit = true
+	_list.show_options([_make_option(&"post_001")])
+	var check_button: Button = _get_items()[0].get_node("%CheckButton")
+	check_button.pressed.emit()
+	check_button.pressed.emit()
+	assert_array(_picked_ids).contains_exactly([&"post_001"])
+	_list.show_options([_make_option(&"post_002")])
+	await get_tree().create_timer(1.0).timeout
+	assert_bool(_list.visible).is_true()
+	assert_str(String(_get_post_id(_get_items()[0]))).is_equal("post_002")
+
+
 func test_opening_comments_does_not_pick_the_post() -> void:
 	_list.show_options([_make_option(&"post_001")])
 

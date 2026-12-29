@@ -187,3 +187,57 @@ func test_verdict_result_shows_neutral_stamp_and_private_message() -> void:
 	assert_str(_shell.get_node("%ResultMessageLabel").text).is_equal(
 		"%s\n%s" % [_shell.correct_undecided_message, WorkstationShell.VOTED_OUT_MESSAGE]
 	)
+
+
+func test_reopening_during_exit_keeps_new_record_and_restores_input() -> void:
+	_shell.open("Farm")
+	_shell.show_record(&"farm", Control.new())
+	_shell.close_animated()
+	assert_bool(_shell.is_screen_open()).is_false()
+	var frame: Control = _shell.get_node("%SafeFrame")
+	assert_int(frame.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_DISABLED)
+	_shell.open("Farm")
+	var replacement := Control.new()
+	_shell.show_record(&"farm", replacement)
+	await get_tree().create_timer(1.0).timeout
+	assert_bool(replacement.is_visible_in_tree()).is_true()
+	assert_int(frame.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_INHERITED)
+
+
+func test_check_again_interrupts_tear_without_hiding_replacement() -> void:
+	_shell.show_record(&"farm", Control.new())
+	_shell.show_torn(&"farm")
+	var replacement := Control.new()
+	_shell.show_record(&"farm", replacement)
+	await get_tree().create_timer(1.0).timeout
+	assert_bool(replacement.is_visible_in_tree()).is_true()
+	assert_bool(_shell.get_node("%RecordSlot").get_node("%TornState").visible).is_false()
+
+
+func test_drawer_enters_from_left_and_reopens_at_full_height() -> void:
+	_shell.open("Farm")
+	_shell.show_post(FeedPost.new(&"post_001", "News", "Post", "2h", 1, 0.0, 1))
+	var drawer: PostDrawer = _shell.get_node("%PostDrawer")
+	var panel: Control = _shell.get_node("%PostDrawerPanel")
+	assert_bool(panel.offset_transform_position.x < 0.0).is_true()
+	assert_object(drawer.offset_transform_scale).is_equal(Vector2.ONE)
+	drawer.set_open(false)
+	assert_int(panel.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_DISABLED)
+	drawer.set_open(true)
+	await get_tree().create_timer(1.0).timeout
+	assert_bool(panel.is_visible_in_tree()).is_true()
+	assert_object(panel.offset_transform_position).is_equal(Vector2.ZERO)
+	assert_int(panel.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_INHERITED)
+
+
+func test_closing_during_drawer_slide_clears_old_motion() -> void:
+	var post := FeedPost.new(&"post_001", "News", "Post", "2h", 1, 0.0, 1)
+	_shell.open("Farm")
+	_shell.show_post(post)
+	var drawer: PostDrawer = _shell.get_node("%PostDrawer")
+	drawer.set_open(false)
+	_shell.close()
+	_shell.open("Farm")
+	_shell.show_post(post)
+	await get_tree().create_timer(1.0).timeout
+	assert_bool(drawer.get_node("%PostDrawerPanel").is_visible_in_tree()).is_true()

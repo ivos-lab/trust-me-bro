@@ -11,6 +11,8 @@ signal verdict_pressed(verdict: VerdictState.Verdict)
 
 
 func _ready() -> void:
+	for button: Button in get_buttons():
+		button.button_down.connect(UiMotion.press_button.bind(button))
 	_share_button.pressed.connect(verdict_pressed.emit.bind(VerdictState.Verdict.SHARE))
 	_report_button.pressed.connect(verdict_pressed.emit.bind(VerdictState.Verdict.REPORT))
 	_undecided_button.pressed.connect(verdict_pressed.emit.bind(VerdictState.Verdict.UNDECIDED))

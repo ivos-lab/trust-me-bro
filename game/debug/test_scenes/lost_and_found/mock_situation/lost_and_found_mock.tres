@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="SituationResource" format=3 uid="uid://fe287uo6kyd6"]
 
-[ext_resource type="Script" path="res://data/situations/post_resource.gd" id="1_prvmx"]
-[ext_resource type="Script" path="res://data/situations/comment_resource.gd" id="2_thst2"]
-[ext_resource type="Script" path="res://data/situations/situation_resource.gd" id="3_yp7u1"]
-[ext_resource type="Script" path="res://data/situations/situation_segment_resource.gd" id="4_s4ie0"]
+[ext_resource type="Script" uid="uid://btimi1ekvs0gs" path="res://data/situations/post_resource.gd" id="1_prvmx"]
+[ext_resource type="Script" uid="uid://wib07ralnbxu" path="res://data/situations/comment_resource.gd" id="2_thst2"]
+[ext_resource type="Script" uid="uid://g61emqcmqmq3" path="res://data/situations/situation_resource.gd" id="3_yp7u1"]
+[ext_resource type="Script" uid="uid://bu04k6gj2xg0c" path="res://data/situations/situation_segment_resource.gd" id="4_s4ie0"]
 
 [sub_resource type="Resource" id="Resource_g681j"]
 script = ExtResource("2_thst2")

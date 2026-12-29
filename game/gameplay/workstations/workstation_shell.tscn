@@ -74,6 +74,7 @@ mouse_filter = 2
 theme_type_variation = &"ButtonStrip"
 
 [node name="SafeFrame" type="Control" parent="Screen" unique_id=1062424878]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -89,6 +90,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="PlaceName" type="PanelContainer" parent="Screen/SafeFrame" unique_id=1871066640]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 72)
 layout_mode = 0
 offset_left = 132.0
@@ -391,6 +393,7 @@ offset_bottom = 510.0
 mouse_filter = 2
 
 [node name="Card" type="PanelContainer" parent="Screen/SafeFrame/ResultCard" unique_id=1758676926]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(680, 260)
 layout_mode = 2
 mouse_filter = 2
@@ -445,6 +448,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="BrownoutCard" type="PanelContainer" parent="Screen/BrownoutOverlay/BrownoutCenter" unique_id=22688300]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(680, 360)
 layout_mode = 2
 

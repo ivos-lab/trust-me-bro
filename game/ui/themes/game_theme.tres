@@ -217,6 +217,22 @@ expand_margin_top = 2.0
 expand_margin_right = 14.0
 expand_margin_bottom = 17.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hudnote"]
+resource_name = "hud_note"
+content_margin_left = 13.0
+content_margin_top = 8.0
+content_margin_right = 13.0
+content_margin_bottom = 8.0
+texture = ExtResource("28_hudnote")
+texture_margin_left = 64.0
+texture_margin_top = 14.0
+texture_margin_right = 74.0
+texture_margin_bottom = 22.0
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 8.0
+expand_margin_bottom = 10.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lhhga"]
 resource_name = "secondary_button_off"
 content_margin_left = 28.0
@@ -413,6 +429,42 @@ expand_margin_top = 2.0
 expand_margin_right = 8.0
 expand_margin_bottom = 10.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_piboff"]
+resource_name = "panel_icon_button_off"
+content_margin_left = 32.0
+content_margin_top = 28.0
+content_margin_right = 24.0
+content_margin_bottom = 28.0
+texture = ExtResource("27_pib")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pibnormal"]
+resource_name = "panel_icon_button_normal"
+content_margin_left = 32.0
+content_margin_top = 28.0
+content_margin_right = 24.0
+content_margin_bottom = 28.0
+texture = ExtResource("25_pib")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pibpressed"]
+resource_name = "panel_icon_button_pressed"
+content_margin_left = 35.0
+content_margin_top = 32.0
+content_margin_right = 21.0
+content_margin_bottom = 24.0
+texture = ExtResource("26_pib")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f11pm"]
 resource_name = "place_sign"
 content_margin_left = 24.0
@@ -531,6 +583,22 @@ expand_margin_top = 2.0
 expand_margin_right = 14.0
 expand_margin_bottom = 17.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_smallpanel"]
+resource_name = "small_panel"
+content_margin_left = 20.0
+content_margin_top = 18.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+texture = ExtResource("15_w8vfo")
+texture_margin_left = 76.0
+texture_margin_top = 27.0
+texture_margin_right = 88.0
+texture_margin_bottom = 33.0
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 14.0
+expand_margin_bottom = 17.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jpq5b"]
 resource_name = "scroll_grabber"
 content_margin_left = 0.0
@@ -554,74 +622,6 @@ content_margin_top = 26.0
 content_margin_right = 28.0
 content_margin_bottom = 28.0
 texture = ExtResource("21_lhhga")
-texture_margin_left = 76.0
-texture_margin_top = 27.0
-texture_margin_right = 88.0
-texture_margin_bottom = 33.0
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 14.0
-expand_margin_bottom = 17.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pibnormal"]
-resource_name = "panel_icon_button_normal"
-content_margin_left = 32.0
-content_margin_top = 28.0
-content_margin_right = 24.0
-content_margin_bottom = 28.0
-texture = ExtResource("25_pib")
-texture_margin_left = 30.0
-texture_margin_top = 30.0
-texture_margin_right = 30.0
-texture_margin_bottom = 30.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pibpressed"]
-resource_name = "panel_icon_button_pressed"
-content_margin_left = 35.0
-content_margin_top = 32.0
-content_margin_right = 21.0
-content_margin_bottom = 24.0
-texture = ExtResource("26_pib")
-texture_margin_left = 30.0
-texture_margin_top = 30.0
-texture_margin_right = 30.0
-texture_margin_bottom = 30.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_piboff"]
-resource_name = "panel_icon_button_off"
-content_margin_left = 32.0
-content_margin_top = 28.0
-content_margin_right = 24.0
-content_margin_bottom = 28.0
-texture = ExtResource("27_pib")
-texture_margin_left = 30.0
-texture_margin_top = 30.0
-texture_margin_right = 30.0
-texture_margin_bottom = 30.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hudnote"]
-resource_name = "hud_note"
-content_margin_left = 13.0
-content_margin_top = 8.0
-content_margin_right = 13.0
-content_margin_bottom = 8.0
-texture = ExtResource("28_hudnote")
-texture_margin_left = 64.0
-texture_margin_top = 14.0
-texture_margin_right = 74.0
-texture_margin_bottom = 22.0
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 8.0
-expand_margin_bottom = 10.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_smallpanel"]
-resource_name = "small_panel"
-content_margin_left = 20.0
-content_margin_top = 18.0
-content_margin_right = 20.0
-content_margin_bottom = 18.0
-texture = ExtResource("15_w8vfo")
 texture_margin_left = 76.0
 texture_margin_top = 27.0
 texture_margin_right = 88.0
