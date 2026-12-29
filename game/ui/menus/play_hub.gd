@@ -7,23 +7,19 @@ signal back_requested
 signal create_lobby_requested
 signal join_lobby_requested(lobby_code: String)
 
-const TOP_BAR_DROP_PX := 24.0
-const TOP_BAR_DROP_SEC := 0.24
-const TOP_BAR_DELAY_SEC := 0.08
 const KEYBOARD_CLEARANCE_PX := 24.0
 
 var _is_busy := false
 var _last_keyboard_height_px := -1
 var _entrance_sequence := 0
-var _pending_entrance_tweens := 0
 var _status_sequence := 0
 var _status_closing := false
 var _entrance_tween: Tween
-var _top_bar_tween: Tween
 var _status_tween: Tween
 
 @onready var _margin: MarginContainer = %Margin
 @onready var _top_bar: Control = %TopBar
+@onready var _header_label: Label = %HeaderLabel
 @onready var _back_button: Button = %BackButton
 @onready var _panels_row: HBoxContainer = %PanelsRow
 @onready var _host_panel: PanelContainer = %HostPanel
@@ -65,16 +61,11 @@ func play_entrance() -> void:
 		return
 	_stop_entrance_motion()
 	_entrance_sequence += 1
-	_pending_entrance_tweens = 2
 	_set_entrance_locked(true)
-	var trailing_cards: Array[Control] = [_join_panel]
-	_entrance_tween = UiMotion.fold_in(_host_panel, trailing_cards)
+	var trailing_parts: Array[Control] = [_join_panel, _header_label, _back_button]
+	_entrance_tween = UiMotion.fold_in(_host_panel, trailing_parts)
 	_entrance_tween.finished.connect(
-		_on_entrance_part_finished.bind(_entrance_sequence), CONNECT_ONE_SHOT | CONNECT_DEFERRED
-	)
-	_top_bar_tween = _create_top_bar_drop_in()
-	_top_bar_tween.finished.connect(
-		_on_entrance_part_finished.bind(_entrance_sequence), CONNECT_ONE_SHOT | CONNECT_DEFERRED
+		_on_entrance_finished.bind(_entrance_sequence), CONNECT_ONE_SHOT | CONNECT_DEFERRED
 	)
 
 
@@ -129,6 +120,8 @@ func _on_join_pressed() -> void:
 		_lobby_code_input.text
 	)
 	if not code_check.ok:
+		if _lobby_code_input.has_focus():
+			_lobby_code_input.release_focus()
 		_show_status(code_check.message)
 		return
 
@@ -171,54 +164,26 @@ func _update_keyboard_margin() -> void:
 		var keyboard_ui_px := float(keyboard_height_px) * viewport_height / float(window_height_px)
 		var input_rect := _lobby_code_input.get_global_rect()
 		var rest_input_top := input_rect.position.y - _margin.offset_top
-		var rest_input_bottom := input_rect.end.y - _margin.offset_top
+		var rest_button_bottom := _join_lobby_button.get_global_rect().end.y - _margin.offset_top
 		var max_lift := maxf(rest_input_top - KEYBOARD_CLEARANCE_PX, 0.0)
 		var visible_bottom := viewport_height - keyboard_ui_px - KEYBOARD_CLEARANCE_PX
-		var needed_lift := maxf(rest_input_bottom - visible_bottom, 0.0)
+		var needed_lift := maxf(rest_button_bottom - visible_bottom, 0.0)
 		lift_px = minf(needed_lift, max_lift)
 	_margin.offset_top = -lift_px
 	_margin.offset_bottom = -lift_px
 
 
-func _create_top_bar_drop_in() -> Tween:
-	_top_bar.offset_transform_enabled = true
-	_top_bar.offset_transform_position = Vector2(0.0, -TOP_BAR_DROP_PX)
-	_top_bar.modulate.a = 0.0
-	var tween := create_tween().set_parallel(true)
-	(
-		tween
-		. tween_property(_top_bar, "offset_transform_position:y", 0.0, TOP_BAR_DROP_SEC)
-		. set_delay(TOP_BAR_DELAY_SEC)
-		. set_trans(Tween.TRANS_BACK)
-		. set_ease(Tween.EASE_OUT)
-	)
-	(
-		tween
-		. tween_property(_top_bar, "modulate:a", 1.0, TOP_BAR_DROP_SEC)
-		. set_delay(TOP_BAR_DELAY_SEC)
-		. set_trans(Tween.TRANS_QUAD)
-		. set_ease(Tween.EASE_OUT)
-	)
-	return tween
-
-
 func _stop_entrance_motion() -> void:
 	_entrance_sequence += 1
-	_pending_entrance_tweens = 0
 	if _entrance_tween != null and _entrance_tween.is_valid():
 		_entrance_tween.kill()
-	if _top_bar_tween != null and _top_bar_tween.is_valid():
-		_top_bar_tween.kill()
 	_set_entrance_locked(false)
-	for part: Control in [_host_panel, _join_panel, _top_bar]:
+	for part: Control in [_host_panel, _join_panel, _header_label, _back_button]:
 		_reset_pose(part)
 
 
-func _on_entrance_part_finished(sequence: int) -> void:
-	if sequence != _entrance_sequence:
-		return
-	_pending_entrance_tweens -= 1
-	if _pending_entrance_tweens <= 0:
+func _on_entrance_finished(sequence: int) -> void:
+	if sequence == _entrance_sequence:
 		_set_entrance_locked(false)
 
 
@@ -277,5 +242,3 @@ func _stop_status_tween(hide_note: bool) -> void:
 func _reset_pose(part: Control) -> void:
 	part.offset_transform_scale = Vector2.ONE
 	part.offset_transform_rotation = 0.0
-	part.offset_transform_position = Vector2.ZERO
-	part.modulate.a = 1.0
