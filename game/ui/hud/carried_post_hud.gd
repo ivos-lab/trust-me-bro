@@ -1,20 +1,15 @@
 class_name CarriedPostHud
 extends Control
 
-## Top-left HUD slot and claim-only overlay for the player's carried post.
+## Top-left HUD card and claim-only overlay for the player's carried post.
 
 signal drop_requested
 signal open_feed_requested
 
-const WAITING_FOR_POSTS_TEXT := "Waiting for posts..."
-const OPEN_FEED_PROMPT_TEXT := "Carry a post from Feed"
-const COUNTS_FORMAT := "%d likes · %d shares"
-
 var _carried_post: FeedPost = null
-var _has_open_posts := false
 
-@onready var _empty_button: Button = %EmptyButton
-@onready var _compact_button: Button = %CompactButton
+@onready var _compact_card: PanelContainer = %CompactCard
+@onready var _compact_button: BaseButton = %CompactButton
 @onready var _compact_source_label: Label = %CompactSourceLabel
 @onready var _compact_text_label: Label = %CompactTextLabel
 @onready var _expanded_overlay: Control = %ExpandedOverlay
@@ -29,37 +24,61 @@ var _has_open_posts := false
 @onready var _collapse_button: Button = %CollapseButton
 
 
+static func _format_counts(likes: int, shares: int) -> String:
+	return (
+		"%s · %s"
+		% [
+			_format_count(likes, "like", "likes"),
+			_format_count(shares, "share", "shares"),
+		]
+	)
+
+
+static func _format_count(value: int, singular: String, plural: String) -> String:
+	var safe_value := maxi(value, 0)
+	var formatted := _format_with_commas(safe_value)
+	var unit := singular if safe_value == 1 else plural
+	return "%s %s" % [formatted, unit]
+
+
+static func _format_with_commas(value: int) -> String:
+	var digits := str(value)
+	var length := digits.length()
+	if length <= 3:
+		return digits
+	var parts := PackedStringArray()
+	var first_len := length % 3
+	if first_len > 0:
+		parts.append(digits.substr(0, first_len))
+	var index := first_len
+	while index < length:
+		parts.append(digits.substr(index, 3))
+		index += 3
+	return ",".join(parts)
+
+
 func _ready() -> void:
-	_empty_button.pressed.connect(_on_empty_button_pressed)
 	_compact_button.pressed.connect(_on_compact_button_pressed)
+	_compact_button.button_down.connect(UiMotion.press_button.bind(_compact_card))
 	_collapse_button.pressed.connect(collapse)
 	_drop_button.pressed.connect(_on_drop_button_pressed)
 	_switch_button.pressed.connect(_on_switch_button_pressed)
 	_expanded_backdrop.gui_input.connect(_on_expanded_backdrop_gui_input)
-	for button: Button in [
-		_empty_button,
-		_compact_button,
-		_drop_button,
-		_switch_button,
-		_collapse_button,
-	]:
+	for button: Button in [_drop_button, _switch_button, _collapse_button]:
 		button.button_down.connect(UiMotion.press_button.bind(button))
 	_expanded_overlay.visible = false
 	_refresh_view()
 
 
 func set_carried_post(post: FeedPost) -> void:
+	var is_new_post := post != null and (_carried_post == null or post.id != _carried_post.id)
 	_carried_post = post
 	if _carried_post == null:
 		collapse()
 	if is_node_ready():
 		_refresh_view()
-
-
-func set_has_open_posts(has_open: bool) -> void:
-	_has_open_posts = has_open
-	if is_node_ready():
-		_refresh_empty_button()
+		if is_new_post and is_inside_tree():
+			UiMotion.fold_in(_compact_card)
 
 
 func collapse() -> void:
@@ -71,12 +90,15 @@ func is_expanded() -> bool:
 	return is_node_ready() and _expanded_overlay.visible
 
 
+func is_carrying_visible() -> bool:
+	return is_node_ready() and _compact_card.visible
+
+
 func _refresh_view() -> void:
 	var has_post := _carried_post != null
-	_empty_button.visible = not has_post
-	_compact_button.visible = has_post
-	_refresh_empty_button()
+	_compact_card.visible = has_post
 	if not has_post:
+		_expanded_overlay.visible = false
 		_compact_source_label.text = ""
 		_compact_text_label.text = ""
 		_expanded_source_label.text = ""
@@ -89,19 +111,7 @@ func _refresh_view() -> void:
 	_expanded_source_label.text = _carried_post.source
 	_expanded_posted_at_label.text = _carried_post.posted_at
 	_expanded_body_label.text = _carried_post.text
-	_expanded_counts_label.text = (
-		COUNTS_FORMAT % [maxi(_carried_post.likes, 0), maxi(_carried_post.shares, 0)]
-	)
-
-
-func _refresh_empty_button() -> void:
-	_empty_button.disabled = not _has_open_posts
-	_empty_button.text = OPEN_FEED_PROMPT_TEXT if _has_open_posts else WAITING_FOR_POSTS_TEXT
-
-
-func _on_empty_button_pressed() -> void:
-	if _has_open_posts:
-		open_feed_requested.emit()
+	_expanded_counts_label.text = _format_counts(_carried_post.likes, _carried_post.shares)
 
 
 func _on_compact_button_pressed() -> void:

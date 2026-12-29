@@ -210,15 +210,9 @@ func _sync_carry_ui() -> void:
 	var carried_id := _carry_state.get_carried_post_id()
 	var carried_post: FeedPost = _feed_sync.get_post(carried_id) if carried_id != &"" else null
 	var closed_ids := _workstations.get_closed_post_ids()
-	var has_open_posts := false
-	for post: FeedPost in _feed_sync.get_posts_newest_first():
-		if post.id not in closed_ids:
-			has_open_posts = true
-			break
 	_feed.set_closed_post_ids(closed_ids)
 	_feed.set_carried_post_id(carried_id)
 	_carried_post_hud.set_carried_post(carried_post)
-	_carried_post_hud.set_has_open_posts(has_open_posts)
 	_workstations.set_carried_post_id(carried_id)
 
 

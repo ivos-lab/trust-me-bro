@@ -2,8 +2,9 @@
 
 [ext_resource type="Theme" uid="uid://7u3gsjo1xqlh" path="res://ui/themes/game_theme.tres" id="1_theme"]
 [ext_resource type="Script" uid="uid://dv55775e6xl3v" path="res://ui/hud/carried_post_hud.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://dpxma0npbwkpt" path="res://assets/textures/ui/icons/icon_close.svg" id="3_d2omi"]
 
-[node name="CarriedPostHud" type="Control"]
+[node name="CarriedPostHud" type="Control" unique_id=921304280]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,138 +15,114 @@ mouse_filter = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 
-[node name="TopLeftSlot" type="VBoxContainer" parent="."]
-layout_mode = 1
-offset_left = 24.0
-offset_top = 24.0
-offset_right = 364.0
-offset_bottom = 208.0
-mouse_filter = 2
-
-[node name="EmptyButton" type="Button" parent="TopLeftSlot"]
+[node name="CompactCard" type="PanelContainer" parent="." unique_id=353661334]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-focus_mode = 0
-theme_type_variation = &"HudButton"
-disabled = true
-text = "Waiting for posts..."
-autowrap_mode = 3
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 316.0
+offset_bottom = 180.0
+theme_type_variation = &"PostCard"
 
-[node name="CompactButton" type="Button" parent="TopLeftSlot"]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(340, 184)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-focus_mode = 0
-theme_type_variation = &"HudButton"
-
-[node name="CompactMargin" type="MarginContainer" parent="TopLeftSlot/CompactButton"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 12
-
-[node name="CompactBox" type="VBoxContainer" parent="TopLeftSlot/CompactButton/CompactMargin"]
+[node name="CompactBox" type="VBoxContainer" parent="CompactCard" unique_id=1086535427]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 2
 
-[node name="CompactTagLabel" type="Label" parent="TopLeftSlot/CompactButton/CompactMargin/CompactBox"]
+[node name="CompactTagLabel" type="Label" parent="CompactCard/CompactBox" unique_id=1693155708]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"NoteLabel"
-text = "Carrying"
+theme_type_variation = &"PaperNoteLabel"
+text = "CARRYING"
 
-[node name="CompactSourceLabel" type="Label" parent="TopLeftSlot/CompactButton/CompactMargin/CompactBox"]
+[node name="CompactSourceLabel" type="Label" parent="CompactCard/CompactBox" unique_id=953220127]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"SignLabel"
+theme_type_variation = &"NameLabel"
 text = "Mirasol News"
+clip_text = true
 text_overrun_behavior = 3
 
-[node name="CompactTextLabel" type="Label" parent="TopLeftSlot/CompactButton/CompactMargin/CompactBox"]
+[node name="CompactTextLabel" type="Label" parent="CompactCard/CompactBox" unique_id=920750230]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(1, 0)
+custom_minimum_size = Vector2(1, 80)
 layout_mode = 2
-theme_type_variation = &"NoteLabel"
+theme_type_variation = &"PaperNoteLabel"
 text = "Clinic cases doubled this week. Check the official bulletin before sharing."
 autowrap_mode = 3
-max_lines_visible = 2
 text_overrun_behavior = 3
+max_lines_visible = 2
 
-[node name="ExpandedOverlay" type="Control" parent="."]
+[node name="CompactButton" type="TextureButton" parent="CompactCard" unique_id=401987904]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+
+[node name="ExpandedOverlay" type="Control" parent="." unique_id=84228578]
 unique_name_in_owner = true
 visible = false
-layout_mode = 1
-anchors_preset = 15
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
-[node name="ExpandedBackdrop" type="ColorRect" parent="ExpandedOverlay"]
+[node name="ExpandedBackdrop" type="ColorRect" parent="ExpandedOverlay" unique_id=1698128224]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 color = Color(0, 0, 0, 0.45)
 
-[node name="CenterContainer" type="CenterContainer" parent="ExpandedOverlay"]
-layout_mode = 1
-anchors_preset = 15
+[node name="CenterContainer" type="CenterContainer" parent="ExpandedOverlay" unique_id=40829637]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
 
-[node name="ExpandedCard" type="PanelContainer" parent="ExpandedOverlay/CenterContainer"]
+[node name="ExpandedCard" type="PanelContainer" parent="ExpandedOverlay/CenterContainer" unique_id=677849659]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(540, 0)
+custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
 theme_type_variation = &"PostCard"
 
-[node name="CardMargin" type="MarginContainer" parent="ExpandedOverlay/CenterContainer/ExpandedCard"]
+[node name="CardBox" type="VBoxContainer" parent="ExpandedOverlay/CenterContainer/ExpandedCard" unique_id=896078420]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 4
+theme_override_constants/separation = 14
 
-[node name="CardBox" type="VBoxContainer" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin"]
+[node name="HeaderRow" type="HBoxContainer" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardBox" unique_id=1392221604]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="ExpandedSourceLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox"]
+[node name="HeaderText" type="VBoxContainer" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/HeaderRow" unique_id=33682283]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="ExpandedSourceLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/HeaderRow/HeaderText" unique_id=2014515346]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_type_variation = &"NameLabel"
 text = "Mirasol News"
 autowrap_mode = 3
 
-[node name="ExpandedPostedAtLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox"]
+[node name="ExpandedPostedAtLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/HeaderRow/HeaderText" unique_id=1896988105]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PaperNoteLabel"
 text = "3 hours ago"
 
-[node name="ExpandedBodyLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox"]
+[node name="CollapseButton" type="Button" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/HeaderRow" unique_id=434525259]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+focus_mode = 0
+theme_type_variation = &"PanelIconButton"
+icon = ExtResource("3_d2omi")
+icon_alignment = 1
+
+[node name="ExpandedBodyLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardBox" unique_id=379020701]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
@@ -153,35 +130,28 @@ theme_type_variation = &"PaperLabel"
 text = "Clinic cases doubled this week. Check the official bulletin before sharing."
 autowrap_mode = 3
 
-[node name="ExpandedCountsLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox"]
+[node name="ExpandedCountsLabel" type="Label" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardBox" unique_id=2095092459]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PaperNoteLabel"
-text = "120 likes · 45 shares"
+text = "1,185 likes · 274 shares"
 
-[node name="ActionRow" type="HBoxContainer" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox"]
+[node name="ActionRow" type="HBoxContainer" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardBox" unique_id=837642145]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 16
 
-[node name="DropButton" type="Button" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox/ActionRow"]
+[node name="DropButton" type="Button" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/ActionRow" unique_id=130639787]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
-theme_type_variation = &"HudButton"
+theme_type_variation = &"SecondaryButton"
 text = "Drop"
 
-[node name="SwitchButton" type="Button" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox/ActionRow"]
+[node name="SwitchButton" type="Button" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/ActionRow" unique_id=1207305730]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
-theme_type_variation = &"HudButton"
+theme_type_variation = &"PanelButton"
 text = "Switch in Feed"
-
-[node name="CollapseButton" type="Button" parent="ExpandedOverlay/CenterContainer/ExpandedCard/CardMargin/CardBox/ActionRow"]
-unique_name_in_owner = true
-layout_mode = 2
-focus_mode = 0
-theme_type_variation = &"HudButton"
-text = "Close"

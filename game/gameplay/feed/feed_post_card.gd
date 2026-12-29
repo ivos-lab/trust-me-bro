@@ -23,14 +23,16 @@ var _carry_mode: CarryMode = CarryMode.NONE
 @onready var _source_label: Label = %SourceLabel
 @onready var _posted_at_label: Label = %PostedAtLabel
 @onready var _new_pill: PanelContainer = %NewPill
+@onready var _status_pill: Control = %StatusPill
+@onready var _carrying_pill: PanelContainer = %CarryingPill
+@onready var _answered_pill: PanelContainer = %AnsweredPill
 @onready var _body_label: Label = %BodyLabel
 @onready var _likes_label: Label = %LikesLabel
 @onready var _shares_label: Label = %SharesLabel
 @onready var _comments_toggle_button: Button = %CommentsToggleButton
-@onready var _action_row: HBoxContainer = %ActionRow
-@onready var _carry_row: HBoxContainer = %CarryRow
-@onready var _carry_status_label: Label = %CarryStatusLabel
 @onready var _carry_button: Button = %CarryButton
+@onready var _drop_button: Button = %DropButton
+@onready var _action_row: HBoxContainer = %ActionRow
 @onready var _comments_section: VBoxContainer = %CommentsSection
 @onready var _card_anim: AnimationPlayer = %CardAnim
 
@@ -75,7 +77,8 @@ func _ready() -> void:
 	_action_row.visible = false
 	_new_pill.visible = false
 	_comments_toggle_button.pressed.connect(toggle_comments)
-	_carry_button.pressed.connect(_on_carry_button_pressed)
+	_carry_button.pressed.connect(_on_carry_action_pressed)
+	_drop_button.pressed.connect(_on_carry_action_pressed)
 	_clear_comment_items()
 	_apply_post()
 	_apply_carry_mode()
@@ -188,28 +191,32 @@ func _clear_comment_items() -> void:
 func _apply_carry_mode() -> void:
 	match _carry_mode:
 		CarryMode.NONE:
-			_carry_row.visible = false
+			_status_pill.visible = false
+			_carrying_pill.visible = false
+			_answered_pill.visible = false
+			_carry_button.visible = false
+			_drop_button.visible = false
 		CarryMode.AVAILABLE:
-			_carry_row.visible = true
-			_carry_status_label.visible = false
-			_carry_status_label.text = ""
-			_carry_button.disabled = false
-			_carry_button.text = "Carry"
+			_status_pill.visible = false
+			_carrying_pill.visible = false
+			_answered_pill.visible = false
+			_carry_button.visible = true
+			_drop_button.visible = false
 		CarryMode.CARRIED:
-			_carry_row.visible = true
-			_carry_status_label.visible = true
-			_carry_status_label.text = "Carrying"
-			_carry_button.disabled = false
-			_carry_button.text = "Drop"
+			_status_pill.visible = true
+			_carrying_pill.visible = true
+			_answered_pill.visible = false
+			_carry_button.visible = false
+			_drop_button.visible = true
 		CarryMode.ANSWERED:
-			_carry_row.visible = true
-			_carry_status_label.visible = true
-			_carry_status_label.text = "Answered"
-			_carry_button.disabled = true
-			_carry_button.text = "Answered"
+			_status_pill.visible = true
+			_carrying_pill.visible = false
+			_answered_pill.visible = true
+			_carry_button.visible = false
+			_drop_button.visible = false
 
 
-func _on_carry_button_pressed() -> void:
-	if _post == null or _carry_mode == CarryMode.ANSWERED:
+func _on_carry_action_pressed() -> void:
+	if _post == null or _carry_mode == CarryMode.ANSWERED or _carry_mode == CarryMode.NONE:
 		return
 	carry_action_pressed.emit(get_post_id())
