@@ -8,6 +8,10 @@ extends Node
 
 ## Host only. A verdict that moves the blue/red bar.
 signal verdict_counted(verdict: VerdictState.Verdict, is_correct: bool, workstations_checked: int)
+## Every phone. Emitted when a post is closed for this phone's player after a verdict.
+signal post_closed(post_id: StringName)
+## Every phone. Emitted when the player picks a post from a workstation's post list.
+signal post_picked_from_list(post_id: StringName)
 
 const REGISTER_ERROR := (
 	"Workstation '%s' was not registered. It needs a resource with a workstation_id, and a "
@@ -18,6 +22,7 @@ var _feed_sync: FeedSync
 var _workstations: Array[Workstation] = []
 # Posts this phone's player already gave a verdict on. The host refuses them anyway.
 var _closed_post_ids: Array[StringName] = []
+var _carried_post_id: StringName = &""
 
 # Host only variables
 var _state: WorkstationState  # Null on every phone except the host.
@@ -46,7 +51,26 @@ func add_workstations_from(root: Node) -> void:
 		_workstations.append(workstation)
 		_sync.register_workstation(workstation)
 		_sync.power_changed.connect(workstation.show_power)
+		workstation.post_picked_from_list.connect(post_picked_from_list.emit)
+		workstation.set_carried_post_id(_carried_post_id)
 	_refresh_post_options()
+
+
+## Every phone. Passes the carried post to every registered workstation.
+func set_carried_post_id(post_id: StringName) -> void:
+	_carried_post_id = post_id
+	for workstation: Workstation in _workstations:
+		workstation.set_carried_post_id(post_id)
+
+
+## Every phone. Returns the posts this player already gave a verdict on.
+func get_closed_post_ids() -> Array[StringName]:
+	return _closed_post_ids.duplicate()
+
+
+## Every phone. Returns true if this player already gave a verdict on the post.
+func is_post_closed(post_id: StringName) -> bool:
+	return post_id in _closed_post_ids
 
 
 ## Host only. Runs the checks for this match. Players see a fake record only while it is planted.
@@ -116,6 +140,7 @@ func _on_post_closed(post_id: StringName) -> void:
 	if post_id not in _closed_post_ids:
 		_closed_post_ids.append(post_id)
 	_refresh_post_options()
+	post_closed.emit(post_id)
 
 
 func _on_verdict_accepted(
