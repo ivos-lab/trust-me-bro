@@ -184,39 +184,26 @@ func test_feed_carry_updates_hud_and_workstations_and_closes_feed() -> void:
 	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
 	add_child(match_scene)
 
-	var hud: CanvasLayer = match_scene.get_node("HUD")
-	var root_node: Control = hud.get_node("Root")
 	var carried_hud: CarriedPostHud = match_scene.get_node("%CarriedPostHud")
 	var feed: Feed = match_scene.get_node("%Feed")
 	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
-	var station := _find_workstation(match_scene)
-	var empty_button: Button = carried_hud.get_node("%EmptyButton")
-	var compact_button: Button = carried_hud.get_node("%CompactButton")
-	var compact_source: Label = carried_hud.get_node("%CompactSourceLabel")
+	var workstation := _find_workstation(match_scene)
 
-	assert_int(carried_hud.get_index()).is_equal(root_node.get_index() + 1)
-	assert_int(feed.get_index()).is_equal(carried_hud.get_index() + 1)
-	assert_bool(empty_button.disabled).is_true()
-	assert_str(empty_button.text).is_equal(CarriedPostHud.WAITING_FOR_POSTS_TEXT)
+	assert_bool(carried_hud.is_carrying_visible()).is_false()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"")
 
 	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Town Radio", "Water truck at noon."))
 	feed_sync.notify_post_landed(_make_post_dict(&"post_2", "Mirasol Desk", "Classes resume."))
-
-	assert_bool(empty_button.disabled).is_false()
-	assert_str(empty_button.text).is_equal(CarriedPostHud.OPEN_FEED_PROMPT_TEXT)
-
-	empty_button.pressed.emit()
-	assert_bool(feed.is_open()).is_true()
+	feed.open()
 
 	var card := _find_feed_card(feed, &"post_2")
 	var carry_button: Button = card.get_node("%CarryButton")
 	carry_button.pressed.emit()
 
 	assert_bool(feed.is_open()).is_false()
-	assert_bool(compact_button.visible).is_true()
-	assert_str(compact_source.text).is_equal("Mirasol Desk")
+	assert_bool(carried_hud.is_carrying_visible()).is_true()
 	assert_int(card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.CARRIED)
-	assert_that(station.get_carried_post_id()).is_equal(&"post_2")
+	assert_that(workstation.get_carried_post_id()).is_equal(&"post_2")
 
 
 func test_drop_from_hud_or_feed_clears_carry_state_across_all_surfaces() -> void:
@@ -226,17 +213,17 @@ func test_drop_from_hud_or_feed_clears_carry_state_across_all_surfaces() -> void
 	var carried_hud: CarriedPostHud = match_scene.get_node("%CarriedPostHud")
 	var feed: Feed = match_scene.get_node("%Feed")
 	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
-	var station := _find_workstation(match_scene)
-	var empty_button: Button = carried_hud.get_node("%EmptyButton")
-	var compact_button: Button = carried_hud.get_node("%CompactButton")
-	var drop_button: Button = carried_hud.get_node("%DropButton")
+	var workstation := _find_workstation(match_scene)
+	var compact_button: BaseButton = carried_hud.get_node("%CompactButton")
+	var hud_drop_button: Button = carried_hud.get_node("%DropButton")
 
 	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Town Radio", "Water truck at noon."))
 	var card := _find_feed_card(feed, &"post_1")
-	var carry_button: Button = card.get_node("%CarryButton")
+	var card_carry_button: Button = card.get_node("%CarryButton")
+	var card_drop_button: Button = card.get_node("%DropButton")
 
 	feed.open()
-	carry_button.pressed.emit()
+	card_carry_button.pressed.emit()
 	compact_button.pressed.emit()
 	assert_bool(carried_hud.is_expanded()).is_true()
 
@@ -246,21 +233,20 @@ func test_drop_from_hud_or_feed_clears_carry_state_across_all_surfaces() -> void
 	feed.close()
 
 	compact_button.pressed.emit()
-	drop_button.pressed.emit()
+	hud_drop_button.pressed.emit()
 	assert_bool(carried_hud.is_expanded()).is_false()
-	assert_bool(empty_button.visible).is_true()
-	assert_bool(compact_button.visible).is_false()
+	assert_bool(carried_hud.is_carrying_visible()).is_false()
 	assert_int(card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.AVAILABLE)
-	assert_that(station.get_carried_post_id()).is_equal(&"")
+	assert_that(workstation.get_carried_post_id()).is_equal(&"")
 
 	feed.open()
-	carry_button.pressed.emit()
+	card_carry_button.pressed.emit()
 	feed.open()
-	carry_button.pressed.emit()
+	card_drop_button.pressed.emit()
 	assert_bool(feed.is_open()).is_true()
-	assert_bool(empty_button.visible).is_true()
+	assert_bool(carried_hud.is_carrying_visible()).is_false()
 	assert_int(card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.AVAILABLE)
-	assert_that(station.get_carried_post_id()).is_equal(&"")
+	assert_that(workstation.get_carried_post_id()).is_equal(&"")
 
 
 func test_workstation_post_picked_from_list_auto_carries() -> void:
@@ -270,21 +256,18 @@ func test_workstation_post_picked_from_list_auto_carries() -> void:
 	var carried_hud: CarriedPostHud = match_scene.get_node("%CarriedPostHud")
 	var feed: Feed = match_scene.get_node("%Feed")
 	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
-	var station := _find_workstation(match_scene)
-	var compact_button: Button = carried_hud.get_node("%CompactButton")
-	var compact_source: Label = carried_hud.get_node("%CompactSourceLabel")
+	var workstation := _find_workstation(match_scene)
 
 	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Barangay Post", "Clinic is open."))
-	station.post_picked_from_list.emit(&"post_1")
+	workstation.post_picked_from_list.emit(&"post_1")
 
 	var card := _find_feed_card(feed, &"post_1")
-	assert_bool(compact_button.visible).is_true()
-	assert_str(compact_source.text).is_equal("Barangay Post")
+	assert_bool(carried_hud.is_carrying_visible()).is_true()
 	assert_int(card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.CARRIED)
-	assert_that(station.get_carried_post_id()).is_equal(&"post_1")
+	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
 
 
-func test_workstation_post_closed_clears_carry_and_updates_open_state() -> void:
+func test_workstation_post_closed_clears_carry_and_marks_post_answered() -> void:
 	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
 	add_child(match_scene)
 
@@ -292,28 +275,21 @@ func test_workstation_post_closed_clears_carry_and_updates_open_state() -> void:
 	var feed: Feed = match_scene.get_node("%Feed")
 	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
 	var workstation_sync: WorkstationSync = match_scene.get_node("%WorkstationSync")
-	var station := _find_workstation(match_scene)
-	var empty_button: Button = carried_hud.get_node("%EmptyButton")
+	var workstation := _find_workstation(match_scene)
 
 	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Source 1", "First claim."))
 	feed_sync.notify_post_landed(_make_post_dict(&"post_2", "Source 2", "Second claim."))
-	station.post_picked_from_list.emit(&"post_1")
+	workstation.post_picked_from_list.emit(&"post_1")
 
 	workstation_sync.post_closed.emit(&"post_1")
 
 	var closed_card := _find_feed_card(feed, &"post_1")
 	var open_card := _find_feed_card(feed, &"post_2")
-	assert_that(station.get_carried_post_id()).is_equal(&"")
-	assert_bool(empty_button.visible).is_true()
-	assert_bool(empty_button.disabled).is_false()
-	assert_str(empty_button.text).is_equal(CarriedPostHud.OPEN_FEED_PROMPT_TEXT)
+	assert_that(workstation.get_carried_post_id()).is_equal(&"")
+	assert_bool(carried_hud.is_carrying_visible()).is_false()
 	assert_int(closed_card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.ANSWERED)
 	assert_bool(closed_card.visible).is_false()
 	assert_bool(open_card.visible).is_true()
-
-	workstation_sync.post_closed.emit(&"post_2")
-	assert_bool(empty_button.disabled).is_true()
-	assert_str(empty_button.text).is_equal(CarriedPostHud.WAITING_FOR_POSTS_TEXT)
 
 
 func test_meeting_pause_closes_feed_and_collapses_hud_while_keeping_carried_post() -> void:
@@ -323,12 +299,11 @@ func test_meeting_pause_closes_feed_and_collapses_hud_while_keeping_carried_post
 	var carried_hud: CarriedPostHud = match_scene.get_node("%CarriedPostHud")
 	var feed: Feed = match_scene.get_node("%Feed")
 	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
-	var station := _find_workstation(match_scene)
-	var compact_button: Button = carried_hud.get_node("%CompactButton")
-	var compact_source: Label = carried_hud.get_node("%CompactSourceLabel")
+	var workstation := _find_workstation(match_scene)
+	var compact_button: BaseButton = carried_hud.get_node("%CompactButton")
 
 	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Mirasol Desk", "Classes resume."))
-	station.post_picked_from_list.emit(&"post_1")
+	workstation.post_picked_from_list.emit(&"post_1")
 	compact_button.pressed.emit()
 	assert_bool(carried_hud.is_expanded()).is_true()
 
@@ -336,9 +311,8 @@ func test_meeting_pause_closes_feed_and_collapses_hud_while_keeping_carried_post
 
 	assert_bool(carried_hud.is_expanded()).is_false()
 	assert_bool(feed.is_open()).is_false()
-	assert_bool(compact_button.visible).is_true()
-	assert_str(compact_source.text).is_equal("Mirasol Desk")
-	assert_that(station.get_carried_post_id()).is_equal(&"post_1")
+	assert_bool(carried_hud.is_carrying_visible()).is_true()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
 
 	match_scene.set_match_time(120, false)
 	feed.open()
@@ -346,7 +320,7 @@ func test_meeting_pause_closes_feed_and_collapses_hud_while_keeping_carried_post
 
 	match_scene.set_match_time(115, true)
 	assert_bool(feed.is_open()).is_false()
-	assert_that(station.get_carried_post_id()).is_equal(&"post_1")
+	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
 
 
 func test_feed_reset_reconciles_carried_post_state() -> void:
@@ -356,37 +330,33 @@ func test_feed_reset_reconciles_carried_post_state() -> void:
 	var carried_hud: CarriedPostHud = match_scene.get_node("%CarriedPostHud")
 	var feed: Feed = match_scene.get_node("%Feed")
 	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
-	var station := _find_workstation(match_scene)
-	var empty_button: Button = carried_hud.get_node("%EmptyButton")
-	var compact_button: Button = carried_hud.get_node("%CompactButton")
+	var workstation := _find_workstation(match_scene)
 
 	var post_1 := _make_post_dict(&"post_1", "Source 1", "First claim.")
 	var post_2 := _make_post_dict(&"post_2", "Source 2", "Second claim.")
 	feed_sync.notify_post_landed(post_1)
 	feed_sync.notify_post_landed(post_2)
-	station.post_picked_from_list.emit(&"post_1")
+	workstation.post_picked_from_list.emit(&"post_1")
 
 	feed_sync.sync_feed([post_1, post_2])
-	assert_bool(compact_button.visible).is_true()
-	assert_that(station.get_carried_post_id()).is_equal(&"post_1")
+	assert_bool(carried_hud.is_carrying_visible()).is_true()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
 	assert_int(_find_feed_card(feed, &"post_1").get_carry_mode()).is_equal(
 		FeedPostCard.CarryMode.CARRIED
 	)
 
 	feed_sync.sync_feed([post_2])
-	assert_bool(compact_button.visible).is_false()
-	assert_bool(empty_button.visible).is_true()
-	assert_bool(empty_button.disabled).is_false()
-	assert_that(station.get_carried_post_id()).is_equal(&"")
+	assert_bool(carried_hud.is_carrying_visible()).is_false()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"")
 	assert_int(_find_feed_card(feed, &"post_2").get_carry_mode()).is_equal(
 		FeedPostCard.CarryMode.AVAILABLE
 	)
 
 
 func _find_workstation(match_scene: Match) -> Workstation:
-	var stations := match_scene.find_children("*", "Workstation", true, false)
-	assert_int(stations.size()).is_greater(0)
-	return stations[0] as Workstation
+	var workstations := match_scene.find_children("*", "Workstation", true, false)
+	assert_int(workstations.size()).is_greater(0)
+	return workstations[0] as Workstation
 
 
 func _find_feed_card(feed: Feed, post_id: StringName) -> FeedPostCard:

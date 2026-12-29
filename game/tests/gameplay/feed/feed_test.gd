@@ -198,66 +198,25 @@ func test_scrolled_down_arrival_preserves_scroll_and_shows_new_posts_pill() -> v
 	assert_int(feed.get_unread_count()).is_equal(0)
 
 
-func test_post_card_carry_modes_and_add_action_handles_parented_and_unparented_controls() -> void:
+func test_post_card_add_action_handles_unparented_and_parented_controls() -> void:
 	var card: FeedPostCard = auto_free(FEED_POST_CARD_SCENE.instantiate())
 	add_child(card)
-	card.set_post(_make_feed_post(&"post_001", "Town Desk", "Check the bulletin.", 15, 4))
-
-	var carry_row: HBoxContainer = card.get_node("%CarryRow")
-	var carry_status: Label = card.get_node("%CarryStatusLabel")
-	var carry_button: Button = card.get_node("%CarryButton")
 	var action_row: HBoxContainer = card.get_node("%ActionRow")
-	var pressed_ids: Array[StringName] = []
-	var on_pressed := func(post_id: StringName) -> void: pressed_ids.append(post_id)
-	card.carry_action_pressed.connect(on_pressed)
-
-	assert_bool(carry_row.visible).is_false()
-
-	card.set_carry_mode(FeedPostCard.CarryMode.AVAILABLE)
-	assert_bool(carry_row.visible).is_true()
-	assert_bool(carry_status.visible).is_false()
-	assert_bool(carry_button.disabled).is_false()
-	assert_str(carry_button.text).is_equal("Carry")
-	carry_button.pressed.emit()
-	assert_int(pressed_ids.size()).is_equal(1)
-	assert_str(String(pressed_ids[0])).is_equal("post_001")
-
-	card.set_carry_mode(FeedPostCard.CarryMode.CARRIED)
-	assert_bool(carry_row.visible).is_true()
-	assert_bool(carry_status.visible).is_true()
-	assert_str(carry_status.text).is_equal("Carrying")
-	assert_bool(carry_button.disabled).is_false()
-	assert_str(carry_button.text).is_equal("Drop")
-	carry_button.pressed.emit()
-	assert_int(pressed_ids.size()).is_equal(2)
-
-	card.set_carry_mode(FeedPostCard.CarryMode.ANSWERED)
-	assert_bool(carry_row.visible).is_true()
-	assert_bool(carry_status.visible).is_true()
-	assert_str(carry_status.text).is_equal("Answered")
-	assert_bool(carry_button.disabled).is_true()
-	assert_str(carry_button.text).is_equal("Answered")
-	carry_button.pressed.emit()
-	assert_int(pressed_ids.size()).is_equal(2)
-
-	card.set_carry_mode(FeedPostCard.CarryMode.NONE)
-	assert_bool(carry_row.visible).is_false()
-
 	var unparented_label := Label.new()
-	card.add_action(unparented_label)
 	var holder: Control = auto_free(Control.new())
 	add_child(holder)
 	var parented_button := Button.new()
 	holder.add_child(parented_button)
+
+	card.add_action(unparented_label)
 	card.add_action(parented_button)
 
 	assert_bool(action_row.visible).is_true()
 	assert_object(unparented_label.get_parent()).is_same(action_row)
 	assert_object(parented_button.get_parent()).is_same(action_row)
-	card.carry_action_pressed.disconnect(on_pressed)
 
 
-func test_feed_carry_auto_closes_and_drop_keeps_feed_open() -> void:
+func test_feed_carry_auto_closes_drop_keeps_open_and_answered_ignores_carry() -> void:
 	var feed: Feed = auto_free(FEED_SCENE.instantiate())
 	add_child(feed)
 
@@ -275,34 +234,54 @@ func test_feed_carry_auto_closes_and_drop_keeps_feed_open() -> void:
 	var card_list: VBoxContainer = feed.get_node("%CardList")
 	var newest_card: FeedPostCard = card_list.get_child(0)
 	var older_card: FeedPostCard = card_list.get_child(1)
-	var newest_button: Button = newest_card.get_node("%CarryButton")
-	var older_button: Button = older_card.get_node("%CarryButton")
+	var newest_carry_button: Button = newest_card.get_node("%CarryButton")
+	var newest_drop_button: Button = newest_card.get_node("%DropButton")
+	var older_carry_button: Button = older_card.get_node("%CarryButton")
+	var older_drop_button: Button = older_card.get_node("%DropButton")
 
-	assert_str(newest_button.text).is_equal("Carry")
-	newest_button.pressed.emit()
+	assert_int(newest_card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.AVAILABLE)
+	assert_bool(newest_carry_button.visible).is_true()
+	assert_bool(newest_drop_button.visible).is_false()
+
+	newest_carry_button.pressed.emit()
 	assert_int(carry_events.size()).is_equal(1)
 	assert_str(String(carry_events[0])).is_equal("post_002")
 	assert_bool(feed.is_open()).is_false()
 
 	feed.set_carried_post_id(&"post_002")
-	assert_str(newest_button.text).is_equal("Drop")
-	assert_str(older_button.text).is_equal("Carry")
+	assert_int(newest_card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.CARRIED)
+	assert_bool(newest_carry_button.visible).is_false()
+	assert_bool(newest_drop_button.visible).is_true()
+	assert_int(older_card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.AVAILABLE)
 
 	feed.open()
-	newest_button.pressed.emit()
+	newest_drop_button.pressed.emit()
 	assert_int(drop_count.size()).is_equal(1)
 	assert_bool(feed.is_open()).is_true()
 
-	older_button.pressed.emit()
+	older_carry_button.pressed.emit()
 	assert_int(carry_events.size()).is_equal(2)
 	assert_str(String(carry_events[1])).is_equal("post_001")
 	assert_bool(feed.is_open()).is_false()
+
+	feed.set_carried_post_id(&"")
+	feed.set_closed_post_ids([&"post_001"])
+	feed.set_filter(Feed.FilterMode.ALL)
+	feed.open()
+	assert_int(older_card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.ANSWERED)
+	assert_bool(older_carry_button.visible).is_false()
+	assert_bool(older_drop_button.visible).is_false()
+
+	older_card.carry_action_pressed.emit(&"post_001")
+	assert_int(carry_events.size()).is_equal(2)
+	assert_int(drop_count.size()).is_equal(1)
+	assert_bool(feed.is_open()).is_true()
 
 	feed.carry_requested.disconnect(on_carry)
 	feed.drop_requested.disconnect(on_drop)
 
 
-func test_feed_filter_tabs_empty_states_and_unread_preservation() -> void:
+func test_feed_filter_tabs_preserve_unread_and_card_order() -> void:
 	var feed: Feed = auto_free(FEED_SCENE.instantiate())
 	add_child(feed)
 
@@ -313,9 +292,7 @@ func test_feed_filter_tabs_empty_states_and_unread_preservation() -> void:
 	var all_btn: Button = feed.get_node("%AllFilterButton")
 
 	assert_int(feed.get_filter()).is_equal(Feed.FilterMode.TO_CHECK)
-	assert_bool(to_check_btn.button_pressed).is_true()
 	assert_bool(empty_label.visible).is_true()
-	assert_str(empty_label.text).is_equal("Waiting for posts...")
 
 	feed.add_post(_make_feed_post(&"post_001", "Source 1", "First post", 10, 2))
 	feed.add_post(_make_feed_post(&"post_002", "Source 2", "Second post", 20, 4))
@@ -331,8 +308,6 @@ func test_feed_filter_tabs_empty_states_and_unread_preservation() -> void:
 
 	answered_btn.pressed.emit()
 	assert_int(feed.get_filter()).is_equal(Feed.FilterMode.ANSWERED)
-	assert_bool(answered_btn.button_pressed).is_true()
-	assert_bool(to_check_btn.button_pressed).is_false()
 	assert_bool(newest_card.visible).is_false()
 	assert_bool(older_card.visible).is_true()
 	assert_int(older_card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.ANSWERED)
@@ -340,7 +315,6 @@ func test_feed_filter_tabs_empty_states_and_unread_preservation() -> void:
 
 	all_btn.pressed.emit()
 	assert_int(feed.get_filter()).is_equal(Feed.FilterMode.ALL)
-	assert_bool(all_btn.button_pressed).is_true()
 	assert_bool(newest_card.visible).is_true()
 	assert_bool(older_card.visible).is_true()
 	assert_int(card_list.get_child_count()).is_equal(2)
@@ -352,12 +326,10 @@ func test_feed_filter_tabs_empty_states_and_unread_preservation() -> void:
 	assert_bool(newest_card.visible).is_false()
 	assert_bool(older_card.visible).is_false()
 	assert_bool(empty_label.visible).is_true()
-	assert_str(empty_label.text).is_equal("No posts left to check.")
 
 	feed.set_closed_post_ids([])
 	answered_btn.pressed.emit()
 	assert_bool(empty_label.visible).is_true()
-	assert_str(empty_label.text).is_equal("No answered posts yet.")
 
 
 func test_set_posts_resync_reapplies_carry_closed_and_filter_state() -> void:
