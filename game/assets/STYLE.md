@@ -65,7 +65,7 @@ You may make these lighter or darker, and you may pick a colour from your own bu
 - A pressed button loses its shadow and gets darker: yellow becomes `#E0A91F`, light purple becomes `#543AA0`. A button that is off is `#D8CFEE` with `#7B6BA8` words.
 - The Check button is the lizard's eye with the word "Check" under it. Too far: shut and dim. Close enough: the sly eye from the logo, with a small pop. While tapping: a squint.
 - Tap areas are at least 96 x 96, with 16 between them. A button near the edge of the screen reacts all the way to the edge.
-- A big word goes at the top left, Close at the top right, and the main action at the bottom right or in the button strip. Keep all of them inside the middle 1280, and let the background run to 1600.
+- A big word goes at the top left, Close at the top right, and the main action at the bottom right or in the button strip. Keep all of them inside the middle 1280, and let the background run to 1700.
 
 ## Shadows and lines
 
@@ -90,7 +90,24 @@ You may make these lighter or darker, and you may pick a colour from your own bu
 
 - Set the `texture_margin` values so the corners keep their size and only the middle stretches.
 - Set the `expand_margin` values so the shadow falls outside the button.
+- Make panels and cards at least 220 wide. In a narrower one the uneven corners meet and leave a notch. For a small box, use `HudBox`.
 - Plain straight boxes, such as the strip behind the buttons, use a `StyleBoxFlat`. It can slant a whole box but cannot move one corner.
+
+## Motion
+
+Parts move in two ways. **Dart** is a gecko: quick, still, then one small tilt. **Fold** is a pop-up book: up from the bottom edge, in steps.
+
+| Part | Move | Speed | In `UiMotion` |
+|---|---|---|---|
+| Button | Dart | 0.2 s. Shrinks to 86%, then tilts once | `press_button()` |
+| Card turning over | Dart | 0.86 s. The side changes at 0.25 s | `turn_card_over()` |
+| Panel, card, word | Fold | In 0.42 s, out 0.25 s | `fold_in()`, `fold_out()` |
+| Screen change | Fold | 0.75 s. The next screen shows at 0.33 s, behind a full cover | `change_screen()` |
+
+- Call the shared script, `game/ui/ui_motion.gd`, instead of building a move for one screen. To see every move, run `game/debug/test_scenes/motion_gallery.tscn`.
+- Pieces of a panel come in one after another, 0.08 s apart. The whole panel leaves at once.
+- A word comes in letter by letter, so give each letter its own `Label`.
+- Citizens and the Peddler get the same moves at the same speed. A different one gives the Peddler away.
 
 ## The two sides
 

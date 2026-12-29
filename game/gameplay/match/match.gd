@@ -13,8 +13,6 @@ signal debug_meeting_requested
 # and the situation's records once they exist. Loaded by path so exports can leave out game/debug/.
 const DEBUG_LEVEL_PATH := "res://debug/test_scenes/lost_and_found/lost_and_found_match.tscn"
 const CHARACTER_SCENE := preload("res://gameplay/character/character.tscn")
-# Spreads characters in a row so they don't all spawn on the same spot.
-const CHARACTER_SPACING_PX := 150.0
 const BACKUP_WORKSTATIONS := "workstations"
 
 var match_state: MatchState = null
@@ -29,13 +27,16 @@ var _debug_level: Node = null
 @onready var _player_grid: GridContainer = $HUD/Root/Margin/RootBox/MatchPlayerGrid
 @onready var _leave_button: Button = $HUD/Root/Margin/RootBox/MatchLeaveButton
 @onready var _match_timer_label: MatchTimerLabel = %MatchTimerLabel
+@onready var _blue_red_bar: BlueRedBar = %BlueRedBar
+@onready var _blue_red_bar_sync: BlueRedBarSync = %BlueRedBarSync
 @onready var _debug_meeting_button: Button = %DebugMeetingButton
 @onready var _role_reveal: RoleReveal = %RoleReveal
 @onready var _feed_sync: FeedSync = %FeedSync
 @onready var _feed: Feed = %Feed
+@onready var _town_map: TownMap = %TownMap
+@onready var _players: Node2D = _town_map.get_players_node()
 @onready var _workstations: MatchWorkstations = %Workstations
 @onready var _host_backup: HostBackupSync = %HostBackupSync
-@onready var _players: Node2D = $Players
 @onready var _touch_control: CanvasLayer = $TouchControl
 
 
@@ -47,6 +48,8 @@ func _ready() -> void:
 	_feed_sync.post_landed.connect(_feed.add_post)
 	_feed_sync.feed_reset.connect(_on_feed_reset)
 	_workstations.setup(_feed_sync)
+	_workstations.verdict_counted.connect(_blue_red_bar_sync.score_verdict)
+	_blue_red_bar_sync.bar_changed.connect(_blue_red_bar.show_blue_percent)
 	_add_debug_level()
 	NetworkManager.became_host.connect(_on_became_host)
 	NetworkManager.lobby_joined.connect(_on_lobby_joined)
@@ -258,7 +261,8 @@ func _spawn_match_players() -> void:
 		return
 
 	_local_character = null
-	for player: PlayerInfo in match_state.lobby.players:
+	for index: int in range(match_state.lobby.players.size()):
+		var player: PlayerInfo = match_state.lobby.players[index]
 		if player.connection_state == PlayerInfo.ConnectionState.OUT:
 			continue
 		var is_mine: bool = player.id == match_state.local_player_id
@@ -272,13 +276,14 @@ func _spawn_match_players() -> void:
 			continue
 		var character_instance: Character = CHARACTER_SCENE.instantiate()
 		character_instance.name = player.id
-		character_instance.position = Vector2(_players.get_child_count() * CHARACTER_SPACING_PX, 0)
+		character_instance.position = _town_map.get_start_position(index)
 		character_instance.is_local = is_mine
 		character_instance.display_name = player.display_name
 		if is_mine:
 			_local_character = character_instance
 
 		_players.add_child(character_instance)
+		character_instance.set_camera_limits(TownMap.CAMERA_LIMITS)
 
 
 func _remove_missing_players() -> void:

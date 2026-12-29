@@ -7,6 +7,7 @@ The game trains civic online reasoning: who is behind a post, what the evidence 
 ## Where things are
 
 - `game/`: the Godot 4 client, in GDScript only, for LAN and online play ([ADR 0001](docs/adr/0001-keep-the-client-in-gdscript.md)). Each folder's README says what the folder owns; read it before adding files there.
+- `game/assets/STYLE.md`: colours, text sizes, buttons, shadows and motion. Read it before you build or change a screen.
 - `server/`: the SpacetimeDB module in C#, for online play after LAN works. For server work, read SpacetimeDB's agent docs at https://spacetimedb.com/llms.txt and trust them over memory.
 - [`GLOSSARY.md`](GLOSSARY.md): the game's words, for names in code, scenes, UI text and tests.
 - `docs/adr/`: team decisions that are hard to reverse. Read the ones that touch your area.
