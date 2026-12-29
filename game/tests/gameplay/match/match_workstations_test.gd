@@ -103,6 +103,67 @@ func test_post_leaves_the_list_when_the_host_says_it_is_closed() -> void:
 	assert_array(_workstation.get_option_ids()).is_empty()
 
 
+func test_counted_verdict_says_how_many_workstations_were_checked() -> void:
+	var print_shop := _add_level_with_workstation(_match_workstations, &"print_shop")
+	_records.append(_create_record(&"print_shop_001", &"print_shop"))
+	var counted: Array[Array] = _collect_counted_verdicts()
+	_start_host()
+	_set_role(RoleRules.Role.CITIZEN)
+	_finish_check()
+	print_shop.request_check(LANDED_POST_ID)
+	print_shop.finish_activity()
+
+	print_shop.give_verdict(VerdictState.Verdict.SHARE)
+
+	assert_array(counted).contains_exactly([[VerdictState.Verdict.SHARE, true, 2]])
+
+
+# A smaller gain would tell the player that one record was fake.
+func test_fake_record_counts_as_a_checked_workstation() -> void:
+	var print_shop := _add_level_with_workstation(_match_workstations, &"print_shop")
+	_records.append(_create_record(&"print_shop_001", &"print_shop"))
+	var counted: Array[Array] = _collect_counted_verdicts()
+	_start_host()
+	_set_role(RoleRules.Role.CITIZEN)
+	_match_workstations._state.get_record_state().plant_fake(
+		WORKSTATION_ID, LANDED_POST_ID, _fake_records[0]
+	)
+	_finish_check()
+	assert_that(_workstation.shown_investigation["record"]["id"]).is_equal(FAKE_ID)
+	print_shop.request_check(LANDED_POST_ID)
+	print_shop.finish_activity()
+
+	print_shop.give_verdict(VerdictState.Verdict.SHARE)
+
+	assert_array(counted).contains_exactly([[VerdictState.Verdict.SHARE, true, 2]])
+
+
+func test_nothing_here_is_not_a_checked_workstation() -> void:
+	var print_shop := _add_level_with_workstation(_match_workstations, &"print_shop")
+	var counted: Array[Array] = _collect_counted_verdicts()
+	_start_host()
+	_set_role(RoleRules.Role.CITIZEN)
+	_land_post(_posts[0])
+	print_shop.request_check(LANDED_POST_ID)
+	print_shop.finish_activity()
+	_finish_check()
+
+	_workstation.give_verdict(VerdictState.Verdict.SHARE)
+
+	assert_array(counted).contains_exactly([[VerdictState.Verdict.SHARE, true, 1]])
+
+
+func test_peddler_verdict_is_not_counted() -> void:
+	var counted: Array[Array] = _collect_counted_verdicts()
+	_start_host()
+	_set_role(RoleRules.Role.PEDDLER)
+	_finish_check()
+
+	_workstation.give_verdict(VerdictState.Verdict.SHARE)
+
+	assert_array(counted).is_empty()
+
+
 func test_meeting_closes_the_workstation() -> void:
 	_start_host()
 	_land_post(_posts[0])
@@ -194,6 +255,20 @@ func _use_test_player(match_workstations: MatchWorkstations) -> void:
 	sync._find_player_id = func(_peer_id: int) -> StringName: return PLAYER_ID
 
 
+func _set_role(role: RoleRules.Role) -> void:
+	var sync: WorkstationSync = _match_workstations.get_node("%WorkstationSync")
+	sync._find_role = func(_player_id: StringName) -> RoleRules.Role: return role
+
+
+func _collect_counted_verdicts() -> Array[Array]:
+	var counted: Array[Array] = []
+	_match_workstations.verdict_counted.connect(
+		func(verdict: VerdictState.Verdict, is_correct: bool, workstations_checked: int) -> void:
+			counted.append([verdict, is_correct, workstations_checked])
+	)
+	return counted
+
+
 func _finish_check() -> void:
 	_land_post(_posts[0])
 	_workstation.request_check(LANDED_POST_ID)
@@ -220,13 +295,15 @@ func _create_match_workstations() -> MatchWorkstations:
 	return match_workstations
 
 
-func _add_level_with_workstation(match_workstations: MatchWorkstations) -> TestWorkstation:
+func _add_level_with_workstation(
+	match_workstations: MatchWorkstations, workstation_id := WORKSTATION_ID
+) -> TestWorkstation:
 	var level: Node = auto_free(Node.new())
 	add_child(level)
 	var workstation := TestWorkstation.new()
-	workstation.physical_id = &"pisonet_east"
+	workstation.physical_id = &"%s_east" % workstation_id
 	workstation.resource = WorkstationResource.new()
-	workstation.resource.workstation_id = WORKSTATION_ID
+	workstation.resource.workstation_id = workstation_id
 	level.add_child(workstation)
 	match_workstations.add_workstations_from(level)
 	return workstation
@@ -237,13 +314,16 @@ func _create_post(post_id: StringName) -> PostResource:
 	post.id = post_id
 	post.source = "@source"
 	post.text = "Text"
+	post.factuality = PostResource.Factuality.TRUE
 	return post
 
 
-func _create_record(record_id: StringName) -> WorkstationRecordResource:
+func _create_record(
+	record_id: StringName, workstation_id := WORKSTATION_ID
+) -> WorkstationRecordResource:
 	var record := TestRecord.new()
 	record.id = record_id
-	record.workstation_id = WORKSTATION_ID
+	record.workstation_id = workstation_id
 	record.related_post_ids = [LANDED_POST_ID]
 	return record
 

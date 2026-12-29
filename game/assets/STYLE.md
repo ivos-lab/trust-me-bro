@@ -65,7 +65,7 @@ You may make these lighter or darker, and you may pick a colour from your own bu
 - A pressed button loses its shadow and gets darker: yellow becomes `#E0A91F`, light purple becomes `#543AA0`. A button that is off is `#D8CFEE` with `#7B6BA8` words.
 - The Check button is the lizard's eye with the word "Check" under it. Too far: shut and dim. Close enough: the sly eye from the logo, with a small pop. While tapping: a squint.
 - Tap areas are at least 96 x 96, with 16 between them. A button near the edge of the screen reacts all the way to the edge.
-- A big word goes at the top left, Close at the top right, and the main action at the bottom right or in the button strip. Keep all of them inside the middle 1280, and let the background run to 1600.
+- A big word goes at the top left, Close at the top right, and the main action at the bottom right or in the button strip. Keep all of them inside the middle 1280, and let the background run to 1700.
 
 ## Shadows and lines
 

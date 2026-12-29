@@ -6,6 +6,9 @@ extends Node
 ## WorkstationSync runs the checks and knows nothing about the lobby, the feed or the situation.
 ## This script passes those in, so a workstation only has to be on the map to work in a match.
 
+## Host only. A verdict that moves the blue/red bar.
+signal verdict_counted(verdict: VerdictState.Verdict, is_correct: bool, workstations_checked: int)
+
 const REGISTER_ERROR := (
 	"Workstation '%s' was not registered. It needs a resource with a workstation_id, and a "
 	+ "physical_id that no other workstation has."
@@ -31,6 +34,7 @@ func setup(feed_sync: FeedSync) -> void:
 	_feed_sync.post_landed.connect(_on_post_landed)
 	_feed_sync.feed_reset.connect(_refresh_post_options)
 	_sync.post_closed.connect(_on_post_closed)
+	_sync.verdict_accepted.connect(_on_verdict_accepted)
 	# TEMP: wrong verdicts don't count at the bell; connect verdict_accepted to
 	# MatchSync.record_fooled_players() for counted wrong verdicts once IV-111 merges.
 
@@ -112,6 +116,22 @@ func _on_post_closed(post_id: StringName) -> void:
 	if post_id not in _closed_post_ids:
 		_closed_post_ids.append(post_id)
 	_refresh_post_options()
+
+
+func _on_verdict_accepted(
+	player_id: StringName,
+	_workstation_id: StringName,
+	post: PostResource,
+	verdict: VerdictState.Verdict,
+	is_correct: bool,
+	is_counted: bool
+) -> void:
+	if not is_counted:
+		return
+	var workstations_checked := _state.get_record_state().count_checked_workstations(
+		player_id, post.id
+	)
+	verdict_counted.emit(verdict, is_correct, workstations_checked)
 
 
 func _refresh_post_options() -> void:
