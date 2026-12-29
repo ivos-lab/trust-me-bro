@@ -16,6 +16,7 @@ const CHARACTER_SCENE := preload("res://gameplay/character/character.tscn")
 const BACKUP_WORKSTATIONS := "workstations"
 
 var match_state: MatchState = null
+var _carry_state := CarryState.new()
 var _should_show_role_reveal := false
 var _is_host_started := false
 var _is_match_paused := false
@@ -33,6 +34,7 @@ var _debug_level: Node = null
 @onready var _role_reveal: RoleReveal = %RoleReveal
 @onready var _feed_sync: FeedSync = %FeedSync
 @onready var _feed: Feed = %Feed
+@onready var _carried_post_hud: CarriedPostHud = %CarriedPostHud
 @onready var _town_map: TownMap = %TownMap
 @onready var _players: Node2D = _town_map.get_players_node()
 @onready var _workstations: MatchWorkstations = %Workstations
@@ -45,16 +47,25 @@ func _ready() -> void:
 	_debug_meeting_button.visible = OS.is_debug_build()
 	_debug_meeting_button.pressed.connect(debug_meeting_requested.emit)
 	_role_reveal.continue_requested.connect(_on_role_reveal_continue)
-	_feed_sync.post_landed.connect(_feed.add_post)
+	_feed_sync.post_landed.connect(_on_post_landed)
 	_feed_sync.feed_reset.connect(_on_feed_reset)
+	_feed.carry_requested.connect(_on_carry_requested)
+	_feed.drop_requested.connect(_on_drop_requested)
+	_feed.opened.connect(_carried_post_hud.collapse)
+	_carried_post_hud.drop_requested.connect(_on_drop_requested)
+	_carried_post_hud.open_feed_requested.connect(_feed.open)
 	_workstations.setup(_feed_sync)
 	_workstations.verdict_counted.connect(_blue_red_bar_sync.score_verdict)
+	_workstations.post_closed.connect(_on_workstation_post_closed)
+	_workstations.post_picked_from_list.connect(_on_workstation_post_picked)
 	_blue_red_bar_sync.bar_changed.connect(_blue_red_bar.show_blue_percent)
+	_workstations.add_workstations_from(_town_map)
 	_add_debug_level()
 	NetworkManager.became_host.connect(_on_became_host)
 	NetworkManager.lobby_joined.connect(_on_lobby_joined)
 	NetworkManager.handover_starting.connect(_host_backup.flush_now)
 	_feed.set_posts(_feed_sync.get_posts_newest_first())
+	_sync_carry_ui()
 	_refresh_debug_roster()
 	_spawn_match_players()
 	if _should_show_role_reveal:
@@ -105,6 +116,8 @@ func set_match_time(seconds: int, paused: bool) -> void:
 	_workstations.set_meeting_active(paused)
 	if paused:
 		_feed_sync.pause_feed()
+		_feed.close()
+		_carried_post_hud.collapse()
 	else:
 		_feed_sync.resume_feed()
 
@@ -153,8 +166,60 @@ func _sync_local_controls() -> void:
 			_local_character.velocity = Vector2.ZERO
 
 
+func _on_post_landed(post: FeedPost) -> void:
+	_feed.add_post(post)
+	_sync_carry_ui()
+
+
 func _on_feed_reset() -> void:
-	_feed.set_posts(_feed_sync.get_posts_newest_first())
+	var posts := _feed_sync.get_posts_newest_first()
+	var landed_ids: Array[StringName] = []
+	for post: FeedPost in posts:
+		landed_ids.append(post.id)
+	_carry_state.reconcile(landed_ids, _workstations.get_closed_post_ids())
+	_feed.set_posts(posts)
+	_sync_carry_ui()
+
+
+func _on_carry_requested(post_id: StringName) -> void:
+	_carry_post(post_id)
+
+
+func _on_drop_requested() -> void:
+	if _carry_state.drop():
+		_sync_carry_ui()
+
+
+func _on_workstation_post_picked(post_id: StringName) -> void:
+	_carry_post(post_id)
+
+
+func _on_workstation_post_closed(post_id: StringName) -> void:
+	_carry_state.clear_if_matches(post_id)
+	_sync_carry_ui()
+
+
+func _carry_post(post_id: StringName) -> void:
+	if _feed_sync.get_post(post_id) == null:
+		return
+	if _carry_state.carry(post_id, _workstations.is_post_closed(post_id)):
+		_sync_carry_ui()
+
+
+func _sync_carry_ui() -> void:
+	var carried_id := _carry_state.get_carried_post_id()
+	var carried_post: FeedPost = _feed_sync.get_post(carried_id) if carried_id != &"" else null
+	var closed_ids := _workstations.get_closed_post_ids()
+	var has_open_posts := false
+	for post: FeedPost in _feed_sync.get_posts_newest_first():
+		if post.id not in closed_ids:
+			has_open_posts = true
+			break
+	_feed.set_closed_post_ids(closed_ids)
+	_feed.set_carried_post_id(carried_id)
+	_carried_post_hud.set_carried_post(carried_post)
+	_carried_post_hud.set_has_open_posts(has_open_posts)
+	_workstations.set_carried_post_id(carried_id)
 
 
 func _start_host_if_needed() -> void:
