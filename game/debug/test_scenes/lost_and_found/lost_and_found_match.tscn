@@ -7,5 +7,5 @@
 script = ExtResource("1_lfmat")
 
 [node name="LostAndFound" parent="." unique_id=1499864767 instance=ExtResource("2_lfsta")]
-position = Vector2(-225, -10)
+position = Vector2(2940, 2630)
 physical_id = &"lost_and_found"

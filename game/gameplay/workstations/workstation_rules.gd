@@ -225,6 +225,9 @@ static func finish_minigame(
 
 	if selected_record != null:
 		record_state.mark_seen(player_id, player_investigation.post.id, selected_record.id)
+		record_state.mark_workstation_checked(
+			player_id, player_investigation.post.id, player_investigation.workstation_id
+		)
 	return true
 
 
