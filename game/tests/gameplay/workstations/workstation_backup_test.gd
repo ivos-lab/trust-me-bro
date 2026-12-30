@@ -74,11 +74,13 @@ func test_closed_post_stays_closed_only_for_that_player() -> void:
 
 func test_seen_and_torn_records_are_kept() -> void:
 	_state.get_record_state().mark_seen(CITIZEN_ID, POST_ID, _record.id)
+	_state.get_record_state().mark_workstation_checked(CITIZEN_ID, POST_ID, PISONET)
 	_state.get_record_state().mark_torn(_record.id)
 
 	var restored := _hand_over().get_record_state()
 
 	assert_bool(restored.has_seen(CITIZEN_ID, POST_ID, _record.id)).is_true()
+	assert_int(restored.count_checked_workstations(CITIZEN_ID, POST_ID)).is_equal(1)
 	assert_bool(restored.is_torn(_record.id)).is_true()
 
 

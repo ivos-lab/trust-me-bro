@@ -1,10 +1,13 @@
 class_name WorkstationRecordState
 
-## Remembers which records each player has seen and which genuine records are torn.
+## Remembers what each player has seen and which genuine records are torn.
 
 # Genuine Records
 var _seen_keys: Dictionary[String, bool] = {}
 var _torn_record_ids: Dictionary[StringName, bool] = {}
+
+# Fake records count here too. Leaving them out lets the bar show that a record was fake.
+var _checked_workstation_keys: Dictionary[String, bool] = {}
 
 # Variables for Peddler logic
 var _active_fake_by_key: Dictionary[String, WorkstationRecordResource] = {}
@@ -19,6 +22,23 @@ func mark_seen(player_id: StringName, post_id: StringName, record_id: StringName
 func has_seen(player_id: StringName, post_id: StringName, record_id: StringName) -> bool:
 	var seen_key: StringName = _create_seen_key(player_id, post_id, record_id)
 	return _seen_keys.has(seen_key)
+
+
+## A check counts once it shows a record. "Nothing here" is not a check.
+func mark_workstation_checked(
+	player_id: StringName, post_id: StringName, workstation_id: StringName
+) -> void:
+	var checked_key := _create_checked_workstation_key(player_id, post_id, workstation_id)
+	_checked_workstation_keys[checked_key] = true
+
+
+## Returns how many different workstations showed this player a record about this post.
+func count_checked_workstations(player_id: StringName, post_id: StringName) -> int:
+	var key_prefix := _create_checked_workstation_key(player_id, post_id, &"")
+	var checked_keys := _checked_workstation_keys.keys().filter(
+		func(checked_key: String) -> bool: return checked_key.begins_with(key_prefix)
+	)
+	return checked_keys.size()
 
 
 func mark_torn(record_id: StringName) -> void:
@@ -66,6 +86,7 @@ func to_backup() -> Dictionary:
 		fake_id_by_key[fake_key] = _active_fake_by_key[fake_key].id
 	return {
 		"seen_keys": _seen_keys.keys(),
+		"checked_workstation_keys": _checked_workstation_keys.keys(),
 		"torn_record_ids": _torn_record_ids.keys(),
 		"fake_id_by_key": fake_id_by_key,
 		"blocked_post_ids": _blocked_post_ids.keys(),
@@ -76,6 +97,8 @@ func to_backup() -> Dictionary:
 func restore_backup(backup: Dictionary, find_record: Callable) -> void:
 	for seen_key: String in backup.get("seen_keys", []):
 		_seen_keys[seen_key] = true
+	for checked_key: String in backup.get("checked_workstation_keys", []):
+		_checked_workstation_keys[checked_key] = true
 	for record_id: StringName in backup.get("torn_record_ids", []):
 		_torn_record_ids[record_id] = true
 	for post_id: StringName in backup.get("blocked_post_ids", []):
@@ -92,6 +115,14 @@ func restore_backup(backup: Dictionary, find_record: Callable) -> void:
 ## player_id|post_id|record_id
 func _create_seen_key(player_id: StringName, post_id: StringName, record_id: StringName) -> String:
 	return "%s|%s|%s" % [player_id, post_id, record_id]
+
+
+## Creates a checked workstation key with the format:
+## player_id|post_id|workstation_id
+func _create_checked_workstation_key(
+	player_id: StringName, post_id: StringName, workstation_id: StringName
+) -> String:
+	return "%s|%s|%s" % [player_id, post_id, workstation_id]
 
 
 ## Creates a peddler fake key with the format:

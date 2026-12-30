@@ -7,6 +7,8 @@ const PLAYER_ID_FORMAT := "player_%d"
 const PLAYER_NAME_FORMAT := "Player %d"
 const FIXED_SEED := 42
 const PLAYERS_PATH := "TownMap/Objects/Players"
+# Covers UiMotion.fold_out() (0.25 s) plus frame headroom in headless tests.
+const CONTINUE_TIMEOUT_MSEC := 1000
 
 
 func test_role_reveal_overlay_sits_above_hud_and_starts_hidden() -> void:
@@ -138,6 +140,9 @@ func test_role_reveal_locks_local_controls_until_continue() -> void:
 	var role_reveal: RoleReveal = match_scene.get_node("%RoleReveal")
 	var continue_button: Button = role_reveal.get_node("%ContinueButton")
 	continue_button.pressed.emit()
+	assert_bool(touch_control.visible).is_false()
+	await await_signal_on(role_reveal, "continue_requested", [], CONTINUE_TIMEOUT_MSEC)
+	emitted_positions.clear()
 	match_scene._physics_process(0.016)
 
 	assert_bool(touch_control.visible).is_true()
@@ -153,6 +158,7 @@ func test_continue_hides_role_reveal_and_refresh_roster_keeps_it_hidden() -> voi
 	var role_reveal: RoleReveal = match_scene.get_node("%RoleReveal")
 	var continue_button: Button = role_reveal.get_node("%ContinueButton")
 	continue_button.pressed.emit()
+	await await_signal_on(role_reveal, "continue_requested", [], CONTINUE_TIMEOUT_MSEC)
 
 	assert_bool(role_reveal.visible).is_false()
 	assert_bool(match_scene.is_inside_tree()).is_true()
@@ -181,6 +187,9 @@ func test_setup_with_invalid_role_keeps_role_reveal_hidden() -> void:
 
 
 func _assert_hud_contains_no_role_text(root: Node) -> void:
+	# The bar names both sides on every phone, so its words say nothing about this player.
+	if root is BlueRedBar:
+		return
 	for child: Node in root.get_children():
 		if child is Label:
 			var label: Label = child
