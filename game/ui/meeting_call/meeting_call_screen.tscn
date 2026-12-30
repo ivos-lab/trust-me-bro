@@ -1,0 +1,798 @@
+[gd_scene format=3 uid="uid://cusn5fyw6f5ts"]
+
+[ext_resource type="Script" uid="uid://btjw1g24fahl1" path="res://ui/meeting_call/meeting_call_screen.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://hag4ds6tan31" path="res://assets/textures/ui/meeting_call/title_panel.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://b52rgllqxavuq" path="res://assets/textures/ui/meeting_call/caller_box.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://hodk545k6abe" path="res://assets/textures/ui/meeting_call/lizard_shouting.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://b3b6cu2j25n36" path="res://assets/textures/ui/meeting_call/lizard_shouting_skin.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bwkqcl3fq0mqd" path="res://assets/textures/ui/meeting_call/megaphone_shouting.svg" id="6"]
+[ext_resource type="PackedScene" uid="uid://dhuoi8h6jwpo5" path="res://ui/meeting_call/place_card.tscn" id="8"]
+[ext_resource type="Texture2D" uid="uid://du0rteiqy06ht" path="res://assets/textures/ui/meeting_call/wide_panel.svg" id="9"]
+[ext_resource type="FontFile" uid="uid://3l5qu776ns3y" path="res://assets/fonts/lilita_one_regular.ttf" id="11"]
+
+[sub_resource type="CanvasItemMaterial" id="tint"]
+blend_mode = 3
+
+[sub_resource type="Animation" id="shout"]
+resource_name = "shout"
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Short:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4167, 0.5, 0.75, 0.8333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Long:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.6667, 0.8333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Far:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6667, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="shout_library"]
+_data = {
+&"shout": SubResource("shout")
+}
+
+[sub_resource type="FontVariation" id="slanted_font"]
+base_font = ExtResource("11")
+variation_transform = Transform2D(1, 0, 0.105, 1, 0, 0)
+
+[sub_resource type="LabelSettings" id="big_letters"]
+font = SubResource("slanted_font")
+font_size = 184
+font_color = Color(1, 0.972549, 0.9098039, 1)
+shadow_size = 0
+shadow_color = Color(0.321569, 0.211765, 0.65098, 0.62)
+shadow_offset = Vector2(10, 11)
+
+[sub_resource type="StyleBoxTexture" id="yellow_panel"]
+content_margin_left = 48.0
+content_margin_top = 28.0
+content_margin_right = 60.0
+content_margin_bottom = 76.0
+texture = ExtResource("9")
+texture_margin_left = 48.0
+texture_margin_top = 64.0
+texture_margin_right = 64.0
+texture_margin_bottom = 72.0
+
+[node name="MeetingCallScreen" type="Control" unique_id=1407871144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Tint" type="ColorRect" parent="." unique_id=113694312]
+material = SubResource("tint")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5019608, 0.4, 0.8, 1)
+
+[node name="Stage" type="Control" parent="." unique_id=165555737]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Call" type="Control" parent="Stage" unique_id=1963574602]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="TitlePanel" type="TextureRect" parent="Stage/Call" unique_id=1099709946]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 404.0
+offset_right = 1720.0
+offset_bottom = 690.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+
+[node name="CallerBox" type="TextureRect" parent="Stage/Call" unique_id=471060838]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 446.0
+offset_right = 416.0
+offset_bottom = 700.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="Caller" type="Control" parent="Stage/Call" unique_id=90521324]
+anchors_preset = 0
+offset_left = 44.0
+offset_top = 258.0
+offset_right = 476.0
+offset_bottom = 668.0
+mouse_filter = 2
+
+[node name="CallerBody" type="TextureRect" parent="Stage/Call/Caller" unique_id=194570285]
+layout_mode = 0
+offset_right = 432.0
+offset_bottom = 410.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="CallerSkin" type="TextureRect" parent="Stage/Call/Caller" unique_id=941247021]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 432.0
+offset_bottom = 410.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+
+[node name="Megaphone" type="TextureRect" parent="Stage/Call" unique_id=908017869]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 190.0
+offset_right = 720.0
+offset_bottom = 430.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="ShoutLines" type="Node2D" parent="Stage/Call" unique_id=981477686]
+position = Vector2(672, 270)
+
+[node name="Short" type="Node2D" parent="Stage/Call/ShoutLines" unique_id=1869167398]
+visible = false
+
+[node name="Line1" type="Line2D" parent="Stage/Call/ShoutLines/Short" unique_id=1212102035]
+points = PackedVector2Array(62, -78, 88.4, -100.4)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2" type="Line2D" parent="Stage/Call/ShoutLines/Short" unique_id=1850099285]
+points = PackedVector2Array(88, -48, 141.6, -68.8)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line3" type="Line2D" parent="Stage/Call/ShoutLines/Short" unique_id=1994727110]
+points = PackedVector2Array(98, -14, 118.8, -16.4)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line4" type="Line2D" parent="Stage/Call/ShoutLines/Short" unique_id=1687652994]
+points = PackedVector2Array(78, 18, 134, 30.8)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Long" type="Node2D" parent="Stage/Call/ShoutLines" unique_id=1009975904]
+visible = false
+
+[node name="Line1" type="Line2D" parent="Stage/Call/ShoutLines/Long" unique_id=980302523]
+points = PackedVector2Array(62, -78, 128, -134)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2" type="Line2D" parent="Stage/Call/ShoutLines/Long" unique_id=1100580830]
+points = PackedVector2Array(88, -48, 222, -100)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line3" type="Line2D" parent="Stage/Call/ShoutLines/Long" unique_id=1846196520]
+points = PackedVector2Array(98, -14, 150, -20)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line4" type="Line2D" parent="Stage/Call/ShoutLines/Long" unique_id=1271399321]
+points = PackedVector2Array(78, 18, 218, 50)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Far" type="Node2D" parent="Stage/Call/ShoutLines" unique_id=417811516]
+visible = false
+
+[node name="Line1" type="Line2D" parent="Stage/Call/ShoutLines/Far" unique_id=406555068]
+points = PackedVector2Array(104.9, -114.4, 137.9, -142.4)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2" type="Line2D" parent="Stage/Call/ShoutLines/Far" unique_id=1736362772]
+points = PackedVector2Array(175.1, -81.8, 242.1, -107.8)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line3" type="Line2D" parent="Stage/Call/ShoutLines/Far" unique_id=1109315425]
+points = PackedVector2Array(131.8, -17.9, 157.8, -20.9)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line4" type="Line2D" parent="Stage/Call/ShoutLines/Far" unique_id=1031693763]
+points = PackedVector2Array(169, 38.8, 239, 54.8)
+default_color = Color(1, 0.972549, 0.9098039, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="ShoutAnimation" type="AnimationPlayer" parent="Stage/Call/ShoutLines" unique_id=1362662844]
+unique_name_in_owner = true
+libraries/ = SubResource("shout_library")
+
+[node name="Word" type="Control" parent="Stage/Call" unique_id=1328466550]
+anchors_preset = 0
+offset_left = 512.0
+offset_top = 505.5
+offset_right = 1386.3
+offset_bottom = 634.5
+pivot_offset = Vector2(0, 64.5)
+mouse_filter = 2
+
+[node name="Pair1" type="Control" parent="Stage/Call/Word" unique_id=1712904873]
+anchors_preset = 0
+offset_top = -41.0
+offset_right = 267.8
+offset_bottom = 170.0
+mouse_filter = 2
+
+[node name="Letter1" type="Label" parent="Stage/Call/Word/Pair1" unique_id=409804946]
+layout_mode = 0
+offset_right = 167.0
+offset_bottom = 211.0
+rotation = -0.017453
+pivot_offset = Vector2(83.5, 105.5)
+text = "M"
+label_settings = SubResource("big_letters")
+
+[node name="Letter2" type="Label" parent="Stage/Call/Word/Pair1" unique_id=212128585]
+layout_mode = 0
+offset_left = 176.8
+offset_top = -7.8
+offset_right = 267.8
+offset_bottom = 203.2
+rotation = 0.017453
+pivot_offset = Vector2(45.5, 105.5)
+text = "E"
+label_settings = SubResource("big_letters")
+
+[node name="Pair2" type="Control" parent="Stage/Call/Word" unique_id=969051491]
+anchors_preset = 0
+offset_left = 277.5
+offset_top = -49.3
+offset_right = 470.3
+offset_bottom = 161.7
+mouse_filter = 2
+
+[node name="Letter3" type="Label" parent="Stage/Call/Word/Pair2" unique_id=661549248]
+layout_mode = 0
+offset_right = 91.0
+offset_bottom = 211.0
+rotation = -0.017453
+pivot_offset = Vector2(45.5, 105.5)
+text = "E"
+label_settings = SubResource("big_letters")
+
+[node name="Letter4" type="Label" parent="Stage/Call/Word/Pair2" unique_id=314502734]
+layout_mode = 0
+offset_left = 100.8
+offset_top = -7.8
+offset_right = 192.8
+offset_bottom = 203.2
+rotation = 0.017453
+pivot_offset = Vector2(46, 105.5)
+text = "T"
+label_settings = SubResource("big_letters")
+
+[node name="Pair3" type="Control" parent="Stage/Call/Word" unique_id=204713490]
+anchors_preset = 0
+offset_left = 480.0
+offset_top = -57.6
+offset_right = 687.8
+offset_bottom = 153.4
+mouse_filter = 2
+
+[node name="Letter5" type="Label" parent="Stage/Call/Word/Pair3" unique_id=1166835503]
+layout_mode = 0
+offset_right = 79.0
+offset_bottom = 211.0
+rotation = -0.017453
+pivot_offset = Vector2(39.5, 105.5)
+text = "I"
+label_settings = SubResource("big_letters")
+
+[node name="Letter6" type="Label" parent="Stage/Call/Word/Pair3" unique_id=1748698399]
+layout_mode = 0
+offset_left = 88.8
+offset_top = -6.5
+offset_right = 207.8
+offset_bottom = 204.5
+rotation = 0.017453
+pivot_offset = Vector2(59.5, 105.5)
+text = "N"
+label_settings = SubResource("big_letters")
+
+[node name="Pair4" type="Control" parent="Stage/Call/Word" unique_id=1922077536]
+anchors_preset = 0
+offset_left = 697.5
+offset_top = -65.8
+offset_right = 874.3
+offset_bottom = 145.2
+mouse_filter = 2
+
+[node name="Letter7" type="Label" parent="Stage/Call/Word/Pair4" unique_id=1499147795]
+layout_mode = 0
+offset_right = 114.0
+offset_bottom = 211.0
+rotation = -0.017453
+pivot_offset = Vector2(57, 105.5)
+text = "G"
+label_settings = SubResource("big_letters")
+
+[node name="Letter8" type="Label" parent="Stage/Call/Word/Pair4" unique_id=1372476977]
+layout_mode = 0
+offset_left = 123.8
+offset_top = -9.0
+offset_right = 176.8
+offset_bottom = 202.0
+rotation = 0.069813
+pivot_offset = Vector2(26.5, 105.5)
+text = "!"
+label_settings = SubResource("big_letters")
+
+[node name="CallerNameTag" type="PanelContainer" parent="Stage/Call" unique_id=526819858]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 630.0
+offset_right = 170.0
+offset_bottom = 690.0
+mouse_filter = 2
+theme_type_variation = &"NameTag"
+
+[node name="CallerNameLabel" type="Label" parent="Stage/Call/CallerNameTag" unique_id=204804716]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 42
+text = "Mia"
+horizontal_alignment = 1
+
+[node name="OnePlace" type="Control" parent="Stage" unique_id=1193364967]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="OnePlacePanel" type="TextureRect" parent="Stage/OnePlace" unique_id=921648019]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 404.0
+offset_right = 1720.0
+offset_bottom = 690.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+
+[node name="Word" type="Control" parent="Stage/OnePlace" unique_id=99937331]
+anchors_preset = 0
+offset_left = 512.0
+offset_top = 505.5
+offset_right = 1250.5
+offset_bottom = 634.5
+pivot_offset = Vector2(0, 64.5)
+mouse_filter = 2
+
+[node name="Letter1" type="Label" parent="Stage/OnePlace/Word" unique_id=1288690149]
+layout_mode = 0
+offset_top = -41.0
+offset_right = 87.0
+offset_bottom = 170.0
+rotation = -0.017453
+pivot_offset = Vector2(43.5, 105.5)
+text = "F"
+label_settings = SubResource("big_letters")
+
+[node name="Letter2" type="Label" parent="Stage/OnePlace/Word" unique_id=860747065]
+layout_mode = 0
+offset_left = 96.8
+offset_top = -48.8
+offset_right = 224.8
+offset_bottom = 162.2
+rotation = 0.017453
+pivot_offset = Vector2(64, 105.5)
+text = "O"
+label_settings = SubResource("big_letters")
+
+[node name="Letter3" type="Label" parent="Stage/OnePlace/Word" unique_id=982799061]
+layout_mode = 0
+offset_left = 234.5
+offset_top = -49.3
+offset_right = 362.5
+offset_bottom = 161.7
+rotation = -0.017453
+pivot_offset = Vector2(64, 105.5)
+text = "O"
+label_settings = SubResource("big_letters")
+
+[node name="Letter4" type="Label" parent="Stage/OnePlace/Word" unique_id=1414287947]
+layout_mode = 0
+offset_left = 372.3
+offset_top = -57.1
+offset_right = 452.3
+offset_bottom = 153.9
+rotation = 0.017453
+pivot_offset = Vector2(40, 105.5)
+text = "L"
+label_settings = SubResource("big_letters")
+
+[node name="Letter5" type="Label" parent="Stage/OnePlace/Word" unique_id=1596809769]
+layout_mode = 0
+offset_left = 462.0
+offset_top = -57.6
+offset_right = 553.0
+offset_bottom = 153.4
+rotation = -0.017453
+pivot_offset = Vector2(45.5, 105.5)
+text = "E"
+label_settings = SubResource("big_letters")
+
+[node name="Letter6" type="Label" parent="Stage/OnePlace/Word" unique_id=1331910847]
+layout_mode = 0
+offset_left = 562.8
+offset_top = -64.1
+offset_right = 675.8
+offset_bottom = 146.9
+rotation = 0.017453
+pivot_offset = Vector2(56.5, 105.5)
+text = "D"
+label_settings = SubResource("big_letters")
+
+[node name="Letter7" type="Label" parent="Stage/OnePlace/Word" unique_id=1406016796]
+layout_mode = 0
+offset_left = 685.5
+offset_top = -65.8
+offset_right = 738.5
+offset_bottom = 145.2
+rotation = -0.017453
+pivot_offset = Vector2(26.5, 105.5)
+text = "!"
+label_settings = SubResource("big_letters")
+
+[node name="OnePlaceCard" parent="Stage/OnePlace" unique_id=1785651415 instance=ExtResource("8")]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 428.0
+offset_right = 294.0
+offset_bottom = 604.0
+scale = Vector2(1.36, 1.36)
+
+[node name="OnePlaceCountTag" type="PanelContainer" parent="Stage/OnePlace" unique_id=1224302567]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 390.0
+offset_right = 600.0
+offset_bottom = 450.0
+mouse_filter = 2
+theme_type_variation = &"NameTag"
+
+[node name="OnePlaceLabel" type="Label" parent="Stage/OnePlace/OnePlaceCountTag" unique_id=275862673]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 46
+text = "2 players got"
+horizontal_alignment = 1
+
+[node name="Tie" type="Control" parent="Stage" unique_id=489402028]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Stage/Tie" unique_id=348215987]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_right = -14.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("yellow_panel")
+
+[node name="Rows" type="VBoxContainer" parent="Stage/Tie/Panel" unique_id=1348158163]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Header" type="Control" parent="Stage/Tie/Panel/Rows" unique_id=42213826]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Word" type="Control" parent="Stage/Tie/Panel/Rows/Header" unique_id=1796065640]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 9.5
+offset_right = 746.5
+offset_bottom = 138.5
+scale = Vector2(0.64, 0.64)
+pivot_offset = Vector2(0, 64.5)
+mouse_filter = 2
+
+[node name="Letter1" type="Label" parent="Stage/Tie/Panel/Rows/Header/Word" unique_id=1144690139]
+layout_mode = 0
+offset_top = -41.0
+offset_right = 87.0
+offset_bottom = 170.0
+rotation = -0.017453
+pivot_offset = Vector2(43.5, 105.5)
+text = "F"
+label_settings = SubResource("big_letters")
+
+[node name="Letter2" type="Label" parent="Stage/Tie/Panel/Rows/Header/Word" unique_id=145645637]
+layout_mode = 0
+offset_left = 96.8
+offset_top = -48.8
+offset_right = 224.8
+offset_bottom = 162.2
+rotation = 0.017453
+pivot_offset = Vector2(64, 105.5)
+text = "O"
+label_settings = SubResource("big_letters")
+
+[node name="Letter3" type="Label" parent="Stage/Tie/Panel/Rows/Header/Word" unique_id=137885033]
+layout_mode = 0
+offset_left = 234.5
+offset_top = -49.3
+offset_right = 362.5
+offset_bottom = 161.7
+rotation = -0.017453
+pivot_offset = Vector2(64, 105.5)
+text = "O"
+label_settings = SubResource("big_letters")
+
+[node name="Letter4" type="Label" parent="Stage/Tie/Panel/Rows/Header/Word" unique_id=86563762]
+layout_mode = 0
+offset_left = 372.3
+offset_top = -57.1
+offset_right = 452.3
+offset_bottom = 153.9
+rotation = 0.017453
+pivot_offset = Vector2(40, 105.5)
+text = "L"
+label_settings = SubResource("big_letters")
+
+[node name="Letter5" type="Label" parent="Stage/Tie/Panel/Rows/Header/Word" unique_id=418469125]
+layout_mode = 0
+offset_left = 462.0
+offset_top = -57.6
+offset_right = 553.0
+offset_bottom = 153.4
+rotation = -0.017453
+pivot_offset = Vector2(45.5, 105.5)
+text = "E"
+label_settings = SubResource("big_letters")
+
+[node name="Letter6" type="Label" parent="Stage/Tie/Panel/Rows/Header/Word" unique_id=1898851399]
+layout_mode = 0
+offset_left = 562.8
+offset_top = -64.1
+offset_right = 675.8
+offset_bottom = 146.9
+rotation = 0.017453
+pivot_offset = Vector2(56.5, 105.5)
+text = "D"
+label_settings = SubResource("big_letters")
+
+[node name="Letter7" type="Label" parent="Stage/Tie/Panel/Rows/Header/Word" unique_id=529568668]
+layout_mode = 0
+offset_left = 685.5
+offset_top = -65.8
+offset_right = 738.5
+offset_bottom = 145.2
+rotation = -0.017453
+pivot_offset = Vector2(26.5, 105.5)
+text = "!"
+label_settings = SubResource("big_letters")
+
+[node name="TieCountTag" type="PanelContainer" parent="Stage/Tie/Panel/Rows/Header" unique_id=142847736]
+layout_mode = 0
+offset_left = 564.0
+offset_top = 38.0
+offset_right = 684.0
+offset_bottom = 98.0
+mouse_filter = 2
+theme_type_variation = &"NameTag"
+
+[node name="TieLabel" type="Label" parent="Stage/Tie/Panel/Rows/Header/TieCountTag" unique_id=1249319143]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 42
+text = "1 player each at 3 places"
+horizontal_alignment = 1
+
+[node name="TieCards" type="HFlowContainer" parent="Stage/Tie/Panel/Rows" unique_id=1297670034]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+alignment = 1
+
+[node name="Nobody" type="Control" parent="Stage" unique_id=861864842]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="NobodyPanel" type="NinePatchRect" parent="Stage/Nobody" unique_id=116492238]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 404.0
+offset_right = 1090.0
+offset_bottom = 698.0
+texture = ExtResource("9")
+patch_margin_left = 48
+patch_margin_top = 64
+patch_margin_right = 64
+patch_margin_bottom = 72
+
+[node name="Word" type="Control" parent="Stage/Nobody" unique_id=74601866]
+anchors_preset = 0
+offset_left = 312.0
+offset_top = 485.5
+offset_right = 1070.8
+offset_bottom = 614.5
+scale = Vector2(0.87, 0.87)
+pivot_offset = Vector2(0, 64.5)
+mouse_filter = 2
+
+[node name="Letter1" type="Label" parent="Stage/Nobody/Word" unique_id=1680975072]
+layout_mode = 0
+offset_top = -41.0
+offset_right = 119.0
+offset_bottom = 170.0
+rotation = -0.017453
+pivot_offset = Vector2(59.5, 105.5)
+text = "N"
+label_settings = SubResource("big_letters")
+
+[node name="Letter2" type="Label" parent="Stage/Nobody/Word" unique_id=1006291671]
+layout_mode = 0
+offset_left = 128.8
+offset_top = -48.8
+offset_right = 256.8
+offset_bottom = 162.2
+rotation = 0.017453
+pivot_offset = Vector2(64, 105.5)
+text = "O"
+label_settings = SubResource("big_letters")
+
+[node name="Letter3" type="Label" parent="Stage/Nobody/Word" unique_id=710709641]
+layout_mode = 0
+offset_left = 266.5
+offset_top = -49.3
+offset_right = 375.5
+offset_bottom = 161.7
+rotation = -0.017453
+pivot_offset = Vector2(54.5, 105.5)
+text = "B"
+label_settings = SubResource("big_letters")
+
+[node name="Letter4" type="Label" parent="Stage/Nobody/Word" unique_id=956033372]
+layout_mode = 0
+offset_left = 385.3
+offset_top = -57.1
+offset_right = 513.3
+offset_bottom = 153.9
+rotation = 0.017453
+pivot_offset = Vector2(64, 105.5)
+text = "O"
+label_settings = SubResource("big_letters")
+
+[node name="Letter5" type="Label" parent="Stage/Nobody/Word" unique_id=1279075729]
+layout_mode = 0
+offset_left = 523.0
+offset_top = -57.6
+offset_right = 636.0
+offset_bottom = 153.4
+rotation = -0.017453
+pivot_offset = Vector2(56.5, 105.5)
+text = "D"
+label_settings = SubResource("big_letters")
+
+[node name="Letter6" type="Label" parent="Stage/Nobody/Word" unique_id=1819098486]
+layout_mode = 0
+offset_left = 645.8
+offset_top = -64.1
+offset_right = 758.8
+offset_bottom = 146.9
+rotation = 0.017453
+pivot_offset = Vector2(56.5, 105.5)
+text = "Y"
+label_settings = SubResource("big_letters")
+
+[node name="NobodyTag" type="PanelContainer" parent="Stage/Nobody" unique_id=110035544]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 612.0
+offset_right = 860.0
+offset_bottom = 672.0
+mouse_filter = 2
+theme_type_variation = &"NameTag"
+
+[node name="NobodyLabel" type="Label" parent="Stage/Nobody/NobodyTag" unique_id=1205428767]
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 50
+text = "got fooled!"
+horizontal_alignment = 1
