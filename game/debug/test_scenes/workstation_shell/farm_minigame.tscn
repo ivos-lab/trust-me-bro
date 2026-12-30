@@ -46,9 +46,9 @@ metadata/_edit_use_anchors_ = true
 [node name="PromptLabel" type="Label" parent="SafeFrame" unique_id=1801406736]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 136.0
+offset_left = 20.0
 offset_top = 30.0
-offset_right = 443.0
+offset_right = 327.0
 offset_bottom = 76.0
 theme_type_variation = &"SignLabel"
 text = "Feed some cows..."

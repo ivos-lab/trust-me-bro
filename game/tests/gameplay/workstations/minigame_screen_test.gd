@@ -34,6 +34,15 @@ func test_close_button_emits_close_pressed() -> void:
 	assert_int(_close_count).is_equal(1)
 
 
+func test_close_button_fits_top_right_of_safe_frame() -> void:
+	var frame: Control = _screen.get_node("%SafeFrame")
+	var close_button: Button = _screen.get_node("%CloseButton")
+
+	var close_rect := close_button.get_rect()
+	assert_bool(Rect2(Vector2.ZERO, frame.size).encloses(close_rect)).is_true()
+	assert_float(close_rect.get_center().x).is_greater(frame.size.x / 2.0)
+
+
 func test_open_mounts_starts_and_forwards_completed() -> void:
 	var activity := FakeMinigame.new()
 
