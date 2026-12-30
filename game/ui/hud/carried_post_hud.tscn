@@ -17,25 +17,26 @@ script = ExtResource("2_script")
 
 [node name="CompactCard" type="PanelContainer" parent="." unique_id=353661334]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(298, 114)
+custom_minimum_size = Vector2(298, 132)
 layout_mode = 0
 offset_left = 16.0
-offset_top = 20.0
+offset_top = 12.0
 offset_right = 314.0
-offset_bottom = 134.0
+offset_bottom = 144.0
 theme_type_variation = &"NameTag"
 
 [node name="CompactTextLabel" type="Label" parent="CompactCard" unique_id=920750230]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(1, 96)
+custom_minimum_size = Vector2(1, 114)
 layout_mode = 2
 size_flags_vertical = 1
 theme_type_variation = &"PaperLabel"
+theme_override_font_sizes/font_size = 28
 text = "Clinic cases doubled this week. Check the official bulletin before sharing."
 vertical_alignment = 1
 autowrap_mode = 3
 text_overrun_behavior = 4
-max_lines_visible = 2
+max_lines_visible = 3
 
 [node name="CompactButton" type="TextureButton" parent="CompactCard" unique_id=401987904]
 unique_name_in_owner = true
