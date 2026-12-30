@@ -753,7 +753,7 @@ offset = Vector2(0, -893)
 
 [node name="MegaphonePole" parent="Objects" unique_id=985987610 instance=ExtResource("62_mega")]
 unique_name_in_owner = true
-position = Vector2(3800, 2330)
+position = Vector2(3206, 1955)
 
 [node name="Players" type="Node2D" parent="Objects" unique_id=1181435131]
 unique_name_in_owner = true

@@ -18,7 +18,7 @@ script = ExtResource("1_q3r7d")
 [node name="PoleButton" type="TextureButton" parent="." unique_id=1850012754]
 unique_name_in_owner = true
 offset_left = -143.0
-offset_top = -630.0
+offset_top = -514.0
 offset_right = 138.0
 offset_bottom = 14.0
 focus_mode = 0
