@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://ckff85aj6747g"]
 
-[ext_resource type="Script" uid="uid://dey1jd54y21ia" path="res://levels/town_map/ground_piece.gd" id="61_grnd"]
 [ext_resource type="Texture2D" uid="uid://buphf5dsrpf0x" path="res://assets/textures/town_map/other/court/court_stage.png" id="9_5k1ci"]
 [ext_resource type="Texture2D" uid="uid://dv12gywrbxqf1" path="res://assets/textures/town_map/other/court/court_hoop_left.png" id="10_ftr04"]
 [ext_resource type="Texture2D" uid="uid://clxsjetai7iq2" path="res://assets/textures/town_map/other/court/court_hoop_right.png" id="11_dd7de"]
@@ -48,6 +47,8 @@
 [ext_resource type="Texture2D" uid="uid://dtfktavb83dj8" path="res://assets/textures/town_map/other/electrical_post_b/electrical_post_b.png" id="58_vurnf"]
 [ext_resource type="Texture2D" uid="uid://cyi4nemcb42v0" path="res://assets/textures/town_map/other/electrical_post_a/electrical_post_a.png" id="59_r5mdv"]
 [ext_resource type="Script" uid="uid://0uuic05xhcbd" path="res://levels/town_map/town_map.gd" id="60_tmap"]
+[ext_resource type="Script" uid="uid://dey1jd54y21ia" path="res://levels/town_map/ground_piece.gd" id="61_grnd"]
+[ext_resource type="PackedScene" uid="uid://bvykjyvj5yutu" path="res://gameplay/match/megaphone_pole.tscn" id="62_mega"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7440x390"]
 size = Vector2(7440, 390)
@@ -73,6 +74,12 @@ size = Vector2(707, 297)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_360x30"]
 size = Vector2(360, 30)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_165x53"]
+size = Vector2(165, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_182x30"]
+size = Vector2(182, 30)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_702x364"]
 size = Vector2(702, 364)
 
@@ -81,6 +88,9 @@ size = Vector2(977, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_498x28"]
 size = Vector2(498, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_114x506"]
+size = Vector2(114, 506)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48x672"]
 size = Vector2(48, 672)
@@ -97,6 +107,9 @@ size = Vector2(73, 28)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1015x28"]
 size = Vector2(1015, 28)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80x700"]
+size = Vector2(80, 700)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_250x29"]
 size = Vector2(250, 29)
 
@@ -112,6 +125,12 @@ size = Vector2(205, 644)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_873x28"]
 size = Vector2(873, 28)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_120x889"]
+size = Vector2(120, 889)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_124x889"]
+size = Vector2(124, 889)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_231x28"]
 size = Vector2(231, 28)
 
@@ -126,6 +145,12 @@ size = Vector2(128, 614)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_130x614"]
 size = Vector2(130, 614)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_117x889"]
+size = Vector2(117, 889)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_90x889"]
+size = Vector2(90, 889)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_222x28"]
 size = Vector2(222, 28)
@@ -154,6 +179,9 @@ size = Vector2(483, 30)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_698x28"]
 size = Vector2(698, 28)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_152x438"]
+size = Vector2(152, 438)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_402x28"]
 size = Vector2(402, 28)
 
@@ -171,6 +199,12 @@ size = Vector2(122, 164)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_965x28"]
 size = Vector2(965, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_126x1047"]
+size = Vector2(126, 1047)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_117x1047"]
+size = Vector2(117, 1047)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_483x28"]
 size = Vector2(483, 28)
@@ -204,39 +238,6 @@ size = Vector2(130, 53)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_128x67"]
 size = Vector2(128, 67)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_114x506"]
-size = Vector2(114, 506)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_120x889"]
-size = Vector2(120, 889)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_124x889"]
-size = Vector2(124, 889)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_117x889"]
-size = Vector2(117, 889)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_90x889"]
-size = Vector2(90, 889)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_152x438"]
-size = Vector2(152, 438)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_126x1047"]
-size = Vector2(126, 1047)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_117x1047"]
-size = Vector2(117, 1047)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_80x700"]
-size = Vector2(80, 700)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_165x53"]
-size = Vector2(165, 53)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_182x30"]
-size = Vector2(182, 30)
 
 [node name="TownMap" type="Node2D" unique_id=622332853]
 script = ExtResource("60_tmap")
@@ -749,6 +750,10 @@ position = Vector2(-12, 1240)
 texture = ExtResource("59_r5mdv")
 centered = false
 offset = Vector2(0, -893)
+
+[node name="MegaphonePole" parent="Objects" unique_id=985987610 instance=ExtResource("62_mega")]
+unique_name_in_owner = true
+position = Vector2(3800, 2330)
 
 [node name="Players" type="Node2D" parent="Objects" unique_id=1181435131]
 unique_name_in_owner = true

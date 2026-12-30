@@ -187,7 +187,7 @@ A purple **evidence card** earned when **tearing** a **fake record**, including 
 _Avoid_: sealed tear card, log card, stub, visitor strip
 
 **Meeting**:
-A pause in the **match**, called by any active player ringing the bell, where the game anonymously announces where the most players submitted wrong **verdicts** since the last bell (naming all tied workstations, or saying nobody got fooled). Active players then take presenter turns (caller first) to chat and show up to one **evidence card** while other players' chat is locked, followed by open text chat for active players (with up to one more card each, once per card per meeting), and a **vote**.
+A pause in the **match**, called by any active player using the megaphone, where the game anonymously announces where the most players submitted wrong **verdicts** since the last megaphone call (naming all tied workstations, or saying nobody got fooled). Active players then take presenter turns (caller first) to chat and show up to one **evidence card** while other players' chat is locked, followed by open text chat for active players (with up to one more card each, once per card per meeting), and a **vote**.
 _Avoid_: emergency meeting
 
 **Vote**:
@@ -195,5 +195,5 @@ Each active player's pick of a suspect, or a skip, at the end of a **meeting**. 
 _Avoid_: eject
 
 **Spectator**:
-A **Citizen** who was voted out. They can still check **workstations** and look at **records**, but they cannot affect the match: no **blue/red bar** movement, no **tearing** records, no **evidence cards**, not counted in the bell summary, no ringing the bell, no chat, and no **voting**.
+A **Citizen** who was voted out. They can still check **workstations** and look at **records**, but they cannot affect the match: no **blue/red bar** movement, no **tearing** records, no **evidence cards**, not counted in the megaphone summary, no using the megaphone, no chat, and no **voting**.
 _Avoid_: ghost, dead player

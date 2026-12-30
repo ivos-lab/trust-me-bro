@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://bvykjyvj5yutu"]
+
+[ext_resource type="Texture2D" uid="uid://ddu77e57c0ji3" path="res://assets/textures/town_map/other/megaphone_pole/megaphone.png" id="1_mega"]
+[ext_resource type="Script" uid="uid://bwnwvo634umaj" path="res://gameplay/match/megaphone_pole.gd" id="1_q3r7d"]
+[ext_resource type="Texture2D" uid="uid://dpxma0npbwkpt" path="res://assets/textures/ui/icons/icon_close.svg" id="2_close"]
+[ext_resource type="BitMap" uid="uid://bk2rwkq5h7i5m" path="res://assets/textures/town_map/other/megaphone_pole/megaphone_tap_area.png" id="3_tap"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(60, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_closeup"]
+atlas = ExtResource("1_mega")
+region = Rect2(0, 0, 281, 320)
+
+[node name="MegaphonePole" type="Node2D" unique_id=219647480]
+script = ExtResource("1_q3r7d")
+
+[node name="PoleButton" type="TextureButton" parent="." unique_id=1850012754]
+unique_name_in_owner = true
+offset_left = -143.0
+offset_top = -630.0
+offset_right = 138.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("1_mega")
+texture_click_mask = ExtResource("3_tap")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=369973970]
+
+[node name="Base" type="CollisionShape2D" parent="Body" unique_id=151764250]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_base")
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=1834611918]
+layer = 2
+
+[node name="Screen" type="Control" parent="Ui" unique_id=1925918806]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="Ui/Screen" unique_id=455259627]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.32941177, 0.49019608, 0.5647059, 1)
+
+[node name="CloseUpPicture" type="TextureRect" parent="Ui/Screen" unique_id=1036791633]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_closeup")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stage" type="Control" parent="Ui/Screen" unique_id=892000001]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CloseButton" type="Button" parent="Ui/Screen/Stage" unique_id=866336823]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 120.0
+grow_horizontal = 0
+focus_mode = 0
+theme_type_variation = &"IconButton"
+icon = ExtResource("2_close")
+
+[node name="UseMegaphoneButton" type="Button" parent="Ui/Screen/Stage" unique_id=1158092841]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 96)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -352.0
+offset_top = -128.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+text = "Use Megaphone"

@@ -9,7 +9,7 @@ extends Node
 
 # Every phone. The shown second changed, or a pause started or ended.
 signal time_changed(seconds: int, paused: bool)
-# Every phone. Someone rang the bell. Says how many were fooled and where, never who.
+# Every phone. Someone used the megaphone. Says how many were fooled and where, never who.
 signal meeting_called(caller_id: StringName, fooled_count: int, fooled_places: Array)
 
 var _transport: NetworkTransport = null
@@ -19,11 +19,11 @@ var _seconds_left := 0
 var _is_paused := false
 # Raised on every pause or resume, so a late unreliable update never undoes one.
 var _revision := 0
-# Host only: each station's player ids with a wrong verdict there since the last bell.
+# Host only: each station's player ids with a wrong verdict there since the last megaphone call.
 # Never sent to a phone, because the announcement must not say who was fooled.
 var _fooled_by_workstation: Dictionary[String, Array] = {}
-# Runs while nobody may ring the bell: at the start of a match, and after each meeting.
-var _bell_timer: Timer = null
+# Runs while nobody may use the megaphone: at the start of a match, and after each meeting.
+var _megaphone_timer: Timer = null
 
 
 func _ready() -> void:
@@ -31,9 +31,9 @@ func _ready() -> void:
 	_timer.one_shot = true
 	_timer.timeout.connect(_on_timer_timeout)
 	add_child(_timer)
-	_bell_timer = Timer.new()
-	_bell_timer.one_shot = true
-	add_child(_bell_timer)
+	_megaphone_timer = Timer.new()
+	_megaphone_timer.one_shot = true
+	add_child(_megaphone_timer)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 
@@ -63,7 +63,7 @@ func setup(transport: NetworkTransport) -> void:
 ## Every phone. Called when the match starts, before Main reads the time.
 func start_match() -> void:
 	_fooled_by_workstation.clear()
-	_bell_timer.start(CallMeetingRules.BELL_WAIT_SEC)
+	_megaphone_timer.start(CallMeetingRules.MEGAPHONE_WAIT_SEC)
 	_is_active = true
 	_is_paused = false
 	_revision = 0
@@ -77,7 +77,7 @@ func start_match() -> void:
 func clear() -> void:
 	_is_active = false
 	_timer.stop()
-	_bell_timer.stop()
+	_megaphone_timer.stop()
 
 
 func get_seconds_left() -> int:
@@ -107,7 +107,7 @@ func toggle_debug_meeting() -> void:
 		request_debug_meeting_toggle.rpc_id(1)
 
 
-## Every phone. Asks the host to ring the bell; the host decides.
+## Every phone. Asks the host to use the megaphone; the host decides.
 func call_meeting() -> void:
 	if not _is_active or not multiplayer.has_multiplayer_peer():
 		return
@@ -145,17 +145,17 @@ func request_debug_meeting_toggle() -> void:
 	_set_paused(not _is_paused)
 
 
-# Only ever pauses, so a second ring never ends the meeting.
+# Only ever pauses, so a second call never ends the meeting.
 @rpc("any_peer", "call_local", "reliable")
 func request_call_meeting() -> void:
 	if not _is_host() or not _is_active:
 		return
 	var caller: PlayerInfo = _transport.get_player(_get_sender_player_id())
-	var is_bell_ready: bool = _bell_timer.is_stopped()
-	if not CallMeetingRules.can_call_meeting(caller, _is_paused, is_bell_ready):
+	var is_megaphone_ready: bool = _megaphone_timer.is_stopped()
+	if not CallMeetingRules.can_call_meeting(caller, _is_paused, is_megaphone_ready):
 		return
 	pause_timer()
-	# The match clock ran out just before the bell, so there is no meeting to announce.
+	# The match clock ran out just before the megaphone call, so there is no meeting to announce.
 	if not _is_paused:
 		return
 	var fooled_count: int = _get_fooled_count()
@@ -182,7 +182,7 @@ func sync_time_left(seconds: int, paused: bool, revision: int) -> void:
 	_apply_time(seconds, paused, revision)
 
 
-# The most players fooled at any one workstation since the last bell. 0 when nobody was.
+# The most players fooled at any one workstation since the last megaphone call. 0 when nobody was.
 func _get_fooled_count() -> int:
 	if _fooled_by_workstation.is_empty():
 		return 0
@@ -208,7 +208,7 @@ func _set_paused(paused: bool) -> void:
 		return
 	_is_paused = paused
 	if not paused:
-		_bell_timer.start(CallMeetingRules.BELL_WAIT_SEC)
+		_megaphone_timer.start(CallMeetingRules.MEGAPHONE_WAIT_SEC)
 	_timer.paused = paused
 	_revision += 1
 	notify_pause_changed.rpc(_seconds_left, paused, _revision)

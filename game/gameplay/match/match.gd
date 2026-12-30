@@ -6,7 +6,7 @@ extends Node
 
 signal leave_requested
 signal character_position_changed(position: Vector2)
-signal bell_requested
+signal megaphone_requested
 # TEMP: debug meeting toggle; replace with the call-a-meeting flow.
 signal debug_meeting_requested
 
@@ -35,7 +35,7 @@ var _debug_level: Node = null
 @onready var _feed_sync: FeedSync = %FeedSync
 @onready var _feed: Feed = %Feed
 @onready var _town_map: TownMap = %TownMap
-@onready var _bell_button: Button = %BellButton
+@onready var _megaphone_pole: MegaphonePole = _town_map.get_megaphone_pole()
 @onready var _players: Node2D = _town_map.get_players_node()
 @onready var _workstations: MatchWorkstations = %Workstations
 @onready var _host_backup: HostBackupSync = %HostBackupSync
@@ -57,7 +57,9 @@ func _ready() -> void:
 	NetworkManager.lobby_joined.connect(_on_lobby_joined)
 	NetworkManager.handover_starting.connect(_host_backup.flush_now)
 	_feed.set_posts(_feed_sync.get_posts_newest_first())
-	_bell_button.pressed.connect(bell_requested.emit)
+	_megaphone_pole.used_megaphone.connect(megaphone_requested.emit)
+	_megaphone_pole.showed_screen.connect(_sync_local_controls)
+	_megaphone_pole.hidden_screen.connect(_sync_local_controls)
 	_refresh_debug_roster()
 	_spawn_match_players()
 	if _should_show_role_reveal:
@@ -148,7 +150,7 @@ func _on_role_reveal_continue() -> void:
 
 
 func _sync_local_controls() -> void:
-	var controls_enabled := not _role_reveal.visible
+	var controls_enabled := not _role_reveal.visible and not _megaphone_pole.is_screen_open()
 	_touch_control.visible = controls_enabled
 	if _local_character != null:
 		_local_character.set_physics_process(controls_enabled)

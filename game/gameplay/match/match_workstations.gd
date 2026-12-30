@@ -35,7 +35,7 @@ func setup(feed_sync: FeedSync) -> void:
 	_feed_sync.feed_reset.connect(_refresh_post_options)
 	_sync.post_closed.connect(_on_post_closed)
 	_sync.verdict_accepted.connect(_on_verdict_accepted)
-	# TEMP: wrong verdicts don't count at the bell; connect verdict_accepted to
+	# TEMP: wrong verdicts don't count at the megaphone; connect verdict_accepted to
 	# MatchSync.record_fooled_players() for counted wrong verdicts once IV-111 merges.
 
 

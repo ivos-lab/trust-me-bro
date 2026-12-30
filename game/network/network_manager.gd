@@ -15,7 +15,6 @@ signal became_host
 signal handover_starting
 signal meeting_called(caller_id: StringName, fooled_count: int, fooled_places: Array)
 
-
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
 const TRANSPORT_NODE_NAME := &"Transport"
 # Fixed child name guarantees identical /root/NetworkManager/MatchSync RPC paths across peers.

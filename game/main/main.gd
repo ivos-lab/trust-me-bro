@@ -239,7 +239,7 @@ func _on_match_started(state: LobbyState, local_role: RoleRules.Role) -> void:
 	_match_scene.leave_requested.connect(NetworkManager.leave_lobby)
 	_match_scene.character_position_changed.connect(NetworkManager.send_character_position)
 	_match_scene.debug_meeting_requested.connect(NetworkManager.toggle_debug_meeting)
-	_match_scene.bell_requested.connect(NetworkManager.call_meeting)
+	_match_scene.megaphone_requested.connect(NetworkManager.call_meeting)
 	NetworkManager.character_moved.connect(_match_scene.move_character)
 	_match_scene.setup(_match_state)
 	add_child(_match_scene)
