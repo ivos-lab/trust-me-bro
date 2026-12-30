@@ -203,6 +203,47 @@ func test_main_menu_edits_name_inline_and_clears_status_on_navigation() -> void:
 	assert_str(status_label.text).is_equal("Rejoin failed")
 
 
+func test_play_hub_validates_uppercases_locks_busy_and_recovers_on_error() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+	main._profile_path = TEST_PROFILE_PATH
+	var play_hub: PlayHub = main.get_node("UILayer/PlayHub")
+	play_hub.join_lobby_requested.disconnect(NetworkManager.join_lobby)
+	var join_codes: Array[String] = []
+	play_hub.join_lobby_requested.connect(func(code: String) -> void: join_codes.append(code))
+
+	var create_button: Button = play_hub.get_node("%CreateLobbyButton")
+	var join_button: Button = play_hub.get_node("%JoinLobbyButton")
+	var code_input: LineEdit = play_hub.get_node("%LobbyCodeInput")
+	var status_label: Label = play_hub.get_node("%StatusLabel")
+
+	main._on_local_requested("Ada")
+	join_button.pressed.emit()
+	assert_int(join_codes.size()).is_equal(0)
+	assert_bool(join_button.disabled).is_false()
+
+	code_input.text = "k7m2p"
+	code_input.caret_column = 3
+	code_input.text_changed.emit(code_input.text)
+	assert_str(code_input.text).is_equal("K7M2P")
+	assert_int(code_input.caret_column).is_equal(3)
+
+	code_input.text = "  k7m2p  "
+	join_button.pressed.emit()
+	join_button.pressed.emit()
+	assert_int(join_codes.size()).is_equal(1)
+	assert_str(join_codes[0]).is_equal("K7M2P")
+	assert_bool(create_button.disabled).is_true()
+	assert_bool(join_button.disabled).is_true()
+	assert_bool(code_input.editable).is_false()
+
+	play_hub.show_error("Lobby not found")
+	assert_bool(create_button.disabled).is_false()
+	assert_bool(join_button.disabled).is_false()
+	assert_bool(code_input.editable).is_true()
+	assert_str(status_label.text).is_equal("Lobby not found")
+
+
 func _count_match_children(main: Main) -> int:
 	var count := 0
 	for child: Node in main.get_children():
