@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://db55d3phquufk"]
+
+[ext_resource type="Theme" uid="uid://7u3gsjo1xqlh" path="res://ui/themes/game_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://dv55775e6xl3v" path="res://ui/widgets/carried_post_card.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://dpxma0npbwkpt" path="res://assets/textures/ui/icons/icon_close.svg" id="3_d2omi"]
+
+[node name="CarriedPostCard" type="PanelContainer" unique_id=921304280]
+custom_minimum_size = Vector2(298, 132)
+offset_right = 298.0
+offset_bottom = 132.0
+theme = ExtResource("1_theme")
+theme_type_variation = &"NameTag"
+script = ExtResource("2_script")
+
+[node name="CompactTextLabel" type="Label" parent="." unique_id=920750230]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 114)
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"PaperLabel"
+theme_override_font_sizes/font_size = 28
+text = "Clinic cases doubled this week. Check the official bulletin before sharing."
+vertical_alignment = 1
+autowrap_mode = 3
+text_overrun_behavior = 4
+max_lines_visible = 3
+
+[node name="CompactButton" type="TextureButton" parent="." unique_id=401987904]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+
+[node name="OverlayHost" type="Node" parent="." unique_id=2109392913]
+
+[node name="ExpandedOverlay" type="Control" parent="OverlayHost" unique_id=84228578]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+
+[node name="ExpandedBackdrop" type="ColorRect" parent="OverlayHost/ExpandedOverlay" unique_id=1698128224]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.45)
+
+[node name="CenterContainer" type="CenterContainer" parent="OverlayHost/ExpandedOverlay" unique_id=40829637]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ExpandedCard" type="PanelContainer" parent="OverlayHost/ExpandedOverlay/CenterContainer" unique_id=677849659]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_type_variation = &"PostCard"
+
+[node name="CardBox" type="VBoxContainer" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard" unique_id=896078420]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard/CardBox" unique_id=1392221604]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderText" type="VBoxContainer" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/HeaderRow" unique_id=33682283]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="ExpandedSourceLabel" type="Label" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/HeaderRow/HeaderText" unique_id=2014515346]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+text = "Mirasol News"
+autowrap_mode = 3
+
+[node name="ExpandedPostedAtLabel" type="Label" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/HeaderRow/HeaderText" unique_id=1896988105]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperNoteLabel"
+text = "3 hours ago"
+
+[node name="CollapseButton" type="Button" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/HeaderRow" unique_id=434525259]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+focus_mode = 0
+theme_type_variation = &"PanelIconButton"
+icon = ExtResource("3_d2omi")
+icon_alignment = 1
+
+[node name="ExpandedBodyLabel" type="Label" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard/CardBox" unique_id=379020701]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+theme_type_variation = &"PaperLabel"
+text = "Clinic cases doubled this week. Check the official bulletin before sharing."
+autowrap_mode = 3
+
+[node name="ExpandedCountsLabel" type="Label" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard/CardBox" unique_id=2095092459]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperNoteLabel"
+text = "1,185 likes · 274 shares"
+
+[node name="ActionRow" type="HBoxContainer" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard/CardBox" unique_id=837642145]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="DropButton" type="Button" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/ActionRow" unique_id=130639787]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"SecondaryButton"
+text = "Drop"
+
+[node name="SwitchButton" type="Button" parent="OverlayHost/ExpandedOverlay/CenterContainer/ExpandedCard/CardBox/ActionRow" unique_id=1207305730]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"PanelButton"
+text = "Switch in Feed"

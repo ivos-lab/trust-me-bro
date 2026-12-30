@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://qcmlp1xxqk2s" path="res://gameplay/workstations/workstation_sync.gd" id="7_wsync"]
 [ext_resource type="Script" uid="uid://c5npyrxdbb6cw" path="res://gameplay/match/host_backup_sync.gd" id="8_hback"]
 [ext_resource type="PackedScene" uid="uid://ckff85aj6747g" path="res://levels/town_map/town_map.tscn" id="9_tmap"]
-[ext_resource type="PackedScene" uid="uid://db55d3phquufk" path="res://ui/hud/carried_post_hud.tscn" id="10_cphud"]
+[ext_resource type="PackedScene" uid="uid://db55d3phquufk" path="res://ui/widgets/carried_post_card.tscn" id="10_cphud"]
 
 [node name="Match" type="Node" unique_id=684164606]
 script = ExtResource("1_mg30v")
@@ -143,8 +143,12 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 text = "Leave Match"
 
-[node name="CarriedPostHud" parent="HUD" unique_id=821597585 instance=ExtResource("10_cphud")]
+[node name="CarriedPostCard" parent="HUD" unique_id=821597585 instance=ExtResource("10_cphud")]
 unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 314.0
+offset_bottom = 144.0
 
 [node name="Feed" parent="HUD" unique_id=1939965964 instance=ExtResource("5_fhud")]
 unique_name_in_owner = true

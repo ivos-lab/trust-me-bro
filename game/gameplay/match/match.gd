@@ -34,7 +34,7 @@ var _debug_level: Node = null
 @onready var _role_reveal: RoleReveal = %RoleReveal
 @onready var _feed_sync: FeedSync = %FeedSync
 @onready var _feed: Feed = %Feed
-@onready var _carried_post_hud: CarriedPostHud = %CarriedPostHud
+@onready var _carried_post_card: CarriedPostCard = %CarriedPostCard
 @onready var _town_map: TownMap = %TownMap
 @onready var _players: Node2D = _town_map.get_players_node()
 @onready var _workstations: MatchWorkstations = %Workstations
@@ -51,9 +51,9 @@ func _ready() -> void:
 	_feed_sync.feed_reset.connect(_on_feed_reset)
 	_feed.carry_requested.connect(_on_carry_requested)
 	_feed.drop_requested.connect(_on_drop_requested)
-	_feed.opened.connect(_carried_post_hud.collapse)
-	_carried_post_hud.drop_requested.connect(_on_drop_requested)
-	_carried_post_hud.open_feed_requested.connect(_feed.open)
+	_feed.opened.connect(_carried_post_card.collapse)
+	_carried_post_card.drop_requested.connect(_on_drop_requested)
+	_carried_post_card.open_feed_requested.connect(_feed.open)
 	_workstations.setup(_feed_sync)
 	_workstations.verdict_counted.connect(_blue_red_bar_sync.score_verdict)
 	_workstations.post_closed.connect(_on_workstation_post_closed)
@@ -117,7 +117,7 @@ func set_match_time(seconds: int, paused: bool) -> void:
 	if paused:
 		_feed_sync.pause_feed()
 		_feed.close()
-		_carried_post_hud.collapse()
+		_carried_post_card.collapse()
 	else:
 		_feed_sync.resume_feed()
 
@@ -212,7 +212,7 @@ func _sync_carry_ui() -> void:
 	var closed_ids := _workstations.get_closed_post_ids()
 	_feed.set_closed_post_ids(closed_ids)
 	_feed.set_carried_post_id(carried_id)
-	_carried_post_hud.set_carried_post(carried_post)
+	_carried_post_card.set_carried_post(carried_post)
 	_workstations.set_carried_post_id(carried_id)
 
 

@@ -1,14 +1,13 @@
-class_name CarriedPostHud
-extends Control
+class_name CarriedPostCard
+extends PanelContainer
 
-## Top-left HUD card and claim-only overlay for the player's carried post.
+## Compact carried-post card with a full-screen claim-only overlay on tap.
 
 signal drop_requested
 signal open_feed_requested
 
 var _carried_post: FeedPost = null
 
-@onready var _compact_card: PanelContainer = %CompactCard
 @onready var _compact_button: BaseButton = %CompactButton
 @onready var _compact_text_label: Label = %CompactTextLabel
 @onready var _expanded_overlay: Control = %ExpandedOverlay
@@ -58,7 +57,7 @@ static func _format_with_commas(value: int) -> String:
 
 func _ready() -> void:
 	_compact_button.pressed.connect(_on_compact_button_pressed)
-	_compact_button.button_down.connect(UiMotion.press_button.bind(_compact_card))
+	_compact_button.button_down.connect(UiMotion.press_button.bind(self))
 	_collapse_button.pressed.connect(collapse)
 	_drop_button.pressed.connect(_on_drop_button_pressed)
 	_switch_button.pressed.connect(_on_switch_button_pressed)
@@ -77,7 +76,7 @@ func set_carried_post(post: FeedPost) -> void:
 	if is_node_ready():
 		_refresh_view()
 		if is_new_post and is_inside_tree():
-			UiMotion.fold_in(_compact_card)
+			UiMotion.fold_in(self)
 
 
 func collapse() -> void:
@@ -90,12 +89,12 @@ func is_expanded() -> bool:
 
 
 func is_carrying_visible() -> bool:
-	return is_node_ready() and _compact_card.visible
+	return is_node_ready() and visible
 
 
 func _refresh_view() -> void:
 	var has_post := _carried_post != null
-	_compact_card.visible = has_post
+	visible = has_post
 	if not has_post:
 		_expanded_overlay.visible = false
 		_compact_text_label.text = ""
