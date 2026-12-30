@@ -28,6 +28,15 @@ func _hide_screen() -> void:
 	hidden_screen.emit()
 
 
+# The button is off and counts down until the megaphone is ready.
+func show_wait(seconds: int) -> void:
+	use_megaphone.disabled = seconds > 0
+	if seconds > 0:
+		use_megaphone.text = "Wait %d" % seconds
+	else:
+		use_megaphone.text = "Use Megaphone"
+
+
 func is_screen_open() -> bool:
 	if screen.visible:
 		return true

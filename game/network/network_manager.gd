@@ -158,6 +158,10 @@ func get_match_seconds_left() -> int:
 	return _match_sync.get_seconds_left()
 
 
+func get_megaphone_seconds_left() -> int:
+	return _match_sync.get_megaphone_seconds_left()
+
+
 func is_match_paused() -> bool:
 	return _match_sync.is_timer_paused()
 

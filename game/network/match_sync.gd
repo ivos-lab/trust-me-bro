@@ -84,6 +84,10 @@ func get_seconds_left() -> int:
 	return _seconds_left
 
 
+func get_megaphone_seconds_left() -> int:
+	return ceili(_megaphone_timer.time_left)
+
+
 func is_timer_paused() -> bool:
 	return _is_paused
 
@@ -221,6 +225,9 @@ func _apply_time(seconds: int, paused: bool, revision: int) -> void:
 		return
 	var seconds_shown: int = clampi(seconds, 0, ceili(MatchTimerRules.MATCH_DURATION_SEC))
 	var is_changed: bool = seconds_shown != _seconds_left or paused != _is_paused
+	# The meeting just ended, so this phone starts the megaphone wait too.
+	if _is_paused and not paused:
+		_megaphone_timer.start(CallMeetingRules.MEGAPHONE_WAIT_SEC)
 	_revision = revision
 	_seconds_left = seconds_shown
 	_is_paused = paused

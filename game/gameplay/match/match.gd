@@ -104,6 +104,7 @@ func setup(state: MatchState) -> void:
 # Updates the match clock display. A pause is a meeting, so it also stops feed drops and checks.
 func set_match_time(seconds: int, paused: bool) -> void:
 	_match_timer_label.set_time(seconds, paused)
+	_megaphone_pole.show_wait(NetworkManager.get_megaphone_seconds_left())
 	if paused == _is_match_paused:
 		return
 	_is_match_paused = paused
