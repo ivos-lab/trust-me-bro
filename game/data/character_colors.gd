@@ -1,9 +1,7 @@
 @tool
 class_name CharacterColors
 
-## Single source of truth for playable character color IDs and placeholder swatches.
-
-# TEMP: placeholder 6-color palette; replace with the six final colors once picked.
+## Single source of truth for playable character color IDs and final gouache palette.
 
 const COLOR_RED := &"red"
 const COLOR_BLUE := &"blue"
@@ -21,16 +19,17 @@ const IDS: Array[StringName] = [
 	COLOR_ORANGE,
 ]
 
+# Warm gouache tones matched to the town map's saturation/value balance and STYLE.md.
 const SWATCHES: Dictionary[StringName, Color] = {
-	COLOR_RED: Color(0.86, 0.24, 0.24, 1.0),
-	COLOR_BLUE: Color(0.22, 0.49, 0.88, 1.0),
-	COLOR_GREEN: Color(0.20, 0.68, 0.36, 1.0),
-	COLOR_YELLOW: Color(0.92, 0.76, 0.18, 1.0),
-	COLOR_PURPLE: Color(0.60, 0.34, 0.82, 1.0),
-	COLOR_ORANGE: Color(0.93, 0.52, 0.16, 1.0),
+	COLOR_RED: Color("#d44d4a"),
+	COLOR_BLUE: Color("#4b8fd4"),
+	COLOR_GREEN: Color("#48b87e"),
+	COLOR_YELLOW: Color("#eac24c"),
+	COLOR_PURPLE: Color("#9c6fd6"),
+	COLOR_ORANGE: Color("#e38a42"),
 }
 
-const FALLBACK_COLOR := Color(0.55, 0.58, 0.64, 1.0)
+const FALLBACK_COLOR := Color("#8c94a3")
 
 
 static func is_valid(color_id: StringName) -> bool:

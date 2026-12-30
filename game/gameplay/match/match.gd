@@ -269,6 +269,7 @@ func _spawn_match_players() -> void:
 		var existing: Character = _players.get_node_or_null(NodePath(String(player.id)))
 		if existing != null:
 			existing.is_local = is_mine
+			existing.set_color(player.color_id)
 			if is_mine:
 				_local_character = existing
 			else:
@@ -279,6 +280,7 @@ func _spawn_match_players() -> void:
 		character_instance.position = _town_map.get_start_position(index)
 		character_instance.is_local = is_mine
 		character_instance.display_name = player.display_name
+		character_instance.set_color(player.color_id)
 		if is_mine:
 			_local_character = character_instance
 

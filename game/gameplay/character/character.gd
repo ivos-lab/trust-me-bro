@@ -1,3 +1,4 @@
+@tool
 class_name Character
 extends CharacterBody2D
 
@@ -15,9 +16,20 @@ const CATCH_UP_SPEED_PER_SEC := 10.0
 # The sprite shifts, never the collision shape.
 const BODY_OFFSET_PX := 18.0
 
+@export var display_name := "":
+	set(value):
+		display_name = value
+		if is_node_ready():
+			_apply_display_name()
+
+@export var color_id := &"":
+	set(value):
+		color_id = value
+		if is_node_ready():
+			_apply_color()
+
 var is_local: bool = false
 var target_position := Vector2.ZERO
-var display_name: String = ""
 var _last_direction := "right"
 # Empty until a level sets it, and then the camera keeps the limits from its scene.
 var _camera_limits := Rect2i()
@@ -28,10 +40,14 @@ var _camera_limits := Rect2i()
 
 
 func _ready() -> void:
+	_apply_display_name()
+	_apply_color()
+	if Engine.is_editor_hint():
+		set_physics_process(false)
+		return
 	target_position = position
 	# Only this phone's own character keeps its camera on.
 	_camera.enabled = is_local
-	_name_label.text = display_name
 	if _camera_limits.has_area():
 		_apply_camera_limits()
 
@@ -43,6 +59,15 @@ func _physics_process(delta: float) -> void:
 	_play_remote_animation()
 
 
+func _notification(what: int) -> void:
+	if not Engine.is_editor_hint() or not is_node_ready():
+		return
+	if what == NOTIFICATION_EDITOR_PRE_SAVE:
+		_character_sprite.material = null
+	elif what == NOTIFICATION_EDITOR_POST_SAVE:
+		_apply_color()
+
+
 # The camera stops at these edges, so the player never sees past the level.
 func set_camera_limits(limits: Rect2i) -> void:
 	_camera_limits = limits
@@ -50,11 +75,25 @@ func set_camera_limits(limits: Rect2i) -> void:
 		_apply_camera_limits()
 
 
+func set_color(new_color_id: StringName) -> void:
+	color_id = new_color_id
+
+
 func _apply_camera_limits() -> void:
 	_camera.limit_left = _camera_limits.position.x
 	_camera.limit_top = _camera_limits.position.y
 	_camera.limit_right = _camera_limits.end.x
 	_camera.limit_bottom = _camera_limits.end.y
+
+
+func _apply_display_name() -> void:
+	if Engine.is_editor_hint() and display_name.is_empty():
+		return
+	_name_label.text = display_name
+
+
+func _apply_color() -> void:
+	_character_sprite.material = CharacterColorMaterials.get_material(color_id)
 
 
 func _process_movement() -> void:

@@ -25,7 +25,9 @@ func spawn_lobby_players() -> void:
 
 	for i: int in lobby_state.players.size():
 		var player: PlayerInfo = lobby_state.players[i]
-		if _players.has_node(String(player.id)):
+		var existing: Character = _players.get_node_or_null(NodePath(String(player.id)))
+		if existing != null:
+			existing.set_color(player.color_id)
 			continue
 		var character_instance: Character = CHARACTER_SCENE.instantiate()
 		character_instance.name = player.id
@@ -33,6 +35,7 @@ func spawn_lobby_players() -> void:
 		var is_local: bool = player.id == local_player_id
 		character_instance.is_local = is_local
 		character_instance.display_name = player.display_name
+		character_instance.set_color(player.color_id)
 		if character_instance.is_local:
 			local_character = character_instance
 
