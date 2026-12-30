@@ -66,6 +66,20 @@ func test_characters_start_on_their_own_start_point() -> void:
 		assert_vector(character.global_position).is_equal(start_point.global_position)
 
 
+func test_characters_receive_their_lobby_color_material() -> void:
+	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
+	var state := _create_match_state(RoleRules.Role.CITIZEN)
+	match_scene.setup(state)
+	add_child(match_scene)
+
+	for player: PlayerInfo in state.lobby.players:
+		var character: Character = match_scene.get_node("%s/%s" % [PLAYERS_PATH, player.id])
+		var sprite: AnimatedSprite2D = character.get_node("Character")
+		assert_object(sprite.material).is_same(
+			CharacterColorMaterials.get_material(player.color_id)
+		)
+
+
 func test_player_who_left_does_not_shift_other_start_points() -> void:
 	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
 	var state := _create_match_state(RoleRules.Role.CITIZEN)

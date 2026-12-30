@@ -1,0 +1,282 @@
+[gd_scene format=3 uid="uid://c74dujvuvfl80"]
+
+[ext_resource type="Script" uid="uid://b2ufapabpvoov" path="res://debug/test_scenes/character_color_gallery.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://7u3gsjo1xqlh" path="res://ui/themes/game_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" uid="uid://dcj5ccig5y2rt" path="res://gameplay/character/character.tscn" id="3_character"]
+[ext_resource type="PackedScene" uid="uid://b0bktrd1twkyr" path="res://ui/widgets/character_head_icon.tscn" id="4_head_icon"]
+
+[node name="CharacterColorGallery" type="Control" unique_id=1185578100]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1406921704]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.607843, 0.666667, 0.25098, 1)
+
+[node name="Characters" type="Node2D" parent="." unique_id=1785261318]
+unique_name_in_owner = true
+
+[node name="RedCharacter" parent="Characters" unique_id=2012899703 instance=ExtResource("3_character")]
+position = Vector2(140, 445)
+display_name = "Red"
+color_id = &"red"
+
+[node name="BlueCharacter" parent="Characters" unique_id=285556318 instance=ExtResource("3_character")]
+position = Vector2(340, 445)
+display_name = "Blue"
+color_id = &"blue"
+
+[node name="GreenCharacter" parent="Characters" unique_id=1440155563 instance=ExtResource("3_character")]
+position = Vector2(540, 445)
+display_name = "Green"
+color_id = &"green"
+
+[node name="YellowCharacter" parent="Characters" unique_id=1478932623 instance=ExtResource("3_character")]
+position = Vector2(740, 445)
+display_name = "Yellow"
+color_id = &"yellow"
+
+[node name="PurpleCharacter" parent="Characters" unique_id=1914055564 instance=ExtResource("3_character")]
+position = Vector2(940, 445)
+display_name = "Purple"
+color_id = &"purple"
+
+[node name="OrangeCharacter" parent="Characters" unique_id=1408212811 instance=ExtResource("3_character")]
+position = Vector2(1140, 445)
+display_name = "Orange"
+color_id = &"orange"
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1568260692]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 20
+
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=1059435650]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AnimationControls" type="HBoxContainer" parent="Margin/Layout" unique_id=826490138]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="IdleButton" type="Button" parent="Margin/Layout/AnimationControls" unique_id=608548016]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudButton"
+text = "Idle"
+
+[node name="WalkButton" type="Button" parent="Margin/Layout/AnimationControls" unique_id=322816426]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudButton"
+text = "Walk"
+
+[node name="FallingButton" type="Button" parent="Margin/Layout/AnimationControls" unique_id=201741542]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudButton"
+text = "Falling"
+
+[node name="FlipButton" type="Button" parent="Margin/Layout/AnimationControls" unique_id=277276558]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudButton"
+text = "Flip"
+
+[node name="BackdropControls" type="HBoxContainer" parent="Margin/Layout" unique_id=81512888]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="GrassButton" type="Button" parent="Margin/Layout/BackdropControls" unique_id=808499077]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudButton"
+text = "Grass"
+
+[node name="RoadButton" type="Button" parent="Margin/Layout/BackdropControls" unique_id=1218324280]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudButton"
+text = "Road"
+
+[node name="WallButton" type="Button" parent="Margin/Layout/BackdropControls" unique_id=2005221587]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudButton"
+text = "Wall"
+
+[node name="PurpleButton" type="Button" parent="Margin/Layout/BackdropControls" unique_id=1812386594]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudButton"
+text = "Purple UI"
+
+[node name="Spacer" type="Control" parent="Margin/Layout" unique_id=506034351]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="HeadIconsRow" type="HBoxContainer" parent="Margin/Layout" unique_id=91267288]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RedColumn" type="VBoxContainer" parent="Margin/Layout/HeadIconsRow" unique_id=1134091361]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HeadIcon" parent="Margin/Layout/HeadIconsRow/RedColumn" unique_id=716814123 instance=ExtResource("4_head_icon")]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+color_id = &"red"
+
+[node name="Swatch" type="ColorRect" parent="Margin/Layout/HeadIconsRow/RedColumn" unique_id=265898650]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.831373, 0.301961, 0.290196, 1)
+
+[node name="Label" type="Label" parent="Margin/Layout/HeadIconsRow/RedColumn" unique_id=1847355987]
+layout_mode = 2
+text = "Red
+#D44D4A"
+horizontal_alignment = 1
+
+[node name="BlueColumn" type="VBoxContainer" parent="Margin/Layout/HeadIconsRow" unique_id=1140025017]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HeadIcon" parent="Margin/Layout/HeadIconsRow/BlueColumn" unique_id=1004065783 instance=ExtResource("4_head_icon")]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+color_id = &"blue"
+
+[node name="Swatch" type="ColorRect" parent="Margin/Layout/HeadIconsRow/BlueColumn" unique_id=1667645184]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.294118, 0.560784, 0.831373, 1)
+
+[node name="Label" type="Label" parent="Margin/Layout/HeadIconsRow/BlueColumn" unique_id=2052133893]
+layout_mode = 2
+text = "Blue
+#4B8FD4"
+horizontal_alignment = 1
+
+[node name="GreenColumn" type="VBoxContainer" parent="Margin/Layout/HeadIconsRow" unique_id=2108513458]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HeadIcon" parent="Margin/Layout/HeadIconsRow/GreenColumn" unique_id=196862845 instance=ExtResource("4_head_icon")]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+color_id = &"green"
+
+[node name="Swatch" type="ColorRect" parent="Margin/Layout/HeadIconsRow/GreenColumn" unique_id=1119654182]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.282353, 0.721569, 0.494118, 1)
+
+[node name="Label" type="Label" parent="Margin/Layout/HeadIconsRow/GreenColumn" unique_id=157867847]
+layout_mode = 2
+text = "Green
+#48B87E"
+horizontal_alignment = 1
+
+[node name="YellowColumn" type="VBoxContainer" parent="Margin/Layout/HeadIconsRow" unique_id=1980208475]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HeadIcon" parent="Margin/Layout/HeadIconsRow/YellowColumn" unique_id=1449117145 instance=ExtResource("4_head_icon")]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+color_id = &"yellow"
+
+[node name="Swatch" type="ColorRect" parent="Margin/Layout/HeadIconsRow/YellowColumn" unique_id=946083025]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.917647, 0.760784, 0.298039, 1)
+
+[node name="Label" type="Label" parent="Margin/Layout/HeadIconsRow/YellowColumn" unique_id=714217977]
+layout_mode = 2
+text = "Yellow
+#EAC24C"
+horizontal_alignment = 1
+
+[node name="PurpleColumn" type="VBoxContainer" parent="Margin/Layout/HeadIconsRow" unique_id=581167713]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HeadIcon" parent="Margin/Layout/HeadIconsRow/PurpleColumn" unique_id=932807003 instance=ExtResource("4_head_icon")]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+color_id = &"purple"
+
+[node name="Swatch" type="ColorRect" parent="Margin/Layout/HeadIconsRow/PurpleColumn" unique_id=723805178]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.611765, 0.435294, 0.839216, 1)
+
+[node name="Label" type="Label" parent="Margin/Layout/HeadIconsRow/PurpleColumn" unique_id=1975854006]
+layout_mode = 2
+text = "Purple
+#9C6FD6"
+horizontal_alignment = 1
+
+[node name="OrangeColumn" type="VBoxContainer" parent="Margin/Layout/HeadIconsRow" unique_id=87000767]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HeadIcon" parent="Margin/Layout/HeadIconsRow/OrangeColumn" unique_id=1646625503 instance=ExtResource("4_head_icon")]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+color_id = &"orange"
+
+[node name="Swatch" type="ColorRect" parent="Margin/Layout/HeadIconsRow/OrangeColumn" unique_id=1635946887]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.890196, 0.541176, 0.258824, 1)
+
+[node name="Label" type="Label" parent="Margin/Layout/HeadIconsRow/OrangeColumn" unique_id=345230111]
+layout_mode = 2
+text = "Orange
+#E38A42"
+horizontal_alignment = 1
