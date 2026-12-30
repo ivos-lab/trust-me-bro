@@ -35,8 +35,6 @@ func setup(feed_sync: FeedSync) -> void:
 	_feed_sync.feed_reset.connect(_refresh_post_options)
 	_sync.post_closed.connect(_on_post_closed)
 	_sync.verdict_accepted.connect(_on_verdict_accepted)
-	# TEMP: wrong verdicts don't count at the megaphone; connect verdict_accepted to
-	# MatchSync.record_fooled_players() for counted wrong verdicts once IV-111 merges.
 
 
 ## Every phone. Call once for each level or scene that has workstations, before the host starts.
@@ -120,7 +118,7 @@ func _on_post_closed(post_id: StringName) -> void:
 
 func _on_verdict_accepted(
 	player_id: StringName,
-	_workstation_id: StringName,
+	workstation_id: StringName,
 	post: PostResource,
 	verdict: VerdictState.Verdict,
 	is_correct: bool,
@@ -128,6 +126,8 @@ func _on_verdict_accepted(
 ) -> void:
 	if not is_counted:
 		return
+	if not is_correct:
+		NetworkManager.record_fooled_player(player_id, workstation_id)
 	var workstations_checked := _state.get_record_state().count_checked_workstations(
 		player_id, post.id
 	)

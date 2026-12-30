@@ -166,6 +166,11 @@ func is_match_paused() -> bool:
 	return _match_sync.is_timer_paused()
 
 
+## Host only. A counted wrong verdict calls this.
+func record_fooled_player(player_id: StringName, workstation_id: StringName) -> void:
+	_match_sync.record_fooled_players(player_id, workstation_id)
+
+
 func call_meeting() -> void:
 	if _match_sync != null:
 		_match_sync.call_meeting()
