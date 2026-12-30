@@ -91,6 +91,7 @@ func setup(state: MatchState) -> void:
 		if _should_show_role_reveal:
 			_show_role_reveal()
 		else:
+			_role_reveal.show_role(RoleRules.Role.NONE)
 			_role_reveal.visible = false
 			_sync_local_controls()
 		_start_host_if_needed()
@@ -128,6 +129,11 @@ func move_character(player_id: StringName, new_position: Vector2) -> void:
 		return
 
 	character.target_position = new_position
+
+
+func play_role_reveal() -> void:
+	if is_node_ready() and _role_reveal.visible:
+		_role_reveal.play_reveal()
 
 
 func _show_role_reveal() -> void:
