@@ -154,12 +154,19 @@ func _open_loading_screen() -> void:
 
 func _close_loading_screen() -> void:
 	if _loading_screen != null:
-		_loading_screen.queue_free()
+		var old_loading := _loading_screen
 		_loading_screen = null
+		if old_loading.scene_ready.is_connected(_on_loading_screen_scene_ready):
+			old_loading.scene_ready.disconnect(_on_loading_screen_scene_ready)
+		if old_loading.get_parent() == _ui_layer:
+			_ui_layer.remove_child(old_loading)
+		old_loading.queue_free()
 
 
 func _on_loading_screen_scene_ready(_scene: PackedScene) -> void:
 	_close_loading_screen()
+	if _match_scene != null:
+		_match_scene.play_role_reveal()
 
 
 # --- Menu Handlers ---
