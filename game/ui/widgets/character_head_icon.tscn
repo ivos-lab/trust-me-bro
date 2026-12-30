@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b0bktrd1twkyr"]
+
+[ext_resource type="Script" uid="uid://cgc3yrw8jinry" path="res://ui/widgets/character_head_icon.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://fk5qw58qjdpa" path="res://gameplay/character/character_head_icon.tres" id="2_atlas"]
+
+[node name="CharacterHeadIcon" type="TextureRect" unique_id=322695281]
+texture_filter = 4
+custom_minimum_size = Vector2(64, 64)
+mouse_filter = 2
+texture = ExtResource("2_atlas")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("1_script")
