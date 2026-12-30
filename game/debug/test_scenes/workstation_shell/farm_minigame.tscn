@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://bswmp18qi85hr"]
+
+[ext_resource type="Script" uid="uid://c4j1o0604flml" path="res://debug/test_scenes/workstation_shell/farm_minigame.gd" id="1_rwae6"]
+[ext_resource type="Texture2D" uid="uid://bbncbx6fdmm3i" path="res://assets/textures/workstations/farm/placeholder_farm_barn_backdrop.svg" id="2_jenn6"]
+[ext_resource type="Texture2D" uid="uid://d3ee4aqhwtnw2" path="res://assets/textures/workstations/farm/placeholder_farm_cow_hungry.svg" id="3_nhwd5"]
+[ext_resource type="Texture2D" uid="uid://dsu8vt0rrlenb" path="res://assets/textures/workstations/farm/placeholder_farm_bucket_empty.svg" id="5_bng2q"]
+[ext_resource type="Texture2D" uid="uid://5emjydgdkst3" path="res://assets/textures/workstations/farm/placeholder_farm_wheat.svg" id="6_vlwlb"]
+
+[node name="FarmMinigame" type="Control" unique_id=1495155480]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rwae6")
+
+[node name="Backdrop" type="TextureRect" parent="." unique_id=1459946021]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jenn6")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SafeFrame" type="Control" parent="." unique_id=908531454]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="PromptLabel" type="Label" parent="SafeFrame" unique_id=1801406736]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 30.0
+offset_right = 327.0
+offset_bottom = 76.0
+theme_type_variation = &"SignLabel"
+text = "Feed some cows..."
+
+[node name="Cows" type="HBoxContainer" parent="SafeFrame" unique_id=1796455715]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 156.0
+offset_right = 500.0
+offset_bottom = 476.0
+grow_horizontal = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Cow1" type="TextureRect" parent="SafeFrame/Cows" unique_id=549401034]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_nhwd5")
+stretch_mode = 5
+
+[node name="Cow2" type="TextureRect" parent="SafeFrame/Cows" unique_id=1148276478]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_nhwd5")
+stretch_mode = 5
+
+[node name="Cow3" type="TextureRect" parent="SafeFrame/Cows" unique_id=561506693]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_nhwd5")
+stretch_mode = 5
+
+[node name="Buckets" type="HBoxContainer" parent="SafeFrame" unique_id=1308083092]
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -440.0
+offset_top = 418.0
+offset_right = 440.0
+offset_bottom = 563.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 140
+alignment = 1
+
+[node name="Bucket1" type="TextureRect" parent="SafeFrame/Buckets" unique_id=1269124564]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 145)
+layout_mode = 2
+texture = ExtResource("5_bng2q")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bucket2" type="TextureRect" parent="SafeFrame/Buckets" unique_id=677164657]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 145)
+layout_mode = 2
+texture = ExtResource("5_bng2q")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bucket3" type="TextureRect" parent="SafeFrame/Buckets" unique_id=117011106]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 145)
+layout_mode = 2
+texture = ExtResource("5_bng2q")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Wheat" type="TextureRect" parent="SafeFrame" unique_id=18780115]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 570.0
+offset_top = -152.0
+offset_right = 730.0
+offset_bottom = 8.0
+grow_vertical = 0
+mouse_filter = 0
+texture = ExtResource("6_vlwlb")
+expand_mode = 1
+stretch_mode = 5

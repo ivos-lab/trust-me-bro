@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bsmugu6b05xmh"]
+
+[ext_resource type="Script" uid="uid://cylqpca2mfi6y" path="res://gameplay/workstations/minigame_screen.gd" id="1_gdvrd"]
+[ext_resource type="Texture2D" uid="uid://dpxma0npbwkpt" path="res://assets/textures/ui/icons/icon_close.svg" id="2_dniew"]
+
+[node name="MinigameScreen" type="Control" unique_id=808785256]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_gdvrd")
+
+[node name="Screen" type="Control" parent="." unique_id=1042450885]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Screen" unique_id=1765774330]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.117647, 0.090196, 0.188235, 0.72)
+
+[node name="ActivitySlot" type="Control" parent="Screen" unique_id=825629232]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SafeFrame" type="Control" parent="Screen" unique_id=1398178281]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CloseButton" type="Button" parent="Screen/SafeFrame" unique_id=1687445203]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -116.0
+offset_top = 12.0
+offset_right = -20.0
+offset_bottom = 108.0
+grow_horizontal = 0
+focus_mode = 0
+theme_type_variation = &"HudButton"
+icon = ExtResource("2_dniew")
+icon_alignment = 1

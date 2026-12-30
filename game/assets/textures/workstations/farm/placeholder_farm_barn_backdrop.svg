@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720">
+  <!-- Calm daylight sky & sunny outdoor left opening (inspired by barn photo) -->
+  <rect x="0" y="0" width="1600" height="720" fill="#DDE8E4"/>
+  <rect x="0" y="0" width="1600" height="220" fill="#C7D9DC"/>
+  <!-- Upper-left sun warmth -->
+  <circle cx="150" cy="110" r="88" fill="#FFF8E8" fill-opacity="0.8"/>
+
+  <!-- Distant green treeline outside open barn wall -->
+  <polygon points="0,330 140,245 270,275 410,232 560,268 740,224 910,265 1100,235 1290,262 1460,238 1600,268 1600,452 0,452" fill="#9BAA40"/>
+  <polygon points="0,368 190,305 340,330 510,296 710,328 940,292 1170,322 1410,296 1600,326 1600,460 0,460" fill="#829232"/>
+
+  <!-- Calm airy barn interior wall (light muted teal-stone so dark Holstein cows POP cleanly) -->
+  <rect x="120" y="128" width="1480" height="328" fill="#94ABA8"/>
+  <rect x="120" y="128" width="1480" height="86" fill="#779092"/>
+  <!-- Airy daylight openings along upper back wall -->
+  <g fill="#D5E3E0">
+    <rect x="230" y="148" width="136" height="58"/>
+    <rect x="420" y="148" width="136" height="58"/>
+    <rect x="640" y="148" width="136" height="58"/>
+    <rect x="820" y="148" width="136" height="58"/>
+    <rect x="1040" y="148" width="136" height="58"/>
+    <rect x="1220" y="148" width="136" height="58"/>
+    <rect x="1400" y="148" width="110" height="58"/>
+  </g>
+  <!-- Soft vertical wall plank lines inside barn -->
+  <g fill="#849B99">
+    <rect x="340" y="214" width="6" height="238"/>
+    <rect x="520" y="214" width="6" height="238"/>
+    <rect x="740" y="214" width="6" height="238"/>
+    <rect x="900" y="214" width="6" height="238"/>
+    <rect x="1120" y="214" width="6" height="238"/>
+    <rect x="1260" y="214" width="6" height="238"/>
+  </g>
+
+  <!-- Subtle diagonal headlock neck bars inside the 3 bays (behind cows) -->
+  <g fill="#B3C0C4">
+    <polygon points="346,214 360,214 332,432 318,432"/>
+    <polygon points="560,214 574,214 602,432 588,432"/>
+    <polygon points="686,214 700,214 672,432 658,432"/>
+    <polygon points="900,214 914,214 942,432 928,432"/>
+    <polygon points="1026,214 1040,214 1012,432 998,432"/>
+    <polygon points="1240,214 1254,214 1282,432 1268,432"/>
+  </g>
+
+  <!-- Concrete feed alley & stall curb -->
+  <rect x="0" y="452" width="1600" height="268" fill="#C9C3B1"/>
+  <rect x="0" y="452" width="1600" height="28" fill="#B2AC9B"/>
+  <rect x="0" y="480" width="1600" height="8" fill="#958F7E"/>
+  <!-- Upper-left sunbeam across alley -->
+  <polygon points="0,488 420,488 270,720 0,720" fill="#DDD7C7"/>
+  <!-- Soft concrete slab joints -->
+  <g fill="#B7B1A0">
+    <polygon points="410,488 418,488 370,720 362,720"/>
+    <polygon points="800,488 808,488 808,720 800,720"/>
+    <polygon points="1190,488 1198,488 1246,720 1238,720"/>
+  </g>
+
+  <!-- Galvanized horizontal headlock rails behind cows -->
+  <rect x="128" y="196" width="1472" height="18" fill="#8C99A0"/>
+  <rect x="128" y="196" width="1472" height="7" fill="#C3CDD0"/>
+  <rect x="128" y="430" width="1472" height="24" fill="#8C99A0"/>
+  <rect x="128" y="430" width="1472" height="8" fill="#C3CDD0"/>
+
+  <!-- Galvanized headlock vertical stall dividers framing 3 centered bays (bay centers: x=460, 800, 1140) -->
+  <g>
+    <rect x="276" y="196" width="22" height="260" fill="#8C99A0"/>
+    <rect x="276" y="196" width="9" height="260" fill="#C8D2D5"/>
+    <rect x="619" y="196" width="22" height="260" fill="#8C99A0"/>
+    <rect x="619" y="196" width="9" height="260" fill="#C8D2D5"/>
+    <rect x="959" y="196" width="22" height="260" fill="#8C99A0"/>
+    <rect x="959" y="196" width="9" height="260" fill="#C8D2D5"/>
+    <rect x="1302" y="196" width="22" height="260" fill="#8C99A0"/>
+    <rect x="1302" y="196" width="9" height="260" fill="#C8D2D5"/>
+    <!-- Angled latch accents echoing the photo's red/green headlock tops -->
+    <rect x="268" y="176" width="38" height="20" fill="#AD6640"/>
+    <rect x="268" y="176" width="38" height="7" fill="#C97F56"/>
+    <rect x="611" y="176" width="38" height="20" fill="#AD6640"/>
+    <rect x="611" y="176" width="38" height="7" fill="#C97F56"/>
+    <rect x="951" y="176" width="38" height="20" fill="#AD6640"/>
+    <rect x="951" y="176" width="38" height="7" fill="#C97F56"/>
+    <rect x="1294" y="176" width="38" height="20" fill="#AD6640"/>
+    <rect x="1294" y="176" width="38" height="7" fill="#C97F56"/>
+    <rect x="281" y="168" width="12" height="10" fill="#6D8E42"/>
+    <rect x="624" y="168" width="12" height="10" fill="#6D8E42"/>
+    <rect x="964" y="168" width="12" height="10" fill="#6D8E42"/>
+    <rect x="1307" y="168" width="12" height="10" fill="#6D8E42"/>
+  </g>
+
+  <!-- Overhead red-clay steel barn roof & purlins -->
+  <rect x="0" y="0" width="1600" height="74" fill="#7D4126"/>
+  <rect x="0" y="74" width="1600" height="44" fill="#9E5736"/>
+  <rect x="0" y="118" width="1600" height="16" fill="#63321C"/>
+  <g fill="#7D4126">
+    <polygon points="120,118 190,118 120,178"/>
+    <polygon points="1480,118 1410,118 1480,178"/>
+  </g>
+
+  <!-- Left & right red-clay structural steel I-beams (frame wide 1600x720 bleed cleanly) -->
+  <rect x="62" y="74" width="66" height="414" fill="#9E5736"/>
+  <rect x="62" y="74" width="22" height="414" fill="#BC704A"/>
+  <rect x="116" y="74" width="12" height="414" fill="#63321C"/>
+
+  <rect x="1472" y="74" width="66" height="414" fill="#9E5736"/>
+  <rect x="1472" y="74" width="22" height="414" fill="#BC704A"/>
+  <rect x="1526" y="74" width="12" height="414" fill="#63321C"/>
+
+  <!-- Small warm farm details: loose hay wisps near alley edges -->
+  <g fill="#CBAA10">
+    <polygon points="118,524 166,518 164,526 120,530"/>
+    <polygon points="136,536 184,540 182,547 134,542"/>
+    <polygon points="1418,528 1474,520 1476,527 1420,535"/>
+    <polygon points="1436,546 1492,550 1490,557 1434,552"/>
+  </g>
+</svg>

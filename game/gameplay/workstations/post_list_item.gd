@@ -16,6 +16,7 @@ signal picked(post_id: StringName)
 func _ready() -> void:
 	_card.add_action(_saved_label)
 	_card.add_action(_check_button)
+	_check_button.button_down.connect(UiMotion.press_button.bind(_check_button))
 	_check_button.pressed.connect(func() -> void: picked.emit(_card.get_post_id()))
 
 

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!-- Shoulders & chest peeking cleanly above stall curb -->
+  <polygon points="64,218 256,218 272,300 48,300" fill="#2E3A54"/>
+  <polygon points="64,218 164,218 156,300 48,300" fill="#3D4E6E"/>
+  <!-- Crisp cream chest blaze -->
+  <polygon points="116,222 204,222 192,300 128,300" fill="#FFF8E8"/>
+
+  <!-- Perked happy ears with soft inner ear colour -->
+  <polygon points="90,104 26,92 16,118 38,144 94,140" fill="#2E3A54"/>
+  <polygon points="82,114 40,106 34,120 48,134 84,132" fill="#C9988E"/>
+  <polygon points="230,104 294,92 304,118 282,144 226,140" fill="#263047"/>
+  <polygon points="238,114 280,106 286,120 272,134 236,132" fill="#B58278"/>
+
+  <!-- Orange ear tags -->
+  <polygon points="46,130 64,130 72,156 40,156" fill="#E08238"/>
+  <polygon points="46,130 56,130 56,156 40,156" fill="#F29E52"/>
+  <circle cx="55" cy="137" r="3" fill="#2B1A57"/>
+  <polygon points="256,130 274,130 280,156 248,156" fill="#C96B29"/>
+  <polygon points="256,130 265,130 265,156 248,156" fill="#E08238"/>
+  <circle cx="265" cy="137" r="3" fill="#2B1A57"/>
+
+  <!-- Head base -->
+  <polygon points="94,76 226,76 238,168 214,244 106,244 82,168" fill="#2E3A54"/>
+  <polygon points="94,76 160,76 160,244 106,244 82,168" fill="#3D4E6E"/>
+
+  <!-- Bold white forehead & face blaze -->
+  <polygon points="116,76 204,76 196,138 180,196 140,196 124,138" fill="#FFF8E8"/>
+  <polygon points="160,76 204,76 196,138 180,196 160,196" fill="#EFE8D4"/>
+
+  <!-- Fluffy hair tuft -->
+  <polygon points="122,78 134,54 152,66 164,48 178,66 192,56 198,80" fill="#F2ECE0"/>
+  <polygon points="160,52 178,66 192,56 198,80 160,80" fill="#D8CFBA"/>
+
+  <!-- Happy squinting eyes on crisp cream ovals so joy reads instantly -->
+  <ellipse cx="116" cy="150" rx="16" ry="13" fill="#FFF8E8"/>
+  <ellipse cx="204" cy="150" rx="16" ry="13" fill="#FFF8E8"/>
+  <path d="M104,154 Q116,139 128,154" fill="none" stroke="#2B1A57" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M192,154 Q204,139 216,154" fill="none" stroke="#2B1A57" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Soft warm cheek blush -->
+  <ellipse cx="96" cy="182" rx="14" ry="8" fill="#E89A8A" fill-opacity="0.8"/>
+  <ellipse cx="224" cy="182" rx="14" ry="8" fill="#E89A8A" fill-opacity="0.8"/>
+
+  <!-- Broad soft muzzle -->
+  <polygon points="106,194 214,194 226,236 202,266 118,266 94,236" fill="#D59A8F"/>
+  <polygon points="106,194 162,194 162,266 118,266 94,236" fill="#E8B5AA"/>
+  <!-- Nostrils -->
+  <ellipse cx="136" cy="220" rx="9" ry="7" fill="#2B1A57"/>
+  <ellipse cx="184" cy="220" rx="9" ry="7" fill="#2B1A57"/>
+
+  <!-- Golden wheat straws poking out of mouth (inspired by photo) -->
+  <g>
+    <polygon points="148,242 86,250 88,258 150,249" fill="#FBC93F"/>
+    <polygon points="150,246 106,274 114,280 156,250" fill="#CBAA10"/>
+    <polygon points="172,242 234,248 232,256 170,249" fill="#FBC93F"/>
+    <polygon points="168,246 212,272 204,279 162,250" fill="#CBAA10"/>
+  </g>
+  <!-- Happy chewing smile -->
+  <path d="M138,240 Q160,256 182,240" fill="none" stroke="#2B1A57" stroke-width="6" stroke-linecap="round"/>
+</svg>

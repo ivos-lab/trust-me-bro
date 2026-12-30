@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="160" viewBox="0 0 220 160">
+  <!-- Flat ground shadow (Ink 40%) -->
+  <ellipse cx="114" cy="142" rx="78" ry="12" fill="#2B1A57" fill-opacity="0.4"/>
+
+  <!-- Bucket side handles -->
+  <polygon points="22,68 42,68 42,84 22,84" fill="#63321C"/>
+  <polygon points="178,68 198,68 198,84 178,84" fill="#4A2413"/>
+
+  <!-- Metal/clay tub body (left lit, right shaded, zero black outlines) -->
+  <polygon points="34,54 186,54 170,136 50,136" fill="#9E5736"/>
+  <polygon points="34,54 110,54 106,136 50,136" fill="#B86B46"/>
+  <!-- Reinforcing metal bands -->
+  <polygon points="39,82 181,82 178,94 42,94" fill="#8C99A0"/>
+  <polygon points="39,82 109,82 108,94 42,94" fill="#B8C2C6"/>
+  <polygon points="46,118 174,118 171,128 49,128" fill="#6C7A82"/>
+  <polygon points="46,118 107,118 106,128 49,128" fill="#9AA7AE"/>
+
+  <!-- Open top rim & deep empty interior so "empty!" reads instantly -->
+  <ellipse cx="110" cy="54" rx="78" ry="20" fill="#B86B46"/>
+  <ellipse cx="110" cy="55" rx="66" ry="14" fill="#4A2B20"/>
+  <ellipse cx="110" cy="59" rx="56" ry="9" fill="#321B14"/>
+</svg>

@@ -60,6 +60,18 @@ func test_request_check_unknown_post_shows_refusal() -> void:
 	assert_int(_pisonet_east.refused_count).is_equal(1)
 
 
+func test_reply_uncovers_the_screen_after_the_workstation_has_opened() -> void:
+	_pisonet_east.request_check(POST_ID)
+
+	assert_int(_pisonet_east.opened_count_when_uncovered).is_equal(1)
+
+
+func test_refusal_uncovers_the_screen() -> void:
+	_pisonet_east.request_check(&"unknown")
+
+	assert_int(_pisonet_east.opened_count_when_uncovered).is_equal(0)
+
+
 func test_request_complete_minigame_without_a_record_shows_nothing_here() -> void:
 	_pisonet_east.request_check(POST_ID)
 
@@ -568,6 +580,11 @@ class TestWorkstation:
 	# Each one is [verdict, is_correct, is_voted_out].
 	var verdict_results: Array[Array] = []
 	var refusal_message: String = ""
+	# -1 until the first uncover_screen() call.
+	var opened_count_when_uncovered: int = -1
+
+	func uncover_screen() -> void:
+		opened_count_when_uncovered = opened_count
 
 	func open_activity(_post_label: String) -> void:
 		opened_count += 1
