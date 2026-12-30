@@ -41,8 +41,80 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7a78h"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.8627451, 0.9882353, 0.90588236, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5254902, 0.9372549, 0.6745098, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_7a78h"]
 color = Color(0.8980392, 0.9137255, 0.9411765, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flat"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wm0wg"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.14509805, 0.3882353, 0.92156863, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r72mc"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11764706, 0.2509804, 0.6862745, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xxr73"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9882353, 0.64705884, 0.64705884, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_akswx"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.99607843, 0.8862745, 0.8862745, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9372549, 0.26666668, 0.26666668, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
 
 [sub_resource type="Animation" id="Animation_wm0wg"]
 length = 1.6
@@ -88,11 +160,9 @@ _data = {
 &"landed": SubResource("Animation_wm0wg")
 }
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_flat"]
-
 [node name="FeedPostCard" type="PanelContainer" unique_id=308142568]
-offset_right = 456.0
-offset_bottom = 240.0
+offset_right = 512.0
+offset_bottom = 309.0
 size_flags_horizontal = 3
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_imsi4")
@@ -171,6 +241,38 @@ text = "NEW"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="CarryingPill" type="PanelContainer" parent="Padding/ContentBox/HeaderRow" unique_id=2053297746]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8fgdu")
+
+[node name="CarryingPillLabel" type="Label" parent="Padding/ContentBox/HeaderRow/CarryingPill" unique_id=1233162891]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
+theme_override_font_sizes/font_size = 12
+text = "Carrying"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnsweredPill" type="PanelContainer" parent="Padding/ContentBox/HeaderRow" unique_id=1145789530]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7a78h")
+
+[node name="AnsweredPillLabel" type="Label" parent="Padding/ContentBox/HeaderRow/AnsweredPill" unique_id=1381889500]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09019608, 0.5019608, 0.3529412, 1)
+theme_override_font_sizes/font_size = 12
+text = "Answered"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="BodyLabel" type="Label" parent="Padding/ContentBox" unique_id=1018111355]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 0)
@@ -230,6 +332,40 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_flat")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_flat")
 text = "Comments (2)"
 flat = true
+
+[node name="CarryButton" type="Button" parent="Padding/ContentBox/FooterRow" unique_id=1626317155]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(88, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_wm0wg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_r72mc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wm0wg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_flat")
+text = "Carry"
+
+[node name="DropButton" type="Button" parent="Padding/ContentBox/FooterRow" unique_id=2120502954]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(88, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.7254902, 0.10980392, 0.10980392, 1)
+theme_override_colors/font_pressed_color = Color(0.49803922, 0.11372549, 0.11372549, 1)
+theme_override_colors/font_hover_color = Color(0.6, 0.105882354, 0.105882354, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_xxr73")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_akswx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xxr73")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_flat")
+text = "Drop"
 
 [node name="ActionRow" type="HBoxContainer" parent="Padding/ContentBox/FooterRow" unique_id=2002327101]
 unique_name_in_owner = true

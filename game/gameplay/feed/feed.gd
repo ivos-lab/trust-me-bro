@@ -5,6 +5,14 @@ extends Control
 
 signal opened
 signal closed
+signal carry_requested(post_id: StringName)
+signal drop_requested
+
+enum FilterMode {
+	TO_CHECK,
+	ANSWERED,
+	ALL,
+}
 
 const POST_CARD_SCENE := preload("res://gameplay/feed/feed_post_card.tscn")
 # Keeps the unread badge compact ("99+") on the 96x116 mini-phone button.
@@ -14,11 +22,17 @@ var _is_open := false
 var _unread_count := 0
 var _post_count := 0
 var _has_unseen_while_scrolled := false
+var _carried_post_id: StringName = &""
+var _closed_post_ids: Array[StringName] = []
+var _filter_mode: FilterMode = FilterMode.TO_CHECK
 
 @onready var _dim_backdrop: ColorRect = %DimBackdrop
 @onready var _phone_panel: PanelContainer = %PhonePanel
 @onready var _post_count_label: Label = %PostCountLabel
 @onready var _close_button: Button = %CloseButton
+@onready var _to_check_filter_button: Button = %ToCheckFilterButton
+@onready var _answered_filter_button: Button = %AnsweredFilterButton
+@onready var _all_filter_button: Button = %AllFilterButton
 @onready var _feed_scroll: ScrollContainer = %FeedScroll
 @onready var _card_list: VBoxContainer = %CardList
 @onready var _empty_label: Label = %EmptyLabel
@@ -34,6 +48,9 @@ func _ready() -> void:
 	_clear_cards()
 	_phone_button.pressed.connect(_on_phone_button_pressed)
 	_close_button.pressed.connect(close)
+	_to_check_filter_button.pressed.connect(set_filter.bind(FilterMode.TO_CHECK))
+	_answered_filter_button.pressed.connect(set_filter.bind(FilterMode.ANSWERED))
+	_all_filter_button.pressed.connect(set_filter.bind(FilterMode.ALL))
 	_new_posts_pill.pressed.connect(_on_new_posts_pill_pressed)
 	_dim_backdrop.gui_input.connect(_on_dim_backdrop_gui_input)
 	var scroll_bar: VScrollBar = _feed_scroll.get_v_scroll_bar()
@@ -43,6 +60,7 @@ func _ready() -> void:
 	_phone_panel.visible = _is_open
 	_phone_button.visible = not _is_open
 	_new_posts_pill.visible = false
+	_update_filter_buttons()
 	_update_post_count()
 	_update_empty_state()
 	_update_unread_badge()
@@ -77,7 +95,7 @@ func add_post(post: FeedPost) -> void:
 	if _is_open:
 		_unread_count = 0
 		_update_unread_badge()
-		if was_scrolled:
+		if was_scrolled and card.visible:
 			_has_unseen_while_scrolled = true
 			_new_posts_pill.visible = true
 			_preserve_scroll_for_card(card)
@@ -132,9 +150,33 @@ func get_unread_count() -> int:
 	return _unread_count
 
 
+func set_carried_post_id(post_id: StringName) -> void:
+	_carried_post_id = post_id
+	if is_node_ready():
+		_refresh_cards()
+
+
+func set_closed_post_ids(post_ids: Array[StringName]) -> void:
+	_closed_post_ids = post_ids.duplicate()
+	if is_node_ready():
+		_refresh_cards()
+
+
+func set_filter(mode: FilterMode) -> void:
+	var changed := _filter_mode != mode
+	_filter_mode = mode
+	if is_node_ready():
+		_update_filter_buttons()
+		_refresh_cards()
+		if changed:
+			_feed_scroll.scroll_vertical = 0
+
+
 func _create_card(post: FeedPost) -> FeedPostCard:
 	var card: FeedPostCard = POST_CARD_SCENE.instantiate()
 	card.set_post(post)
+	card.carry_action_pressed.connect(_on_card_carry_action_pressed)
+	_apply_card_state(card)
 	return card
 
 
@@ -161,7 +203,7 @@ func _preserve_scroll_for_card(card: FeedPostCard) -> void:
 	await get_tree().process_frame
 	if not is_instance_valid(self) or not is_inside_tree():
 		return
-	if not is_instance_valid(card) or not _is_open:
+	if not is_instance_valid(card) or not card.visible or not _is_open:
 		return
 	if _feed_scroll.scroll_vertical <= 0:
 		return
@@ -192,7 +234,58 @@ func _update_post_count() -> void:
 
 
 func _update_empty_state() -> void:
-	_empty_label.visible = _post_count == 0
+	for child: Node in _card_list.get_children():
+		if child is FeedPostCard and (child as FeedPostCard).visible:
+			_empty_label.visible = false
+			return
+	if _post_count == 0 or _filter_mode == FilterMode.ALL:
+		_empty_label.text = "Waiting for posts..."
+	elif _filter_mode == FilterMode.TO_CHECK:
+		_empty_label.text = "No posts left to check."
+	else:
+		_empty_label.text = "No answered posts yet."
+	_empty_label.visible = true
+
+
+func _refresh_cards() -> void:
+	for child: Node in _card_list.get_children():
+		if child is FeedPostCard:
+			_apply_card_state(child as FeedPostCard)
+	_update_empty_state()
+
+
+func _apply_card_state(card: FeedPostCard) -> void:
+	var post_id := card.get_post_id()
+	var is_closed := post_id != &"" and post_id in _closed_post_ids
+	if is_closed:
+		card.set_carry_mode(FeedPostCard.CarryMode.ANSWERED)
+	elif _carried_post_id != &"" and post_id == _carried_post_id:
+		card.set_carry_mode(FeedPostCard.CarryMode.CARRIED)
+	else:
+		card.set_carry_mode(FeedPostCard.CarryMode.AVAILABLE)
+	match _filter_mode:
+		FilterMode.TO_CHECK:
+			card.visible = not is_closed
+		FilterMode.ANSWERED:
+			card.visible = is_closed
+		FilterMode.ALL:
+			card.visible = true
+
+
+func _update_filter_buttons() -> void:
+	_to_check_filter_button.set_pressed_no_signal(_filter_mode == FilterMode.TO_CHECK)
+	_answered_filter_button.set_pressed_no_signal(_filter_mode == FilterMode.ANSWERED)
+	_all_filter_button.set_pressed_no_signal(_filter_mode == FilterMode.ALL)
+
+
+func _on_card_carry_action_pressed(post_id: StringName) -> void:
+	if post_id == &"" or post_id in _closed_post_ids:
+		return
+	if post_id == _carried_post_id:
+		drop_requested.emit()
+		return
+	carry_requested.emit(post_id)
+	close()
 
 
 func _on_phone_button_pressed() -> void:

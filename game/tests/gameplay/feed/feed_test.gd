@@ -198,6 +198,75 @@ func test_scrolled_down_arrival_preserves_scroll_and_shows_new_posts_pill() -> v
 	assert_int(feed.get_unread_count()).is_equal(0)
 
 
+func test_feed_carry_closes_drop_keeps_open_and_answered_ignores_carry() -> void:
+	var feed: Feed = auto_free(FEED_SCENE.instantiate())
+	add_child(feed)
+
+	var carry_events: Array[StringName] = []
+	var drop_count := [0]
+	feed.carry_requested.connect(func(post_id: StringName) -> void: carry_events.append(post_id))
+	feed.drop_requested.connect(func() -> void: drop_count[0] += 1)
+
+	feed.add_post(_make_feed_post(&"post_001", "Source 1", "First post", 10, 2))
+	feed.add_post(_make_feed_post(&"post_002", "Source 2", "Second post", 20, 4))
+	feed.open()
+
+	var card_list: VBoxContainer = feed.get_node("%CardList")
+	var newest_card: FeedPostCard = card_list.get_child(0)
+	var older_card: FeedPostCard = card_list.get_child(1)
+
+	(newest_card.get_node("%CarryButton") as Button).pressed.emit()
+	assert_array(carry_events).contains_exactly([&"post_002"])
+	assert_bool(feed.is_open()).is_false()
+
+	feed.set_carried_post_id(&"post_002")
+	feed.open()
+	(newest_card.get_node("%DropButton") as Button).pressed.emit()
+	assert_int(drop_count[0]).is_equal(1)
+	assert_bool(feed.is_open()).is_true()
+
+	feed.set_carried_post_id(&"")
+	feed.set_closed_post_ids([&"post_001"])
+	feed.set_filter(Feed.FilterMode.ALL)
+	older_card.carry_action_pressed.emit(&"post_001")
+	assert_array(carry_events).contains_exactly([&"post_002"])
+	assert_int(older_card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.ANSWERED)
+
+
+func test_feed_filters_switch_visible_cards_preserve_unread_and_survive_resync() -> void:
+	var feed: Feed = auto_free(FEED_SCENE.instantiate())
+	add_child(feed)
+
+	var p1 := _make_feed_post(&"post_001", "Source 1", "First post", 10, 2)
+	var p2 := _make_feed_post(&"post_002", "Source 2", "Second post", 20, 4)
+	feed.add_post(p1)
+	feed.add_post(p2)
+	feed.set_closed_post_ids([&"post_001"])
+	feed.set_carried_post_id(&"post_002")
+
+	var card_list: VBoxContainer = feed.get_node("%CardList")
+	var newest_card: FeedPostCard = card_list.get_child(0)
+	var older_card: FeedPostCard = card_list.get_child(1)
+	assert_bool(newest_card.visible).is_true()
+	assert_bool(older_card.visible).is_false()
+
+	(feed.get_node("%AnsweredFilterButton") as Button).pressed.emit()
+	assert_bool(newest_card.visible).is_false()
+	assert_bool(older_card.visible).is_true()
+	assert_int(feed.get_unread_count()).is_equal(2)
+
+	(feed.get_node("%AllFilterButton") as Button).pressed.emit()
+	assert_bool(newest_card.visible).is_true()
+	assert_bool(older_card.visible).is_true()
+
+	feed.set_filter(Feed.FilterMode.TO_CHECK)
+	feed.set_posts([p2, p1])
+	assert_int((card_list.get_child(0) as FeedPostCard).get_carry_mode()).is_equal(
+		FeedPostCard.CarryMode.CARRIED
+	)
+	assert_bool((card_list.get_child(1) as FeedPostCard).visible).is_false()
+
+
 func _make_comments(count: int) -> Array[CommentResource]:
 	var comments: Array[CommentResource] = []
 	for index: int in range(count):

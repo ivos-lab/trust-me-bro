@@ -89,6 +89,10 @@ func land_post(post: PostResource) -> FeedPost:
 	return landed
 
 
+func get_post(post_id: StringName) -> FeedPost:
+	return _state.get_post(post_id)
+
+
 func get_posts_newest_first() -> Array[FeedPost]:
 	return _state.get_posts_newest_first()
 

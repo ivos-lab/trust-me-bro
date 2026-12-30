@@ -1,7 +1,9 @@
+# gdlint: disable=max-public-methods
 extends GdUnitTestSuite
 
 ## Tests that a match passes its posts, records, meetings and roster to the workstations.
 
+const POST_LIST_SCENE := preload("res://gameplay/workstations/post_list.tscn")
 const PLAYER_ID := &"player_ana"
 const LANDED_POST_ID := &"post_1"
 const WAITING_POST_ID := &"post_2"
@@ -244,6 +246,61 @@ func test_rejoin_as_client_forgets_the_host_data() -> void:
 	assert_int(_workstation.closed_count).is_equal(1)
 
 
+func test_open_check_skips_post_list_only_when_carrying_an_open_post() -> void:
+	var post_list := _attach_post_list(_workstation)
+	var closed: Array[StringName] = []
+	_match_workstations.post_closed.connect(
+		func(post_id: StringName) -> void: closed.append(post_id)
+	)
+	_start_host()
+	_land_post(_posts[0])
+	_land_post(_posts[1])
+
+	_workstation.open_check()
+	assert_bool(post_list.visible).is_true()
+	assert_int(_workstation.opened_count).is_equal(0)
+
+	post_list.close()
+	_match_workstations.set_carried_post_id(LANDED_POST_ID)
+	_workstation.open_check()
+	assert_bool(post_list.visible).is_false()
+	assert_int(_workstation.opened_count).is_equal(1)
+
+	_workstation.finish_activity()
+	_workstation.give_verdict(VerdictState.Verdict.SHARE)
+	assert_array(closed).contains_exactly([LANDED_POST_ID])
+	assert_bool(_match_workstations.is_post_closed(LANDED_POST_ID)).is_true()
+
+	_workstation.open_check()
+	assert_bool(post_list.visible).is_true()
+	assert_int(_workstation.opened_count).is_equal(1)
+
+
+func test_post_list_pick_emits_post_picked_from_list_and_requests_check() -> void:
+	var post_list := _attach_post_list(_workstation)
+	var picked: Array[StringName] = []
+	_match_workstations.post_picked_from_list.connect(
+		func(post_id: StringName) -> void: picked.append(post_id)
+	)
+	_start_host()
+	_land_post(_posts[0])
+	_workstation.open_check()
+
+	var check_button: Button = post_list.get_node("%Rows").get_child(0).get_node("%CheckButton")
+	check_button.pressed.emit()
+
+	assert_array(picked).contains_exactly([LANDED_POST_ID])
+	assert_int(_workstation.opened_count).is_equal(1)
+
+
+func test_add_workstations_from_propagates_existing_carried_post_id() -> void:
+	_match_workstations.set_carried_post_id(LANDED_POST_ID)
+
+	var late_workstation := _add_level_with_workstation(_match_workstations, &"print_shop")
+
+	assert_that(late_workstation.get_carried_post_id()).is_equal(LANDED_POST_ID)
+
+
 func _start_host() -> void:
 	_match_workstations.start_host(_posts, _records, _fake_records)
 	_use_test_player(_match_workstations)
@@ -293,6 +350,15 @@ func _create_match_workstations() -> MatchWorkstations:
 	add_child(match_workstations)
 	match_workstations.setup(_feed_sync)
 	return match_workstations
+
+
+func _attach_post_list(workstation: TestWorkstation) -> PostList:
+	var post_list: PostList = POST_LIST_SCENE.instantiate()
+	post_list.name = "PostList"
+	workstation.add_child(post_list)
+	post_list.owner = workstation
+	post_list.unique_name_in_owner = true
+	return post_list
 
 
 func _add_level_with_workstation(

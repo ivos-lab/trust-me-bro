@@ -8,16 +8,18 @@ extends Node2D
 ## close_activity(), or show_refusal().
 ## Each workstation extends this and builds its own activity.
 ##
-## A check starts with the post list: the parent passes in the posts with set_post_options(), the
-## workstation calls open_post_list(), and picking a post requests the check. Every workstation
-## scene must have a PostList node with the unique name %PostList. Its screen goes in a CanvasLayer
-## with layer 2, above the match's HUD and joystick.
+## A check starts when the workstation calls open_check(): if the player carries an open post it
+## requests a check right away, otherwise it opens the post list. The parent passes open posts with
+## set_post_options() and the carried post with set_carried_post_id(). Every workstation scene must
+## have a PostList node with the unique name %PostList. Its screen goes in a CanvasLayer with
+## layer 2, above the match's HUD and joystick.
 
 signal check_requested(physical_id: StringName, post_id: StringName)
 signal activity_finished(physical_id: StringName)
 signal check_cancelled(physical_id: StringName)
 signal verdict_given(physical_id: StringName, verdict: VerdictState.Verdict)
 signal tear_requested(physical_id: StringName)
+signal post_picked_from_list(post_id: StringName)
 
 ## This place on the map. No two workstations share it.
 @export var physical_id: StringName
@@ -25,6 +27,7 @@ signal tear_requested(physical_id: StringName)
 @export var resource: WorkstationResource
 
 var _post_options: Array[PostOption] = []
+var _carried_post_id: StringName = &""
 var _post_list: PostList
 
 ## Shows the activity for the post the player is now checking.
@@ -49,6 +52,27 @@ var _post_list: PostList
 ## A list that is already open stays as it is, so its posts never move under the player's finger.
 func set_post_options(options: Array[PostOption]) -> void:
 	_post_options = options.duplicate()
+
+
+## The parent passes in the post this player is carrying, or &"" when empty-handed.
+func set_carried_post_id(post_id: StringName) -> void:
+	_carried_post_id = post_id
+
+
+## Returns the post this player is carrying, or &"" when empty-handed.
+func get_carried_post_id() -> StringName:
+	return _carried_post_id
+
+
+## Call from the workstation's Use button.
+## Every workstation calls open_check() when Use is tapped so future [S-33.x] workstations connect
+## straight into Carry automatically. Checks the carried post directly when it is still open, or
+## opens the post list otherwise.
+func open_check() -> void:
+	if _carried_post_id != &"" and _find_post(_carried_post_id) != null:
+		request_check(_carried_post_id)
+		return
+	open_post_list()
 
 
 ## Call from the workstation's open button. Picking a post requests a check.
@@ -99,12 +123,17 @@ func _find_post(post_id: StringName) -> FeedPost:
 	return null
 
 
+func _on_post_list_picked(post_id: StringName) -> void:
+	post_picked_from_list.emit(post_id)
+	request_check(post_id)
+
+
 func _get_post_list() -> PostList:
 	if _post_list == null:
 		_post_list = get_node("%PostList")
 		assert(
 			_post_list != null, "Workstation %s needs a PostList named %%PostList." % physical_id
 		)
-		_post_list.post_picked.connect(request_check)
+		_post_list.post_picked.connect(_on_post_list_picked)
 		_post_list.cancelled.connect(_on_post_list_cancelled)
 	return _post_list

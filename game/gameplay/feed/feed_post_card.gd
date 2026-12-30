@@ -3,26 +3,40 @@ extends PanelContainer
 
 ## Single social-media post card displayed inside the match feed phone.
 
+signal carry_action_pressed(post_id: StringName)
+
+enum CarryMode {
+	NONE,
+	AVAILABLE,
+	CARRIED,
+	ANSWERED,
+}
+
 const COMMENT_ITEM_SCENE := preload("res://gameplay/feed/feed_comment_item.tscn")
 
 var _post: FeedPost = null
 var _comments_expanded := false
 var _comments_built := false
+var _carry_mode: CarryMode = CarryMode.NONE
 
 @onready var _avatar_label: Label = %AvatarLabel
 @onready var _source_label: Label = %SourceLabel
 @onready var _posted_at_label: Label = %PostedAtLabel
 @onready var _new_pill: PanelContainer = %NewPill
+@onready var _carrying_pill: PanelContainer = %CarryingPill
+@onready var _answered_pill: PanelContainer = %AnsweredPill
 @onready var _body_label: Label = %BodyLabel
 @onready var _likes_label: Label = %LikesLabel
 @onready var _shares_label: Label = %SharesLabel
 @onready var _comments_toggle_button: Button = %CommentsToggleButton
+@onready var _carry_button: Button = %CarryButton
+@onready var _drop_button: Button = %DropButton
 @onready var _action_row: HBoxContainer = %ActionRow
 @onready var _comments_section: VBoxContainer = %CommentsSection
 @onready var _card_anim: AnimationPlayer = %CardAnim
 
 
-static func _format_count(value: int, singular: String, plural: String) -> String:
+static func format_count(value: int, singular: String, plural: String) -> String:
 	var safe_value := maxi(value, 0)
 	var formatted := _format_with_commas(safe_value)
 	var unit := singular if safe_value == 1 else plural
@@ -62,8 +76,11 @@ func _ready() -> void:
 	_action_row.visible = false
 	_new_pill.visible = false
 	_comments_toggle_button.pressed.connect(toggle_comments)
+	_carry_button.pressed.connect(_on_carry_action_pressed)
+	_drop_button.pressed.connect(_on_carry_action_pressed)
 	_clear_comment_items()
 	_apply_post()
+	_apply_carry_mode()
 
 
 func set_post(post: FeedPost) -> void:
@@ -91,6 +108,16 @@ func play_landed_feedback() -> void:
 func add_action(action: Control) -> void:
 	action.reparent(_action_row, false)
 	_action_row.visible = true
+
+
+func set_carry_mode(mode: CarryMode) -> void:
+	_carry_mode = mode
+	if is_node_ready():
+		_apply_carry_mode()
+
+
+func get_carry_mode() -> CarryMode:
+	return _carry_mode
 
 
 func toggle_comments() -> void:
@@ -122,8 +149,8 @@ func _apply_post() -> void:
 	_source_label.text = _post.source
 	_posted_at_label.text = _post.posted_at
 	_body_label.text = _post.text
-	_likes_label.text = _format_count(_post.likes, "like", "likes")
-	_shares_label.text = _format_count(_post.shares, "share", "shares")
+	_likes_label.text = format_count(_post.likes, "like", "likes")
+	_shares_label.text = format_count(_post.shares, "share", "shares")
 	_update_comments_ui()
 
 
@@ -153,3 +180,16 @@ func _clear_comment_items() -> void:
 		_comments_section.remove_child(child)
 		child.free()
 	_comments_built = false
+
+
+func _apply_carry_mode() -> void:
+	_carrying_pill.visible = _carry_mode == CarryMode.CARRIED
+	_answered_pill.visible = _carry_mode == CarryMode.ANSWERED
+	_carry_button.visible = _carry_mode == CarryMode.AVAILABLE
+	_drop_button.visible = _carry_mode == CarryMode.CARRIED
+
+
+func _on_carry_action_pressed() -> void:
+	if _post == null or _carry_mode == CarryMode.ANSWERED or _carry_mode == CarryMode.NONE:
+		return
+	carry_action_pressed.emit(get_post_id())

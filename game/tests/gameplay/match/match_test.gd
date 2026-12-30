@@ -180,6 +180,98 @@ func test_setup_with_invalid_role_keeps_role_reveal_hidden() -> void:
 	assert_int(players.get_child_count()).is_equal(invalid_state.lobby.players.size())
 
 
+func test_carry_flow_syncs_feed_card_and_workstations_through_drop_and_verdict() -> void:
+	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
+	add_child(match_scene)
+
+	var carried_card: CarriedPostCard = match_scene.get_node("%CarriedPostCard")
+	var feed: Feed = match_scene.get_node("%Feed")
+	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
+	var workstation_sync: WorkstationSync = match_scene.get_node("%WorkstationSync")
+	var workstation := _find_workstation(match_scene)
+
+	assert_bool(carried_card.visible).is_false()
+	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Town Radio", "Water truck at noon."))
+	feed_sync.notify_post_landed(_make_post_dict(&"post_2", "Mirasol Desk", "Classes resume."))
+	feed.open()
+
+	var card := _find_feed_card(feed, &"post_2")
+	(card.get_node("%CarryButton") as Button).pressed.emit()
+	assert_bool(feed.is_open()).is_false()
+	assert_bool(carried_card.visible).is_true()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"post_2")
+
+	(carried_card.get_node("%DropButton") as Button).pressed.emit()
+	assert_bool(carried_card.visible).is_false()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"")
+
+	workstation.post_picked_from_list.emit(&"post_1")
+	assert_bool(carried_card.visible).is_true()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
+
+	workstation_sync.post_closed.emit(&"post_1")
+	assert_bool(carried_card.visible).is_false()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"")
+	assert_bool(_find_feed_card(feed, &"post_1").visible).is_false()
+
+
+func test_meeting_pause_and_feed_reset_keep_carry_wiring_in_sync() -> void:
+	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
+	add_child(match_scene)
+
+	var carried_card: CarriedPostCard = match_scene.get_node("%CarriedPostCard")
+	var feed: Feed = match_scene.get_node("%Feed")
+	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
+	var workstation := _find_workstation(match_scene)
+	var post_1 := _make_post_dict(&"post_1", "Source 1", "First claim.")
+	var post_2 := _make_post_dict(&"post_2", "Source 2", "Second claim.")
+
+	feed_sync.notify_post_landed(post_1)
+	feed_sync.notify_post_landed(post_2)
+	workstation.post_picked_from_list.emit(&"post_1")
+	(carried_card.get_node("%CompactButton") as BaseButton).pressed.emit()
+	assert_bool(carried_card.is_expanded()).is_true()
+
+	feed.open()
+	assert_bool(carried_card.is_expanded()).is_false()
+
+	match_scene.set_match_time(120, true)
+	assert_bool(feed.is_open()).is_false()
+	assert_bool(carried_card.visible).is_true()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
+
+	feed_sync.sync_feed([post_2])
+	assert_bool(carried_card.visible).is_false()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"")
+
+
+func _find_workstation(match_scene: Match) -> Workstation:
+	var workstations := match_scene.find_children("*", "Workstation", true, false)
+	assert_int(workstations.size()).is_greater(0)
+	return workstations[0] as Workstation
+
+
+func _find_feed_card(feed: Feed, post_id: StringName) -> FeedPostCard:
+	var card_list: VBoxContainer = feed.get_node("%CardList")
+	for child: Node in card_list.get_children():
+		if child is FeedPostCard and (child as FeedPostCard).get_post_id() == post_id:
+			return child as FeedPostCard
+	return null
+
+
+func _make_post_dict(post_id: StringName, source: String, text: String) -> Dictionary:
+	return {
+		"id": String(post_id),
+		"source": source,
+		"text": text,
+		"posted_at": "1 hour ago",
+		"likes": 12,
+		"shares": 4,
+		"comments": [],
+		"landed_at_sec": 1.0,
+	}
+
+
 func _assert_hud_contains_no_role_text(root: Node) -> void:
 	# The bar names both sides on every phone, so its words say nothing about this player.
 	if root is BlueRedBar:

@@ -222,7 +222,7 @@ func _on_use_pressed() -> void:
 	if _is_power_out:
 		show_refusal(WorkstationRefusal.UNPOWERED_MESSAGE)
 	else:
-		open_post_list()
+		open_check()
 
 
 func _on_check_again_pressed() -> void:
