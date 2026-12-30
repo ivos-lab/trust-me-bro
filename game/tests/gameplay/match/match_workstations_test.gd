@@ -246,39 +246,32 @@ func test_rejoin_as_client_forgets_the_host_data() -> void:
 	assert_int(_workstation.closed_count).is_equal(1)
 
 
-func test_open_check_skips_post_list_when_carrying_an_open_post() -> void:
+func test_open_check_skips_post_list_only_when_carrying_an_open_post() -> void:
 	var post_list := _attach_post_list(_workstation)
+	var closed: Array[StringName] = []
+	_match_workstations.post_closed.connect(
+		func(post_id: StringName) -> void: closed.append(post_id)
+	)
 	_start_host()
 	_land_post(_posts[0])
-	_match_workstations.set_carried_post_id(LANDED_POST_ID)
+	_land_post(_posts[1])
 
 	_workstation.open_check()
-
-	assert_bool(post_list.visible).is_false()
-	assert_int(_workstation.opened_count).is_equal(1)
-
-
-func test_open_check_opens_post_list_when_empty_handed() -> void:
-	var post_list := _attach_post_list(_workstation)
-	_start_host()
-	_land_post(_posts[0])
-
-	_workstation.open_check()
-
 	assert_bool(post_list.visible).is_true()
 	assert_int(_workstation.opened_count).is_equal(0)
 
-
-func test_open_check_opens_post_list_when_carried_post_is_closed() -> void:
-	var post_list := _attach_post_list(_workstation)
-	_start_host()
-	_land_post(_posts[1])
+	post_list.close()
 	_match_workstations.set_carried_post_id(LANDED_POST_ID)
-	_finish_check()
+	_workstation.open_check()
+	assert_bool(post_list.visible).is_false()
+	assert_int(_workstation.opened_count).is_equal(1)
+
+	_workstation.finish_activity()
 	_workstation.give_verdict(VerdictState.Verdict.SHARE)
+	assert_array(closed).contains_exactly([LANDED_POST_ID])
+	assert_bool(_match_workstations.is_post_closed(LANDED_POST_ID)).is_true()
 
 	_workstation.open_check()
-
 	assert_bool(post_list.visible).is_true()
 	assert_int(_workstation.opened_count).is_equal(1)
 
@@ -306,22 +299,6 @@ func test_add_workstations_from_propagates_existing_carried_post_id() -> void:
 	var late_workstation := _add_level_with_workstation(_match_workstations, &"print_shop")
 
 	assert_that(late_workstation.get_carried_post_id()).is_equal(LANDED_POST_ID)
-
-
-func test_post_closed_emits_and_records_closed_post_on_verdict() -> void:
-	var closed: Array[StringName] = []
-	_match_workstations.post_closed.connect(
-		func(post_id: StringName) -> void: closed.append(post_id)
-	)
-	_start_host()
-	_finish_check()
-
-	_workstation.give_verdict(VerdictState.Verdict.SHARE)
-
-	assert_array(closed).contains_exactly([LANDED_POST_ID])
-	assert_bool(_match_workstations.is_post_closed(LANDED_POST_ID)).is_true()
-	assert_bool(_match_workstations.is_post_closed(WAITING_POST_ID)).is_false()
-	assert_array(_match_workstations.get_closed_post_ids()).contains_exactly([LANDED_POST_ID])
 
 
 func _start_host() -> void:

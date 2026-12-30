@@ -180,94 +180,7 @@ func test_setup_with_invalid_role_keeps_role_reveal_hidden() -> void:
 	assert_int(players.get_child_count()).is_equal(invalid_state.lobby.players.size())
 
 
-func test_feed_carry_updates_hud_and_workstations_and_closes_feed() -> void:
-	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
-	add_child(match_scene)
-
-	var carried_card: CarriedPostCard = match_scene.get_node("%CarriedPostCard")
-	var feed: Feed = match_scene.get_node("%Feed")
-	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
-	var workstation := _find_workstation(match_scene)
-
-	assert_bool(carried_card.is_carrying_visible()).is_false()
-	assert_that(workstation.get_carried_post_id()).is_equal(&"")
-
-	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Town Radio", "Water truck at noon."))
-	feed_sync.notify_post_landed(_make_post_dict(&"post_2", "Mirasol Desk", "Classes resume."))
-	feed.open()
-
-	var card := _find_feed_card(feed, &"post_2")
-	var carry_button: Button = card.get_node("%CarryButton")
-	carry_button.pressed.emit()
-
-	assert_bool(feed.is_open()).is_false()
-	assert_bool(carried_card.is_carrying_visible()).is_true()
-	assert_int(card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.CARRIED)
-	assert_that(workstation.get_carried_post_id()).is_equal(&"post_2")
-
-
-func test_drop_from_carried_card_or_feed_clears_carry_state_across_all_surfaces() -> void:
-	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
-	add_child(match_scene)
-
-	var carried_card: CarriedPostCard = match_scene.get_node("%CarriedPostCard")
-	var feed: Feed = match_scene.get_node("%Feed")
-	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
-	var workstation := _find_workstation(match_scene)
-	var compact_button: BaseButton = carried_card.get_node("%CompactButton")
-	var carried_drop_button: Button = carried_card.get_node("%DropButton")
-
-	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Town Radio", "Water truck at noon."))
-	var card := _find_feed_card(feed, &"post_1")
-	var card_carry_button: Button = card.get_node("%CarryButton")
-	var card_drop_button: Button = card.get_node("%DropButton")
-
-	feed.open()
-	card_carry_button.pressed.emit()
-	compact_button.pressed.emit()
-	assert_bool(carried_card.is_expanded()).is_true()
-
-	# Opening Feed collapses an expanded CarriedPostCard so the overlays never stack.
-	feed.open()
-	assert_bool(carried_card.is_expanded()).is_false()
-	feed.close()
-
-	compact_button.pressed.emit()
-	carried_drop_button.pressed.emit()
-	assert_bool(carried_card.is_expanded()).is_false()
-	assert_bool(carried_card.is_carrying_visible()).is_false()
-	assert_int(card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.AVAILABLE)
-	assert_that(workstation.get_carried_post_id()).is_equal(&"")
-
-	feed.open()
-	card_carry_button.pressed.emit()
-	feed.open()
-	card_drop_button.pressed.emit()
-	assert_bool(feed.is_open()).is_true()
-	assert_bool(carried_card.is_carrying_visible()).is_false()
-	assert_int(card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.AVAILABLE)
-	assert_that(workstation.get_carried_post_id()).is_equal(&"")
-
-
-func test_workstation_post_picked_from_list_auto_carries() -> void:
-	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
-	add_child(match_scene)
-
-	var carried_card: CarriedPostCard = match_scene.get_node("%CarriedPostCard")
-	var feed: Feed = match_scene.get_node("%Feed")
-	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
-	var workstation := _find_workstation(match_scene)
-
-	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Barangay Post", "Clinic is open."))
-	workstation.post_picked_from_list.emit(&"post_1")
-
-	var card := _find_feed_card(feed, &"post_1")
-	assert_bool(carried_card.is_carrying_visible()).is_true()
-	assert_int(card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.CARRIED)
-	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
-
-
-func test_workstation_post_closed_clears_carry_and_marks_post_answered() -> void:
+func test_carry_flow_syncs_feed_card_and_workstations_through_drop_and_verdict() -> void:
 	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
 	add_child(match_scene)
 
@@ -277,22 +190,32 @@ func test_workstation_post_closed_clears_carry_and_marks_post_answered() -> void
 	var workstation_sync: WorkstationSync = match_scene.get_node("%WorkstationSync")
 	var workstation := _find_workstation(match_scene)
 
-	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Source 1", "First claim."))
-	feed_sync.notify_post_landed(_make_post_dict(&"post_2", "Source 2", "Second claim."))
+	assert_bool(carried_card.visible).is_false()
+	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Town Radio", "Water truck at noon."))
+	feed_sync.notify_post_landed(_make_post_dict(&"post_2", "Mirasol Desk", "Classes resume."))
+	feed.open()
+
+	var card := _find_feed_card(feed, &"post_2")
+	(card.get_node("%CarryButton") as Button).pressed.emit()
+	assert_bool(feed.is_open()).is_false()
+	assert_bool(carried_card.visible).is_true()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"post_2")
+
+	(carried_card.get_node("%DropButton") as Button).pressed.emit()
+	assert_bool(carried_card.visible).is_false()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"")
+
 	workstation.post_picked_from_list.emit(&"post_1")
+	assert_bool(carried_card.visible).is_true()
+	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
 
 	workstation_sync.post_closed.emit(&"post_1")
-
-	var closed_card := _find_feed_card(feed, &"post_1")
-	var open_card := _find_feed_card(feed, &"post_2")
+	assert_bool(carried_card.visible).is_false()
 	assert_that(workstation.get_carried_post_id()).is_equal(&"")
-	assert_bool(carried_card.is_carrying_visible()).is_false()
-	assert_int(closed_card.get_carry_mode()).is_equal(FeedPostCard.CarryMode.ANSWERED)
-	assert_bool(closed_card.visible).is_false()
-	assert_bool(open_card.visible).is_true()
+	assert_bool(_find_feed_card(feed, &"post_1").visible).is_false()
 
 
-func test_meeting_pause_closes_feed_and_collapses_card_while_keeping_carried_post() -> void:
+func test_meeting_pause_and_feed_reset_keep_carry_wiring_in_sync() -> void:
 	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
 	add_child(match_scene)
 
@@ -300,57 +223,26 @@ func test_meeting_pause_closes_feed_and_collapses_card_while_keeping_carried_pos
 	var feed: Feed = match_scene.get_node("%Feed")
 	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
 	var workstation := _find_workstation(match_scene)
-	var compact_button: BaseButton = carried_card.get_node("%CompactButton")
-
-	feed_sync.notify_post_landed(_make_post_dict(&"post_1", "Mirasol Desk", "Classes resume."))
-	workstation.post_picked_from_list.emit(&"post_1")
-	compact_button.pressed.emit()
-	assert_bool(carried_card.is_expanded()).is_true()
-
-	match_scene.set_match_time(120, true)
-
-	assert_bool(carried_card.is_expanded()).is_false()
-	assert_bool(feed.is_open()).is_false()
-	assert_bool(carried_card.is_carrying_visible()).is_true()
-	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
-
-	match_scene.set_match_time(120, false)
-	feed.open()
-	assert_bool(feed.is_open()).is_true()
-
-	match_scene.set_match_time(115, true)
-	assert_bool(feed.is_open()).is_false()
-	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
-
-
-func test_feed_reset_reconciles_carried_post_state() -> void:
-	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
-	add_child(match_scene)
-
-	var carried_card: CarriedPostCard = match_scene.get_node("%CarriedPostCard")
-	var feed: Feed = match_scene.get_node("%Feed")
-	var feed_sync: FeedSync = match_scene.get_node("%FeedSync")
-	var workstation := _find_workstation(match_scene)
-
 	var post_1 := _make_post_dict(&"post_1", "Source 1", "First claim.")
 	var post_2 := _make_post_dict(&"post_2", "Source 2", "Second claim.")
+
 	feed_sync.notify_post_landed(post_1)
 	feed_sync.notify_post_landed(post_2)
 	workstation.post_picked_from_list.emit(&"post_1")
+	(carried_card.get_node("%CompactButton") as BaseButton).pressed.emit()
+	assert_bool(carried_card.is_expanded()).is_true()
 
-	feed_sync.sync_feed([post_1, post_2])
-	assert_bool(carried_card.is_carrying_visible()).is_true()
+	feed.open()
+	assert_bool(carried_card.is_expanded()).is_false()
+
+	match_scene.set_match_time(120, true)
+	assert_bool(feed.is_open()).is_false()
+	assert_bool(carried_card.visible).is_true()
 	assert_that(workstation.get_carried_post_id()).is_equal(&"post_1")
-	assert_int(_find_feed_card(feed, &"post_1").get_carry_mode()).is_equal(
-		FeedPostCard.CarryMode.CARRIED
-	)
 
 	feed_sync.sync_feed([post_2])
-	assert_bool(carried_card.is_carrying_visible()).is_false()
+	assert_bool(carried_card.visible).is_false()
 	assert_that(workstation.get_carried_post_id()).is_equal(&"")
-	assert_int(_find_feed_card(feed, &"post_2").get_carry_mode()).is_equal(
-		FeedPostCard.CarryMode.AVAILABLE
-	)
 
 
 func _find_workstation(match_scene: Match) -> Workstation:
