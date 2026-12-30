@@ -162,6 +162,28 @@ func test_continue_hides_role_reveal_and_refresh_roster_keeps_it_hidden() -> voi
 	assert_bool(role_reveal.visible).is_false()
 
 
+func test_meeting_call_covers_the_match_until_it_finishes() -> void:
+	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
+	match_scene.setup(_create_match_state(RoleRules.Role.NONE))
+	add_child(match_scene)
+	var screen: MeetingCallScreen = match_scene.get_node("%MeetingCallScreen")
+	var touch_control: CanvasLayer = match_scene.get_node("TouchControl")
+	var hud: CanvasLayer = match_scene.get_node("HUD")
+	var name_label: Label = screen.get_node("%CallerNameLabel")
+
+	match_scene.show_meeting_call(HOST_ID, 0, [])
+
+	assert_bool(screen.visible).is_true()
+	assert_str(name_label.text).is_equal(HOST_NAME)
+	assert_bool(touch_control.visible).is_false()
+	assert_bool(hud.visible).is_false()
+
+	screen._finish()
+
+	assert_bool(touch_control.visible).is_true()
+	assert_bool(hud.visible).is_true()
+
+
 func test_setup_with_invalid_role_keeps_role_reveal_hidden() -> void:
 	var match_scene: Match = auto_free(MATCH_SCENE.instantiate())
 	var invalid_state := _create_match_state(RoleRules.Role.NONE)

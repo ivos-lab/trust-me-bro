@@ -40,6 +40,8 @@ var _debug_level: Node = null
 @onready var _workstations: MatchWorkstations = %Workstations
 @onready var _host_backup: HostBackupSync = %HostBackupSync
 @onready var _touch_control: CanvasLayer = $TouchControl
+@onready var _hud: CanvasLayer = $HUD
+@onready var _meeting_call_screen: MeetingCallScreen = %MeetingCallScreen
 
 
 func _ready() -> void:
@@ -60,6 +62,7 @@ func _ready() -> void:
 	_megaphone_pole.used_megaphone.connect(megaphone_requested.emit)
 	_megaphone_pole.showed_screen.connect(_sync_local_controls)
 	_megaphone_pole.hidden_screen.connect(_sync_local_controls)
+	_meeting_call_screen.finished.connect(_on_meeting_call_finished)
 	_refresh_debug_roster()
 	_spawn_match_players()
 	if _should_show_role_reveal:
@@ -115,6 +118,14 @@ func set_match_time(seconds: int, paused: bool) -> void:
 		_feed_sync.resume_feed()
 
 
+# Every phone. The announcement covers the match for a few seconds, so the player stands still.
+func show_meeting_call(caller_id: StringName, fooled_count: int, fooled_places: Array) -> void:
+	var caller := match_state.lobby.find_player(caller_id)
+	_hud.visible = false
+	_meeting_call_screen.show_meeting_call(caller, fooled_count, fooled_places)
+	_sync_local_controls()
+
+
 func refresh_roster() -> void:
 	if is_node_ready():
 		_refresh_debug_roster()
@@ -150,8 +161,17 @@ func _on_role_reveal_continue() -> void:
 	_sync_local_controls()
 
 
+func _on_meeting_call_finished() -> void:
+	_hud.visible = true
+	_sync_local_controls()
+
+
 func _sync_local_controls() -> void:
-	var controls_enabled := not _role_reveal.visible and not _megaphone_pole.is_screen_open()
+	var controls_enabled := (
+		not _role_reveal.visible
+		and not _megaphone_pole.is_screen_open()
+		and not _meeting_call_screen.visible
+	)
 	_touch_control.visible = controls_enabled
 	if _local_character != null:
 		_local_character.set_physics_process(controls_enabled)

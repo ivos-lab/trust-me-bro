@@ -57,6 +57,7 @@ func _ready() -> void:
 	NetworkManager.lobby_closed.connect(_on_lobby_closed)
 	NetworkManager.match_ended.connect(_on_match_ended)
 	NetworkManager.match_time_changed.connect(_on_match_time_changed)
+	NetworkManager.meeting_called.connect(_on_meeting_called)
 
 	_dev_settings = _load_dev_settings()
 	_profile_path = (
@@ -252,6 +253,11 @@ func _on_match_started(state: LobbyState, local_role: RoleRules.Role) -> void:
 func _on_match_time_changed(seconds: int, paused: bool) -> void:
 	if _match_scene != null:
 		_match_scene.set_match_time(seconds, paused)
+
+
+func _on_meeting_called(caller_id: StringName, fooled_count: int, fooled_places: Array) -> void:
+	if _match_scene != null:
+		_match_scene.show_meeting_call(caller_id, fooled_count, fooled_places)
 
 
 func _on_match_ended(reason: StringName) -> void:
