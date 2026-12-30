@@ -335,6 +335,7 @@ func accept_check(physical_id: StringName, post_label: String) -> void:
 		return
 	_set_open_workstation(workstation)
 	workstation.open_activity(post_label)
+	workstation.uncover_screen()
 
 
 ## Show the investigation to the player through the workstation.
@@ -346,6 +347,7 @@ func show_investigation(physical_id: StringName, investigation_dict: Dictionary)
 		return
 	_set_open_workstation(workstation)
 	workstation.show_investigation(investigation_dict)
+	workstation.uncover_screen()
 
 
 ## Another player's action changed the check on this phone's screen, such as a tear.
@@ -411,6 +413,7 @@ func notify_activity_closed(physical_id: StringName) -> void:
 	if workstation == _open_workstation:
 		_open_workstation = null
 	workstation.close_activity()
+	workstation.uncover_screen()
 
 
 ## A meeting or a brownout stopped the check on this phone's screen.
@@ -434,6 +437,11 @@ func sync_power(is_out: bool) -> void:
 func _on_check_requested(physical_id: StringName, post_id: StringName) -> void:
 	if _start_request():
 		request_check.rpc_id(1, physical_id, post_id)
+		return
+	# No request was sent, so no reply will come.
+	var workstation := get_workstation_node(physical_id)
+	if workstation != null:
+		workstation.uncover_screen()
 
 
 func _on_activity_finished(physical_id: StringName) -> void:
@@ -501,6 +509,7 @@ func _show_refusal(physical_id: StringName, refusal: WorkstationRefusal) -> void
 	var workstation := get_workstation_node(physical_id)
 	if workstation != null:
 		workstation.show_refusal(refusal.message)
+		workstation.uncover_screen()
 
 
 # --- Host: helpers ---

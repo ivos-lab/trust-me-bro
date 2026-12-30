@@ -104,6 +104,7 @@ You may make these lighter or darker, and you may pick a colour from your own bu
 | Panel, card, word | Fold | In 0.42 s, out 0.25 s | `fold_in()`, `fold_out()` |
 | Post drawer | Slide from and back to the left | In 0.42 s, out 0.25 s | `slide_in_left()`, `slide_out_left()` |
 | Screen change | Fold | 0.75 s. The next screen shows at 0.33 s, behind a full cover | `change_screen()` |
+| Full screen that already covers the next | Fold | 0.33 s. The next screen is behind it and stays still | `uncover_screen()` |
 
 - Call the shared script, `game/ui/ui_motion.gd`, instead of building a move for one screen. To see every move, run `game/debug/test_scenes/motion_gallery.tscn`.
 - Pieces of a panel come in one after another, 0.08 s apart. The whole panel leaves at once.

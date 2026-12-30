@@ -27,6 +27,7 @@ func _ready() -> void:
 
 
 ## Mounts and starts activity, taking ownership and freeing it on close.
+## It is in place at once, because the post list folding away is what reveals it.
 func open(activity: WorkstationMinigame) -> void:
 	if activity == null:
 		push_error("MinigameScreen.open() received a null activity.")
@@ -38,8 +39,9 @@ func open(activity: WorkstationMinigame) -> void:
 	_activity_slot.add_child(activity)
 	activity.completed.connect(activity_completed.emit)
 	_screen.visible = true
+	# An earlier close_animated() leaves the slot hidden.
+	_activity_slot.show()
 	activity.start()
-	UiMotion.fold_in(_activity_slot)
 
 
 ## Immediately stops, disconnects, and frees the mounted activity and hides the screen.

@@ -137,6 +137,17 @@ static func change_screen(cover: Control, show_next_screen: Callable) -> Tween:
 	return tween
 
 
+## Fold. The second half of change_screen(), for a full screen that already hides the next one.
+## The next screen stays still and takes taps at once.
+static func uncover_screen(cover: Control) -> Tween:
+	var tween := _start_move(cover, PIVOT_TOP).set_parallel()
+	cover.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+	_add_fold_steps(tween, cover, COVER_AWAY_STEPS, 0)
+	tween.chain().tween_interval(FOLD_STEP_SEC)
+	tween.chain().tween_callback(_hide_part.bind(cover))
+	return tween
+
+
 # A new move first finishes the one before it. Quick taps never leave a part halfway, and the
 # side or screen that the earlier move had to show is still shown.
 static func _start_move(part: Control, pivot_ratio: Vector2) -> Tween:

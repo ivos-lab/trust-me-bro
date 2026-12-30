@@ -99,6 +99,17 @@ func test_close_animated_stops_and_disconnects_immediately_before_hiding() -> vo
 	assert_bool(is_instance_valid(activity)).is_false()
 
 
+func test_open_after_an_animated_close_shows_the_activity_in_place() -> void:
+	var slot: Control = _screen.get_node("%ActivitySlot")
+	_screen.open(FakeMinigame.new())
+	_screen.close_animated()
+
+	_screen.open(FakeMinigame.new())
+
+	assert_bool(slot.is_visible_in_tree()).is_true()
+	assert_vector(slot.offset_transform_scale).is_equal(Vector2.ONE)
+
+
 func test_open_replaces_previous_activity_and_stops_old_signal() -> void:
 	var first := FakeMinigame.new()
 	var second := FakeMinigame.new()

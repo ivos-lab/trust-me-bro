@@ -56,6 +56,13 @@ func open_post_list() -> void:
 	_get_post_list().show_options(_post_options)
 
 
+## Folds the post list away once the match has answered the pick. Call it after the next screen is
+## up. Does nothing when no picked post is waiting.
+func uncover_screen() -> void:
+	if _post_list != null:
+		_post_list.uncover()
+
+
 ## Asks the host to start a check on one post. The post list calls this when a post is picked.
 func request_check(post_id: StringName) -> void:
 	check_requested.emit(physical_id, post_id)

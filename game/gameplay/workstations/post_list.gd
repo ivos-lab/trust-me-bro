@@ -4,8 +4,10 @@ extends Control
 ## The list of posts a player picks from when they open a workstation.
 ##
 ## Saved posts come first, then the rest, each group in the order it was given. Each post is a
-## PostListItem, which exists only while the list is shown. Picking a post or tapping Cancel
-## hides the list.
+## PostListItem, which exists only while the list is shown.
+##
+## A picked post leaves the list up as a cover until uncover() is called, so the player never sees
+## the town between the list and the workstation's next screen. Cancel uncovers at once.
 
 signal post_picked(post_id: StringName)
 signal cancelled
@@ -14,10 +16,12 @@ const ITEM_SCENE := preload("res://gameplay/workstations/post_list_item.tscn")
 # Enough cards to fill the screen. The rest follow one per frame, because building a whole
 # match's cards at once freezes a low-end phone.
 const FIRST_ITEMS_COUNT := 4
+# Longer than a reply takes on school Wi-Fi. A lost reply must not trap the player behind the list.
+const COVER_TIMEOUT_SEC := 2.0
 
-## Keep the list above the next screen while its contents fold away.
-var animate_exit := false
 var _exit_tween: Tween
+# Runs only while a picked post waits for its next screen.
+var _cover_tween: Tween
 
 # Posts that still need a card, in list order.
 var _waiting_options: Array[PostOption] = []
@@ -62,6 +66,13 @@ func show_options(options: Array[PostOption]) -> void:
 	UiMotion.fold_in(_column)
 
 
+## Folds the whole list away to show the screen behind it. Does nothing unless a post was picked.
+func uncover() -> void:
+	if _cover_tween != null:
+		_start_exit()
+
+
+## Hides the list at once.
 func close() -> void:
 	if _exit_tween != null:
 		_exit_tween.custom_step(UiMotion.FINISH_SEC)
@@ -71,17 +82,36 @@ func close() -> void:
 
 func _finish_close() -> void:
 	_exit_tween = null
+	_stop_covering()
 	_clear_rows()
 	visible = false
 
 
-func _dismiss() -> void:
-	if not animate_exit:
-		close()
-		return
+# The list itself still blocks taps, so none of them reach the town behind it.
+func _start_covering() -> void:
 	_waiting_options.clear()
-	_exit_tween = UiMotion.fold_out(_column)
+	_column.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+	_cover_tween = create_tween()
+	_cover_tween.tween_interval(COVER_TIMEOUT_SEC)
+	_cover_tween.tween_callback(uncover)
+
+
+func _stop_covering() -> void:
+	if _cover_tween != null:
+		_cover_tween.kill()
+		_cover_tween = null
+	_column.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
+
+
+func _start_exit() -> void:
+	_stop_covering()
+	_waiting_options.clear()
+	_exit_tween = UiMotion.uncover_screen(self)
 	_exit_tween.finished.connect(_finish_close)
+
+
+func _can_choose() -> bool:
+	return visible and _cover_tween == null and _exit_tween == null
 
 
 func _add_next_item() -> void:
@@ -99,14 +129,14 @@ func _clear_rows() -> void:
 
 
 func _on_item_picked(post_id: StringName) -> void:
-	if not visible or _exit_tween != null:
+	if not _can_choose():
 		return
-	_dismiss()
+	_start_covering()
 	post_picked.emit(post_id)
 
 
 func _on_cancel_pressed() -> void:
-	if not visible or _exit_tween != null:
+	if not _can_choose():
 		return
-	_dismiss()
+	_start_exit()
 	cancelled.emit()

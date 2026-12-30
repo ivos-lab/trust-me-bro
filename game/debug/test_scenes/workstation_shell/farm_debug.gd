@@ -28,7 +28,6 @@ var _fake_record: FarmRecordResource
 
 func _ready() -> void:
 	_seed_sample_data()
-	_post_list.animate_exit = true
 	_farm.set_post_options([_sample_post.to_post_option(true)])
 	_post_list_button.pressed.connect(_on_post_list_pressed)
 	_record_button.pressed.connect(_show_sample_record.bind(_genuine_record))
@@ -180,6 +179,7 @@ func _on_check_requested(_physical_id: StringName, _post_id: StringName) -> void
 		_show_sample_record(_genuine_record)
 	else:
 		_start_minigame()
+	_farm.uncover_screen()
 
 
 func _on_check_cancelled(_physical_id: StringName) -> void:

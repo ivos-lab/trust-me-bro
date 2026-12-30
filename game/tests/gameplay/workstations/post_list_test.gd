@@ -33,23 +33,71 @@ func test_show_options_puts_saved_posts_first_and_labels_them() -> void:
 	assert_bool(_get_saved_label(items[1]).visible).is_false()
 
 
-func test_check_button_picks_its_post_and_closes_the_list() -> void:
+func test_check_button_picks_its_post_and_covers_until_uncovered() -> void:
 	_list.show_options([_make_option(&"post_001"), _make_option(&"post_002")])
 
 	var check_button: Button = _get_items()[1].get_node("%CheckButton")
 	check_button.pressed.emit()
 
 	assert_array(_picked_ids).contains_exactly([&"post_002"])
+	assert_bool(_list.visible).is_true()
+
+	_list.uncover()
+	await get_tree().create_timer(0.6).timeout
+	assert_bool(_list.visible).is_false()
+	assert_array(_get_items()).is_empty()
+
+
+func test_uncover_during_the_pick_still_folds_the_list_away() -> void:
+	# The host's own phone is answered before post_picked returns.
+	_list.post_picked.connect(func(_post_id: StringName) -> void: _list.uncover())
+	_list.show_options([_make_option(&"post_001")])
+
+	var check_button: Button = _get_items()[0].get_node("%CheckButton")
+	check_button.pressed.emit()
+	await get_tree().create_timer(0.6).timeout
+
 	assert_bool(_list.visible).is_false()
 
 
+func test_cover_folds_away_when_no_reply_comes() -> void:
+	_list.show_options([_make_option(&"post_001")])
+	var check_button: Button = _get_items()[0].get_node("%CheckButton")
+	check_button.pressed.emit()
+
+	await get_tree().create_timer(PostList.COVER_TIMEOUT_SEC + 0.6).timeout
+
+	assert_bool(_list.visible).is_false()
+
+
+func test_uncover_leaves_an_open_list_alone() -> void:
+	_list.show_options([_make_option(&"post_001")])
+
+	_list.uncover()
+	await get_tree().create_timer(0.6).timeout
+
+	assert_bool(_list.visible).is_true()
+	assert_int(_get_items().size()).is_equal(1)
+
+
+func test_cancel_folds_the_list_away() -> void:
+	_list.show_options([_make_option(&"post_001")])
+
+	var cancel_button: Button = _list.get_node("%CancelButton")
+	cancel_button.pressed.emit()
+	await get_tree().create_timer(0.6).timeout
+
+	assert_bool(_list.visible).is_false()
+	assert_array(_picked_ids).is_empty()
+
+
 func test_reopening_during_fold_keeps_new_posts_and_ignores_double_tap() -> void:
-	_list.animate_exit = true
 	_list.show_options([_make_option(&"post_001")])
 	var check_button: Button = _get_items()[0].get_node("%CheckButton")
 	check_button.pressed.emit()
 	check_button.pressed.emit()
 	assert_array(_picked_ids).contains_exactly([&"post_001"])
+	_list.uncover()
 	_list.show_options([_make_option(&"post_002")])
 	await get_tree().create_timer(1.0).timeout
 	assert_bool(_list.visible).is_true()
