@@ -41,22 +41,6 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7m75a"]
-content_margin_left = 8.0
-content_margin_top = 2.0
-content_margin_right = 8.0
-content_margin_bottom = 2.0
-bg_color = Color(0.85882354, 0.91764706, 0.99607843, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.5764706, 0.77254903, 0.99215686, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7a78h"]
 content_margin_left = 8.0
 content_margin_top = 2.0
@@ -100,19 +84,6 @@ corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ppnj8"]
-content_margin_left = 14.0
-content_margin_top = 4.0
-content_margin_right = 14.0
-content_margin_bottom = 4.0
-bg_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k7s4a"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xxr73"]
 content_margin_left = 14.0
 content_margin_top = 4.0
@@ -144,24 +115,6 @@ corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x25bb"]
-content_margin_left = 14.0
-content_margin_top = 4.0
-content_margin_right = 14.0
-content_margin_bottom = 4.0
-bg_color = Color(0.99607843, 0.9490196, 0.9490196, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.972549, 0.44313726, 0.44313726, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qfcvm"]
 
 [sub_resource type="Animation" id="Animation_wm0wg"]
 length = 1.6
@@ -288,21 +241,15 @@ text = "NEW"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StatusPill" type="HBoxContainer" parent="Padding/ContentBox/HeaderRow" unique_id=1368555874]
+[node name="CarryingPill" type="PanelContainer" parent="Padding/ContentBox/HeaderRow" unique_id=2053297746]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_8fgdu")
 
-[node name="CarryingPill" type="PanelContainer" parent="Padding/ContentBox/HeaderRow/StatusPill" unique_id=2053297746]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_7m75a")
-
-[node name="CarryingPillLabel" type="Label" parent="Padding/ContentBox/HeaderRow/StatusPill/CarryingPill" unique_id=1233162891]
+[node name="CarryingPillLabel" type="Label" parent="Padding/ContentBox/HeaderRow/CarryingPill" unique_id=1233162891]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
 theme_override_font_sizes/font_size = 12
@@ -310,14 +257,15 @@ text = "Carrying"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnsweredPill" type="PanelContainer" parent="Padding/ContentBox/HeaderRow/StatusPill" unique_id=1145789530]
+[node name="AnsweredPill" type="PanelContainer" parent="Padding/ContentBox/HeaderRow" unique_id=1145789530]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+size_flags_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7a78h")
 
-[node name="AnsweredPillLabel" type="Label" parent="Padding/ContentBox/HeaderRow/StatusPill/AnsweredPill" unique_id=1381889500]
+[node name="AnsweredPillLabel" type="Label" parent="Padding/ContentBox/HeaderRow/AnsweredPill" unique_id=1381889500]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.09019608, 0.5019608, 0.3529412, 1)
 theme_override_font_sizes/font_size = 12
@@ -398,8 +346,8 @@ theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_wm0wg")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_r72mc")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ppnj8")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_k7s4a")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wm0wg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_flat")
 text = "Carry"
 
 [node name="DropButton" type="Button" parent="Padding/ContentBox/FooterRow" unique_id=2120502954]
@@ -415,8 +363,8 @@ theme_override_colors/font_hover_color = Color(0.6, 0.105882354, 0.105882354, 1)
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_xxr73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_akswx")
-theme_override_styles/hover = SubResource("StyleBoxFlat_x25bb")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_qfcvm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xxr73")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_flat")
 text = "Drop"
 
 [node name="ActionRow" type="HBoxContainer" parent="Padding/ContentBox/FooterRow" unique_id=2002327101]

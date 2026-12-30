@@ -39,11 +39,3 @@ func reconcile(landed_post_ids: Array[StringName], closed_post_ids: Array[String
 
 func get_carried_post_id() -> StringName:
 	return _carried_post_id
-
-
-func has_carried_post() -> bool:
-	return _carried_post_id != &""
-
-
-func is_carrying(post_id: StringName) -> bool:
-	return _carried_post_id != &"" and _carried_post_id == post_id

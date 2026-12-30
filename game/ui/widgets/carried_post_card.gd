@@ -22,39 +22,6 @@ var _carried_post: FeedPost = null
 @onready var _collapse_button: Button = %CollapseButton
 
 
-static func _format_counts(likes: int, shares: int) -> String:
-	return (
-		"%s · %s"
-		% [
-			_format_count(likes, "like", "likes"),
-			_format_count(shares, "share", "shares"),
-		]
-	)
-
-
-static func _format_count(value: int, singular: String, plural: String) -> String:
-	var safe_value := maxi(value, 0)
-	var formatted := _format_with_commas(safe_value)
-	var unit := singular if safe_value == 1 else plural
-	return "%s %s" % [formatted, unit]
-
-
-static func _format_with_commas(value: int) -> String:
-	var digits := str(value)
-	var length := digits.length()
-	if length <= 3:
-		return digits
-	var parts := PackedStringArray()
-	var first_len := length % 3
-	if first_len > 0:
-		parts.append(digits.substr(0, first_len))
-	var index := first_len
-	while index < length:
-		parts.append(digits.substr(index, 3))
-		index += 3
-	return ",".join(parts)
-
-
 func _ready() -> void:
 	_compact_button.pressed.connect(_on_compact_button_pressed)
 	_compact_button.button_down.connect(UiMotion.press_button.bind(self))
@@ -88,26 +55,22 @@ func is_expanded() -> bool:
 	return is_node_ready() and _expanded_overlay.visible
 
 
-func is_carrying_visible() -> bool:
-	return is_node_ready() and visible
-
-
 func _refresh_view() -> void:
-	var has_post := _carried_post != null
-	visible = has_post
-	if not has_post:
+	visible = _carried_post != null
+	if _carried_post == null:
 		_expanded_overlay.visible = false
-		_compact_text_label.text = ""
-		_expanded_source_label.text = ""
-		_expanded_posted_at_label.text = ""
-		_expanded_body_label.text = ""
-		_expanded_counts_label.text = ""
 		return
 	_compact_text_label.text = _carried_post.text
 	_expanded_source_label.text = _carried_post.source
 	_expanded_posted_at_label.text = _carried_post.posted_at
 	_expanded_body_label.text = _carried_post.text
-	_expanded_counts_label.text = _format_counts(_carried_post.likes, _carried_post.shares)
+	_expanded_counts_label.text = (
+		"%s · %s"
+		% [
+			FeedPostCard.format_count(_carried_post.likes, "like", "likes"),
+			FeedPostCard.format_count(_carried_post.shares, "share", "shares"),
+		]
+	)
 
 
 func _on_compact_button_pressed() -> void:

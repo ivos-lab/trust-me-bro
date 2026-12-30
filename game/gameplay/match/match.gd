@@ -47,9 +47,9 @@ func _ready() -> void:
 	_debug_meeting_button.visible = OS.is_debug_build()
 	_debug_meeting_button.pressed.connect(debug_meeting_requested.emit)
 	_role_reveal.continue_requested.connect(_on_role_reveal_continue)
-	_feed_sync.post_landed.connect(_on_post_landed)
+	_feed_sync.post_landed.connect(_feed.add_post)
 	_feed_sync.feed_reset.connect(_on_feed_reset)
-	_feed.carry_requested.connect(_on_carry_requested)
+	_feed.carry_requested.connect(_carry_post)
 	_feed.drop_requested.connect(_on_drop_requested)
 	_feed.opened.connect(_carried_post_card.collapse)
 	_carried_post_card.drop_requested.connect(_on_drop_requested)
@@ -57,9 +57,8 @@ func _ready() -> void:
 	_workstations.setup(_feed_sync)
 	_workstations.verdict_counted.connect(_blue_red_bar_sync.score_verdict)
 	_workstations.post_closed.connect(_on_workstation_post_closed)
-	_workstations.post_picked_from_list.connect(_on_workstation_post_picked)
+	_workstations.post_picked_from_list.connect(_carry_post)
 	_blue_red_bar_sync.bar_changed.connect(_blue_red_bar.show_blue_percent)
-	_workstations.add_workstations_from(_town_map)
 	_add_debug_level()
 	NetworkManager.became_host.connect(_on_became_host)
 	NetworkManager.lobby_joined.connect(_on_lobby_joined)
@@ -166,11 +165,6 @@ func _sync_local_controls() -> void:
 			_local_character.velocity = Vector2.ZERO
 
 
-func _on_post_landed(post: FeedPost) -> void:
-	_feed.add_post(post)
-	_sync_carry_ui()
-
-
 func _on_feed_reset() -> void:
 	var posts := _feed_sync.get_posts_newest_first()
 	var landed_ids: Array[StringName] = []
@@ -181,17 +175,9 @@ func _on_feed_reset() -> void:
 	_sync_carry_ui()
 
 
-func _on_carry_requested(post_id: StringName) -> void:
-	_carry_post(post_id)
-
-
 func _on_drop_requested() -> void:
 	if _carry_state.drop():
 		_sync_carry_ui()
-
-
-func _on_workstation_post_picked(post_id: StringName) -> void:
-	_carry_post(post_id)
 
 
 func _on_workstation_post_closed(post_id: StringName) -> void:

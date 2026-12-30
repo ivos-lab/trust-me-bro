@@ -23,7 +23,6 @@ var _carry_mode: CarryMode = CarryMode.NONE
 @onready var _source_label: Label = %SourceLabel
 @onready var _posted_at_label: Label = %PostedAtLabel
 @onready var _new_pill: PanelContainer = %NewPill
-@onready var _status_pill: Control = %StatusPill
 @onready var _carrying_pill: PanelContainer = %CarryingPill
 @onready var _answered_pill: PanelContainer = %AnsweredPill
 @onready var _body_label: Label = %BodyLabel
@@ -37,7 +36,7 @@ var _carry_mode: CarryMode = CarryMode.NONE
 @onready var _card_anim: AnimationPlayer = %CardAnim
 
 
-static func _format_count(value: int, singular: String, plural: String) -> String:
+static func format_count(value: int, singular: String, plural: String) -> String:
 	var safe_value := maxi(value, 0)
 	var formatted := _format_with_commas(safe_value)
 	var unit := singular if safe_value == 1 else plural
@@ -107,12 +106,7 @@ func play_landed_feedback() -> void:
 
 ## Moves a control into the card's button row, such as a workstation's Check button.
 func add_action(action: Control) -> void:
-	if action == null:
-		return
-	if action.get_parent() == null:
-		_action_row.add_child(action)
-	else:
-		action.reparent(_action_row, false)
+	action.reparent(_action_row, false)
 	_action_row.visible = true
 
 
@@ -155,8 +149,8 @@ func _apply_post() -> void:
 	_source_label.text = _post.source
 	_posted_at_label.text = _post.posted_at
 	_body_label.text = _post.text
-	_likes_label.text = _format_count(_post.likes, "like", "likes")
-	_shares_label.text = _format_count(_post.shares, "share", "shares")
+	_likes_label.text = format_count(_post.likes, "like", "likes")
+	_shares_label.text = format_count(_post.shares, "share", "shares")
 	_update_comments_ui()
 
 
@@ -189,31 +183,10 @@ func _clear_comment_items() -> void:
 
 
 func _apply_carry_mode() -> void:
-	match _carry_mode:
-		CarryMode.NONE:
-			_status_pill.visible = false
-			_carrying_pill.visible = false
-			_answered_pill.visible = false
-			_carry_button.visible = false
-			_drop_button.visible = false
-		CarryMode.AVAILABLE:
-			_status_pill.visible = false
-			_carrying_pill.visible = false
-			_answered_pill.visible = false
-			_carry_button.visible = true
-			_drop_button.visible = false
-		CarryMode.CARRIED:
-			_status_pill.visible = true
-			_carrying_pill.visible = true
-			_answered_pill.visible = false
-			_carry_button.visible = false
-			_drop_button.visible = true
-		CarryMode.ANSWERED:
-			_status_pill.visible = true
-			_carrying_pill.visible = false
-			_answered_pill.visible = true
-			_carry_button.visible = false
-			_drop_button.visible = false
+	_carrying_pill.visible = _carry_mode == CarryMode.CARRIED
+	_answered_pill.visible = _carry_mode == CarryMode.ANSWERED
+	_carry_button.visible = _carry_mode == CarryMode.AVAILABLE
+	_drop_button.visible = _carry_mode == CarryMode.CARRIED
 
 
 func _on_carry_action_pressed() -> void:

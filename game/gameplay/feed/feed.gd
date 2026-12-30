@@ -23,7 +23,7 @@ var _unread_count := 0
 var _post_count := 0
 var _has_unseen_while_scrolled := false
 var _carried_post_id: StringName = &""
-var _closed_post_ids: Dictionary[StringName, bool] = {}
+var _closed_post_ids: Array[StringName] = []
 var _filter_mode: FilterMode = FilterMode.TO_CHECK
 
 @onready var _dim_backdrop: ColorRect = %DimBackdrop
@@ -48,9 +48,9 @@ func _ready() -> void:
 	_clear_cards()
 	_phone_button.pressed.connect(_on_phone_button_pressed)
 	_close_button.pressed.connect(close)
-	_to_check_filter_button.pressed.connect(_on_filter_button_pressed.bind(FilterMode.TO_CHECK))
-	_answered_filter_button.pressed.connect(_on_filter_button_pressed.bind(FilterMode.ANSWERED))
-	_all_filter_button.pressed.connect(_on_filter_button_pressed.bind(FilterMode.ALL))
+	_to_check_filter_button.pressed.connect(set_filter.bind(FilterMode.TO_CHECK))
+	_answered_filter_button.pressed.connect(set_filter.bind(FilterMode.ANSWERED))
+	_all_filter_button.pressed.connect(set_filter.bind(FilterMode.ALL))
 	_new_posts_pill.pressed.connect(_on_new_posts_pill_pressed)
 	_dim_backdrop.gui_input.connect(_on_dim_backdrop_gui_input)
 	var scroll_bar: VScrollBar = _feed_scroll.get_v_scroll_bar()
@@ -157,10 +157,7 @@ func set_carried_post_id(post_id: StringName) -> void:
 
 
 func set_closed_post_ids(post_ids: Array[StringName]) -> void:
-	_closed_post_ids.clear()
-	for post_id: StringName in post_ids:
-		if not String(post_id).strip_edges().is_empty():
-			_closed_post_ids[post_id] = true
+	_closed_post_ids = post_ids.duplicate()
 	if is_node_ready():
 		_refresh_cards()
 
@@ -173,10 +170,6 @@ func set_filter(mode: FilterMode) -> void:
 		_refresh_cards()
 		if changed:
 			_feed_scroll.scroll_vertical = 0
-
-
-func get_filter() -> FilterMode:
-	return _filter_mode
 
 
 func _create_card(post: FeedPost) -> FeedPostCard:
@@ -241,25 +234,16 @@ func _update_post_count() -> void:
 
 
 func _update_empty_state() -> void:
-	if _post_count == 0:
-		_empty_label.text = "Waiting for posts..."
-		_empty_label.visible = true
-		return
-	var has_visible_card := false
 	for child: Node in _card_list.get_children():
 		if child is FeedPostCard and (child as FeedPostCard).visible:
-			has_visible_card = true
-			break
-	if has_visible_card:
-		_empty_label.visible = false
-		return
-	match _filter_mode:
-		FilterMode.TO_CHECK:
-			_empty_label.text = "No posts left to check."
-		FilterMode.ANSWERED:
-			_empty_label.text = "No answered posts yet."
-		_:
-			_empty_label.text = "Waiting for posts..."
+			_empty_label.visible = false
+			return
+	if _post_count == 0 or _filter_mode == FilterMode.ALL:
+		_empty_label.text = "Waiting for posts..."
+	elif _filter_mode == FilterMode.TO_CHECK:
+		_empty_label.text = "No posts left to check."
+	else:
+		_empty_label.text = "No answered posts yet."
 	_empty_label.visible = true
 
 
@@ -272,7 +256,7 @@ func _refresh_cards() -> void:
 
 func _apply_card_state(card: FeedPostCard) -> void:
 	var post_id := card.get_post_id()
-	var is_closed := _closed_post_ids.has(post_id)
+	var is_closed := post_id != &"" and post_id in _closed_post_ids
 	if is_closed:
 		card.set_carry_mode(FeedPostCard.CarryMode.ANSWERED)
 	elif _carried_post_id != &"" and post_id == _carried_post_id:
@@ -294,17 +278,11 @@ func _update_filter_buttons() -> void:
 	_all_filter_button.set_pressed_no_signal(_filter_mode == FilterMode.ALL)
 
 
-func _on_filter_button_pressed(mode: FilterMode) -> void:
-	set_filter(mode)
-
-
 func _on_card_carry_action_pressed(post_id: StringName) -> void:
-	if post_id == &"":
+	if post_id == &"" or post_id in _closed_post_ids:
 		return
 	if post_id == _carried_post_id:
 		drop_requested.emit()
-		return
-	if _closed_post_ids.has(post_id):
 		return
 	carry_requested.emit(post_id)
 	close()
