@@ -7,6 +7,15 @@ const PLAYER_ID_FORMAT := "player_%d"
 const PLAYER_NAME_FORMAT := "Player %d"
 const FIXED_SEED := 42
 const PLAYERS_PATH := "TownMap/Objects/Players"
+const TEST_PROFILE_PATH := "user://main_test_profile.cfg"
+# Covers UiMotion.fold_out() (0.25 s) plus frame headroom in headless tests.
+const FOLD_OUT_TIMEOUT_MSEC := 1000
+
+
+func after_test() -> void:
+	for path: String in [TEST_PROFILE_PATH, TEST_PROFILE_PATH + ProfileStore.BAK_SUFFIX]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 func test_match_started_instantiates_match_immediately_with_role_reveal() -> void:
@@ -151,6 +160,99 @@ func test_back_to_back_match_started_keeps_exact_match_node_name() -> void:
 	await get_tree().process_frame
 
 	assert_bool(is_instance_valid(first_match)).is_false()
+
+
+func test_display_name_modal_locks_duplicate_submit_and_syncs_main_menu() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+	main._profile_path = TEST_PROFILE_PATH
+	var main_menu: MainMenu = main.get_node("UILayer/MainMenu")
+	var edit_button: Button = main_menu.get_node("%EditNameButton")
+	var modal: DisplayNameModal = main.get_node("%DisplayNameModal")
+	var name_input: LineEdit = modal.get_node("%DisplayNameInput")
+	var continue_button: Button = modal.get_node("%ContinueButton")
+
+	main._set_name_modal_open(true)
+	var submitted: Array[String] = []
+	modal.display_name_submitted.connect(func(value: String) -> void: submitted.append(value))
+	name_input.text = "  Nova  "
+	continue_button.pressed.emit()
+	continue_button.pressed.emit()
+	await await_signal_on(modal, "display_name_submitted", ["Nova"], FOLD_OUT_TIMEOUT_MSEC)
+
+	assert_int(submitted.size()).is_equal(1)
+	assert_bool(modal.visible).is_false()
+	assert_str(edit_button.text).is_equal("Nova")
+	assert_int(main_menu.mouse_behavior_recursive).is_equal(Control.MOUSE_BEHAVIOR_INHERITED)
+
+
+func test_main_menu_edits_name_inline_and_clears_status_on_navigation() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+	main._profile_path = TEST_PROFILE_PATH
+	var main_menu: MainMenu = main.get_node("UILayer/MainMenu")
+	var edit_button: Button = main_menu.get_node("%EditNameButton")
+	var name_input: LineEdit = main_menu.get_node("%DisplayNameInput")
+	var save_button: Button = main_menu.get_node("%SaveNameButton")
+	var status_note: PanelContainer = main_menu.get_node("%StatusNote")
+	var status_label: Label = main_menu.get_node("%StatusLabel")
+
+	main_menu.set_display_name("Player 1")
+	edit_button.pressed.emit()
+	name_input.text = "  Ada  "
+	save_button.pressed.emit()
+	assert_bool(edit_button.visible).is_true()
+	assert_str(edit_button.text).is_equal("Ada")
+
+	main_menu.show_message("Host left")
+	main._on_local_requested("Ada")
+	assert_bool(status_note.visible).is_false()
+
+	main._on_play_hub_back()
+	main_menu.show_message("Rejoin failed")
+	assert_bool(status_note.visible).is_true()
+	assert_str(status_label.text).is_equal("Rejoin failed")
+
+
+func test_play_hub_validates_uppercases_locks_busy_and_recovers_on_error() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+	main._profile_path = TEST_PROFILE_PATH
+	var play_hub: PlayHub = main.get_node("UILayer/PlayHub")
+	play_hub.join_lobby_requested.disconnect(NetworkManager.join_lobby)
+	var join_codes: Array[String] = []
+	play_hub.join_lobby_requested.connect(func(code: String) -> void: join_codes.append(code))
+
+	var create_button: Button = play_hub.get_node("%CreateLobbyButton")
+	var join_button: Button = play_hub.get_node("%JoinLobbyButton")
+	var code_input: LineEdit = play_hub.get_node("%LobbyCodeInput")
+	var status_label: Label = play_hub.get_node("%StatusLabel")
+
+	main._on_local_requested("Ada")
+	join_button.pressed.emit()
+	assert_int(join_codes.size()).is_equal(0)
+	assert_bool(join_button.disabled).is_false()
+
+	code_input.text = "k7m2p"
+	code_input.caret_column = 3
+	code_input.text_changed.emit(code_input.text)
+	assert_str(code_input.text).is_equal("K7M2P")
+	assert_int(code_input.caret_column).is_equal(3)
+
+	code_input.text = "  k7m2p  "
+	join_button.pressed.emit()
+	join_button.pressed.emit()
+	assert_int(join_codes.size()).is_equal(1)
+	assert_str(join_codes[0]).is_equal("K7M2P")
+	assert_bool(create_button.disabled).is_true()
+	assert_bool(join_button.disabled).is_true()
+	assert_bool(code_input.editable).is_false()
+
+	play_hub.show_error("Lobby not found")
+	assert_bool(create_button.disabled).is_false()
+	assert_bool(join_button.disabled).is_false()
+	assert_bool(code_input.editable).is_true()
+	assert_str(status_label.text).is_equal("Lobby not found")
 
 
 func _count_match_children(main: Main) -> int:

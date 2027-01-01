@@ -1,13 +1,7 @@
 [gd_scene format=3 uid="uid://cb4cxw8o1crb6"]
 
 [ext_resource type="Script" uid="uid://7vcd6oich5ao" path="res://ui/menus/display_name_modal.gd" id="1_2ilmu"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_solid_card"]
-bg_color = Color(0.16, 0.16, 0.18, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[ext_resource type="Theme" uid="uid://7u3gsjo1xqlh" path="res://ui/themes/game_theme.tres" id="2_theme"]
 
 [node name="DisplayNameModal" type="Control" unique_id=100676747]
 layout_mode = 3
@@ -16,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 script = ExtResource("1_2ilmu")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1301218532]
@@ -25,7 +20,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.78)
+color = Color(0, 0, 0, 0.45)
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=760838146]
 unique_name_in_owner = true
@@ -40,49 +35,55 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 24
 
-[node name="Card" type="PanelContainer" parent="Margin" unique_id=717943679]
-custom_minimum_size = Vector2(680, 0)
+[node name="ModalCard" type="PanelContainer" parent="Margin" unique_id=717943679]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_solid_card")
 
-[node name="CardPadding" type="MarginContainer" parent="Margin/Card" unique_id=784160377]
-layout_mode = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 36
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 36
-
-[node name="CardBox" type="VBoxContainer" parent="Margin/Card/CardPadding" unique_id=1818270624]
+[node name="CardBox" type="VBoxContainer" parent="Margin/ModalCard" unique_id=1818270624]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="TitleLabel" type="Label" parent="Margin/Card/CardPadding/CardBox" unique_id=1072578697]
+[node name="WelcomeTag" type="PanelContainer" parent="Margin/ModalCard/CardBox" unique_id=784160377]
+custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Enter Your Display Name"
+size_flags_horizontal = 4
+theme_type_variation = &"HudNote"
+
+[node name="WelcomeLabel" type="Label" parent="Margin/ModalCard/CardBox/WelcomeTag" unique_id=784160378]
+layout_mode = 2
+theme_type_variation = &"NoteLabel"
+text = "Welcome"
 horizontal_alignment = 1
 
-[node name="DisplayNameInput" type="LineEdit" parent="Margin/Card/CardPadding/CardBox" unique_id=1932407934]
+[node name="TitleLabel" type="Label" parent="Margin/ModalCard/CardBox" unique_id=1072578697]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_type_variation = &"TitleLabel"
+text = "Your Name"
+horizontal_alignment = 1
+
+[node name="DisplayNameInput" type="LineEdit" parent="Margin/ModalCard/CardBox" unique_id=1932407934]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
 placeholder_text = "Your name (1-16 chars)"
 max_length = 16
 
-[node name="ErrorLabel" type="Label" parent="Margin/Card/CardPadding/CardBox" unique_id=1972385209]
+[node name="ErrorLabel" type="Label" parent="Margin/ModalCard/CardBox" unique_id=1972385209]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"NoteLabel"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ContinueButton" type="Button" parent="Margin/Card/CardPadding/CardBox" unique_id=1639687693]
+[node name="ContinueButton" type="Button" parent="Margin/ModalCard/CardBox" unique_id=1639687693]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 64)
+custom_minimum_size = Vector2(280, 96)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+size_flags_horizontal = 4
+theme_type_variation = &"PanelButton"
 text = "Continue"

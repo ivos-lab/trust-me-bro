@@ -26,6 +26,9 @@ var _match_state: MatchState = null
 var _match_scene: Match = null
 var _loading_screen: LoadingScreen = null
 var _lobby_map: LobbyMap = null
+var _pending_lobby_state: LobbyState = null
+var _screen_transition_sequence := 0
+var _screen_transition_tween: Tween
 
 @onready var _ui_layer: CanvasLayer = $UILayer
 @onready var _main_menu: MainMenu = $UILayer/MainMenu
@@ -33,6 +36,7 @@ var _lobby_map: LobbyMap = null
 @onready var _play_hub: PlayHub = $UILayer/PlayHub
 @onready var _lobby_screen: LobbyScreen = $UILayer/LobbyScreen
 @onready var _match_end_screen: MatchEndScreen = %MatchEndScreen
+@onready var _screen_cover: ColorRect = %ScreenCover
 
 
 func _ready() -> void:
@@ -75,9 +79,11 @@ func _ready() -> void:
 		NetworkManager.local_display_name = saved_check.value
 		_main_menu.set_display_name(saved_check.value)
 		_set_name_modal_open(false)
+		_main_menu.play_entrance()
 	else:
 		_profile.display_name = ""
 		_main_menu.set_display_name("")
+		_main_menu.prepare_for_first_launch()
 		_set_name_modal_open(true)
 
 
@@ -94,10 +100,41 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _show_screen(screen: Screen) -> void:
+	_cancel_screen_transition()
+	_apply_screen(screen)
+
+
+func _apply_screen(screen: Screen) -> void:
 	_main_menu.visible = screen == Screen.MAIN_MENU
 	_play_hub.visible = screen == Screen.PLAY_HUB
 	_lobby_screen.visible = screen == Screen.LOBBY
 	_match_end_screen.visible = screen == Screen.MATCH_END
+
+
+func _transition_to_screen(on_covered: Callable) -> void:
+	_cancel_screen_transition()
+	_screen_transition_sequence += 1
+	var sequence := _screen_transition_sequence
+	_screen_transition_tween = UiMotion.change_screen(
+		_screen_cover, _on_screen_transition_covered.bind(sequence, on_covered)
+	)
+
+
+func _on_screen_transition_covered(sequence: int, on_covered: Callable) -> void:
+	if sequence != _screen_transition_sequence:
+		return
+	on_covered.call()
+
+
+func _cancel_screen_transition() -> void:
+	_screen_transition_sequence += 1
+	_pending_lobby_state = null
+	if _screen_transition_tween != null and _screen_transition_tween.is_valid():
+		_screen_transition_tween.kill()
+	_screen_cover.hide()
+	_screen_cover.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED
+	_screen_cover.offset_transform_scale = Vector2.ONE
+	_screen_cover.offset_transform_rotation = 0.0
 
 
 func _update_lobby_screen(state: LobbyState) -> void:
@@ -153,12 +190,19 @@ func _open_loading_screen() -> void:
 
 func _close_loading_screen() -> void:
 	if _loading_screen != null:
-		_loading_screen.queue_free()
+		var old_loading := _loading_screen
 		_loading_screen = null
+		if old_loading.scene_ready.is_connected(_on_loading_screen_scene_ready):
+			old_loading.scene_ready.disconnect(_on_loading_screen_scene_ready)
+		if old_loading.get_parent() == _ui_layer:
+			_ui_layer.remove_child(old_loading)
+		old_loading.queue_free()
 
 
 func _on_loading_screen_scene_ready(_scene: PackedScene) -> void:
 	_close_loading_screen()
+	if _match_scene != null:
+		_match_scene.play_role_reveal()
 
 
 # --- Menu Handlers ---
@@ -167,6 +211,7 @@ func _on_loading_screen_scene_ready(_scene: PackedScene) -> void:
 func _on_display_name_modal_submitted(display_name: String) -> void:
 	_set_name_modal_open(false)
 	_save_display_name(display_name)
+	_main_menu.play_first_launch_welcome()
 
 
 func _on_display_name_changed(display_name: String) -> void:
@@ -177,14 +222,17 @@ func _on_local_requested(display_name: String) -> void:
 	if _profile.display_name != display_name:
 		_save_display_name(display_name)
 	NetworkManager.local_display_name = display_name
-	_play_hub.prepare(display_name)
+	_play_hub.prepare()
 	_show_screen(Screen.PLAY_HUB)
+	_play_hub.play_entrance()
+	_main_menu.clear_message()
 
 
 func _on_play_hub_back() -> void:
 	NetworkManager.leave_lobby()
 	_main_menu.clear_message()
 	_show_screen(Screen.MAIN_MENU)
+	_main_menu.resume_idle()
 
 
 # --- Network Handlers ---
@@ -200,19 +248,37 @@ func _on_lobby_entered(state: LobbyState) -> void:
 			_show_screen(Screen.MATCH)
 		return
 	if state != null and state.status == LobbyState.Status.LOBBY:
-		_teardown_lobby_map()
-		_lobby_map = (load(LOBBY_SCENE_PATH) as PackedScene).instantiate()
-		_lobby_map.lobby_state = state
-		_lobby_map.local_player_id = NetworkManager.local_player_id
-		add_child(_lobby_map)
-		_lobby_map.spawn_lobby_players()
-		_lobby_map.character_position_changed.connect(NetworkManager.send_character_position)
-		NetworkManager.character_moved.connect(_lobby_map.move_character)
+		if _play_hub.visible:
+			_transition_to_screen(_finish_lobby_entry)
+			_pending_lobby_state = state
+			return
+		_mount_lobby_map(state)
 	_show_screen(Screen.LOBBY)
+
+
+func _finish_lobby_entry() -> void:
+	var lobby_state := _pending_lobby_state
+	_pending_lobby_state = null
+	if lobby_state != null:
+		_mount_lobby_map(lobby_state)
+	_apply_screen(Screen.LOBBY)
+
+
+func _mount_lobby_map(state: LobbyState) -> void:
+	_teardown_lobby_map()
+	_lobby_map = (load(LOBBY_SCENE_PATH) as PackedScene).instantiate()
+	_lobby_map.lobby_state = state
+	_lobby_map.local_player_id = NetworkManager.local_player_id
+	add_child(_lobby_map)
+	_lobby_map.spawn_lobby_players()
+	_lobby_map.character_position_changed.connect(NetworkManager.send_character_position)
+	NetworkManager.character_moved.connect(_lobby_map.move_character)
 
 
 func _on_lobby_updated(state: LobbyState) -> void:
 	_update_lobby_screen(state)
+	if _pending_lobby_state != null:
+		_pending_lobby_state = state
 	if _match_state != null:
 		_match_state.lobby = state
 		if _match_scene != null:
@@ -272,6 +338,7 @@ func _on_match_ended(reason: StringName) -> void:
 func _on_match_end_return() -> void:
 	_main_menu.clear_message()
 	_show_screen(Screen.MAIN_MENU)
+	_main_menu.resume_idle()
 
 
 func _on_lobby_closed(reason: String) -> void:
@@ -279,12 +346,12 @@ func _on_lobby_closed(reason: String) -> void:
 	_teardown_match_scene()
 	_teardown_lobby_map()
 	_match_state = null
+	if reason.is_empty():
+		_main_menu.clear_message()
 	_show_screen(Screen.MAIN_MENU)
-
+	_main_menu.resume_idle()
 	if not reason.is_empty():
 		_main_menu.show_message(reason)
-	else:
-		_main_menu.clear_message()
 
 
 func _teardown_match_scene() -> void:

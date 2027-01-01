@@ -12,7 +12,7 @@ A sunny, painted town, and cheeky lizards who talk big. The town is calm. The li
 
 | Moment | Colour over the map |
 |---|---|
-| Walking, checking, title | None |
+| Walking, checking | None |
 | Lobby, meeting, vote | Purple `#8066CC` |
 | Good for the Citizens | Blue `#70ADFA` |
 | Good for the Peddler | Red `#F26B57` |
