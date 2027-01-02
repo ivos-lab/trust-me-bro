@@ -330,14 +330,14 @@ func _remove_missing_players() -> void:
 			_players.remove_child(character)
 			character.queue_free()
 
-func _return_characters_to_spawnpoint()-> void:
+
+func _return_characters_to_spawnpoint() -> void:
 	for i: int in range(match_state.lobby.players.size()):
 		# find the character of that player using their id
 		var player: PlayerInfo = match_state.lobby.players[i]
-		var character:Character = _players.get_node_or_null(String(player.id))
+		var character: Character = _players.get_node_or_null(String(player.id))
 		if character == null:
 			continue
 		var spawn_point: Vector2 = _town_map.get_start_position(i)
 		character.position = spawn_point
 		character.target_position = spawn_point
-		
