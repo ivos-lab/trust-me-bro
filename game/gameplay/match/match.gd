@@ -122,7 +122,7 @@ func set_match_time(seconds: int, paused: bool) -> void:
 # Every phone. The announcement covers the match for a few seconds, so the player stands still.
 func show_meeting_call(caller_id: StringName, fooled_count: int, fooled_places: Array) -> void:
 	var caller := match_state.lobby.find_player(caller_id)
-	_hud.visible = false
+	_megaphone_pole.hide_screen()
 	_meeting_call_screen.show_meeting_call(caller, fooled_count, fooled_places)
 	_sync_local_controls()
 	_return_characters_to_spawnpoint()
@@ -169,7 +169,6 @@ func _on_role_reveal_continue() -> void:
 
 
 func _on_meeting_call_finished() -> void:
-	_hud.visible = true
 	_sync_local_controls()
 
 
@@ -180,6 +179,7 @@ func _sync_local_controls() -> void:
 		and not _meeting_call_screen.visible
 	)
 	_touch_control.visible = controls_enabled
+	_hud.visible = controls_enabled
 	if _local_character != null:
 		_local_character.set_physics_process(controls_enabled)
 		if not controls_enabled:

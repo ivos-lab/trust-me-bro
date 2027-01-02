@@ -9,22 +9,30 @@ signal hidden_screen
 @onready var close_button: Button = %CloseButton
 @onready var use_megaphone: Button = %UseMegaphoneButton
 @onready var screen: Control = %Screen
+@onready var pole_camera: Camera2D = %PoleCamera
+@onready var background_blur: ColorRect = %BackgroundBlur
 
 
 func _ready() -> void:
 	megaphone.pressed.connect(_show_screen)
-	close_button.pressed.connect(_hide_screen)
+	close_button.pressed.connect(hide_screen)
 	use_megaphone.pressed.connect(used_megaphone.emit)
-	use_megaphone.pressed.connect(_hide_screen)
+	use_megaphone.pressed.connect(hide_screen)
 
 
 func _show_screen() -> void:
 	screen.visible = true
+	pole_camera.enabled = true
+	pole_camera.make_current()
+	background_blur.visible = true
 	showed_screen.emit()
 
 
-func _hide_screen() -> void:
+# Turning the pole camera off gives the view back to the player's own camera.
+func hide_screen() -> void:
 	screen.visible = false
+	pole_camera.enabled = false
+	background_blur.visible = false
 	hidden_screen.emit()
 
 
