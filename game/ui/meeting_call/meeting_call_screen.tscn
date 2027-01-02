@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b52rgllqxavuq" path="res://assets/textures/ui/meeting_call/caller_box.svg" id="3"]
 [ext_resource type="Texture2D" uid="uid://hodk545k6abe" path="res://assets/textures/ui/meeting_call/lizard_shouting.png" id="4"]
 [ext_resource type="Texture2D" uid="uid://b3b6cu2j25n36" path="res://assets/textures/ui/meeting_call/lizard_shouting_skin.png" id="5"]
-[ext_resource type="Texture2D" uid="uid://bwkqcl3fq0mqd" path="res://assets/textures/ui/meeting_call/megaphone_shouting.svg" id="6"]
+[ext_resource type="Texture2D" uid="uid://dqo7wuru3iiu3" path="res://assets/textures/ui/meeting_call/megaphone_shouting.png" id="6"]
 [ext_resource type="PackedScene" uid="uid://dhuoi8h6jwpo5" path="res://ui/meeting_call/place_card.tscn" id="8"]
 [ext_resource type="Texture2D" uid="uid://du0rteiqy06ht" path="res://assets/textures/ui/meeting_call/wide_panel.svg" id="9"]
 [ext_resource type="FontFile" uid="uid://3l5qu776ns3y" path="res://assets/fonts/lilita_one_regular.ttf" id="11"]
@@ -173,8 +173,8 @@ expand_mode = 1
 layout_mode = 0
 offset_left = 476.0
 offset_top = 190.0
-offset_right = 720.0
-offset_bottom = 430.0
+offset_right = 736.0
+offset_bottom = 446.0
 mouse_filter = 2
 texture = ExtResource("6")
 expand_mode = 1
