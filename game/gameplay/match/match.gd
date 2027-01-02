@@ -6,6 +6,7 @@ extends Node
 
 signal leave_requested
 signal character_position_changed(position: Vector2)
+signal megaphone_requested
 # TEMP: debug meeting toggle; replace with the call-a-meeting flow.
 signal debug_meeting_requested
 
@@ -34,10 +35,13 @@ var _debug_level: Node = null
 @onready var _feed_sync: FeedSync = %FeedSync
 @onready var _feed: Feed = %Feed
 @onready var _town_map: TownMap = %TownMap
+@onready var _megaphone_pole: MegaphonePole = _town_map.get_megaphone_pole()
 @onready var _players: Node2D = _town_map.get_players_node()
 @onready var _workstations: MatchWorkstations = %Workstations
 @onready var _host_backup: HostBackupSync = %HostBackupSync
 @onready var _touch_control: CanvasLayer = $TouchControl
+@onready var _hud: CanvasLayer = $HUD
+@onready var _meeting_call_screen: MeetingCallScreen = %MeetingCallScreen
 
 
 func _ready() -> void:
@@ -55,6 +59,10 @@ func _ready() -> void:
 	NetworkManager.lobby_joined.connect(_on_lobby_joined)
 	NetworkManager.handover_starting.connect(_host_backup.flush_now)
 	_feed.set_posts(_feed_sync.get_posts_newest_first())
+	_megaphone_pole.used_megaphone.connect(megaphone_requested.emit)
+	_megaphone_pole.showed_screen.connect(_sync_local_controls)
+	_megaphone_pole.hidden_screen.connect(_sync_local_controls)
+	_meeting_call_screen.finished.connect(_on_meeting_call_finished)
 	_refresh_debug_roster()
 	_spawn_match_players()
 	if _should_show_role_reveal:
@@ -100,6 +108,7 @@ func setup(state: MatchState) -> void:
 # Updates the match clock display. A pause is a meeting, so it also stops feed drops and checks.
 func set_match_time(seconds: int, paused: bool) -> void:
 	_match_timer_label.set_time(seconds, paused)
+	_megaphone_pole.show_wait(NetworkManager.get_megaphone_seconds_left())
 	if paused == _is_match_paused:
 		return
 	_is_match_paused = paused
@@ -108,6 +117,15 @@ func set_match_time(seconds: int, paused: bool) -> void:
 		_feed_sync.pause_feed()
 	else:
 		_feed_sync.resume_feed()
+
+
+# Every phone. The announcement covers the match for a few seconds, so the player stands still.
+func show_meeting_call(caller_id: StringName, fooled_count: int, fooled_places: Array) -> void:
+	var caller := match_state.lobby.find_player(caller_id)
+	_megaphone_pole.hide_screen()
+	_meeting_call_screen.show_meeting_call(caller, fooled_count, fooled_places)
+	_sync_local_controls()
+	_return_characters_to_spawnpoint()
 
 
 func refresh_roster() -> void:
@@ -150,9 +168,18 @@ func _on_role_reveal_continue() -> void:
 	_sync_local_controls()
 
 
+func _on_meeting_call_finished() -> void:
+	_sync_local_controls()
+
+
 func _sync_local_controls() -> void:
-	var controls_enabled := not _role_reveal.visible
+	var controls_enabled := (
+		not _role_reveal.visible
+		and not _megaphone_pole.is_screen_open()
+		and not _meeting_call_screen.visible
+	)
 	_touch_control.visible = controls_enabled
+	_hud.visible = controls_enabled
 	if _local_character != null:
 		_local_character.set_physics_process(controls_enabled)
 		if not controls_enabled:
@@ -302,3 +329,15 @@ func _remove_missing_players() -> void:
 				_local_character = null
 			_players.remove_child(character)
 			character.queue_free()
+
+
+func _return_characters_to_spawnpoint() -> void:
+	for i: int in range(match_state.lobby.players.size()):
+		# find the character of that player using their id
+		var player: PlayerInfo = match_state.lobby.players[i]
+		var character: Character = _players.get_node_or_null(String(player.id))
+		if character == null:
+			continue
+		var spawn_point: Vector2 = _town_map.get_start_position(i)
+		character.position = spawn_point
+		character.target_position = spawn_point

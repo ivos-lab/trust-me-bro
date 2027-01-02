@@ -19,7 +19,7 @@ A sunny, painted town, and cheeky lizards who talk big. The town is calm. The li
 
 In Godot, tint the map with Multiply, such as with a `CanvasModulate`, so its details still show.
 
-These skip the town: the main menu, the play hub, the loading screen, the yellow burst when the bell rings, and close-ups such as a minigame.
+These skip the town: the loading screen, the yellow burst when someone uses the megaphone, and close-ups such as a minigame.
 
 ## Colours
 

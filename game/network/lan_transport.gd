@@ -288,6 +288,10 @@ func get_player_id(peer_id: int) -> StringName:
 	return _peer_to_player.get(peer_id, &"")
 
 
+func get_player(player_id: StringName) -> PlayerInfo:
+	return _state.find_player(player_id) if _state != null else null
+
+
 ## Host only. Returns NONE on every other phone and for an unknown player.
 func get_player_role(player_id: StringName) -> RoleRules.Role:
 	return _match_roles.get(player_id, RoleRules.Role.NONE) if _is_host else RoleRules.Role.NONE

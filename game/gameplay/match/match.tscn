@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dpsiex8kbjj2r"]
 
-[ext_resource type="Script" uid="uid://dw7nr83ij1xk4" path="res://gameplay/match/match.gd" id="1_mg30v"]
-[ext_resource type="Script" uid="uid://behpipcpv6q1m" path="res://gameplay/match/blue_red_bar_sync.gd" id="1_brsyn"]
 [ext_resource type="PackedScene" uid="uid://cjbn36kngaoi8" path="res://ui/hud/blue_red_bar.tscn" id="1_brbar"]
+[ext_resource type="Script" uid="uid://behpipcpv6q1m" path="res://gameplay/match/blue_red_bar_sync.gd" id="1_brsyn"]
+[ext_resource type="Script" uid="uid://dw7nr83ij1xk4" path="res://gameplay/match/match.gd" id="1_mg30v"]
 [ext_resource type="PackedScene" uid="uid://c748tm4se7ddh" path="res://ui/widgets/player_seat_card.tscn" id="2_6v3fu"]
 [ext_resource type="PackedScene" uid="uid://dt02eokbfrdyj" path="res://ui/hud/touch_control.tscn" id="3_4jm0m"]
 [ext_resource type="PackedScene" uid="uid://dky0tpxk1bwd" path="res://ui/menus/role_reveal.tscn" id="3_rrevl"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://qcmlp1xxqk2s" path="res://gameplay/workstations/workstation_sync.gd" id="7_wsync"]
 [ext_resource type="Script" uid="uid://c5npyrxdbb6cw" path="res://gameplay/match/host_backup_sync.gd" id="8_hback"]
 [ext_resource type="PackedScene" uid="uid://ckff85aj6747g" path="res://levels/town_map/town_map.tscn" id="9_tmap"]
+[ext_resource type="PackedScene" uid="uid://cusn5fyw6f5ts" path="res://ui/meeting_call/meeting_call_screen.tscn" id="10_mcall"]
 
 [node name="Match" type="Node" unique_id=684164606]
 script = ExtResource("1_mg30v")
@@ -36,7 +37,7 @@ script = ExtResource("6_mwork")
 unique_name_in_owner = true
 script = ExtResource("7_wsync")
 
-[node name="BlueRedBarSync" type="Node" parent="."]
+[node name="BlueRedBarSync" type="Node" parent="." unique_id=1939190869]
 unique_name_in_owner = true
 script = ExtResource("1_brsyn")
 
@@ -66,7 +67,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 20
 
-[node name="BlueRedBar" parent="HUD/Root/Margin/RootBox" instance=ExtResource("1_brbar")]
+[node name="BlueRedBar" parent="HUD/Root/Margin/RootBox" unique_id=705440290 instance=ExtResource("1_brbar")]
 unique_name_in_owner = true
 layout_mode = 2
 
@@ -149,5 +150,12 @@ unique_name_in_owner = true
 layer = 5
 
 [node name="RoleReveal" parent="RoleRevealOverlay" unique_id=1867328928 instance=ExtResource("3_rrevl")]
+unique_name_in_owner = true
+visible = false
+
+[node name="MeetingCallOverlay" type="CanvasLayer" parent="." unique_id=1853546981]
+layer = 6
+
+[node name="MeetingCallScreen" parent="MeetingCallOverlay" unique_id=295990742 instance=ExtResource("10_mcall")]
 unique_name_in_owner = true
 visible = false

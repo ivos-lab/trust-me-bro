@@ -112,6 +112,17 @@ func test_lobby_closed_tears_down_match_and_shows_main_menu() -> void:
 	assert_bool(is_instance_valid(role_reveal)).is_false()
 
 
+func test_meeting_called_shows_the_meeting_call() -> void:
+	var main: Main = auto_free(MAIN_SCENE.instantiate())
+	add_child(main)
+	main._on_match_started(_create_in_match_lobby(), RoleRules.Role.CITIZEN)
+
+	NetworkManager.meeting_called.emit(HOST_ID, 0, [])
+
+	var screen: MeetingCallScreen = main.get_node("Match/%MeetingCallScreen")
+	assert_bool(screen.visible).is_true()
+
+
 func test_match_updates_arrive_while_role_reveal_is_visible() -> void:
 	var main: Main = auto_free(MAIN_SCENE.instantiate())
 	add_child(main)

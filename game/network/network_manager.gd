@@ -13,6 +13,7 @@ signal match_time_changed(seconds: int, paused: bool)
 signal character_moved(player_id: StringName, position: Vector2)
 signal became_host
 signal handover_starting
+signal meeting_called(caller_id: StringName, fooled_count: int, fooled_places: Array)
 
 # Fixed child name guarantees identical /root/NetworkManager/Transport RPC paths across peers.
 const TRANSPORT_NODE_NAME := &"Transport"
@@ -50,6 +51,7 @@ func _ready() -> void:
 	_match_sync.name = MATCH_SYNC_NODE_NAME
 	add_child(_match_sync)
 	_match_sync.time_changed.connect(match_time_changed.emit)
+	_match_sync.meeting_called.connect(meeting_called.emit)
 	set_transport(LanTransport.new())
 
 
@@ -156,8 +158,22 @@ func get_match_seconds_left() -> int:
 	return _match_sync.get_seconds_left()
 
 
+func get_megaphone_seconds_left() -> int:
+	return _match_sync.get_megaphone_seconds_left()
+
+
 func is_match_paused() -> bool:
 	return _match_sync.is_timer_paused()
+
+
+## Host only. A counted wrong verdict calls this.
+func record_fooled_player(player_id: StringName, workstation_id: StringName) -> void:
+	_match_sync.record_fooled_players(player_id, workstation_id)
+
+
+func call_meeting() -> void:
+	if _match_sync != null:
+		_match_sync.call_meeting()
 
 
 # TEMP: debug meeting toggle; replace with the call-a-meeting flow.

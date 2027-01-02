@@ -33,6 +33,8 @@ signal handover_starting
 @abstract
 func join_lobby(local_player_id: StringName, lobby_code: String, display_name: String) -> void
 @abstract func get_player_id(peer_id: int) -> StringName
+# Returns null for a player who is not in this lobby.
+@abstract func get_player(player_id: StringName) -> PlayerInfo
 @abstract func select_color(color_id: StringName) -> void
 @abstract func send_character_position(position: Vector2) -> void
 @abstract func leave_lobby() -> void

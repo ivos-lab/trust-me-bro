@@ -9,6 +9,8 @@ extends Node
 
 # Every phone. The shown second changed, or a pause started or ended.
 signal time_changed(seconds: int, paused: bool)
+# Every phone. Someone used the megaphone. Says how many were fooled and where, never who.
+signal meeting_called(caller_id: StringName, fooled_count: int, fooled_places: Array)
 
 var _transport: NetworkTransport = null
 var _timer: Timer = null
@@ -17,6 +19,11 @@ var _seconds_left := 0
 var _is_paused := false
 # Raised on every pause or resume, so a late unreliable update never undoes one.
 var _revision := 0
+# Host only: each station's player ids with a wrong verdict there since the last megaphone call.
+# Never sent to a phone, because the announcement must not say who was fooled.
+var _fooled_by_workstation: Dictionary[String, Array] = {}
+# Runs while nobody may use the megaphone: at the start of a match, and after each meeting.
+var _megaphone_timer: Timer = null
 
 
 func _ready() -> void:
@@ -24,6 +31,9 @@ func _ready() -> void:
 	_timer.one_shot = true
 	_timer.timeout.connect(_on_timer_timeout)
 	add_child(_timer)
+	_megaphone_timer = Timer.new()
+	_megaphone_timer.one_shot = true
+	add_child(_megaphone_timer)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.peer_connected.connect(_on_peer_connected)
 
@@ -52,6 +62,8 @@ func setup(transport: NetworkTransport) -> void:
 
 ## Every phone. Called when the match starts, before Main reads the time.
 func start_match() -> void:
+	_fooled_by_workstation.clear()
+	_megaphone_timer.start(CallMeetingRules.MEGAPHONE_WAIT_SEC)
 	_is_active = true
 	_is_paused = false
 	_revision = 0
@@ -65,10 +77,15 @@ func start_match() -> void:
 func clear() -> void:
 	_is_active = false
 	_timer.stop()
+	_megaphone_timer.stop()
 
 
 func get_seconds_left() -> int:
 	return _seconds_left
+
+
+func get_megaphone_seconds_left() -> int:
+	return ceili(_megaphone_timer.time_left)
 
 
 func is_timer_paused() -> bool:
@@ -94,6 +111,13 @@ func toggle_debug_meeting() -> void:
 		request_debug_meeting_toggle.rpc_id(1)
 
 
+## Every phone. Asks the host to use the megaphone; the host decides.
+func call_meeting() -> void:
+	if not _is_active or not multiplayer.has_multiplayer_peer():
+		return
+	request_call_meeting.rpc_id(1)
+
+
 ## Host only. A meeting calls this.
 func pause_timer() -> void:
 	_set_paused(true)
@@ -102,6 +126,16 @@ func pause_timer() -> void:
 ## Host only.
 func resume_timer() -> void:
 	_set_paused(false)
+
+
+## Host only. A wrong verdict calls this. Each player counts once per station.
+func record_fooled_players(player_id: String, workstation_id: String) -> void:
+	if not _is_active or not _is_host():
+		return
+	if not _fooled_by_workstation.has(workstation_id):
+		_fooled_by_workstation[workstation_id] = []
+	if not _fooled_by_workstation[workstation_id].has(player_id):
+		_fooled_by_workstation[workstation_id].append(player_id)
 
 
 # --- Phone to host ---
@@ -115,7 +149,32 @@ func request_debug_meeting_toggle() -> void:
 	_set_paused(not _is_paused)
 
 
+# Only ever pauses, so a second call never ends the meeting.
+@rpc("any_peer", "call_local", "reliable")
+func request_call_meeting() -> void:
+	if not _is_host() or not _is_active:
+		return
+	var caller: PlayerInfo = _transport.get_player(_get_sender_player_id())
+	var is_megaphone_ready: bool = _megaphone_timer.is_stopped()
+	if not CallMeetingRules.can_call_meeting(caller, _is_paused, is_megaphone_ready):
+		return
+	pause_timer()
+	# The match clock ran out just before the megaphone call, so there is no meeting to announce.
+	if not _is_paused:
+		return
+	var fooled_count: int = _get_fooled_count()
+	var fooled_places: Array[String] = _get_fooled_places(fooled_count)
+	notify_meeting_called.rpc(caller.id, fooled_count, fooled_places)
+	_fooled_by_workstation.clear()
+
+
 # --- Host to phones ---
+
+@rpc("authority", "call_local", "reliable")
+func notify_meeting_called(caller_id: StringName, fooled_count: int, fooled_places: Array) -> void:
+	if _is_active:
+		meeting_called.emit(caller_id, fooled_count, fooled_places)
+
 
 @rpc("authority", "call_remote", "reliable")
 func notify_pause_changed(seconds: int, paused: bool, revision: int) -> void:
@@ -127,12 +186,33 @@ func sync_time_left(seconds: int, paused: bool, revision: int) -> void:
 	_apply_time(seconds, paused, revision)
 
 
+# The most players fooled at any one workstation since the last megaphone call. 0 when nobody was.
+func _get_fooled_count() -> int:
+	if _fooled_by_workstation.is_empty():
+		return 0
+	var counts: Array = _fooled_by_workstation.values().map(
+		func(players: Array) -> int: return players.size()
+	)
+	return counts.max()
+
+
+# The workstations where that many players got fooled. More than one is a tie.
+func _get_fooled_places(max_count: int) -> Array[String]:
+	var fooled_places: Array[String] = []
+	for workstation_id: String in _fooled_by_workstation.keys():
+		if _fooled_by_workstation[workstation_id].size() == max_count:
+			fooled_places.append(workstation_id.capitalize())
+	return fooled_places
+
+
 func _set_paused(paused: bool) -> void:
 	if not _is_active or not _is_host() or paused == _is_paused:
 		return
 	if _timer.is_stopped():
 		return
 	_is_paused = paused
+	if not paused:
+		_megaphone_timer.start(CallMeetingRules.MEGAPHONE_WAIT_SEC)
 	_timer.paused = paused
 	_revision += 1
 	notify_pause_changed.rpc(_seconds_left, paused, _revision)
@@ -145,6 +225,9 @@ func _apply_time(seconds: int, paused: bool, revision: int) -> void:
 		return
 	var seconds_shown: int = clampi(seconds, 0, ceili(MatchTimerRules.MATCH_DURATION_SEC))
 	var is_changed: bool = seconds_shown != _seconds_left or paused != _is_paused
+	# The meeting just ended, so this phone starts the megaphone wait too.
+	if _is_paused and not paused:
+		_megaphone_timer.start(CallMeetingRules.MEGAPHONE_WAIT_SEC)
 	_revision = revision
 	_seconds_left = seconds_shown
 	_is_paused = paused

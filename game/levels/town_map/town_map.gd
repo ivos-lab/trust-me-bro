@@ -9,6 +9,7 @@ const CAMERA_LIMITS := Rect2i(0, 0, 7040, 3168)
 
 @onready var _players: Node2D = %Players
 @onready var _start_points: Node2D = %StartPoints
+@onready var _megaphone_pole: MegaphonePole = %MegaphonePole
 
 
 func get_players_node() -> Node2D:
@@ -21,3 +22,7 @@ func get_start_position(player_index: int) -> Vector2:
 		player_index % _start_points.get_child_count()
 	)
 	return start_point.position
+
+
+func get_megaphone_pole() -> MegaphonePole:
+	return _megaphone_pole
