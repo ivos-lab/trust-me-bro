@@ -6,6 +6,8 @@ extends Control
 
 signal finished
 
+const PURPLE := Color("8066cc")
+const PURPLE_FADE_SEC := 0.4
 const CALL_SEC := 1.0
 const RESULT_SEC := 2.5
 # Long enough for one part to fold away before the next one comes in.
@@ -15,6 +17,7 @@ const WORD_SPACE_LEFT := 466.0
 const WORD_MARGIN := 46.0
 const PLACE_CARD_SCENE := preload("res://ui/meeting_call/place_card.tscn")
 
+@onready var _tint: ColorRect = %Tint
 @onready var _stage: Control = $Stage
 @onready var _call: Control = %Call
 @onready var _caller_skin: TextureRect = %CallerSkin
@@ -38,7 +41,10 @@ func show_meeting_call(caller: PlayerInfo, fooled_count: int, fooled_places: Arr
 	show()
 	_shout_animation.play("shout")
 
+	# White leaves the town as it is, so the purple comes in slowly.
+	_tint.color = Color.WHITE
 	var tween := create_tween()
+	tween.tween_property(_tint, "color", PURPLE, PURPLE_FADE_SEC)
 	_add_part(tween, _call, CALL_SEC)
 	_add_part(tween, _prepare_result(fooled_count, fooled_places), RESULT_SEC)
 	tween.tween_callback(_finish)
