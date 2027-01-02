@@ -9,7 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://dhuoi8h6jwpo5" path="res://ui/meeting_call/place_card.tscn" id="8"]
 [ext_resource type="Texture2D" uid="uid://du0rteiqy06ht" path="res://assets/textures/ui/meeting_call/wide_panel.svg" id="9"]
 [ext_resource type="FontFile" uid="uid://3l5qu776ns3y" path="res://assets/fonts/lilita_one_regular.ttf" id="11"]
-[ext_resource type="Texture2D" uid="uid://cvxi1vi16jm8v" path="res://assets/textures/ui/meeting_call/meeting_call_background.png" id="12"]
+
+[sub_resource type="CanvasItemMaterial" id="tint"]
+blend_mode = 3
 
 [sub_resource type="Animation" id="shout"]
 resource_name = "shout"
@@ -88,16 +90,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Town" type="TextureRect" parent="." unique_id=113694312]
+[node name="Tint" type="ColorRect" parent="." unique_id=113694312]
+material = SubResource("tint")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("12")
-expand_mode = 1
-stretch_mode = 6
+color = Color(0.5019608, 0.4, 0.8, 1)
 
 [node name="Stage" type="Control" parent="." unique_id=165555737]
 layout_mode = 1
